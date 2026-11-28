@@ -7,7 +7,7 @@ for (const width of [375, 768, 1440]) {
   test(`全部工具页的操作区和指南可用 · ${width}`, async ({ page }) => {
     test.setTimeout(120_000)
     await page.setViewportSize({ width, height: 900 })
-    expect(toolRoutes).toHaveLength(27)
+    expect(toolRoutes).toHaveLength(28)
 
     for (const definition of toolRoutes) {
       await test.step(definition.path, async () => {

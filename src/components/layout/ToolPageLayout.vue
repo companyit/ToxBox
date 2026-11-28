@@ -10,7 +10,7 @@ const props = defineProps<{ pageName: ToolPageName }>()
 const page = getPage(props.pageName)
 const hasOwnWorkspace = ['ndjson', 'base64', 'uuid', 'timestamp', 'url-query', 'regex-tester'].includes(props.pageName)
 const guide = toolGuides[props.pageName]
-const category = ['image-crop', 'pdf-organizer', 'text-workbench', 'text-diff', 'file-diff', 'image-convert', 'images-to-pdf', 'date-calculator', 'csv-json', 'text-cleanup', 'text-statistics', 'pdf-merge', 'word-to-pdf', 'pdf-split'].includes(props.pageName) ? 'office' : 'developer'
+const category = ['image-crop', 'pdf-organizer', 'text-workbench', 'text-diff', 'file-diff', 'image-convert', 'images-to-pdf', 'date-calculator', 'csv-json', 'markdown-table', 'text-cleanup', 'text-statistics', 'pdf-merge', 'word-to-pdf', 'pdf-split'].includes(props.pageName) ? 'office' : 'developer'
 </script>
 <template>
   <div class="page-content tool-page">

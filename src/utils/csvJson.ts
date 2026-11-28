@@ -29,18 +29,30 @@ export const tableErrors: Record<TableError, string> = {
 }
 const error = (code: TableError): TableResult => ({ status: 'error', code })
 const normalize = (text: string) => text.replace(/\r\n?/g, '\n')
-function parseCsv(text: string, rowLimit = TABLE_ROW_LIMIT): string[][] | TableError {
+export type DelimitedTableError = 'column-limit' | 'row-limit' | 'shape' | 'invalid-csv'
+type DelimitedFailure = { code: DelimitedTableError; line: number; column: number }
+export function parseDelimited(
+  source: string,
+  rowLimit: number,
+  delimiter: ',' | '\t' = ',',
+  allowRagged = false,
+): string[][] | DelimitedFailure {
+  const text = normalize(source)
   const rows: string[][] = []
   let row: string[] = [], field = '', state: 'start' | 'plain' | 'quoted' | 'closed' = 'start'
-  function endField(): TableError | undefined {
+  function failureAt(code: DelimitedTableError, offset: number): DelimitedFailure {
+    const lines = text.slice(0, offset).split('\n')
+    return { code, line: lines.length, column: lines.at(-1)!.length + 1 }
+  }
+  function endField(): DelimitedTableError | undefined {
     if (row.length >= TABLE_COLUMN_LIMIT) return 'column-limit'
     row.push(field); field = ''; state = 'start'
   }
-  function endRow(): TableError | undefined {
+  function endRow(): DelimitedTableError | undefined {
     const failure = endField()
     if (failure) return failure
     if (rows.length >= rowLimit) return 'row-limit'
-    if (rows.length && row.length !== rows[0]!.length) return 'shape'
+    if (!allowRagged && rows.length && row.length !== rows[0]!.length) return 'shape'
     rows.push(row); row = []
   }
   for (let i = 0; i < text.length; i++) {
@@ -50,19 +62,19 @@ function parseCsv(text: string, rowLimit = TABLE_ROW_LIMIT): string[][] | TableE
       else field += ch
     } else if (state === 'closed' && ch === '"') {
       field += '"'; state = 'quoted'
-    } else if (ch === ',') {
-      const failure = endField(); if (failure) return failure
+    } else if (ch === delimiter) {
+      const failure = endField(); if (failure) return failureAt(failure, i)
     } else if (ch === '\n') {
-      const failure = endRow(); if (failure) return failure
-    } else if (state === 'closed') return 'invalid-csv'
+      const failure = endRow(); if (failure) return failureAt(failure, i)
+    } else if (state === 'closed') return failureAt('invalid-csv', i)
     else if (ch === '"') {
-      if (state !== 'start') return 'invalid-csv'
+      if (state !== 'start') return failureAt('invalid-csv', i)
       state = 'quoted'
     } else { field += ch; state = 'plain' }
   }
-  if (state === 'quoted') return 'invalid-csv'
+  if (state === 'quoted') return failureAt('invalid-csv', text.length)
   if (!text.endsWith('\n') || state !== 'start' || row.length) {
-    const failure = endRow(); if (failure) return failure
+    const failure = endRow(); if (failure) return failureAt(failure, text.length)
   }
   return rows
 }
@@ -146,9 +158,9 @@ export function convertTable(input: string, direction: TableDirection, options: 
     const source = input.startsWith('\uFEFF') ? input.slice(1) : input
     if (!source) return { status: 'empty' }
     if (!validTableUnicode(source)) return error('unicode')
-    const parsed = parseCsv(normalize(source), TABLE_ROW_LIMIT + (options.csvOutput === 'objects' ? 1 : 0))
-    if (typeof parsed !== 'string' && options.csvOutput === 'objects') return serializeObjects(parsed)
-    return typeof parsed === 'string' ? error(parsed) : serializeTable(parsed, direction)
+    const parsed = parseDelimited(source, TABLE_ROW_LIMIT + (options.csvOutput === 'objects' ? 1 : 0))
+    if (!Array.isArray(parsed)) return error(parsed.code)
+    return options.csvOutput === 'objects' ? serializeObjects(parsed) : serializeTable(parsed, direction)
   }
   if (!input) return { status: 'empty' }
   const parsed = parseJsonTable(input, options, TABLE_ROW_LIMIT, TABLE_COLUMN_LIMIT)

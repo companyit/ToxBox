@@ -29,7 +29,7 @@ test('SEO生产24页索引、结构化数据负向校验与双引擎SSR/hydratio
   assert.deepEqual(actual.adScripts,expected.adsenseScript?[expected.adsenseScript]:[]);assert.deepEqual(actual.adsense,expected.adsenseAccount?[expected.adsenseAccount]:[]);assert.equal(actual.title,expected.title);assert.equal(actual.robots,expected.robots);assert.equal(actual.canonical,expected.canonical);assert.deepEqual(actual.schema,expected.structuredData?[expected.structuredData]:[])
   checked.push({path:p.path||'/__missing__/',...actual});dom.window.close()
  }
- assert.equal(checked.filter(p=>p.canonical).length,24);assert.equal(checked.filter(p=>!p.canonical).length,11)
+ assert.equal(checked.filter(p=>p.canonical).length,24);assert.equal(checked.filter(p=>!p.canonical).length,12)
  await t.test('拒绝重复schema、错误canonical和sitemap缺项',async()=>{
   const copy=path.join(dir,'semantic-negative');await fs.cp(output,copy,{recursive:true,errorOnExist:true})
   const file=path.join(copy,'office/image-crop/index.html'),original=await fs.readFile(file,'utf8')
@@ -69,7 +69,7 @@ test('SEO生产24页索引、结构化数据负向校验与双引擎SSR/hydratio
   for(let attempt=0;attempt<200;attempt++){if(child.exitCode!==null)throw Error(serverLog);try{ready=(await fetch(origin+'/')).ok}catch{}if(ready)break;await new Promise(r=>setTimeout(r,100))}
   assert(ready,'生产隔离预览未就绪')
   for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
-   await t.test(name+'：35页原始head与hydration及导航清理',async()=>{
+   await t.test(name+'：全站原始head与hydration及导航清理',async()=>{
     const browser=await engine.launch();try{
      const context=await browser.newContext({viewport:{width:1440,height:900}}),page=await context.newPage(),errors=[],external=[]
      await context.route('**/*',route=>{if(route.request().url().startsWith(origin+'/'))return route.continue();external.push(route.request().url());if(route.request().url()==='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2420716265318225')return route.fulfill({status:200,contentType:'application/javascript',headers:{'access-control-allow-origin':'*'},body:'window.__adSenseTestExecutions=(window.__adSenseTestExecutions||0)+1;'});return route.abort()})

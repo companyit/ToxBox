@@ -46,7 +46,8 @@ async function update() {
 }
 function start() { stop(); running.value = true; void update(); timer = setInterval(() => { void update() }, 250) }
 async function copy() {
-  if (!code.value || Math.floor(Date.now() / (options.value.period * 1000)) !== lastWindow) { lastWindow = -1; void update(); return }
+  if (!code.value) return
+  if (Math.floor(Date.now() / (options.value.period * 1000)) !== lastWindow) { lastWindow = -1; void update(); return }
   const current = version
   try { await navigator.clipboard.writeText(code.value); if (current === version) message.value = '验证码已复制。' }
   catch { if (current === version) message.value = '复制失败，请选中验证码手动复制。' }
@@ -78,11 +79,15 @@ onUnmounted(() => { clear(); document.removeEventListener('visibilitychange', re
       </div>
     </form>
     <p id="totp-error" role="alert">{{ error }}</p>
-    <div v-if="code" class="code-panel">
-      <p>当前验证码</p><output class="code" aria-label="当前验证码">{{ code }}</output>
+    <div v-if="running" class="code-panel">
+      <p>当前验证码</p>
+      <div class="code-display">
+        <output v-if="code" class="code" aria-label="当前验证码">{{ code }}</output>
+        <p v-else id="totp-code-loading">正在生成验证码…</p>
+      </div>
       <p>剩余 {{ remaining }} 秒，到期自动更新</p>
       <progress :value="remaining" :max="options.period" aria-label="验证码剩余有效期" />
-      <button type="button" @click="copy">复制验证码</button>
+      <button type="button" :aria-disabled="!code" :aria-describedby="code ? undefined : 'totp-code-loading'" @click="copy">复制验证码</button>
     </div>
     <p role="status">{{ message }}</p>
     <details><summary>使用说明</summary><p>手动密钥默认采用 TOTP：SHA-1、6 位、30 秒。链接可导入 SHA-256/SHA-512、8 位及其他支持的周期。请保持设备时间准确，并与服务方参数一致；本工具不验证账户登录。刷新或离开页面会清空密钥，剪贴板内容需自行管理。</p></details>
@@ -95,7 +100,9 @@ input { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; color
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 button { min-height: 44px; padding: 8px 16px; cursor: pointer; }
 .code-panel { padding: 24px; margin-block: 20px; background: var(--color-accent-soft); border: 1px solid var(--color-border); border-radius: 12px; }
+.code-display { display: grid; align-items: center; min-block-size: clamp(2.5rem, 12.5vw, 3.75rem); }
 .code { display: block; font: 600 clamp(2rem, 10vw, 3rem) monospace; letter-spacing: .15em; user-select: all; }
+button[aria-disabled='true'] { cursor: default; opacity: .6; }
 progress { display: block; width: 100%; margin-block: 12px; }
 .local-note, #totp-help { color: var(--color-muted); }
 </style>

@@ -56,6 +56,54 @@ test('TOTP 安全计算不可用仍保留输入并提示', async ({ page }) => {
   await expect(page.locator('output')).toHaveCount(0)
 })
 
+test('TOTP 自动换码时保留复制焦点，更新期间拒绝复制', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.clock.install({ time: new Date(59000) })
+  await page.clock.pauseAt(new Date(59000))
+  await page.addInitScript(() => {
+    const sign = crypto.subtle.sign.bind(crypto.subtle)
+    let calls = 0
+    Object.defineProperty(crypto.subtle, 'sign', {
+      async value(...inputs: Parameters<SubtleCrypto['sign']>) {
+        if (++calls === 2) {
+          await new Promise<void>(resolve => {
+            document.addEventListener('resume-test-totp', () => resolve(), { once: true })
+            document.documentElement.dataset.testTotpWaiting = 'true'
+          })
+        }
+        return sign(...inputs)
+      },
+    })
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { async writeText(value: string) { document.documentElement.dataset.testClipboard = value } },
+    })
+  })
+  await page.goto('/developer/2fa/')
+  await hydrated(page)
+  await page.getByLabel('Base32 密钥', { exact: true }).fill('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ')
+  await page.getByRole('button', { name: '生成验证码', exact: true }).click()
+  await expect(page.locator('output')).toHaveText('287082')
+  const copy = page.getByRole('button', { name: '复制验证码', exact: true })
+  await copy.focus()
+
+  await page.clock.runFor(1000)
+  await expect(page.locator('html')).toHaveAttribute('data-test-totp-waiting', 'true')
+  await expect(page.locator('output')).toHaveCount(0)
+  await expect(copy).toBeFocused()
+  await expect(copy).toBeDisabled()
+  await expect(page.getByText('正在生成验证码…')).toBeVisible()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('html')).not.toHaveAttribute('data-test-clipboard', /./)
+
+  await page.evaluate(() => document.dispatchEvent(new Event('resume-test-totp')))
+  await expect(page.locator('output')).toHaveText('359152')
+  await expect(copy).toBeFocused()
+  await expect(copy).toBeEnabled()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('html')).toHaveAttribute('data-test-clipboard', '359152')
+  await expect(page.getByText('验证码已复制。')).toBeVisible()
+})
+
 test('TOTP 导入链接识别参数，失败保留及清空', async ({ page }) => {
   await page.clock.install({ time: new Date(59000) })
   await page.clock.pauseAt(new Date(59000))

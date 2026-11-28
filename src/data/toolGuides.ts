@@ -7,6 +7,13 @@ interface ToolGuide {
   questions: readonly { question: string; answer: string }[]
 }
 export const toolGuides: Readonly<Record<ToolPageName, ToolGuide>> = {
+  'markdown-table': {
+    scenario: '将电子表格的选中单元格整理成可贴进 README、问题单或文档的 Markdown 表格。',
+    steps: ['复制单元格并粘贴到输入区。表格软件通常使用 TSV，逗号分隔文本请选择 CSV。', '确认首行是否作为表头，再转换并查看预览。', '点击复制 Markdown，将完整结果贴入文档。'],
+    example: { input: '第一行是「编号」和「名称」，第二行是「001」和「甲」。列之间用制表符分隔。', result: '| 编号 | 名称 |\n| --- | --- |\n| 001 | 甲 |', explanation: '编号保留前导零。短行以空单元格补齐。' },
+    cautions: ['最多 1,000 条数据、100 列、100,000 个输入码元和 1,000,000 个输出码元。', '预览最多展示前 20 条数据。字段中的换行输出为 <br>，输入中的 HTML 片段按文字显示。'],
+    questions: [{ question: '首行也是数据怎么办？', answer: '取消勾选「首行作为表头」，工具会按列数生成列名。' }, { question: '复制的是预览行吗？', answer: '复制包含全部数据，保留行顺序和空单元格。' }],
+  },
   ndjson: {
     scenario: '整理逐行日志或接口批量记录时，可将逐行 JSON 与 JSON 数组互转。',
     steps: ['选择转换或逐行校验，粘贴输入或导入对应格式的 UTF-8 文件。', '转换时核对记录数。逐行校验最多列出前 50 条错误。通过后可直接转为 JSON 数组。', '核对结果，再复制或下载。'],

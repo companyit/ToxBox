@@ -2,7 +2,7 @@ import type { Tool } from '../types/tool'
 // 用途推广顺序为产品判断，不代表搜索量、使用热度或搜索引擎名次。
 export const toolPriority: readonly string[] = Object.freeze([
   'image-convert', 'pdf-merge', 'pdf-split', 'images-to-pdf', 'image-crop', 'pdf-organizer',
-  'text-statistics', 'text-cleanup', 'text-diff', 'file-diff', 'csv-json', 'date-calculator', 'text-workbench', 'word-to-pdf',
+  'text-statistics', 'text-cleanup', 'text-diff', 'file-diff', 'csv-json', 'markdown-table', 'date-calculator', 'text-workbench', 'word-to-pdf',
   'json-formatter', 'timestamp', 'base64', 'json-yaml', 'json-diff', 'json-redact', 'ndjson', 'url-encoder', 'url-query', 'regex-tester', 'cron-preview', 'uuid', 'totp',
 ])
 export function orderTools(catalog: readonly Tool[]): readonly Tool[] {

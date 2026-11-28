@@ -16,6 +16,7 @@ const components = {
   'image-convert': () => import('../views/pages/ImageConvertPage.vue'),
   'images-to-pdf': () => import('../views/pages/ImagesToPdfPage.vue'),
   'date-calculator': () => import('../views/pages/DateCalculatorPage.vue'),
+  'markdown-table': () => import('../views/pages/MarkdownTablePage.vue'),
   'csv-json': () => import('../views/pages/CsvJsonPage.vue'),
   'text-cleanup': () => import('../views/pages/TextCleanupPage.vue'),
   'pdf-split': () => import('../views/pages/PdfSplitPage.vue'),
