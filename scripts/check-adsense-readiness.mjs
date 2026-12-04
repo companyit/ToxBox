@@ -22,7 +22,7 @@ assert(['preview', 'production'].includes(mode), '模式仅支持preview或produ
 const output = path.resolve(root, process.argv[3] ?? 'dist-ssg')
 assert(output.startsWith(root + path.sep), '仅审计仓库内产物')
 assert.equal(config.adsTxtConfigured, false)
-assert.deepEqual(config.excludedPaths, ['/office/markdown-table/', '/developer/ndjson/', '/developer/cron-preview/', '/developer/regex-tester/', '/developer/url-query/', '/developer/json-redact/', '/developer/json-diff/', '/office/file-diff/', '/developer/2fa/', '/office/pdf-merge/', '/office/word-to-pdf/', '/office/pdf-split/', '/office/images-to-pdf/', '/office/image-convert/', '/developer/json-yaml/', '/office/text-diff/', '/office/text-workbench/', '/office/pdf-organizer/', '/office/image-crop/'])
+assert.deepEqual(config.excludedPaths, ['/office/record-diff/', '/office/markdown-table/', '/developer/ndjson/', '/developer/cron-preview/', '/developer/regex-tester/', '/developer/url-query/', '/developer/json-redact/', '/developer/json-diff/', '/office/file-diff/', '/developer/2fa/', '/office/pdf-merge/', '/office/word-to-pdf/', '/office/pdf-split/', '/office/images-to-pdf/', '/office/image-convert/', '/developer/json-yaml/', '/office/text-diff/', '/office/text-workbench/', '/office/pdf-organizer/', '/office/image-crop/'])
 assert.deepEqual(config.trustPaths, ['/about/', '/contact/', '/privacy/', '/terms/'])
 const expected = [...pages.map(p => p.path.slice(1) + 'index.html'), '404.html'].sort()
 const actual = (await fs.readdir(path.join(output), {recursive:true})).filter(p => p.endsWith('.html')).sort()

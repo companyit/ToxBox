@@ -1,4 +1,5 @@
 import { JSON_DIFF_INPUT } from './jsonDiff'
+import { decodeStrictUtf8 } from './utf8'
 export const JSON_FILE_BYTES = 400000
 export const jsonFileErrors = {
   extension: '请选择 .json 文件。',
@@ -16,7 +17,7 @@ export function validateJsonFile(name: string, size: number) {
 export function decodeJsonFile(bytes: Uint8Array): string {
   if (bytes.byteLength > JSON_FILE_BYTES) throw new JsonFileError('size')
   let text: string
-  try { text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes) }
+  try { text = decodeStrictUtf8(bytes, true) }
   catch { throw new JsonFileError('encoding') }
   if (text.length > JSON_DIFF_INPUT) throw new JsonFileError('input')
   return text

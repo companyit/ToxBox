@@ -8,6 +8,7 @@ const catalog: readonly Tool[] = [
   { id: 'url-query', name: 'URL 参数解析', description: '在本地查看链接的查询参数，保留重复项和空值。', category: 'developer', status: 'preview', routeName: 'url-query' },
   { id: 'json-redact', name: 'JSON 字段脱敏', description: '按指定字段路径替换敏感值，保留其余结构及数字精度，本地复制或下载。', category: 'developer', status: 'preview', routeName: 'json-redact' },
   { id: 'json-diff', name: 'JSON 结构对比', description: '本地按字段路径查看JSON增删修改，忽略键顺序并保留数字精度。', category: 'developer', status: 'preview', routeName: 'json-diff' },
+  { id: 'record-diff', name: '按字段对比记录', description: '按编号或 ID 匹配两份 CSV 或 JSON 记录，查看新增、删除及字段变化。', category: 'office', status: 'preview', routeName: 'record-diff' },
   { id: 'file-diff', name: '文件对比', description: '本地比较两份UTF-8文本文件，逐行查看变化并复制报告。', category: 'office', status: 'preview', routeName: 'file-diff' },
   { id: 'image-crop', name: '图片尺寸与裁剪', description: '本地拖动或填写坐标裁剪图片，选择固定比例并等比缩小后下载。', category: 'office', status: 'preview', routeName: 'image-crop' },
   { id: 'pdf-organizer', name: 'PDF 页面整理', description: '本地查看缩略图，排序、旋转和删除 PDF 页面后导出。', category: 'office', status: 'preview', routeName: 'pdf-organizer' },

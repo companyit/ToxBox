@@ -20,7 +20,7 @@ export function validatePages(pages) {
     if (!p.title || !p.description) throw Error('页面元数据缺失')
     names.add(p.routeName); paths.add(p.path)
   }
-  if (pages.length !== 35) throw Error('正式页面数量不符合已批准清单')
+  if (pages.length !== 36) throw Error('正式页面数量不符合已批准清单')
 }
 export async function validateHtml(html, directory) {
   if ((html.match(/<h1(?:\s|>)/g) ?? []).length !== 1 || (html.match(/<main(?:\s|>)/g) ?? []).length !== 1 || !html.includes('data-render-mode="ssg"')) throw Error('静态正文结构缺失')
@@ -77,7 +77,7 @@ async function generateLegacyPreview() {
       await fs.writeFile(destination, html)
       generated.push(filename)
     }
-    if (new Set(generated).size !== 36) throw Error('页面遗漏或输出重复')
+    if (new Set(generated).size !== 37) throw Error('页面遗漏或输出重复')
     validateImageResourceBudgets(await collectImageResourceSizes(candidate, path.join(client, '.vite/ssr-manifest.json')))
     await fs.rename(candidate, output)
     console.log('SSG成功：' + generated.join(', '))

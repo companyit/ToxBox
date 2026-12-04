@@ -71,7 +71,7 @@ test('TABLE 搜索、办公入口、文本绑定与内容不写 URL/存储/请�
   page.on('request', request => requests.push(request.url()))
   await page.goto('/'); await hydrated(page)
   await page.getByLabel('搜索工具', { exact: true }).fill('CSV')
-  await expect(page.locator('.tool-grid .tool-card h3')).toHaveText(['CSV 与 JSON 表格互转', '表格转 Markdown'])
+  await expect(page.locator('.tool-grid .tool-card h3')).toHaveText(['按字段对比记录', 'CSV 与 JSON 表格互转', '表格转 Markdown'])
   await page.getByRole('link', { name: '打开工具 ：CSV 与 JSON 表格互转', exact: true }).click(); await hydrated(page)
   const originalStorage = await page.evaluate(() => [JSON.stringify(localStorage), JSON.stringify(sessionStorage)])
   const marker = 'TABLE_PRIVATE_019'

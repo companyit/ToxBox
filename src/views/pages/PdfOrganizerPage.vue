@@ -3,8 +3,12 @@ import { computed, ref, shallowRef, nextTick, onMounted, onBeforeUnmount, watch 
 import ToolPageLayout from '@/components/layout/ToolPageLayout.vue'
 import { initialOrganizerPlan, moveOrganizerPage, validateOrganizerFile, type OrganizerPage, type OrganizerGeometry } from '@/utils/pdfOrganizerPlan'
 import type { PdfPreviewSession, PdfThumbnail } from '@/utils/pdfPreview'
+import { parsePdfSelection, PdfSelectionError } from '@/utils/pdfSelection'
 const file = shallowRef<File>(), plan = ref<OrganizerPage[]>([]), geometry = ref<OrganizerGeometry[]>([])
 const selected = ref(new Set<number>())
+const range = ref('')
+const rangeError = ref('')
+const lastEdit = shallowRef<{ plan: OrganizerPage[]; sourceIndex: number; restoreSelection: boolean }>()
 const selectedPlan = computed(() => plan.value.filter(page => selected.value.has(page.sourceIndex)))
 const downloadName = ref('organized.pdf')
 const geometryReady = ref(false), previewChecking = ref(false)
@@ -15,6 +19,15 @@ let processing: Worker | undefined, processingTimer: ReturnType<typeof setTimeou
 let previewVersion = 0, version = 0, fileVersion = 0, preview: PdfPreviewSession | undefined, observer: IntersectionObserver | undefined
 const visible = new Set<number>(); let dragging: number | undefined
 const key = (p: OrganizerPage) => `${p.sourceIndex}:${p.rotationDelta}`
+function resetPlan() {
+  selected.value.clear()
+  range.value = ''
+  rangeError.value = ''
+  plan.value = []
+  lastEdit.value = undefined
+  confirmRestore.value = false
+  dragging = undefined
+}
 function invalidate() {
   version++; processing?.terminate(); processing = undefined; clearTimeout(processingTimer); phase.value = 'idle'
   if (download.value) URL.revokeObjectURL(download.value)
@@ -41,7 +54,7 @@ async function loadPreview(revision: number) {
   stopPreview(); const previewRevision = previewVersion; geometryReady.value = false; previewChecking.value = true; previewStatus.value = '正在检查缩略图页面…'
   const currentFile = file.value
   previewTimer = setTimeout(() => {
-    if (revision === fileVersion && previewRevision === previewVersion) { stopPreview(); selected.value.clear(); plan.value = []; previewStatus.value = '预览检查超过 30 秒，已停止，请重新检查文件。' }
+    if (revision === fileVersion && previewRevision === previewVersion) { stopPreview(); resetPlan(); invalidate(); previewStatus.value = '预览检查超过 30 秒，已停止，请重新检查文件。' }
   }, 30_000)
   try {
     const { PdfPreviewSession } = await import('@/utils/pdfPreview')
@@ -55,25 +68,25 @@ async function loadPreview(revision: number) {
     clearTimeout(previewTimer); previewChecking.value = false; geometryReady.value = true; previewStatus.value = '缩略图按需加载；仍可根据原页码整理。'
     await nextTick(); observeCards()
   } catch {
-    if (revision === fileVersion && previewRevision === previewVersion) { stopPreview(); previewStatus.value = '缩略图检查失败或页面几何不一致，请重新检查文件。'; selected.value.clear(); plan.value = []; geometry.value = []; invalidate() }
+    if (revision === fileVersion && previewRevision === previewVersion) { stopPreview(); previewStatus.value = '缩略图检查失败或页面几何不一致，请重新检查文件。'; resetPlan(); geometry.value = []; invalidate() }
   }
 }
 function clear(focus = false) {
-  fileVersion++; geometryReady.value = false; invalidate(); stopPreview(); file.value = undefined; selected.value.clear(); plan.value = []; geometry.value = []; confirmRestore.value = false
-  previewStatus.value = ''; status.value = '已清空。'; dragging = undefined
+  fileVersion++; geometryReady.value = false; invalidate(); stopPreview(); file.value = undefined; resetPlan(); geometry.value = []
+  previewStatus.value = ''; status.value = '已清空。'
   if (picker.value) picker.value.value = ''
   if (focus) void nextTick(() => picker.value?.focus())
 }
 function select(event: Event) {
   const next = (event.target as HTMLInputElement).files?.[0]
   if (!next) return
-  fileVersion++; invalidate(); stopPreview(); selected.value.clear(); plan.value = []; geometry.value = []; file.value = next; confirmRestore.value = false; previewStatus.value = ''
+  fileVersion++; invalidate(); stopPreview(); resetPlan(); geometry.value = []; file.value = next; previewStatus.value = ''
   run('inspect')
 }
 function cancel() {
   const inspecting = phase.value === 'inspect' || (phase.value !== 'export' && previewChecking.value)
   invalidate()
-  if (inspecting) { geometryReady.value = false; fileVersion++; stopPreview(); selected.value.clear(); plan.value = []; geometry.value = [] }
+  if (inspecting) { geometryReady.value = false; fileVersion++; stopPreview(); resetPlan(); geometry.value = [] }
   status.value = '已取消，当前文件及编辑保留，可重试。'
 }
 function run(kind: 'inspect' | 'export', selectedOnly = false) {
@@ -82,7 +95,7 @@ function run(kind: 'inspect' | 'export', selectedOnly = false) {
   try { validateOrganizerFile(file.value) } catch (error) { status.value = (error as Error).message; return }
   const exportPlan = selectedOnly ? selectedPlan.value : plan.value
   if (kind === 'export' && (!geometryReady.value || !exportPlan.length)) return
-  if (kind === 'inspect') { selected.value.clear(); geometryReady.value = false; fileVersion++; stopPreview(); plan.value = []; geometry.value = [] }
+  if (kind === 'inspect') { geometryReady.value = false; fileVersion++; stopPreview(); resetPlan(); geometry.value = [] }
   const revision = version, sourceRevision = fileVersion
   phase.value = kind; status.value = kind === 'inspect' ? '正在检查 PDF…' : '正在导出整理后的 PDF…'
   try {
@@ -105,30 +118,86 @@ function run(kind: 'inspect' | 'export', selectedOnly = false) {
 }
 function edited(message: string, sourceIndex?: number) {
   invalidate(); confirmRestore.value = false; status.value = message
+  const revision = fileVersion
   void nextTick(() => {
+    if (revision !== fileVersion || !plan.value.length) return
     observeCards()
     if (sourceIndex !== undefined) cards.value?.querySelector<HTMLElement>(`[data-page="${sourceIndex}"] .page-label`)?.focus()
   })
 }
+function rememberEdit(sourceIndex: number, restoreSelection = false) {
+  lastEdit.value = { plan: plan.value.map(page => ({ ...page })), sourceIndex, restoreSelection }
+}
+function undo() {
+  const edit = lastEdit.value
+  if (!edit) return
+  lastEdit.value = undefined
+  plan.value = edit.plan
+  if (edit.restoreSelection) selected.value.add(edit.sourceIndex)
+  edited(`已撤销上一步。原第 ${edit.sourceIndex + 1} 页已恢复。`, edit.sourceIndex)
+}
 function move(from: number, to: number) {
-  if (to < 0 || to >= plan.value.length) return
-  const sourceIndex = plan.value[from]!.sourceIndex; plan.value = moveOrganizerPage(plan.value, from, to)
+  const item = plan.value[from]
+  if (!item || from === to || to < 0 || to >= plan.value.length) return
+  const sourceIndex = item.sourceIndex
+  rememberEdit(sourceIndex)
+  plan.value = moveOrganizerPage(plan.value, from, to)
   edited(`原第 ${sourceIndex + 1} 页已移至第 ${to + 1} 位。`, sourceIndex)
 }
-function rotate(item: OrganizerPage, delta: number) { item.rotationDelta = (item.rotationDelta + delta + 360) % 360; edited(`原第 ${item.sourceIndex + 1} 页旋转增量 ${item.rotationDelta}°。`, item.sourceIndex) }
+function rotate(item: OrganizerPage, delta: number) {
+  rememberEdit(item.sourceIndex)
+  item.rotationDelta = (item.rotationDelta + delta + 360) % 360
+  edited(`原第 ${item.sourceIndex + 1} 页旋转增量 ${item.rotationDelta}°。`, item.sourceIndex)
+}
 function remove(index: number) {
-  if (plan.value.length <= 1) return
-  const removed = plan.value.splice(index, 1)[0]!
+  const removed = plan.value[index]
+  if (!removed || plan.value.length <= 1) return
+  rememberEdit(removed.sourceIndex, selected.value.has(removed.sourceIndex))
+  plan.value.splice(index, 1)
   selected.value.delete(removed.sourceIndex)
   edited(`已删除原第 ${removed.sourceIndex + 1} 页，至少保留一页。`, plan.value[Math.min(index, plan.value.length - 1)]!.sourceIndex)
+}
+function selectionChanged() {
+  invalidate()
+  status.value = `已选 ${selectedPlan.value.length} 页。`
 }
 function toggleSelection(sourceIndex: number, event: Event) {
   if ((event.target as HTMLInputElement).checked) selected.value.add(sourceIndex)
   else selected.value.delete(sourceIndex)
-  invalidate()
-  status.value = `已选 ${selectedPlan.value.length} 页。`
+  selectionChanged()
 }
-function restore() { selected.value.clear(); plan.value = initialOrganizerPlan(geometry.value.length); edited('已恢复全部原始页面、顺序及旋转。', 0) }
+function applyRange() {
+  if (!plan.value.length) return
+  rangeError.value = ''
+  const expression = range.value.replace(/[，、]/g, ',').replace(/[–—－]/g, '-')
+  let pages: number[]
+  try {
+    pages = parsePdfSelection(expression, geometry.value.length, 'single')
+  } catch (error) {
+    rangeError.value = error instanceof PdfSelectionError ? error.message : '无法读取页码范围，请重试。'
+    return
+  }
+  const retained = new Set(plan.value.map(page => page.sourceIndex + 1))
+  const removed = pages.find(page => !retained.has(page))
+  if (removed !== undefined) {
+    rangeError.value = `原第 ${removed} 页已删除，请修改页码范围。`
+    return
+  }
+  const next = pages.map(page => page - 1)
+  if (next.length === selected.value.size && next.every(page => selected.value.has(page))) {
+    status.value = `已选 ${next.length} 页，勾选未变。`
+    return
+  }
+  selected.value = new Set(next)
+  selectionChanged()
+}
+function clearSelection() {
+  if (!selected.value.size) return
+  selected.value.clear()
+  rangeError.value = ''
+  selectionChanged()
+}
+function restore() { resetPlan(); plan.value = initialOrganizerPlan(geometry.value.length); edited('已恢复全部原始页面、顺序及旋转。', 0) }
 function startDrag(event: DragEvent, sourceIndex: number) {
   dragging = sourceIndex
   if (event.dataTransfer) { event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', String(sourceIndex)) }
@@ -145,11 +214,22 @@ onBeforeUnmount(() => { clear(); window.removeEventListener('pagehide', release)
 <p v-if="file">已选：{{ file.name }}<span v-if="geometry.length"> · 原 {{ geometry.length }} 页，保留 {{ plan.length }} 页</span></p>
 <div class="actions"><button v-if="file && !plan.length && phase === 'idle'" @click="run('inspect')">重新检查文件</button><button :disabled="!plan.length || !geometryReady || phase !== 'idle'" class="primary" @click="run('export')">导出整理后的 PDF</button><button
   :disabled="!selectedPlan.length || !geometryReady || phase !== 'idle'"
-  @click="run('export', true)">导出所选页</button><button v-if="phase !== 'idle' || previewChecking" @click="cancel">取消处理</button><button @click="clear(true)">清空</button><button :disabled="!plan.length" @click="confirmRestore = true">恢复原始排列</button></div>
+  @click="run('export', true)">导出所选页</button><button v-if="phase !== 'idle' || previewChecking" @click="cancel">取消处理</button><button @click="clear(true)">清空</button><button :disabled="!lastEdit" @click="undo">撤销上一步</button><button :disabled="!plan.length" @click="confirmRestore = true">恢复原始排列</button></div>
 <div v-if="confirmRestore" class="restore-confirm"><p>将恢复全部原页、原始顺序及旋转，覆盖当前编辑。是否继续？</p><button @click="restore">确认恢复</button><button @click="confirmRestore = false">保留当前编辑</button></div>
 <p role="status">{{ status }}</p><p v-if="previewStatus" role="status">{{ previewStatus }}</p>
 <button v-if="plan.length" @click="loadPreview(fileVersion)">重新加载预览</button>
 <a v-if="download" :href="download" :download="downloadName" class="download">下载 {{ downloadName }}</a>
+<form v-if="plan.length" class="range-select" @submit.prevent="applyRange">
+  <label for="organizer-range">按原页码选择</label>
+  <p id="organizer-range-help">例如 2-5,8。应用后替换当前勾选，导出按整理后的顺序。</p>
+  <div class="actions">
+    <input id="organizer-range" v-model="range" placeholder="例如 1,3-5" autocomplete="off" spellcheck="false"
+      :aria-invalid="!!rangeError" aria-describedby="organizer-range-help organizer-range-error" @input="rangeError = ''">
+    <button type="submit">应用页码范围</button>
+    <button type="button" :disabled="!selected.size" @click="clearSelection">清除勾选</button>
+  </div>
+  <p id="organizer-range-error" role="alert">{{ rangeError }}</p>
+</form>
 <p v-if="plan.length">已选 {{ selectedPlan.length }} / {{ plan.length }} 页。所选页按当前排列导出。</p>
 <p v-if="plan.length" id="organizer-order">实际页序：{{ plan.map(p => p.sourceIndex + 1).join(', ') }}</p>
 <ol v-if="plan.length" ref="cards" class="page-grid" aria-label="PDF 页面排列">
@@ -175,5 +255,23 @@ onBeforeUnmount(() => { clear(); window.removeEventListener('pagehide', release)
 .page-select { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; cursor: pointer; }
 .page-select input { accent-color: var(--color-accent); }
 .page-select input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.range-select { display: grid; gap: 8px; min-width: 0; }
+.range-select label { font-weight: 650; }
+.range-select p { margin: 0; }
+.range-select input {
+  flex: 0 1 16rem;
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--ui-control-radius);
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+}
+.range-select input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+#organizer-range-error { font-weight: 650; }
+#organizer-range-error:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .thumbnail { height: 320px; min-height: 320px; display: flex; align-items: center; justify-content: center; flex-direction: column; background: var(--color-surface); }.thumbnail img { display: block; max-width: 100%; height: auto; max-height: 320px; object-fit: contain; }.restore-confirm { border: 1px solid var(--color-border); padding: 12px; }.download { justify-self: start; display: inline-flex; align-items: center; }
 </style>

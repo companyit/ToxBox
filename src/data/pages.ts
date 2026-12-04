@@ -1,7 +1,7 @@
 import { site } from './site.ts'
 import { indexablePages } from './indexing.ts'
-export type PageName = 'markdown-table' | 'ndjson' | 'cron-preview' | 'regex-tester' | 'url-query' | 'json-redact' | 'json-diff' | 'file-diff' | 'image-crop' | 'pdf-organizer' | 'text-workbench' | 'text-diff' | 'json-yaml' | 'image-convert' | 'images-to-pdf' | 'date-calculator' | 'csv-json' | 'text-cleanup' | 'pdf-split' | 'word-to-pdf' | 'pdf-merge' | 'home' | 'office' | 'text-statistics' | 'developer' | 'json-formatter' | 'url-encoder' | 'about' | 'privacy' | 'totp' | 'base64' | 'timestamp' | 'uuid' | 'contact' | 'terms'
-export type ToolPageName = Extract<PageName, 'markdown-table' | 'ndjson' | 'cron-preview' | 'regex-tester' | 'url-query' | 'json-redact' | 'json-diff' | 'file-diff' | 'image-crop' | 'pdf-organizer' | 'text-workbench' | 'text-diff' | 'json-yaml' | 'image-convert' | 'images-to-pdf' | 'date-calculator' | 'csv-json' | 'text-cleanup' | 'pdf-split' | 'word-to-pdf' | 'pdf-merge' | 'text-statistics' | 'json-formatter' | 'url-encoder' | 'totp' | 'base64' | 'timestamp' | 'uuid'>
+export type PageName = 'record-diff' | 'markdown-table' | 'ndjson' | 'cron-preview' | 'regex-tester' | 'url-query' | 'json-redact' | 'json-diff' | 'file-diff' | 'image-crop' | 'pdf-organizer' | 'text-workbench' | 'text-diff' | 'json-yaml' | 'image-convert' | 'images-to-pdf' | 'date-calculator' | 'csv-json' | 'text-cleanup' | 'pdf-split' | 'word-to-pdf' | 'pdf-merge' | 'home' | 'office' | 'text-statistics' | 'developer' | 'json-formatter' | 'url-encoder' | 'about' | 'privacy' | 'totp' | 'base64' | 'timestamp' | 'uuid' | 'contact' | 'terms'
+export type ToolPageName = Extract<PageName, 'record-diff' | 'markdown-table' | 'ndjson' | 'cron-preview' | 'regex-tester' | 'url-query' | 'json-redact' | 'json-diff' | 'file-diff' | 'image-crop' | 'pdf-organizer' | 'text-workbench' | 'text-diff' | 'json-yaml' | 'image-convert' | 'images-to-pdf' | 'date-calculator' | 'csv-json' | 'text-cleanup' | 'pdf-split' | 'word-to-pdf' | 'pdf-merge' | 'text-statistics' | 'json-formatter' | 'url-encoder' | 'totp' | 'base64' | 'timestamp' | 'uuid'>
 export interface PageDefinition {
   readonly routeName: PageName | 'not-found'
   readonly path: string
@@ -43,6 +43,7 @@ export const pages: readonly PageDefinition[] = [
   page('pdf-organizer', '/office/pdf-organizer/', 'PDF 页面整理', '在浏览器本地查看 PDF 缩略图，排序、旋转和删除页面后导出，不上传文档。'),
   page('text-workbench', '/office/text-workbench/', '文本处理工作台', '本地串联清理、去重、排序及替换，一次查看每步统计、最终文本和原文差异，不上传内容。'),
   page('text-diff', '/office/text-diff/', '文本差异对比', '在本地逐行对比两段文本，查看新增、删除和行号，支持仅看变化及复制报告，不上传内容。'),
+  page('record-diff', '/office/record-diff/', '按字段对比记录', '指定共同字段，在本地对比两份 CSV 或 JSON 对象数组，逐条查看新增、删除与修改。'),
   page('file-diff', '/office/file-diff/', '文件对比', '本地比较两份UTF-8文本文件，查看逐行新增、删除与行号，支持TXT、Markdown、CSV、JSON，不上传或保存。'),
   page('json-yaml', '/developer/json-yaml/', 'JSON ↔ YAML 转换', '本地双向转换 JSON 与 YAML 1.2，检查语法和重复键，支持复制结果，不上传配置内容。'),
   page('ndjson', '/developer/ndjson/', 'NDJSON 与 JSON 数组互转', '在浏览器本地转换逐行 JSON 与 JSON 数组，保留数字精度，定位无效记录。'),

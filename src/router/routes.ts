@@ -7,6 +7,7 @@ const components = {
   'url-query': () => import('../views/pages/UrlQueryPage.vue'),
   'json-redact': () => import('../views/pages/JsonRedactPage.vue'),
   'json-diff': () => import('../views/pages/JsonDiffPage.vue'),
+  'record-diff': () => import('../views/pages/RecordDiffPage.vue'),
   'file-diff': () => import('../views/pages/FileDiffPage.vue'),
   'image-crop': () => import('../views/pages/ImageCropPage.vue'),
   'pdf-organizer': () => import('../views/pages/PdfOrganizerPage.vue'),

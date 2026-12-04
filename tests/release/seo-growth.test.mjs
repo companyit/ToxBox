@@ -29,7 +29,7 @@ test('SEO生产24页索引、结构化数据负向校验与双引擎SSR/hydratio
   assert.deepEqual(actual.adScripts,expected.adsenseScript?[expected.adsenseScript]:[]);assert.deepEqual(actual.adsense,expected.adsenseAccount?[expected.adsenseAccount]:[]);assert.equal(actual.title,expected.title);assert.equal(actual.robots,expected.robots);assert.equal(actual.canonical,expected.canonical);assert.deepEqual(actual.schema,expected.structuredData?[expected.structuredData]:[])
   checked.push({path:p.path||'/__missing__/',...actual});dom.window.close()
  }
- assert.equal(checked.filter(p=>p.canonical).length,24);assert.equal(checked.filter(p=>!p.canonical).length,12)
+ assert.equal(checked.filter(p=>p.canonical).length,24);assert.equal(checked.filter(p=>!p.canonical).length,13)
  await t.test('拒绝重复schema、错误canonical和sitemap缺项',async()=>{
   const copy=path.join(dir,'semantic-negative');await fs.cp(output,copy,{recursive:true,errorOnExist:true})
   const file=path.join(copy,'office/image-crop/index.html'),original=await fs.readFile(file,'utf8')
