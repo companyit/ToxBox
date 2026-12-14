@@ -6,6 +6,7 @@ interface ToolBase {
   readonly id: string
   readonly name: string
   readonly description: string
+  readonly aliases?: readonly string[]
   readonly category: ToolCategory
 }
 

@@ -1,8 +1,17 @@
-import type { JsonRequest, JsonResult } from '../types/jsonFormatter.ts'
+import type { JsonErrorCode, JsonRequest, JsonResult } from '../types/jsonFormatter.ts'
+import { encodeJsonValue, JsonFailure, JsonReader, writePrettyJson, type JsonReadCode } from './jsonReader.ts'
 
 export const JSON_INPUT_LIMIT = 100_000
 export const JSON_DEPTH_LIMIT = 100
 export const JSON_OUTPUT_LIMIT = 1_000_000
+const readErrors: Record<JsonReadCode, JsonErrorCode> = {
+  'invalid-json': 'invalid-json',
+  'duplicate-key': 'duplicate-key',
+  unicode: 'invalid-unicode',
+  depth: 'too-deep',
+  nodes: 'input-too-large',
+}
+class JsonOutputLimit extends Error {}
 export function checkOutputLength(output: string): boolean {
   return output.length <= JSON_OUTPUT_LIMIT
 }
@@ -25,9 +34,33 @@ function exceedsDepth(input: string): boolean {
   return false
 }
 
-export function processJson({ input, action, indent }: JsonRequest): JsonResult {
+function processExactJson(input: string, action: JsonRequest['action'], indent: JsonRequest['indent']): JsonResult {
+  try {
+    // The input limit also bounds the number of nodes and object keys.
+    const value = new JsonReader(input, JSON_INPUT_LIMIT, JSON_DEPTH_LIMIT).read()
+    if (action === 'validate') return { status: 'validated' }
+    if (action === 'minify') {
+      const output = encodeJsonValue(value)
+      return checkOutputLength(output) ? { status: 'converted', output } : { status: 'error', code: 'output-too-large' }
+    }
+    const parts: string[] = []
+    let length = 0
+    writePrettyJson(value, part => {
+      length += part.length
+      if (length > JSON_OUTPUT_LIMIT) throw new JsonOutputLimit()
+      parts.push(part)
+    }, 0, indent)
+    return { status: 'converted', output: parts.join('') }
+  } catch (error) {
+    if (error instanceof JsonFailure) return { status: 'error', code: readErrors[error.code] }
+    return { status: 'error', code: error instanceof JsonOutputLimit ? 'output-too-large' : 'unexpected' }
+  }
+}
+
+export function processJson({ input, action, indent, preserveNumbers = false }: JsonRequest): JsonResult {
   if (input.length > JSON_INPUT_LIMIT) return { status: 'error', code: 'input-too-large' }
   if (/^[\x20\t\r\n]*$/.test(input)) return { status: 'error', code: 'empty' }
+  if (preserveNumbers) return processExactJson(input, action, indent)
   try {
     if (exceedsDepth(input)) return { status: 'error', code: 'too-deep' }
     let value: unknown

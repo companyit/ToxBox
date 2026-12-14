@@ -7,6 +7,7 @@ const editor = ref<HTMLTextAreaElement | null>(null)
 const outputEditor = ref<HTMLTextAreaElement | null>(null)
 const input = ref('')
 const indent = ref<JsonIndent>(2)
+const preserveNumbers = ref(false)
 const result = ref<JsonResult | null>(null)
 const composing = ref(false)
 const copying = ref(false)
@@ -19,6 +20,8 @@ const messages: Record<JsonErrorCode, string> = {
   'input-too-large': '输入超过 100,000 个 UTF-16 码元，原文已保留，请缩短后重试。',
   'too-deep': 'JSON 嵌套超过 100 层，请减少嵌套后重试。',
   'invalid-json': 'JSON 语法错误，请检查引号、逗号或括号。',
+  'duplicate-key': '保留数字原文模式检测到重复属性名，请核对后重试。',
+  'invalid-unicode': '保留数字原文模式检测到空字符或孤立代理项，请核对后重试。',
   'unsafe-integer': '存在超出安全整数范围的数字，无法安全转换；如需精确保留，请在原数据中使用字符串。',
   'non-finite-number': '数字超出 JavaScript 有限数范围，无法安全转换；请保留原文并检查数字。',
   'output-too-large': '输出超过 1,000,000 个 UTF-16 码元，请缩小内容后重试。',
@@ -28,7 +31,7 @@ const tooLong = computed(() => input.value.length > JSON_INPUT_LIMIT)
 const output = computed(() => result.value?.status === 'converted' ? result.value.output : '')
 const error = computed(() => tooLong.value ? messages['input-too-large'] : result.value?.status === 'error' ? messages[result.value.code] : '')
 const status = computed(() => [error.value, composing.value ? '输入中，完成后可手动处理。' : message.value].filter(Boolean).join(' '))
-const initial = computed(() => input.value === '' && result.value === null && message.value === '' && indent.value === 2)
+const initial = computed(() => input.value === '' && result.value === null && message.value === '' && indent.value === 2 && !preserveNumbers.value)
 function invalidate() {
   revision++
   result.value = null
@@ -44,14 +47,22 @@ function changeIndent(event: Event) {
   invalidate()
   indent.value = (event.target as HTMLSelectElement).value === '4' ? 4 : 2
 }
+function changePrecision(event: Event) {
+  invalidate()
+  preserveNumbers.value = (event.target as HTMLInputElement).checked
+}
 function execute(action: JsonAction) {
   if (composing.value || processing.value) return
   invalidate()
   processing.value = true
   try {
-    result.value = processJson({ input: input.value, action, indent: indent.value })
-    if (result.value.status === 'validated') message.value = 'JSON 语法合法；语法合法不代表数字精度安全。'
-    else if (result.value.status === 'converted') message.value = action === 'format' ? '已格式化，请留意数字精度与重复键提示。' : '已压缩，请留意数字精度与重复键提示。'
+    result.value = processJson({ input: input.value, action, indent: indent.value, preserveNumbers: preserveNumbers.value })
+    if (result.value.status === 'validated') {
+      message.value = preserveNumbers.value ? '已通过保留数字原文模式校验。' : 'JSON 语法合法；语法合法不代表数字精度安全。'
+    } else if (result.value.status === 'converted') {
+      const operation = action === 'format' ? '已格式化' : '已压缩'
+      message.value = preserveNumbers.value ? operation + '，数字原文已保留。' : operation + '，请留意数字精度与重复键提示。'
+    }
   } catch { result.value = { status: 'error', code: 'unexpected' } }
   finally { processing.value = false }
 }
@@ -67,6 +78,7 @@ function clear() {
   invalidate()
   input.value = ''
   indent.value = 2
+  preserveNumbers.value = false
   editor.value?.focus()
 }
 async function copyResult() {
@@ -94,9 +106,13 @@ onBeforeUnmount(() => { disposed = true; revision++ })
   <div class="json-tool">
     <div id="json-rules" class="rules">
       <p>JSON 语法校验支持对象、数组、字符串、数字、布尔值和 null；校验成功不代表转换可以安全执行。</p>
-      <p>重复属性名仅保留最后一个值；转换可能改变数字精度和原始写法，请保留原文。格式化不是无损文本编辑。</p>
-      <p>转换拒绝最终值中的不安全整数及非有限数。有限小数可能舍入或下溢，科学计数法、尾随零和负零可能变化；需要精确数字时，请在原数据中使用字符串。</p>
+      <template v-if="!preserveNumbers">
+        <p>默认模式下，重复属性名仅保留最后一个值，有限小数可能舍入或下溢。</p>
+        <p>默认转换拒绝不安全整数及非有限数。勾选「保留数字原文」可保留大整数、小数、指数和负零。</p>
+      </template>
+      <p v-else>保留数字原文模式拒绝重复属性名、空字符及孤立代理项。</p>
       <p>最多 100,000 个 UTF-16 码元、100 层嵌套，输出最多 1,000,000 个码元。仅在当前浏览器内存中处理，不上传或保存；刷新或收起工具后清空。</p>
+      <label class="precision-option"><input type="checkbox" :checked="preserveNumbers" :disabled="composing" @change="changePrecision"> 保留数字原文</label>
     </div>
     <div class="workspace">
     <div class="editor-pane">
@@ -129,6 +145,9 @@ onBeforeUnmount(() => { disposed = true; revision++ })
 .json-tool { margin-top: var(--space-5); min-width: 0; }
 .rules { color: var(--color-muted); font-size: 0.875rem; margin-bottom: var(--space-5); }
 .rules p + p { margin-top: var(--space-3); }
+.precision-option { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: var(--space-2); color: var(--color-text); cursor: pointer; }
+.precision-option input { accent-color: var(--color-accent); }
+.precision-option input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .editor-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
 .editor-heading span { color: var(--color-muted); font-size: 0.875rem; }
 label { font-weight: 650; }

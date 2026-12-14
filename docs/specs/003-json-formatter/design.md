@@ -100,3 +100,7 @@ spec D-003-01～03 已按本轮审批同步，实施采用原生最终值检查�
 已研究 JSON.parse reviver context.source：[MDN兼容性数据](https://github.com/mdn/browser-compat-data/blob/main/javascript/builtins/JSON.json)列出Chrome114起、Edge镜像Chromium、Firefox135起、Safari18.4起支持；这是文档支持信息，不是本机四浏览器实测。该能力能提供原始primitive源码，但不会自动实现任意精度转换。本方案不依赖它，不使用JSON.rawJSON或polyfill；有/无context.source的浏览器都执行同一最终值检查和警告，没有静默弱化的回退。浏览器两个主版本完整验收仍待验证。参考 [MDN JSON.parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse)。
 
 审查：需求与验收一致，J14～16/J25覆盖数值拒绝与有损边界，J21～24覆盖资源/异常；无需额外依赖。已批准方案不要求无损小数或保留重复键，因此不存在阻止本轮编码的数值技术阻塞。如将目标改为检测/拒绝全部精度损失，应另行评审，不能把当前警示方案当作该能力。
+
+## 保留数字原文的实现
+
+精确模式复用已有的严格 JSON 读取器和数字原文对象，避免把数字转为 JavaScript Number。共享格式化写入器支持可选缩进参数。默认模式仍使用现有原生算法。精确模式的写入器逐步检查输出预算，现有视图按统一版本隔离模式切换和迟到的复制反馈。

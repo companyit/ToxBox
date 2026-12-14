@@ -3,6 +3,7 @@ import { canonicalPath, pages } from '../data/pages.ts'
 const components = {
   'ndjson': () => import('../views/pages/NdjsonPage.vue'),
   'cron-preview': () => import('../views/pages/CronPreviewPage.vue'),
+  'ipv4-subnet': () => import('../views/pages/Ipv4SubnetPage.vue'),
   'regex-tester': () => import('../views/pages/RegexTesterPage.vue'),
   'url-query': () => import('../views/pages/UrlQueryPage.vue'),
   'json-redact': () => import('../views/pages/JsonRedactPage.vue'),

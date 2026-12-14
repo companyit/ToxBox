@@ -1,20 +1,32 @@
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, onMounted, ref } from 'vue'
 import { interactionReadyKey } from '@/interactionReady'
-import { searchTools } from '@/utils/toolSearch'
-import { RouterLink } from 'vue-router'
+import { searchTools, TOOL_SEARCH_LIMIT, TOOL_SEARCH_LIMIT_MESSAGE } from '@/utils/toolSearch'
+import { RouterLink, useRouter } from 'vue-router'
 import ToolCard from '@/components/tools/ToolCard.vue'
 import { tools } from '@/data/tools'
 const ready = inject(interactionReadyKey, ref(false))
+const router = useRouter()
 const query = ref('')
+const composing = ref(false)
 const searchInput = ref<HTMLInputElement>()
-const searchError = computed(() => query.value.length > 100 ? '搜索内容超过 100 个 UTF-16 码元，请缩短后重试。' : '')
+const searchError = computed(() => query.value.length > TOOL_SEARCH_LIMIT ? TOOL_SEARCH_LIMIT_MESSAGE : '')
 const matches = computed(() => searchError.value ? [] : searchTools(tools, query.value))
+const uniqueMatch = computed(() => {
+  const first = matches.value[0]
+  if (query.value.trim() && matches.value.length === 1 && first?.status === 'preview') return first
+})
 const visibleCategories = computed(() => categories.filter(section => matches.value.some(tool => tool.category === section.category)))
-function releaseQuery() { query.value = '' }
+function releaseQuery() { query.value = ''; composing.value = false }
 onMounted(() => window.addEventListener('pagehide', releaseQuery))
 onBeforeUnmount(() => { window.removeEventListener('pagehide', releaseQuery); releaseQuery() })
 function clearSearch() { query.value = ''; searchInput.value?.focus() }
+function openSingleMatch(event: KeyboardEvent) {
+  const tool = uniqueMatch.value
+  if (!ready.value || composing.value || event.isComposing || event.keyCode === 229 || !tool) return
+  event.preventDefault()
+  void router.push({ name: tool.routeName })
+}
 const categories = [
   { id: 'office-tools', category: 'office', title: '办公工具' },
   { id: 'developer-tools', category: 'developer', title: '开发者工具' },
@@ -33,10 +45,12 @@ const categories = [
     <h2 id="search-heading" class="sr-only">查找顺手的工具</h2>
     <label for="tool-search" class="sr-only">搜索工具</label>
     <div class="search-controls">
-    <input id="tool-search" ref="searchInput" v-model="query" type="text" :disabled="!ready" autocomplete="off" :spellcheck="false" :aria-invalid="!!searchError" aria-describedby="search-status" placeholder="搜索工具名称或用途" />
+    <input id="tool-search" ref="searchInput" v-model="query" type="text" :disabled="!ready" autocomplete="off" :spellcheck="false"
+      :aria-invalid="!!searchError" aria-describedby="search-status" placeholder="搜索名称、用途或缩写"
+      @compositionstart="composing = true" @compositionend="composing = false" @keydown.enter="openSingleMatch" />
     <button type="button" autocomplete="off" :disabled="!ready" @click="clearSearch">清除搜索</button>
     </div>
-    <p id="search-status" role="status" aria-live="polite">{{ searchError || `找到 ${matches.length} 个工具` }}</p>
+    <p id="search-status" role="status" aria-live="polite">{{ searchError || `找到 ${matches.length} 个工具` }}<template v-if="uniqueMatch">，按 Enter 打开</template></p>
     <p v-if="!searchError && !matches.length">没有找到匹配工具，请调整关键词或清除搜索条件。</p>
   </section>
   </div>

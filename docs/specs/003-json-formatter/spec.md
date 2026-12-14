@@ -93,3 +93,9 @@ Dev Done：JSON-01～10 开发范围功能与纯函数/事件测试、类型检�
 已研究 JSON.parse reviver context.source：[MDN兼容性数据](https://github.com/mdn/browser-compat-data/blob/main/javascript/builtins/JSON.json)列出Chrome114起、Edge镜像Chromium、Firefox135起、Safari18.4起支持；这是文档支持信息，不是本机四浏览器实测。该能力能提供原始primitive源码，但不会自动实现任意精度转换。本方案不依赖它，不使用JSON.rawJSON或polyfill；有/无context.source的浏览器都执行同一最终值检查和警告，没有静默弱化的回退。浏览器两个主版本完整验收仍待验证。参考 [MDN JSON.parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse)。
 
 审查：需求与验收一致，J14～16/J25覆盖数值拒绝与有损边界，J21～24覆盖资源/异常；无需额外依赖。已批准方案不要求无损小数或保留重复键，因此不存在阻止本轮编码的数值技术阻塞。如将目标改为检测/拒绝全部精度损失，应另行评审，不能把当前警示方案当作该能力。
+
+## 保留数字原文
+
+- **JSON-11**。可选「保留数字原文」。启用后格式化和压缩支持所有 JSON 顶层值，原样保留大整数、小数尾零、指数写法及负零。对象字段顺序按原文，2／4 空格格式化和紧凑输出均可用。
+- **JSON-12**。该模式校验语法并拒绝重复键、空字符与孤立代理项。其错误以中文说明，保留草稿且无旧输出。沿用 100,000 输入码元、100 层和 1,000,000 输出码元上限。
+- **JSON-13**。默认模式沿用 JSON-01～10 语义。模式切换保留输入，撤销结果及旧复制反馈。清空复位为默认模式，现有 2／4 空格和复制行为继续适用。

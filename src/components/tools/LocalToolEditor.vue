@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-const props = defineProps<{ label: string; rules: string; example: string; limit: number; transform: (input: string) => string | { output: string; message: string }; revisionKey?: string; actionLabel?: string; initialInput?: string; quantity?: boolean; inputContext?: string; workspace?: boolean; inputHint?: string; resultContext?: string; rows?: number }>()
+const props = defineProps<{ label: string; rules: string; example: string; limit: number; transform: (input: string) => string | { output: string; message: string }; revisionKey?: string; actionLabel?: string; initialInput?: string; quantity?: boolean; inputContext?: string; workspace?: boolean; inputHint?: string; resultContext?: string; rows?: number; resultRows?: number }>()
 const emit = defineEmits<{ reset: []; invalidate: []; run: [] }>()
 const input = ref(props.initialInput ?? ''), output = ref(''), error = ref(''), message = ref('')
 const editor = ref<HTMLTextAreaElement | HTMLInputElement>(), resultEditor = ref<HTMLTextAreaElement>()
@@ -90,7 +90,7 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
         <label for="local-result">处理结果（只读）</label>
         <span v-if="resultContext" id="local-result-context">{{ resultContext }}</span>
       </div>
-      <textarea id="local-result" ref="resultEditor" :value="output" readonly :rows="rows ?? 7" :spellcheck="false"
+      <textarea id="local-result" ref="resultEditor" :value="output" readonly :rows="resultRows ?? rows ?? 7" :spellcheck="false"
         :placeholder="workspace && !hasOutput ? `点击「${actionLabel || '转换'}」后在此显示结果` : undefined"
         :aria-describedby="resultContext ? 'local-result-context local-status' : 'local-status'" />
       <button type="button" :disabled="!hasOutput || copying || composing" @click="copy">复制结果</button>

@@ -6,6 +6,7 @@ import HomeView from '../../src/views/HomeView.vue'
 import UuidPage from '../../src/views/pages/UuidPage.vue'
 import { interactionReadyKey } from '../../src/interactionReady'
 import { ref } from 'vue'
+import { routerKey } from 'vue-router'
 afterEach(()=>vi.unstubAllGlobals())
 test('编辑、方向变化和复制异步反馈失效，失败支持手动复制', async()=>{
  let finish!:()=>void
@@ -41,14 +42,14 @@ test('UUID 无安全能力时不给出随机结果', async()=>{
  wrapper.unmount()
 })
 test('搜索超限不截断，清空恢复目录及离页不保留', async()=>{
- const options={global:{provide:{[interactionReadyKey as symbol]:ref(true)},stubs:{RouterLink:{template:'<a><slot /></a>'}}}}
+ const options={global:{provide:{[interactionReadyKey as symbol]:ref(true),[routerKey as symbol]:{push:vi.fn()}},stubs:{RouterLink:{template:'<a><slot /></a>'}}}}
  const wrapper=mount(HomeView,options)
  await wrapper.get('#tool-search').setValue('a'.repeat(101))
  expect(wrapper.get('#tool-search').element).toHaveProperty('value','a'.repeat(101))
  expect(wrapper.text()).toContain('搜索内容超过')
  expect(wrapper.findAll('.tool-grid li')).toHaveLength(0)
  await wrapper.get('.tool-search button').trigger('click')
- expect(wrapper.findAll('.tool-grid li')).toHaveLength(29)
+ expect(wrapper.findAll('.tool-grid li')).toHaveLength(30)
  await wrapper.get('#tool-search').setValue('Base64')
  window.dispatchEvent(new Event('pagehide')); await nextTick()
  expect(wrapper.get('#tool-search').element).toHaveProperty('value','')

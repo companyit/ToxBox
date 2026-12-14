@@ -2,9 +2,18 @@ export type JsonReadCode = 'invalid-json' | 'depth' | 'nodes' | 'unicode' | 'dup
 export const JSON_TABLE_DEPTH = 30
 export const JSON_TABLE_NODES = 50_000
 export class JsonFailure extends Error {
-  constructor(readonly code: JsonReadCode, readonly offset?: number) { super(code) }
+  readonly code: JsonReadCode
+  readonly offset: number | undefined
+  constructor(code: JsonReadCode, offset?: number) {
+    super(code)
+    this.code = code
+    this.offset = offset
+  }
 }
-export class JsonNumber { constructor(readonly source: string) {} }
+export class JsonNumber {
+  readonly source: string
+  constructor(source: string) { this.source = source }
+}
 export type JsonValue = string | boolean | null | JsonNumber | JsonValue[] | Map<string, JsonValue>
 const whitespace = (ch: string) => ch === ' ' || ch === '\t' || ch === '\r' || ch === '\n'
 
@@ -24,11 +33,18 @@ export class JsonReader {
   private index = 0
   private nodes = 0
   private readonly numberPattern = /-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y
+  private readonly source: string
+  private readonly maxNodes: number
+  private readonly maxDepth: number
   constructor(
-    private readonly source: string,
-    private readonly maxNodes = JSON_TABLE_NODES,
-    private readonly maxDepth = JSON_TABLE_DEPTH,
-  ) {}
+    source: string,
+    maxNodes = JSON_TABLE_NODES,
+    maxDepth = JSON_TABLE_DEPTH,
+  ) {
+    this.source = source
+    this.maxNodes = maxNodes
+    this.maxDepth = maxDepth
+  }
   get nodesRead() { return this.nodes }
   private fail(code: JsonReadCode = 'invalid-json'): never { throw new JsonFailure(code, this.index) }
   private space() { while (this.index < this.source.length && whitespace(this.source[this.index]!)) this.index++ }
@@ -104,18 +120,18 @@ export function encodeJsonValue(value: JsonValue): string {
 }
 
 // Callers supply their own output budget through the writer.
-export function writePrettyJson(value: JsonValue, write: (text: string) => void, depth = 0): void {
+export function writePrettyJson(value: JsonValue, write: (text: string) => void, depth = 0, indent: 2 | 4 = 2): void {
   if (value instanceof Map || Array.isArray(value)) {
     const object = value instanceof Map
     write(object ? '{' : '[')
     const entries = object ? value : value.entries()
     let count = 0
     for (const [key, child] of entries) {
-      write((count++ ? ',\n' : '\n') + '  '.repeat(depth + 1))
+      write((count++ ? ',\n' : '\n') + ' '.repeat((depth + 1) * indent))
       if (object) write(JSON.stringify(key) + ': ')
-      writePrettyJson(child, write, depth + 1)
+      writePrettyJson(child, write, depth + 1, indent)
     }
-    if (count) write('\n' + '  '.repeat(depth))
+    if (count) write('\n' + ' '.repeat(depth * indent))
     write(object ? '}' : ']')
     return
   }

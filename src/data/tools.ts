@@ -2,13 +2,14 @@ import type { Tool } from '@/types/tool'
 import { orderTools } from '../utils/toolOrder'
 
 const catalog: readonly Tool[] = [
+  { id: 'ipv4-subnet', name: 'IPv4 子网掩码换算', description: 'CIDR 前缀与掩码互转、IPv4 地址范围转 CIDR，支持网段关系检查、CIDR 重叠和网段合并。', aliases: ['IP 计算器', '子网计算器', '反掩码'], category: 'developer', status: 'preview', routeName: 'ipv4-subnet' },
   { id: 'ndjson', name: 'NDJSON 与 JSON 数组互转', description: '逐行转换日志与 JSON 数组，保留数字精度并定位错误行。', category: 'developer', status: 'preview', routeName: 'ndjson' },
-  { id: 'cron-preview', name: 'Cron 执行时间预览', description: '在浏览器本地计算五字段 Cron 表达式接下来最多十次 UTC 触发时间。', category: 'developer', status: 'preview', routeName: 'cron-preview' },
-  { id: 'regex-tester', name: '正则表达式测试', description: '在本地测试 JavaScript 正则并查看匹配位置与捕获组。', category: 'developer', status: 'preview', routeName: 'regex-tester' },
+  { id: 'cron-preview', name: 'Cron 执行时间预览', description: '在浏览器本地计算五字段 Cron 表达式接下来最多十次 UTC 触发时间。', aliases: ['crontab', '定时任务'], category: 'developer', status: 'preview', routeName: 'cron-preview' },
+  { id: 'regex-tester', name: '正则表达式测试', description: '在本地测试 JavaScript 正则并查看匹配位置与捕获组。', aliases: ['regex', '正则测试'], category: 'developer', status: 'preview', routeName: 'regex-tester' },
   { id: 'url-query', name: 'URL 参数解析', description: '在本地查看链接的查询参数，保留重复项和空值。', category: 'developer', status: 'preview', routeName: 'url-query' },
   { id: 'json-redact', name: 'JSON 字段脱敏', description: '按指定字段路径替换敏感值，保留其余结构及数字精度，本地复制或下载。', category: 'developer', status: 'preview', routeName: 'json-redact' },
-  { id: 'json-diff', name: 'JSON 结构对比', description: '本地按字段路径查看JSON增删修改，忽略键顺序并保留数字精度。', category: 'developer', status: 'preview', routeName: 'json-diff' },
-  { id: 'record-diff', name: '按字段对比记录', description: '按编号或 ID 匹配两份 CSV 或 JSON 记录，查看新增、删除及字段变化。', category: 'office', status: 'preview', routeName: 'record-diff' },
+  { id: 'json-diff', name: 'JSON 结构对比', description: '本地按字段路径查看JSON增删修改，忽略键顺序并保留数字精度。', aliases: ['JSON diff'], category: 'developer', status: 'preview', routeName: 'json-diff' },
+  { id: 'record-diff', name: '按字段对比记录', description: '按编号或 ID 匹配两份 CSV 或 JSON 记录，查看新增、删除及字段变化。', aliases: ['名单核对', '名单对比'], category: 'office', status: 'preview', routeName: 'record-diff' },
   { id: 'file-diff', name: '文件对比', description: '本地比较两份UTF-8文本文件，逐行查看变化并复制报告。', category: 'office', status: 'preview', routeName: 'file-diff' },
   { id: 'image-crop', name: '图片尺寸与裁剪', description: '本地拖动或填写坐标裁剪图片，选择固定比例并等比缩小后下载。', category: 'office', status: 'preview', routeName: 'image-crop' },
   { id: 'pdf-organizer', name: 'PDF 页面整理', description: '本地查看缩略图，排序、旋转和删除 PDF 页面后导出。', category: 'office', status: 'preview', routeName: 'pdf-organizer' },
@@ -22,13 +23,14 @@ const catalog: readonly Tool[] = [
   { id: 'csv-json', name: 'CSV 与 JSON 表格互转', description: '对象数组、嵌套 JSON 与 CSV 本地转换，兼容常见格式并保留数字精度。', category: 'office', status: 'preview', routeName: 'csv-json' },
   { id: 'text-cleanup', name: '文本整理', description: '清理空白、按行去重排序及普通文本批量替换，保留原输入。', category: 'office', status: 'preview', routeName: 'text-cleanup' },
   { id: 'pdf-split', name: 'PDF 拆分与选页导出', description: '按页码选择并保序导出一份 PDF，或逐页拆分下载，全程本地处理。', category: 'office', status: 'preview', routeName: 'pdf-split' },
-  { id: 'word-to-pdf', name: 'Word 转 PDF', description: '本地 DOCX 简版预览，通过浏览器打印另存 PDF，接受排版差异。', category: 'office', status: 'preview', routeName: 'word-to-pdf' },
+  { id: 'word-to-pdf', name: 'Word 转 PDF', description: '本地 DOCX 简版预览，通过浏览器打印另存 PDF，接受排版差异。', aliases: ['DOCX 转 PDF'], category: 'office', status: 'preview', routeName: 'word-to-pdf' },
   { id: 'pdf-merge', name: 'PDF 合并', description: '本地合并多份 PDF，调整顺序后下载，不上传文档。', category: 'office', status: 'preview', routeName: 'pdf-merge' },
-  { id: 'totp', name: '2FA 动态验证码', description: '支持密钥及 otpauth 链接导入，本地生成 6/8 位动态验证码，不保存密钥。', category: 'developer', status: 'preview', routeName: 'totp' },
+  { id: 'totp', name: '2FA 动态验证码', description: '支持密钥及 otpauth 链接导入，本地生成 6/8 位动态验证码，不保存密钥。', aliases: ['TOTP', '双因素认证', '两步验证'], category: 'developer', status: 'preview', routeName: 'totp' },
   {
     id: 'text-stats',
     name: '文本统计',
     description: '了解文本的字符数量与行数，让日常内容整理更轻松。',
+    aliases: ['字数统计'],
     category: 'office',
     status: 'preview',
     routeName: 'text-statistics',
@@ -36,7 +38,8 @@ const catalog: readonly Tool[] = [
   {
     id: 'json-formatter',
     name: 'JSON 格式化与校验',
-    description: '整理 JSON 结构、检查格式，让数据更易阅读。',
+    description: '整理 JSON 结构、检查格式和压缩内容，可保留大整数和高精度小数。',
+    aliases: ['美化 JSON', 'JSON pretty print'],
     category: 'developer',
     status: 'preview',
     routeName: 'json-formatter',
@@ -50,7 +53,7 @@ const catalog: readonly Tool[] = [
     routeName: 'url-encoder',
   },
   { id: 'base64', name: 'Base64 编解码', description: '标准 Base64 与 UTF-8 文本本地互转。', category: 'developer', status: 'preview', routeName: 'base64' },
-  { id: 'timestamp', name: '时间戳转换', description: '秒、毫秒时间戳与 UTC 或 UTC+08:00 日期互转。', category: 'developer', status: 'preview', routeName: 'timestamp' },
+  { id: 'timestamp', name: '时间戳转换', description: '秒、毫秒时间戳与 UTC 或 UTC+08:00 日期互转。', aliases: ['Unix 时间戳', 'epoch'], category: 'developer', status: 'preview', routeName: 'timestamp' },
   { id: 'uuid', name: 'UUID 生成', description: '使用安全随机数单次或批量生成 UUID v4。', category: 'developer', status: 'preview', routeName: 'uuid' },
 ]
 
