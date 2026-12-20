@@ -1,3 +1,4 @@
+import { permitsAnalytics } from '../utils/analytics'
 import { adSenseDocumentTransition } from '../utils/adsense'
 import { siteSeoEnvironment } from '../config/seo'
 import { legacyToolPath } from '../utils/legacyToolLinks'
@@ -26,7 +27,8 @@ const router = createRouter({
 // 敏感页面必须使用独立文档，防止继承其他页面已经执行的 GA 脚本。
 const documentPath = browser ? window.location.pathname : ''
 const documentIsSensitive = browser && isSensitivePath(documentPath)
-if (browser) router.beforeEach(to => {
+router.beforeEach(normalizeKnownPath)
+if (browser) router.beforeEach((to, from) => {
   const legacyPath = legacyToolPath(to.path, to.hash)
   if (legacyPath) {
     window.location.replace(legacyPath)
@@ -35,7 +37,9 @@ if (browser) router.beforeEach(to => {
     return new Promise<never>(() => {})
   }
 
-  if (adSenseDocumentTransition(documentPath, to.path, siteSeoEnvironment)) {
+  const crossingAnalytics = siteSeoEnvironment.mode === 'production' && from.name !== undefined &&
+    permitsAnalytics(from) !== permitsAnalytics(to)
+  if (crossingAnalytics || adSenseDocumentTransition(documentPath, to.path, siteSeoEnvironment)) {
     window.location.assign(to.fullPath)
     return new Promise<never>(() => {})
   }
@@ -44,7 +48,6 @@ if (browser) router.beforeEach(to => {
     return false
   }
 })
-router.beforeEach(normalizeKnownPath)
 
 return router
 }

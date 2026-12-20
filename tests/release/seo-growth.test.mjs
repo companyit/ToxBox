@@ -13,7 +13,7 @@ import { createPageHead } from '../../src/utils/seo.ts'
 const id='seo-'+Date.now()
 const origin='http://127.0.0.1:4177'
 function readHead(doc = document) {
- return {adScripts:[...doc.querySelectorAll('script#workdev-adsense')].map(n=>n.getAttribute('src')),title:doc.title,description:doc.querySelector('meta[name=description]')?.content,adsense:[...doc.querySelectorAll('meta[name=google-adsense-account]')].map(n=>n.content),robots:doc.querySelector('meta[name=robots]')?.content,canonical:doc.querySelector('link[rel=canonical]')?.getAttribute('href'),schema:[...doc.querySelectorAll('script[type="application/ld+json"]')].map(n=>JSON.parse(n.textContent))}
+ return {adScripts:[...doc.querySelectorAll('script#workdev-adsense')].map(n=>n.getAttribute('src') ?? n.getAttribute('data-src')),title:doc.title,description:doc.querySelector('meta[name=description]')?.content,adsense:[...doc.querySelectorAll('meta[name=google-adsense-account]')].map(n=>n.content),robots:doc.querySelector('meta[name=robots]')?.content,canonical:doc.querySelector('link[rel=canonical]')?.getAttribute('href'),schema:[...doc.querySelectorAll('script[type="application/ld+json"]')].map(n=>JSON.parse(n.textContent))}
 }
 test('SEO生产24页索引、结构化数据负向校验与双引擎SSR/hydration一致',async t=>{
  const candidate=await buildCandidate({candidateId:id,mode:'production',origin:'https://www.v7luck.com'})
@@ -54,7 +54,7 @@ test('SEO生产24页索引、结构化数据负向校验与双引擎SSR/hydratio
   const copy=path.join(dir,'ad-script-negative');await fs.cp(output,copy,{recursive:true,errorOnExist:true})
   const home=path.join(copy,'index.html'),original=await fs.readFile(home,'utf8')
   const tag=original.match(/<script id="workdev-adsense"[^>]*><\/script>/)[0]
-  for(const modified of [original.replace(tag,''),original.replace(tag,tag+tag),original.replace(tag,tag.replace('2420716265318225','0000000000000000')),original.replace(tag,tag.replace(' async','')),original.replace(tag,tag.replace('anonymous','use-credentials'))]){
+  for(const modified of [original.replace(tag,''),original.replace(tag,tag+tag),original.replace(tag,tag.replace('2420716265318225','0000000000000000')),original.replace(tag,tag.replace('data-src=', 'src=')),original.replace(tag,tag.replace(' async','')),original.replace(tag,tag.replace('anonymous','use-credentials'))]){
    await fs.writeFile(home,modified);await assert.rejects(validateCandidateOutput(copy,envelope,manifest),/广告脚本/)
   }
   await fs.writeFile(home,original)

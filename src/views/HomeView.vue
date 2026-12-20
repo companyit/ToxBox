@@ -74,7 +74,7 @@ const categories = [
 
   <section id="privacy" class="privacy-section" aria-labelledby="privacy-title">
     <h2 id="privacy-title">在本地处理，放心完成。</h2>
-    <p>工具输入在浏览器本地处理，不上传、不自动保存，离开页面或刷新后清空。正式站点在部分页面使用 Google Analytics 统计访问。AdSense 仅接入首页、办公工具分类、开发者工具分类和关于页。</p>
+    <p>工具输入在浏览器本地处理，应用不主动上传或保存历史，请在离页前清空输入。正式站点在部分页面使用 Google Analytics 统计访问。AdSense 仅接入首页、办公工具分类、开发者工具分类和关于页。</p>
     <p><RouterLink :to="{ name: 'privacy' }">查看完整隐私说明</RouterLink></p>
   </section>
 </template>

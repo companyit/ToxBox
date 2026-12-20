@@ -21,7 +21,7 @@ const searchTitles: Readonly<Partial<Record<PageName, string>>> = {
   "pdf-split": "PDF拆分与提取页面：按页码选页导出",
   "pdf-organizer": "PDF页面整理：缩略图排序、旋转与删除页面",
   "word-to-pdf": "DOCX转PDF：Word简版预览与打印另存",
-  "json-formatter": "JSON格式化与校验：美化、压缩和语法检查",
+  "json-formatter": "JSON 格式化与校验｜保留数字原文、检查重复键",
   "json-yaml": "JSON与YAML在线互转：语法校验与格式转换",
   "base64": "Base64在线编码解码：UTF-8中文文本互转",
   "url-encoder": "URL在线编码解码：URI组件与完整链接转换",
@@ -31,7 +31,7 @@ const searchTitles: Readonly<Partial<Record<PageName, string>>> = {
   "text-cleanup": "文本整理：去空白、按行去重排序与批量替换",
   "text-diff": "文本差异对比：逐行比较、增删统计与变化报告",
   "text-workbench": "文本处理工作台：批量清理、去重、排序与替换",
-  "csv-json": "CSV与JSON在线互转：对象数组与表格转换",
+  "csv-json": "CSV 转 JSON 与 JSON 转 CSV｜长编号与嵌套对象",
   "date-calculator": "日期计算器：计算相差天数与日期加减"
 }
 const page = (routeName: PageName, path: string, heading: string, description: string): PageDefinition => ({
@@ -61,11 +61,11 @@ export const pages: readonly PageDefinition[] = [
   page('pdf-split', '/office/pdf-split/', 'PDF 拆分与选页导出', '本地按指定页码顺序导出 PDF，或逐页拆分下载，不上传文件。'),
   page('text-cleanup', '/office/text-cleanup/', '文本整理', '本地清理行首尾空白、删除空白行、去重、排序及普通文本替换，保留原输入。'),
   page('markdown-table', '/office/markdown-table/', '表格转 Markdown', '将电子表格粘贴的 TSV 或 CSV 在本地转换为 Markdown 表格，支持表头设置、预览与复制。'),
-  page('csv-json', '/office/csv-json/', 'CSV 与 JSON 表格互转', '本地将对象数组、嵌套 JSON 或二维表格转为 CSV，兼容注释与尾逗号，保留数字精度；CSV 转 JSON 可选首行作字段名，值保持字符串。'),
+  page('csv-json', '/office/csv-json/', 'CSV 与 JSON 表格互转', '本地互转 CSV 和 JSON。CSV 字段按字符串读取，保留前导零。JSON 转 CSV 可展开嵌套对象，保留数字写法。结果可复制或下载。'),
   page('office', '/office/', '办公工具', '在线处理PDF合并、拆分和页面排序，转换或裁剪图片、图片转PDF、统计字数和整理文本。免费免登录，所选文档在浏览器本地处理，不上传内容。'),
   page('text-statistics', '/office/text-statistics/', '文本统计', '本地统计 Unicode 码点字符、去空白字符、词段、总行与非空行；词段不等于中文分词。'),
   page('developer', '/developer/', '开发者工具', '免费使用JSON格式化与校验、JSON/YAML互转、Base64、URL编解码、时间戳和UUID工具。支持中文提示，配置和文本在浏览器本地处理。'),
-  page('json-formatter', '/developer/json-formatter/', 'JSON 格式化与校验', '在线校验JSON语法，选择2或4空格美化缩进或压缩；提供中文错误与数字精度风险提示，数据仅在浏览器本地处理。'),
+  page('json-formatter', '/developer/json-formatter/', 'JSON 格式化与校验', '在浏览器本地美化、压缩或校验 JSON。默认使用 JavaScript 数字，精确原文模式保留长整数写法，可定位重复键。'),
   page('url-encoder', '/developer/url-encoder/', 'URL 编解码', '使用 URI 组件或完整 URI 模式进行单轮编码与解码，保留加号的原生语义。'),
   { ...page('totp', '/developer/2fa/', '2FA 动态验证码', '输入密钥或导入 otpauth 链接，本地生成 6/8 位 TOTP 验证码，识别算法与周期，不保存密钥。'), indexable: false },
   page('base64', '/developer/base64/', 'Base64 编解码', '标准 Base64 与 UTF-8 文本在浏览器本地互转。'),
@@ -81,5 +81,5 @@ export function getPage(name: unknown): PageDefinition {
   return pages.find(p => p.routeName === name) ?? notFoundPage
 }
 export function canonicalPath(path: string): string | undefined {
-  return pages.find(p => p.path === path || (p.path !== '/' && p.path.slice(0, -1) === path))?.path
+  return pages.find(p => p.path === path || p.path + 'index.html' === path || (p.path !== '/' && p.path.slice(0, -1) === path))?.path
 }

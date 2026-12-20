@@ -84,7 +84,7 @@ export function applyPageHead(document: Document, head: PageHead): void {
     if (!existingAd || existingAd.getAttribute('src') !== head.adsenseScript) {
       existingAd?.remove()
       const script = document.createElement('script')
-      script.id = ADSENSE_SCRIPT_ID; script.setAttribute('async', ''); script.crossOrigin = 'anonymous'; script.src = head.adsenseScript
+      script.id = ADSENSE_SCRIPT_ID; script.setAttribute('async', ''); script.crossOrigin = 'anonymous'; script.referrerPolicy = 'no-referrer'; script.src = head.adsenseScript
       document.head.append(script)
     }
   } else existingAd?.remove()

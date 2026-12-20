@@ -27,15 +27,21 @@ test('单次初始化、脱敏、成功导航统计与重复导航去重', async
   const productionOrigin = 'https://www.v7luck.com'
   const target = { document, location: { origin: productionOrigin } } as unknown as Window
   startAnalytics(router, true, target)
+  expect(document.getElementById('workdev-google-tag')).toBeNull()
+  await router.push('/#PRIVATE')
+  startAnalytics(router, true, target)
   startAnalytics(router, true, target)
   await router.push('/privacy/?secret=PRIVATE#PRIVATE')
   await router.push('/privacy/?secret=SECOND')
+  await router.push('/privacy/#PRIVATE')
+  await router.push('/privacy/#SECOND')
   await router.push('/PRIVATE?secret=PRIVATE')
+  await router.push('/unknown/')
   const queue = (target as unknown as { dataLayer: IArguments[] }).dataLayer.map(item => Array.from(item))
   const events = queue.filter(item => item[0] === 'event')
-  expect(events).toHaveLength(3)
+  expect(events).toHaveLength(2)
   expect(events.map(item => (item[2] as {page_location: string}).page_location)).toEqual([
-    `${productionOrigin}/`, `${productionOrigin}/privacy/`, `${productionOrigin}/404/`,
+    `${productionOrigin}/`, `${productionOrigin}/privacy/`,
   ])
   expect(JSON.stringify(queue)).not.toContain('PRIVATE')
   expect(JSON.stringify(queue)).not.toContain('SECOND')

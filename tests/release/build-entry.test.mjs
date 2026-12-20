@@ -10,6 +10,7 @@ import {JSDOM} from 'jsdom'
 import {digestDirectory,repositoryRoot} from '../../scripts/release-candidate.mjs'
 import {verifyPackage} from '../../scripts/release-package.mjs'
 import {createOrganizerFixture} from '../helpers/pdfOrganizerFixture.ts'
+import { directories, exactPaths, checkHead, checkRedirect, checkProduction, checkHttp, tools } from './approved-pages.mjs'
 const origin='http://127.0.0.1:4177'
 async function ready(child){for(let i=0;i<200;i++){if(child?.exitCode!==null&&child?.exitCode!==undefined)throw Error('预览进程提前退出');try{if((await fetch(origin+'/')).ok)return}catch{}await new Promise(r=>setTimeout(r,100))}throw Error('预览未就绪')}
 async function command(script,run){
@@ -27,12 +28,13 @@ test('标准生产dist与预览目录一致，并可执行新增Worker功能',as
  assert.equal(handoff.dist,path.join(repositoryRoot,'dist'))
  await verifyPackage(handoff.packageId,handoff.manifestSha256)
  assert.deepEqual(await digestDirectory('dist'),await digestDirectory(handoff.site))
- const htmlFiles=Object.keys(await digestDirectory('dist')).filter(f=>f.endsWith('.html'));assert.equal(htmlFiles.length,28)
- const dom=new JSDOM(await fs.readFile('dist/index.html','utf8'));assert.equal(dom.window.document.querySelectorAll('.tool-card a').length,20);assert.equal(dom.window.document.querySelector('meta[name=robots]').content,'index,follow');dom.window.close()
+ const htmlFiles=Object.keys(await digestDirectory('dist')).filter(f=>f.endsWith('.html'));await checkProduction(htmlFiles)
+ const dom=new JSDOM(await fs.readFile('dist/index.html','utf8'));assert.equal(dom.window.document.querySelectorAll('.tool-card a').length,30);assert.equal(dom.window.document.querySelector('meta[name=robots]').content,'index,follow');dom.window.close()
  const evidence=path.join('docs/verification/evidence/build-entry',handoff.packageId);await fs.mkdir(evidence,{recursive:true})
  const results=[]
  await command('preview',async()=>{
   assert.equal(await(await fetch(origin+'/')).text(),await fs.readFile('dist/index.html','utf8'))
+  await checkHttp(origin)
   const redirect=await fetch(origin+'/office/image-crop',{redirect:'manual'});assert.equal(redirect.status,308);assert.equal(redirect.headers.get('location'),'/office/image-crop/')
   assert.equal((await fetch(origin+'/not-a-page/')).status,404)
   for(const file of ['robots.txt','sitemap.xml','third-party-notices.txt']){const response=await fetch(origin+'/'+file);assert.equal(response.status,200,file);assert.equal(await response.text(),await fs.readFile(path.join('dist',file),'utf8'))}
@@ -63,5 +65,16 @@ test('标准生产dist与预览目录一致，并可执行新增Worker功能',as
   const server=await preview({configLoader:'native',build:{outDir:custom},preview:{host:'127.0.0.1',port:4177,strictPort:true}})
   try{assert.equal(await(await fetch(origin+'/')).text(),'<h1>custom-root</h1>');assert.equal(await(await fetch(origin+'/office/sample/')).text(),'<h1>custom-tool</h1>');assert.equal((await fetch(origin+'/office/sample',{redirect:'manual'})).status,308);const missing=await fetch(origin+'/missing/');assert.equal(missing.status,404);assert.equal(await missing.text(),'<h1>custom-404</h1>');assert.equal(await(await fetch(origin+'/assets/probe.js')).text(),'export default 37');assert.equal((await fetch(origin+'/package.json')).status,404)}finally{await server.close()}
  })
- await fs.writeFile(path.join(evidence,'results.json'),JSON.stringify({handoff,html:htmlFiles.length,tools:20,results,distMatchesPackage:true},null,2));console.log('BUILD_ENTRY_EVIDENCE '+evidence)
+ await fs.writeFile(path.join(evidence,'results.json'),JSON.stringify({handoff,html:htmlFiles.length,tools:tools.length,results,distMatchesPackage:true},null,2));console.log('BUILD_ENTRY_EVIDENCE '+evidence)
+})
+
+test('正式入口拒绝缺项、重复、同数量换页、跳转错误和索引反转', () => {
+  assert.throws(() => exactPaths(directories.slice(1), directories), /页面集合/)
+  assert.throws(() => exactPaths([...directories.slice(1), directories[1]], directories), /重复/)
+  assert.throws(() => exactPaths([...directories.slice(1), '/unapproved/'], directories), /页面集合/)
+  assert.throws(() => checkRedirect(308, '/office/index.html', '/office/'), assert.AssertionError)
+  assert.throws(() => checkRedirect(200, '/office/', '/office/'), assert.AssertionError)
+  assert.throws(() => checkHead('/developer/2fa/', ['index,follow'], []), assert.AssertionError)
+  assert.throws(() => checkHead('/office/csv-json/', ['noindex,follow'], []), assert.AssertionError)
+  assert.throws(() => checkHead('/office/', ['index,follow'], ['https://www.v7luck.com/']), assert.AssertionError)
 })

@@ -94,12 +94,16 @@ function fillExample() {
   message.value = '已填入示例，请选择操作。'
   editor.value?.focus()
 }
-function clear() {
-  if (composing.value) return
+function releaseContent() {
+  composing.value = false
   invalidate()
   input.value = ''
   indent.value = 2
   preserveNumbers.value = false
+}
+function clear() {
+  if (composing.value) return
+  releaseContent()
   editor.value?.focus()
 }
 async function copyResult() {
@@ -120,9 +124,16 @@ async function copyResult() {
     }
   } finally { if (!disposed) pendingCopy.value = null }
 }
-onMounted(() => window.addEventListener('pagehide', invalidate))
+function onPageShow(event: PageTransitionEvent) {
+  if (event.persisted) releaseContent()
+}
+onMounted(() => {
+  window.addEventListener('pagehide', invalidate)
+  window.addEventListener('pageshow', onPageShow)
+})
 onBeforeUnmount(() => {
   window.removeEventListener('pagehide', invalidate)
+  window.removeEventListener('pageshow', onPageShow)
   disposed = true
   revision.value++
 })

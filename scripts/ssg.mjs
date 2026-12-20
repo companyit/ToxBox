@@ -164,7 +164,6 @@ export async function validateCandidateOutput(directory, envelope, manifestPath)
       for (const node of doc.querySelectorAll('[src], link[href]')) {
         const resource = node.getAttribute('src') ?? node.getAttribute('href')
         if (node.matches('link[rel="canonical"]')) continue
-        if (node.matches('script#workdev-adsense') && resource === head.adsenseScript) continue
         if (!resource || resource.startsWith('#')) continue
         if (!['/favicon.ico', '/favicon.svg'].includes(resource) && !/^\/assets\/[A-Za-z0-9_.-]+\.(?:js|css|svg|png|jpg|webp|woff2?)$/.test(resource)) throw Error('静态资源URL未批准')
         const name = resource.slice(1)
@@ -249,7 +248,7 @@ export async function generateCandidate({ candidateRoot, envelope }) {
     const expectedHead = createPageHead(page, environment)
     if (!equal(result.head, expectedHead) || !equal(result.seoEnvironment, environment)) throw Error('SSR/client SEO配置或head不一致')
     const styles = [...new Set(result.modules.flatMap(id => manifest[id] ?? []).filter(file => file.endsWith('.css')))]
-    const seo = (expectedHead.adsenseScript ? `<script id="workdev-adsense" async src="${escape(expectedHead.adsenseScript)}" crossorigin="anonymous"></script>` : '')
+    const seo = (expectedHead.adsenseScript ? `<script id="workdev-adsense" type="application/json" async data-src="${escape(expectedHead.adsenseScript)}" crossorigin="anonymous"></script>` : '')
       + (expectedHead.adsenseAccount ? `<meta name="google-adsense-account" content="${escape(expectedHead.adsenseAccount)}">` : '')
       + (expectedHead.canonical ? `<link rel="canonical" href="${escape(expectedHead.canonical)}">` : '')
       + (expectedHead.structuredData ? `<script type="application/ld+json" data-workdev-structured-data>${serializeStructuredData(expectedHead.structuredData)}</script>` : '')

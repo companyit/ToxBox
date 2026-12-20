@@ -1,11 +1,17 @@
 import './assets/main.css'
 import { createWebHistory } from 'vue-router'
 import { createSiteApp } from './app'
+import { canonicalPath } from './data/pages'
+import { siteSeoEnvironment } from './config/seo'
 import { startAnalytics } from './utils/analytics'
 import { legacyToolPath } from './utils/legacyToolLinks'
 // Resolve obsolete home anchors before hydration or analytics; the destination gets its own document.
 const legacyPath = legacyToolPath(window.location.pathname, window.location.hash)
-if (legacyPath) {
+const directory = canonicalPath(window.location.pathname)
+if (directory && directory !== window.location.pathname) {
+  // 静态托管直接返回文件时，在挂载及任何第三方加载前规范化。
+  window.location.replace(directory + window.location.search + window.location.hash)
+} else if (legacyPath) {
   window.location.replace(legacyPath)
 } else {
   const hydrate = document.getElementById('app')?.dataset.renderMode === 'ssg'
@@ -13,5 +19,5 @@ if (legacyPath) {
   await router.isReady()
   app.mount('#app')
 
-  startAnalytics(router, import.meta.env.PROD)
+  startAnalytics(router, import.meta.env.PROD && siteSeoEnvironment.mode === 'production')
 }

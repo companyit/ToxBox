@@ -69,6 +69,10 @@ const category = ['image-crop', 'pdf-organizer', 'text-workbench', 'text-diff', 
           </div>
         </div>
       </div>
+      <p v-if="guide.nextStep" class="next-step">
+        <RouterLink class="tool-jump" :to="{ name: guide.nextStep.routeName }">{{ guide.nextStep.label }}</RouterLink>
+        请先复制需要的内容，离页后输入会清除。
+      </p>
     </section>
     <div class="tool-privacy">
       <p>离开页面后清除工具输入，不自动保存。</p>
@@ -138,6 +142,7 @@ const category = ['image-crop', 'pdf-organizer', 'text-workbench', 'text-diff', 
 .guide-block h3 { font-size: 1.125rem; }
 .guide-block h4 { font-size: 1rem; margin-top: 12px; }
 .guide-block p, .guide-block ol, .guide-block ul { margin: 8px 0 0; }
+.next-step { margin-top: 16px; font-size: .875rem; }
 .guide-example { display: grid; gap: 8px; margin: 8px 0 0; }
 .guide-example dt { font-weight: 650; }
 .guide-example dd { margin: 4px 0 0; white-space: pre-wrap; }

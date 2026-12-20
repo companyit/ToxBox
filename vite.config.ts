@@ -6,6 +6,7 @@ import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import { resolveViteSeoContext, readSafeFile, repositoryRoot } from './scripts/release-candidate.mjs'
 import path from 'node:path'
+import { canonicalPath } from './src/data/pages.ts'
 import { pdfResourcesPlugin } from './scripts/pdf-resources.mjs'
 
 // https://vite.dev/config/
@@ -26,15 +27,26 @@ export default defineConfig(async ({ command, isPreview }): Promise<UserConfig> 
     { name: 'static-404-preview', configurePreviewServer(server) {
       const previewRoot = path.resolve(server.config.root, server.config.build.outDir)
       server.middlewares.use(async (req, res, next) => {
+        // 只重定向外部请求的已知别名。内部目录读取不再经过中间件。
+        const request = new URL('http://127.0.0.1' + (req.url ?? '/'))
+        const directory = canonicalPath(request.pathname)
+        if (directory && directory !== request.pathname) {
+          const filename = directory.slice(1) + 'index.html'
+          const present = context.candidate
+            ? Object.hasOwn(context.candidate.receipt.output.files, filename)
+            : await readFile(path.join(previewRoot, filename)).then(() => true, () => false)
+          if (present) {
+            res.statusCode = 308
+            res.setHeader('Location', directory + request.search)
+            res.end()
+            return
+          }
+        }
         // Verified candidates serve only their exact public manifest; no build or SPA fallback.
         if (context.candidate) {
           try {
-            const url = new URL(req.url ?? '/', 'http://127.0.0.1')
-            const pathname = url.pathname
+            const { pathname } = request
             const files = context.candidate.receipt.output.files
-            if (/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+$/.test(pathname) && files[pathname.slice(1) + '/index.html']) {
-              res.statusCode = 308; res.setHeader('Location', pathname + '/' + url.search); res.end(); return
-            }
             const knownDirectory = /^\/(?:[a-z0-9-]+\/)*$/.test(pathname)
             const filename = knownDirectory ? pathname.slice(1) + 'index.html' : pathname.slice(1)
             const entry = Object.hasOwn(files, filename) ? files[filename] : undefined
@@ -56,13 +68,13 @@ export default defineConfig(async ({ command, isPreview }): Promise<UserConfig> 
             res.statusCode = 500; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end('Candidate integrity error'); return
           }
         }
-        const pathname = new URL(req.url ?? '/', 'http://localhost').pathname
+        const { pathname } = request
         if (pathname.startsWith('/assets/') || pathname.startsWith('/pdf-assets/') || ['/favicon.ico', '/favicon.svg', '/robots.txt', '/sitemap.xml', '/third-party-notices.txt'].includes(pathname)) return next()
         if (/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+$/.test(pathname)) {
           try {
             await readFile(path.join(previewRoot, pathname.slice(1), 'index.html'))
             res.statusCode = 308
-            res.setHeader('Location', pathname + '/' + new URL(req.url ?? '/', 'http://localhost').search)
+            res.setHeader('Location', pathname + '/' + request.search)
             res.end(); return
           } catch { /* 未知路径继续静态404。 */ }
         }

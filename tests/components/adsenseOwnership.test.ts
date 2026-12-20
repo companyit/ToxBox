@@ -16,7 +16,7 @@ test('首页接管不重复标记，普通页/敏感页/preview接管清除旧�
 })
 test('审计拒绝错ID、重复、body标记、敏感页标记、广告脚本及广告位',()=>{
  const tag='<meta name="google-adsense-account" content="ca-pub-2420716265318225">'
- const loader='<script id="workdev-adsense" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2420716265318225" crossorigin="anonymous"></script>'
+ const loader='<script id="workdev-adsense" type="application/json" async data-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2420716265318225" crossorigin="anonymous"></script>'
  document.head.innerHTML=tag+loader
  expect(()=>validateAdSenseDocument(document,{mode:'production',isHome:true})).not.toThrow()
  for(const bad of ['',tag+tag,tag.replace('2420716265318225','0000000000000000')]){
@@ -40,9 +40,9 @@ test('客户端接管保留单个已执行加载器，广告组内导航不重�
  expect(loader?.hasAttribute('async')).toBe(true)
  applyPageHead(document,home);expect(document.querySelector('script#workdev-adsense')).toBe(loader)
  applyPageHead(document,createPageHead(getPage('office'),production));expect(document.querySelector('script#workdev-adsense')).toBe(loader)
- expect(()=>validateAdSenseDocument(document,{mode:'production',isHome:false,pagePath:'/office/'})).not.toThrow()
+ expect(()=>validateAdSenseDocument(document,{mode:'production',isHome:false,hydrated:true,pagePath:'/office/'})).not.toThrow()
  document.head.append(loader!.cloneNode(true))
- expect(()=>validateAdSenseDocument(document,{mode:'production',isHome:false,pagePath:'/office/'})).toThrow()
+ expect(()=>validateAdSenseDocument(document,{mode:'production',isHome:false,hydrated:true,pagePath:'/office/'})).toThrow()
  applyPageHead(document,createPageHead(getPage('file-diff'),production))
  expect(document.querySelectorAll('script#workdev-adsense')).toHaveLength(0)
 })
