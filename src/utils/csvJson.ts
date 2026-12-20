@@ -1,10 +1,11 @@
 import { parseJsonTable, validTableUnicode, type JsonTableError, type JsonTableFormat, type JsonTableNotice, type JsonTableOptions } from './jsonTable'
+import { sourceOffsetFromLf, type DetectionKind, type InputDetection } from './inputDiagnostic'
 
 export type CsvOutput = 'matrix' | 'objects'
 export type TableOptions = JsonTableOptions & { csvOutput?: CsvOutput }
 export type TableDirection = 'csv-to-json' | 'json-to-csv'
 export type TableError = 'input-limit' | 'output-limit' | 'invalid-csv' | 'shape' | 'empty-header' | 'duplicate-header' | JsonTableError
-export type TableResult = { status: 'empty' } | { status: 'error'; code: TableError; line?: number; column?: number } | { status: 'success'; output: string; rows: number; columns: number; format?: JsonTableFormat; notices?: JsonTableNotice[] }
+export type TableResult = { status: 'empty' } | { status: 'error'; code: TableError; line?: number; column?: number; detection?: InputDetection } | { status: 'success'; output: string; rows: number; columns: number; format?: JsonTableFormat; notices?: JsonTableNotice[] }
 export const TABLE_INPUT_LIMIT = 100000
 export const TABLE_ROW_LIMIT = 1000
 export const TABLE_COLUMN_LIMIT = 100
@@ -30,19 +31,24 @@ export const tableErrors: Record<TableError, string> = {
 const error = (code: TableError): TableResult => ({ status: 'error', code })
 const normalize = (text: string) => text.replace(/\r\n?/g, '\n')
 export type DelimitedTableError = 'column-limit' | 'row-limit' | 'shape' | 'invalid-csv'
-type DelimitedFailure = { code: DelimitedTableError; line: number; column: number }
+type DelimitedFailure = { code: DelimitedTableError; line: number; column: number; detection?: InputDetection }
 export function parseDelimited(
   source: string,
   rowLimit: number,
   delimiter: ',' | '\t' = ',',
   allowRagged = false,
+  diagnostics = false,
 ): string[][] | DelimitedFailure {
   const text = normalize(source)
   const rows: string[][] = []
   let row: string[] = [], field = '', state: 'start' | 'plain' | 'quoted' | 'closed' = 'start'
-  function failureAt(code: DelimitedTableError, offset: number): DelimitedFailure {
+  function failureAt(code: DelimitedTableError, offset: number, kind?: DetectionKind): DelimitedFailure {
     const lines = text.slice(0, offset).split('\n')
-    return { code, line: lines.length, column: lines.at(-1)!.length + 1 }
+    const result: DelimitedFailure = { code, line: lines.length, column: lines.at(-1)!.length + 1 }
+    if (diagnostics && (kind || code === 'shape')) {
+      result.detection = { offset: sourceOffsetFromLf(source, offset), kind: kind ?? 'csv-width' }
+    }
+    return result
   }
   function endField(): DelimitedTableError | undefined {
     if (row.length >= TABLE_COLUMN_LIMIT) return 'column-limit'
@@ -66,13 +72,13 @@ export function parseDelimited(
       const failure = endField(); if (failure) return failureAt(failure, i)
     } else if (ch === '\n') {
       const failure = endRow(); if (failure) return failureAt(failure, i)
-    } else if (state === 'closed') return failureAt('invalid-csv', i)
+    } else if (state === 'closed') return failureAt('invalid-csv', i, 'csv-after-quote')
     else if (ch === '"') {
-      if (state !== 'start') return failureAt('invalid-csv', i)
+      if (state !== 'start') return failureAt('invalid-csv', i, 'csv-in-field-quote')
       state = 'quoted'
     } else { field += ch; state = 'plain' }
   }
-  if (state === 'quoted') return failureAt('invalid-csv', text.length)
+  if (state === 'quoted') return failureAt('invalid-csv', text.length, 'csv-unclosed-quote')
   if (!text.endsWith('\n') || state !== 'start' || row.length) {
     const failure = endRow(); if (failure) return failureAt(failure, text.length)
   }
@@ -158,8 +164,13 @@ export function convertTable(input: string, direction: TableDirection, options: 
     const source = input.startsWith('\uFEFF') ? input.slice(1) : input
     if (!source) return { status: 'empty' }
     if (!validTableUnicode(source)) return error('unicode')
-    const parsed = parseDelimited(source, TABLE_ROW_LIMIT + (options.csvOutput === 'objects' ? 1 : 0))
-    if (!Array.isArray(parsed)) return error(parsed.code)
+    const parsed = parseDelimited(source, TABLE_ROW_LIMIT + (options.csvOutput === 'objects' ? 1 : 0), ',', false, options.diagnostics)
+    if (!Array.isArray(parsed)) {
+      if (!parsed.detection) return error(parsed.code)
+      return { status: 'error', code: parsed.code, detection: {
+        ...parsed.detection, offset: parsed.detection.offset + input.length - source.length,
+      } }
+    }
     return options.csvOutput === 'objects' ? serializeObjects(parsed) : serializeTable(parsed, direction)
   }
   if (!input) return { status: 'empty' }

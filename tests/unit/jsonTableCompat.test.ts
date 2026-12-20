@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import { convertTable, type TableResult } from '../../src/utils/csvJson'
 import { parseJsonTable, JSON_TABLE_NODES } from '../../src/utils/jsonTable'
+import { csv, table } from '../helpers/product003Fixtures'
 
 function success(result: TableResult) {
   expect(result.status).toBe('success')
@@ -8,6 +9,47 @@ function success(result: TableResult) {
   return result
 }
 const json = (input: string, options = {}) => convertTable(input, 'json-to-csv', options)
+test('JMP C1～C10、T1～T10 和 R1 的保留、拒绝和回读边界', () => {
+  const rows = (input: string) => JSON.parse(success(convertTable(input, 'csv-to-json')).output)
+  expect(rows(csv.C1)).toEqual([
+    ['id', 'big', 'decimal', 'exp', 'blank', 'note'],
+    ['001', '9007199254740993', '1.2300', '1.20e+03', '', '甲,乙\n次行"引号"'],
+    ['002', '00000000000000001', '-0', '2e-3', '', '尾\n行'],
+  ])
+  expect(rows(csv.C4)).toEqual([['id','id'], ['001','002']])
+  expect(rows(csv.C5)).toEqual([['left,right','a"b']])
+  expect(rows(csv.C6)).toEqual([['a','b'],['c','d']])
+  expect(rows(csv.C7)).toEqual([[' ', '  a  ', '\uFEFFx']])
+  for (const [input, code] of [[csv.C2,'shape'],[csv.C3,'invalid-csv'],[csv.C8,'unicode'],[csv.C10,'invalid-csv']] as const) {
+    expect(convertTable(input,'csv-to-json')).toEqual({ status:'error', code })
+  }
+  for (const [input, code] of [[csv.C4,'duplicate-header'],[csv.C9,'empty-header']] as const) {
+    expect(convertTable(input,'csv-to-json',{csvOutput:'objects'})).toEqual({ status:'error', code })
+  }
+  const t1 = success(json(table.T1))
+  expect(t1.notices).toEqual(['nested-values','missing-cells'])
+  const records = JSON.parse(success(convertTable(t1.output,'csv-to-json',{csvOutput:'objects'})).output)
+  expect(records).toEqual([
+    {id:'001',big:'9007199254740993',decimal:'1.2300',exp:'1.20e+03',neg:'-0',blank:'',n:'null',b:'false',obj:'{"x":9007199254740993}',arr:'[1.2300,{"k":false}]',note:'甲,乙\n次行',second:'',end:''},
+    {id:'002',big:'',decimal:'',exp:'',neg:'',blank:'',n:'null',b:'false',obj:'',arr:'',note:'',second:'新增',end:''},
+  ])
+  expect(cells(table.T2, {recordScope:'each',recordPath:'/data',flattenObjects:true})).toEqual([
+    ['id','a\\.b','a.b','arr','empty'], ['001','literal','9007199254740993','[1,2]','{}'], ['002','','2','[]',''],
+  ])
+  expect(success(json(table.T3)).notices).toEqual(['bom','comments','trailing-comma'])
+  expect(json(table.T3,{jsonMode:'strict'})).toEqual({status:'error',code:'invalid-json',line:1,column:1})
+  expect(json(table.T4)).toEqual({status:'error',code:'invalid-json',line:2,column:9})
+  expect(json(table.T5)).toEqual({status:'error',code:'duplicate-key',line:1,column:9})
+  expect(cells(table.T6)).toEqual([['001',''],['002','']])
+  expect(success(json(table.T7)).output).toBe('')
+  expect(json(table.T8)).toEqual({status:'error',code:'header-collision'})
+  expect(convertTable(success(json(table.T9)).output,'csv-to-json',{csvOutput:'objects'}))
+    .toEqual({status:'error',code:'empty-header'})
+  expect(cells(table.T10)).toEqual([['\n','a']])
+  const r1 = success(json('['+Array<string>(1000).fill('{"id":"001"}').join(',')+']')).output
+  expect(convertTable(r1,'csv-to-json')).toEqual({status:'error',code:'row-limit'})
+  expect(success(convertTable(r1,'csv-to-json',{csvOutput:'objects'})).rows).toBe(1000)
+})
 function cells(input: string, options = {}): string[][] {
   return JSON.parse(success(convertTable(success(json(input, options)).output, 'csv-to-json')).output)
 }

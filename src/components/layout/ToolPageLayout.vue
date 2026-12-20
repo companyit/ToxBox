@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { inject, ref } from 'vue'
+import { RouterLink, routeLocationKey } from 'vue-router'
 import { interactionReadyKey } from '@/interactionReady'
-const ready = inject(interactionReadyKey, ref(false))
-import { RouterLink } from 'vue-router'
 import { getPage } from '@/data/pages'
 import type { ToolPageName } from '@/data/pages'
 import { toolGuides } from '@/data/toolGuides'
+
+const ready = inject(interactionReadyKey, ref(false))
 const props = defineProps<{ pageName: ToolPageName }>()
+const route = inject(routeLocationKey, null)
 const page = getPage(props.pageName)
 const hasOwnWorkspace = ['ndjson', 'base64', 'uuid', 'timestamp', 'url-query', 'regex-tester'].includes(props.pageName)
 const guide = toolGuides[props.pageName]
@@ -19,7 +21,9 @@ const category = ['image-crop', 'pdf-organizer', 'text-workbench', 'text-diff', 
         <RouterLink :to="{ name: 'home' }">首页</RouterLink><span aria-hidden="true"> / </span>
         <RouterLink :to="{ name: category }">{{ category === 'office' ? '办公工具' : '开发者工具' }}</RouterLink>
       </nav>
-      <a class="tool-jump" href="#tool-guide">查看使用指南</a>
+      <RouterLink :to="{ path: route?.path ?? page.path, query: route?.query, hash: '#tool-guide' }" custom v-slot="{ navigate }">
+        <a class="tool-jump" href="#tool-guide" @click="navigate">查看使用指南</a>
+      </RouterLink>
     </div>
     <header class="page-heading">
       <h1 tabindex="-1">{{ page.heading }}</h1>
@@ -36,7 +40,9 @@ const category = ['image-crop', 'pdf-organizer', 'text-workbench', 'text-diff', 
     <section id="tool-guide" class="tool-guide" tabindex="-1" aria-labelledby="guide-heading">
       <div class="guide-header">
         <h2 id="guide-heading">使用指南</h2>
-        <a class="tool-jump" href="#tool-operation">返回工具操作</a>
+        <RouterLink :to="{ path: route?.path ?? page.path, query: route?.query, hash: '#tool-operation' }" custom v-slot="{ navigate }">
+          <a class="tool-jump" href="#tool-operation" @click="navigate">返回工具操作</a>
+        </RouterLink>
       </div>
       <div class="guide-grid">
         <div class="guide-block">

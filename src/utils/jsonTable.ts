@@ -1,20 +1,21 @@
 import { JsonReader, JsonNumber, JsonFailure, encodeJsonValue as encodeJson, validJsonUnicode as validTableUnicode, type JsonValue } from './jsonReader'
+import type { InputDetection } from './inputDiagnostic'
 export { JSON_TABLE_DEPTH, JSON_TABLE_NODES, validJsonUnicode as validTableUnicode } from './jsonReader'
 export type JsonTableError = 'invalid-json' | 'depth' | 'nodes' | 'unicode' | 'duplicate-key' | 'record-path' | 'no-columns' | 'header-collision' | 'row-limit' | 'column-limit'
 export type JsonTableFormat = 'matrix' | 'objects' | 'object' | 'values' | 'value'
-export type JsonTableOptions = { jsonMode?: 'compatible' | 'strict'; recordPath?: string; recordScope?: 'root' | 'each'; flattenObjects?: boolean }
+export type JsonTableOptions = { jsonMode?: 'compatible' | 'strict'; recordPath?: string; recordScope?: 'root' | 'each'; flattenObjects?: boolean; diagnostics?: boolean }
 export const jsonTableNotices = {
-  'flattened-objects': '嵌套对象已展开为点分字段；字段名中的点和反斜杠已转义，数组及空对象保留为 JSON 文本。',
+  'flattened-objects': '非空嵌套对象已展开为点分字段。',
   bom: '已兼容开头的 BOM，原输入保持不变。',
   comments: '已忽略 JSON 注释，原输入保持不变。',
   'trailing-comma': '已兼容末尾逗号，原输入保持不变。',
   'missing-cells': '缺失字段或短行已补为空字段，未删除记录。',
-  'nested-values': '嵌套对象和数组已保留为 JSON 文本，未展开字段。',
+  'nested-values': '部分对象或数组已作为 JSON 文本写入单元格。',
   'mixed-array': '根数组包含不同结构，已按 value 单列保留各项。',
 } as const
 export type JsonTableNotice = keyof typeof jsonTableNotices
 type ParsedTable = { status: 'success'; table: string[][]; records: number; header: boolean; format: JsonTableFormat; notices: JsonTableNotice[] }
-export type JsonTableResult = ParsedTable | { status: 'error'; code: JsonTableError; line?: number; column?: number }
+export type JsonTableResult = ParsedTable | { status: 'error'; code: JsonTableError; line?: number; column?: number; detection?: InputDetection }
 
 class TableFailure extends Error {
   constructor(readonly code: JsonTableError, readonly offset?: number) { super(code) }
@@ -98,7 +99,7 @@ export function parseJsonTable(input: string, options: JsonTableOptions, rowLimi
     } else value = selectValue(root, options.recordPath ?? '')
     const cell = (item: JsonValue): string => {
       if (typeof item === 'string') return item
-      if ((item instanceof Map || Array.isArray(item)) && !options.flattenObjects) notices.add('nested-values')
+      if (item instanceof Map || Array.isArray(item)) notices.add('nested-values')
       return encodeJson(item)
     }
     const done = (table: string[][], records: number, header: boolean, format: JsonTableFormat): ParsedTable => ({ status: 'success', table, records, header, format, notices: [...notices] })
@@ -113,7 +114,10 @@ export function parseJsonTable(input: string, options: JsonTableOptions, rowLimi
           const visit = (current: Map<string, JsonValue>, prefix: string[]) => {
             for (const [key, item] of current) {
               const path = [...prefix, segment(key)]
-              if (item instanceof Map && item.size) visit(item, path)
+              if (item instanceof Map && item.size) {
+                notices.add('flattened-objects')
+                visit(item, path)
+              }
               else {
                 flattened.set(path.join('.'), item)
                 if (flattened.size > columnLimit) throw new TableFailure('column-limit')
@@ -123,7 +127,6 @@ export function parseJsonTable(input: string, options: JsonTableOptions, rowLimi
           visit(object, [])
           return flattened
         })
-        notices.add('flattened-objects')
       }
       const keys: string[] = [], seen = new Set<string>(), normalized = new Set<string>()
       for (const object of objects) for (const key of object.keys()) if (!seen.has(key)) {
@@ -160,6 +163,13 @@ export function parseJsonTable(input: string, options: JsonTableOptions, rowLimi
     if (!(failure instanceof TableFailure) && !(failure instanceof JsonFailure)) throw failure
     if (failure.offset === undefined) return { status: 'error', code: failure.code }
     const lines = input.slice(0, failure.offset).split(/\r\n|\r|\n/)
-    return { status: 'error', code: failure.code, line: lines.length, column: lines.at(-1)!.length + 1 }
+    const result: Extract<JsonTableResult, { status: 'error' }> = {
+      status: 'error', code: failure.code, line: lines.length, column: lines.at(-1)!.length + 1,
+    }
+    if (options.diagnostics && ['invalid-json', 'duplicate-key', 'unicode'].includes(failure.code)) {
+      result.detection = { offset: failure.offset }
+      if (failure instanceof JsonFailure && failure.end !== undefined) result.detection.end = failure.end
+    }
+    return result
   }
 }

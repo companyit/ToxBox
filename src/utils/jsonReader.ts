@@ -4,10 +4,12 @@ export const JSON_TABLE_NODES = 50_000
 export class JsonFailure extends Error {
   readonly code: JsonReadCode
   readonly offset: number | undefined
-  constructor(code: JsonReadCode, offset?: number) {
+  readonly end: number | undefined
+  constructor(code: JsonReadCode, offset?: number, end?: number) {
     super(code)
     this.code = code
     this.offset = offset
+    this.end = end
   }
 }
 export class JsonNumber {
@@ -87,7 +89,7 @@ export class JsonReader {
         this.space(); this.node()
         if (this.source[this.index] !== '"') this.fail()
         const offset = this.index, key = this.string()
-        if (values.has(key)) throw new JsonFailure('duplicate-key', offset)
+        if (values.has(key)) throw new JsonFailure('duplicate-key', offset, this.index)
         this.space()
         if (this.source[this.index] !== ':') this.fail()
         this.index++

@@ -1,19 +1,22 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { JSON_INPUT_LIMIT, processJson } from '@/utils/jsonFormatter'
 import type { JsonAction, JsonErrorCode, JsonIndent, JsonResult } from '@/types/jsonFormatter'
+import { describeLocation, inputLocation } from '@/utils/inputDiagnostic'
+import { focusInputLocation } from '@/utils/focusInputLocation'
 
 const editor = ref<HTMLTextAreaElement | null>(null)
 const outputEditor = ref<HTMLTextAreaElement | null>(null)
+const exactModeRadio = ref<HTMLInputElement | null>(null)
 const input = ref('')
 const indent = ref<JsonIndent>(2)
 const preserveNumbers = ref(false)
 const result = ref<JsonResult | null>(null)
 const composing = ref(false)
-const copying = ref(false)
+const pendingCopy = ref<number | null>(null)
 const processing = ref(false)
 const message = ref('')
-let revision = 0
+const revision = ref(0)
 let disposed = false
 const messages: Record<JsonErrorCode, string> = {
   empty: '请输入 JSON。',
@@ -22,18 +25,24 @@ const messages: Record<JsonErrorCode, string> = {
   'invalid-json': 'JSON 语法错误，请检查引号、逗号或括号。',
   'duplicate-key': '保留数字原文模式检测到重复属性名，请核对后重试。',
   'invalid-unicode': '保留数字原文模式检测到空字符或孤立代理项，请核对后重试。',
-  'unsafe-integer': '存在超出安全整数范围的数字，无法安全转换；如需精确保留，请在原数据中使用字符串。',
-  'non-finite-number': '数字超出 JavaScript 有限数范围，无法安全转换；请保留原文并检查数字。',
+  'unsafe-integer': '存在超出安全整数范围的数字，默认模式无法安全转换。精确原文模式可保留数字写法。',
+  'non-finite-number': '数字超出 JavaScript 有限数范围，默认模式无法安全转换。精确原文模式可保留数字写法。',
   'output-too-large': '输出超过 1,000,000 个 UTF-16 码元，请缩小内容后重试。',
   unexpected: '处理 JSON 时发生异常，原文已保留，请缩小内容后重试。',
 }
 const tooLong = computed(() => input.value.length > JSON_INPUT_LIMIT)
 const output = computed(() => result.value?.status === 'converted' ? result.value.output : '')
 const error = computed(() => tooLong.value ? messages['input-too-large'] : result.value?.status === 'error' ? messages[result.value.code] : '')
-const status = computed(() => [error.value, composing.value ? '输入中，完成后可手动处理。' : message.value].filter(Boolean).join(' '))
+const location = computed(() => result.value?.status === 'error' ? inputLocation(input.value, result.value.detection) : undefined)
+const errorStatus = computed(() => location.value ? `${describeLocation(location.value)}：${error.value}` : error.value)
+const risk = computed(() => result.value?.status === 'converted' && result.value.negativeZeroNormalized
+  ? '默认模式将结果中的负零数值输出为 0。' : '')
+const status = computed(() => [errorStatus.value, risk.value, composing.value ? '输入中，完成后可手动处理。' : message.value].filter(Boolean).join(' '))
+const offerExactMode = computed(() => result.value?.status === 'error' &&
+  (result.value.code === 'unsafe-integer' || result.value.code === 'non-finite-number') && !preserveNumbers.value && !composing.value)
 const initial = computed(() => input.value === '' && result.value === null && message.value === '' && indent.value === 2 && !preserveNumbers.value)
 function invalidate() {
-  revision++
+  revision.value++
   result.value = null
   message.value = ''
 }
@@ -47,21 +56,33 @@ function changeIndent(event: Event) {
   invalidate()
   indent.value = (event.target as HTMLSelectElement).value === '4' ? 4 : 2
 }
-function changePrecision(event: Event) {
+function changePrecision(exact: boolean) {
+  if (composing.value || preserveNumbers.value === exact) return
   invalidate()
-  preserveNumbers.value = (event.target as HTMLInputElement).checked
+  preserveNumbers.value = exact
+}
+function switchToExactMode() {
+  if (!offerExactMode.value) return
+  changePrecision(true)
+  exactModeRadio.value?.focus()
+}
+function locateError() {
+  const target = editor.value, point = location.value
+  if (!target || !point) return
+  const current = revision.value, snapshot = input.value
+  focusInputLocation(target, point, () => !disposed && !composing.value && current === revision.value && target.value === snapshot)
 }
 function execute(action: JsonAction) {
   if (composing.value || processing.value) return
   invalidate()
   processing.value = true
   try {
-    result.value = processJson({ input: input.value, action, indent: indent.value, preserveNumbers: preserveNumbers.value })
+    result.value = processJson({ input: input.value, action, indent: indent.value, preserveNumbers: preserveNumbers.value, diagnostics: true })
     if (result.value.status === 'validated') {
-      message.value = preserveNumbers.value ? '已通过保留数字原文模式校验。' : 'JSON 语法合法；语法合法不代表数字精度安全。'
+      message.value = preserveNumbers.value ? '已通过精确原文模式校验。' : 'JSON 语法合法，未检查转换后的数值精度。'
     } else if (result.value.status === 'converted') {
       const operation = action === 'format' ? '已格式化' : '已压缩'
-      message.value = preserveNumbers.value ? operation + '，数字原文已保留。' : operation + '，请留意数字精度与重复键提示。'
+      message.value = preserveNumbers.value ? operation + '，数字原文已保留。' : operation + '（默认原生模式）。'
     }
   } catch { result.value = { status: 'error', code: 'unexpected' } }
   finally { processing.value = false }
@@ -82,37 +103,48 @@ function clear() {
   editor.value?.focus()
 }
 async function copyResult() {
-  if (!output.value || copying.value || composing.value) return
+  if (!output.value || pendingCopy.value !== null || composing.value) return
   const snapshot = output.value
-  const copiedRevision = revision
-  copying.value = true
+  const copiedRevision = revision.value
+  pendingCopy.value = copiedRevision
   message.value = '正在复制…'
   try {
     if (!window.isSecureContext || !navigator.clipboard?.writeText) throw new Error('Clipboard unavailable')
     await navigator.clipboard.writeText(snapshot)
-    if (!disposed && copiedRevision === revision) message.value = '结果已复制。'
+    if (!disposed && copiedRevision === revision.value) message.value = '结果已复制。'
   } catch {
-    if (!disposed && copiedRevision === revision) {
+    if (!disposed && copiedRevision === revision.value) {
       outputEditor.value?.focus()
       outputEditor.value?.select()
       message.value = '无法自动复制，请选中结果后手动复制。'
     }
-  } finally { if (!disposed) copying.value = false }
+  } finally { if (!disposed) pendingCopy.value = null }
 }
-onBeforeUnmount(() => { disposed = true; revision++ })
+onMounted(() => window.addEventListener('pagehide', invalidate))
+onBeforeUnmount(() => {
+  window.removeEventListener('pagehide', invalidate)
+  disposed = true
+  revision.value++
+})
 </script>
 
 <template>
   <div class="json-tool">
     <div id="json-rules" class="rules">
       <p>JSON 语法校验支持对象、数组、字符串、数字、布尔值和 null；校验成功不代表转换可以安全执行。</p>
-      <template v-if="!preserveNumbers">
-        <p>默认模式下，重复属性名仅保留最后一个值，有限小数可能舍入或下溢。</p>
-        <p>默认转换拒绝不安全整数及非有限数。勾选「保留数字原文」可保留大整数、小数、指数和负零。</p>
-      </template>
-      <p v-else>保留数字原文模式拒绝重复属性名、空字符及孤立代理项。</p>
       <p>最多 100,000 个 UTF-16 码元、100 层嵌套，输出最多 1,000,000 个码元。仅在当前浏览器内存中处理，不上传或保存；刷新或收起工具后清空。</p>
-      <label class="precision-option"><input type="checkbox" :checked="preserveNumbers" :disabled="composing" @change="changePrecision"> 保留数字原文</label>
+      <fieldset class="precision-options" :disabled="composing" aria-describedby="json-mode-help">
+        <legend>处理模式</legend>
+        <label class="precision-option"><input id="json-mode-native" type="radio" name="json-mode" :checked="!preserveNumbers" @change="changePrecision(false)"> 默认原生模式</label>
+        <label class="precision-option"><input id="json-mode-exact" ref="exactModeRadio" type="radio" name="json-mode" :checked="preserveNumbers" @change="changePrecision(true)"> 精确原文模式</label>
+        <p id="json-mode-help" v-if="preserveNumbers">保留数字写法和对象键顺序。拒绝重复键、空字符和孤立代理项。</p>
+        <p id="json-mode-help" v-else>按 JavaScript 数值语义处理。数字可能舍入、下溢或改变写法，重复键保留最后一个值。</p>
+      </fieldset>
+      <details class="mode-details">
+        <summary>查看模式差异</summary>
+        <p>默认原生模式可能将 1.2300 写成 1.23、将 1.20e+03 写成 1200；转换拒绝不安全整数和非有限数。原生模式可接受某些精确模式拒绝的转义字符。</p>
+        <p>精确原文模式保留大整数、小数尾零、指数和负零的写法。字符串的转义写法和空白可能改变，其他程序读取时仍可能改变精度。</p>
+      </details>
     </div>
     <div class="workspace">
     <div class="editor-pane">
@@ -131,11 +163,13 @@ onBeforeUnmount(() => { disposed = true; revision++ })
       <button type="button" :disabled="initial || composing" class="action-quiet" @click="clear">清空</button>
     </div>
     <p id="json-status" class="status" role="status" aria-live="polite" aria-atomic="true">{{ status }}</p>
+    <button v-if="location && !composing" type="button" aria-describedby="json-status" @click="locateError">定位到输入</button>
+    <button v-if="offerExactMode" type="button" aria-describedby="json-status" @click="switchToExactMode">切换至精确原文模式</button>
     </div>
     <div class="output-pane">
     <div class="editor-heading"><label for="json-output">处理结果（只读）</label></div>
     <textarea id="json-output" ref="outputEditor" :value="output" rows="12" readonly aria-describedby="json-rules json-status" :spellcheck="false" autocomplete="off" />
-    <div class="actions"><button type="button" :disabled="!output || copying || composing" @click="copyResult">{{ copying ? '复制中…' : '复制结果' }}</button></div>
+    <div class="actions"><button type="button" :disabled="!output || pendingCopy !== null || composing" :aria-describedby="risk ? 'json-status' : undefined" @click="copyResult">{{ pendingCopy === revision ? '复制中…' : '复制结果' }}</button></div>
     </div>
     </div>
   </div>
@@ -145,9 +179,13 @@ onBeforeUnmount(() => { disposed = true; revision++ })
 .json-tool { margin-top: var(--space-5); min-width: 0; }
 .rules { color: var(--color-muted); font-size: 0.875rem; margin-bottom: var(--space-5); }
 .rules p + p { margin-top: var(--space-3); }
-.precision-option { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: var(--space-2); color: var(--color-text); cursor: pointer; }
+.precision-options { min-inline-size: 0; margin: var(--space-3) 0 0; padding: 0; border: 0; }
+.precision-options legend { font-weight: 650; color: var(--color-text); }
+.precision-option { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-inline-end: var(--space-3); color: var(--color-text); cursor: pointer; }
 .precision-option input { accent-color: var(--color-accent); }
-.precision-option input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.precision-option input:focus-visible, .mode-details summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.mode-details { margin-top: var(--space-2); }
+.mode-details summary { display: list-item; min-height: 44px; align-content: center; cursor: pointer; }
 .editor-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
 .editor-heading span { color: var(--color-muted); font-size: 0.875rem; }
 label { font-weight: 650; }

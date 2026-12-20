@@ -3,6 +3,8 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import ToolPageLayout from '@/components/layout/ToolPageLayout.vue'
 import { convertTable, tableErrors, type CsvOutput, type TableDirection, type TableError } from '@/utils/csvJson'
 import { jsonTableNotices, type JsonTableNotice } from '@/utils/jsonTable'
+import { describeLocation, inputLocation, type DetectionKind, type InputLocation } from '@/utils/inputDiagnostic'
+import { focusInputLocation } from '@/utils/focusInputLocation'
 
 const direction = ref<TableDirection>('csv-to-json'), input = ref(''), output = ref('')
 const hasResult = ref(false)
@@ -24,19 +26,30 @@ const jsonExamples = {
 const exampleKind = ref<keyof typeof jsonExamples>('objects')
 const editor = ref<HTMLTextAreaElement>(), resultEditor = ref<HTMLTextAreaElement>()
 const rules = computed(() => direction.value === 'csv-to-json'
-  ? '英文逗号分隔；引号字段可含逗号或换行，字段内双引号写成两个双引号。闭引号后仅允许逗号、换行或结束，不自动 trim。' + (csvOutput.value === 'objects' ? '首行作为字段名，不能空白或重复；字段名不去除前后空白。值全部保留为字符串，字段文本顺序不作保证。' : '首行是普通数据，单元格全部保留为字符串。') + ''
-  : '支持对象数组、单个对象、二维混合类型数组和基本值。对象按字段首次出现顺序合并表头，缺失字段/短行补空；普通或混合数组使用 value 单列。数字保留原始精度，布尔值写成 true/false，null 写成 null；嵌套内容默认保留为 JSON 文本，可选择展开对象为独立列，数组仍保留 JSON 文本。CSV 不保存 JSON 类型。所有字段加双引号，记录用 LF 分隔；[] 得到空结果。')
+  ? '字段按字符串读取，不推断类型。英文逗号分隔，引号内可含逗号或换行，双引号用两个双引号表示。闭引号后仅允许逗号、换行或结束，不自动去除字段空白或修复非法 CSV。' + (csvOutput.value === 'objects' ? '首行作字段名，不能空白或重复，字段顺序不作保证。' : '首行是普通数据。')
+  : '支持对象、数组和基本值。对象按字段首次出现顺序合并表头，缺失字段和 JSON 短行补空。普通或混合数组使用 value 单列。数字写法作为单元格文本保留，CSV 不携带原始 JSON 类型。所有字段加双引号，记录用 LF 分隔。')
+const showFidelity = computed(() => direction.value === 'json-to-csv' && hasResult.value && output.value !== '')
+const location = ref<InputLocation>()
+const detectionMessages: Record<DetectionKind, string> = {
+  'csv-width': '在此记录结束时检测到列数不一致，请检查此记录的字段数量或分隔符。',
+  'csv-unclosed-quote': 'CSV 引号格式无效，到输入末尾仍有引号未闭合。请向前检查引号是否配对。',
+  'csv-after-quote': 'CSV 引号格式无效，闭引号后出现非法字符。请检查双引号转义及闭引号后的逗号或换行。',
+  'csv-in-field-quote': 'CSV 引号格式无效，未用引号包围的字段中出现引号。请检查字段边界和双引号转义。',
+}
 let version = 0, disposed = false
-function invalidate() { releaseDownload(); hasResult.value = false; version++; output.value = ''; dimensions.value = ''; message.value = ''; error.value = ''; errorCode.value = ''; notices.value = []; format.value = '' }
+function invalidate() { releaseDownload(); hasResult.value = false; version++; output.value = ''; dimensions.value = ''; message.value = ''; error.value = ''; errorCode.value = ''; notices.value = []; format.value = ''; location.value = undefined }
 watch([input, direction, jsonMode, recordPath, recordScope, flattenObjects, csvOutput], invalidate, { flush: 'sync' })
 function run() {
   if (composing.value) return
   invalidate()
-  const result = convertTable(input.value, direction.value, { csvOutput: csvOutput.value, jsonMode: jsonMode.value, recordPath: recordPath.value, recordScope: recordScope.value, flattenObjects: flattenObjects.value })
+  const snapshot = input.value
+  const result = convertTable(snapshot, direction.value, { csvOutput: csvOutput.value, jsonMode: jsonMode.value, recordPath: recordPath.value, recordScope: recordScope.value, flattenObjects: flattenObjects.value, diagnostics: true })
   if (result.status === 'empty') message.value = '暂无内容。'
   else if (result.status === 'error') {
     errorCode.value = result.code
-    error.value = (result.line ? `第 ${result.line} 行，第 ${result.column} 列：` : '') + tableErrors[result.code]
+    location.value = inputLocation(snapshot, result.detection)
+    const reason = result.detection?.kind ? detectionMessages[result.detection.kind] : tableErrors[result.code]
+    error.value = (location.value ? `${describeLocation(location.value)}：` : '') + reason
   }
   else {
     hasResult.value = true
@@ -48,11 +61,17 @@ function run() {
     format.value = result.format ? formats[result.format] : ''
   }
 }
+function locateError() {
+  const target = editor.value, point = location.value
+  if (!target || !point) return
+  const current = version, snapshot = input.value
+  focusInputLocation(target, point, () => !disposed && !composing.value && current === version && target.value === snapshot)
+}
 function releaseContent() { composing.value = false; csvOutput.value = 'matrix'; input.value = ''; direction.value = 'csv-to-json'; jsonMode.value = 'compatible'; recordPath.value = ''; recordScope.value = 'root'; flattenObjects.value = false; exampleKind.value = 'objects'; invalidate() }
 function clear() { if (composing.value) return; releaseContent(); editor.value?.focus() }
 function example() {
   if (composing.value) return
-  if (input.value) { error.value = ''; errorCode.value = ''; message.value = '请先清空现有输入，再填入示例。'; return }
+  if (input.value) { error.value = ''; errorCode.value = ''; location.value = undefined; message.value = '请先清空现有输入，再填入示例。'; return }
   if (direction.value === 'csv-to-json') input.value = (csvOutput.value === 'objects' ? 'id,name\n' : '') + '001,"甲,乙"\n002,"他说""好"""'
   else {
     const sample = jsonExamples[exampleKind.value]
@@ -120,13 +139,14 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
           <option value="compatible">兼容模式：BOM、注释、尾随逗号</option>
           <option value="strict">严格 JSON 语法</option>
         </select>
-        <p id="table-json-help">兼容处理会明确提示，不修改原输入。不猜测单引号、裸键或缺失值，也不覆盖重复字段。可选择下方完整示例，再点击“填入示例”。</p>
+        <p id="table-json-help">两种模式都拒绝重复键。兼容模式仅处理开头 BOM、注释和尾随逗号，实际处理会提示。原输入不变，不猜测单引号、裸键或缺失值。</p>
         <label for="table-nested-mode">嵌套对象处理</label>
         <select id="table-nested-mode" v-model="flattenObjects" :disabled="composing" aria-describedby="table-nested-help">
           <option :value="false">保留为 JSON 文本</option>
           <option :value="true">展开为独立列</option>
         </select>
-        <p id="table-nested-help">展开仅用于对象记录，例如 data.profile.email；数组和空对象保留为 JSON 文本。字段名中的点以反斜杠转义，反斜杠写成两个，避免不同路径混淆。</p>
+        <p id="table-nested-help" v-if="flattenObjects">只展开对象记录中的非空嵌套对象。数组、空对象和其他形状中的嵌套值仍为 JSON 文本。对象字段名中的点以反斜杠转义，反斜杠写成两个。</p>
+        <p id="table-nested-help" v-else>把嵌套对象和数组放在同一个单元格中，以 JSON 文本保留。</p>
         <label for="table-record-scope">路径作用范围</label>
         <select id="table-record-scope" v-model="recordScope" :disabled="composing" aria-describedby="table-path-help">
           <option value="root">从整个 JSON 选择</option>
@@ -152,11 +172,21 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
         <p v-if="format">识别格式：{{ format }}</p>
         <ul v-if="notices.length" aria-label="转换兼容提示"><li v-for="notice in notices" :key="notice">{{ jsonTableNotices[notice] }}</li></ul>
       </div>
+      <button v-if="location && !composing" type="button" aria-describedby="table-status" @click="locateError">定位到输入</button>
       <label for="table-result">表格结果（只读）</label>
       <textarea id="table-result" ref="resultEditor" :value="output" readonly rows="9" :spellcheck="false" aria-describedby="table-status" />
+      <div v-if="showFidelity" id="table-fidelity">
+        <p id="table-fidelity-summary">数字写法以文本保留。CSV 不携带原始 JSON 类型，往返转换可能丢失信息。</p>
+        <details>
+          <summary>往返转换限制</summary>
+          <p>例如，JSON 的 null 和字符串 "null" 可写成同一字段。空字符串与缺失字段补空后可能相同。回读时，嵌套 JSON 文本不会自动变回对象或数组。</p>
+          <p>空 JSON 键可导出为空表头，但对象模式拒绝回读。含表头的 1,000 条数据用对象模式回读，二维模式把表头也计为一条记录。</p>
+          <p>直接字段内的 CRLF、CR 统一为 LF；嵌套 JSON 文本中的转义保留。回读不能还原原始字节。</p>
+        </details>
+      </div>
       <div class="actions">
-        <button type="button" :disabled="!output || copying || composing" @click="copy">复制结果</button>
-        <button type="button" :disabled="!hasResult || composing" aria-describedby="table-download-note" @click="downloadResult">{{ direction === 'csv-to-json' ? '下载 JSON' : '下载 CSV' }}</button>
+        <button type="button" :disabled="!output || copying || composing" :aria-describedby="showFidelity ? 'table-fidelity-summary' : undefined" @click="copy">复制结果</button>
+        <button type="button" :disabled="!hasResult || composing" :aria-describedby="showFidelity ? 'table-download-note table-fidelity-summary' : 'table-download-note'" @click="downloadResult">{{ direction === 'csv-to-json' ? '下载 JSON' : '下载 CSV' }}</button>
       </div>
       <p id="table-download-note">下载为 UTF-8 文件，不额外添加 BOM 或换行，内容与结果框一致；空 CSV 结果保存为零字节文件。文件仅在本地生成，是否保存由浏览器和系统处理。</p>
     </div>
@@ -166,6 +196,8 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
 <style scoped>
 .table-tool { display: grid; gap: 12px; min-width: 0; margin-block: 24px; }
 p { color: var(--color-muted); overflow-wrap: anywhere; line-height: 1.7; }
+#table-fidelity summary { display: list-item; min-height: 44px; align-content: center; cursor: pointer; }
+#table-fidelity summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 label { font-weight: 650; }
 textarea, input, select, button { box-sizing: border-box; max-width: 100%; min-width: 0; border: 1px solid var(--color-control-border); border-radius: var(--ui-control-radius); background: var(--color-surface); color: var(--color-text); font: inherit; }
 textarea { width: 100%; padding: 16px; resize: vertical; font-family: ui-monospace, monospace; line-height: 1.6; }

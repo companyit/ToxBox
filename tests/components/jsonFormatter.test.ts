@@ -3,9 +3,11 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { nextTick } from 'vue'
+import { test as additionalTest } from 'vitest'
 import Component from '../../src/views/JsonFormatterView.vue'
 import { mountDomTool } from '../helpers/domTool'
 import { migrationTest } from '../helpers/migration'
+import { json } from '../helpers/product003Fixtures'
 const test = migrationTest('tests/jsonFormatterInteraction.test.mjs')
 const mountTool = (clipboard?: Parameters<typeof mountDomTool>[2], secure = true) => mountDomTool(Component, 'json', clipboard, secure)
 
@@ -54,7 +56,7 @@ test('C06 stale success/failure never changes new results or focus', async () =>
     else if(mutation==='edit') await tool.input('false')
     else if(mutation==='indent') {tool.change('4');await nextTick()}
     else await tool.click('格式化')
-    const previous=tool.status(),output=tool.output(),focus=tool.focused();assert.equal(tool.button('复制中…').disabled,true)
+    const previous=tool.status(),output=tool.output(),focus=tool.focused();assert.equal(tool.button('复制结果').disabled,true)
     finish();await pending;await nextTick();assert.equal(tool.status(),previous);assert.equal(tool.output(),output);assert.equal(tool.focused(),focus)
   }
 })
@@ -71,4 +73,38 @@ test('C08 unmount ignores late callbacks and remount empty; source text tool unc
     const page=await readFile(resolve('src/views/pages/'+c+'Page.vue'),'utf8');assert.ok(page.includes('<'+c+'View'))
   }
   const home=await readFile(resolve('src/views/HomeView.vue'),'utf8');assert.ok(!home.includes('v-if="toolOpen"'))
+})
+
+additionalTest('JMP 已知数值阻断可切换模式并保留草稿，旧复制完成不会污染新结果', async () => {
+  let finish!: () => void
+  const tool = mountTool({ writeText: () => new Promise<void>(resolve => { finish = resolve }) })
+  const exact = () => document.querySelector<HTMLInputElement>('#json-mode-exact')!
+  await tool.input(json.J1)
+  await tool.click('校验语法')
+  assert.match(tool.status(), /未检查转换后的数值精度/)
+  assert.equal(tool.output(), '')
+  await tool.click('压缩')
+  assert.match(tool.status(), /超出安全整数/)
+  tool.change('4')
+  await tool.click('压缩')
+  await tool.click('切换至精确原文模式')
+  assert.equal(exact().checked, true)
+  assert.equal(tool.focused(), exact())
+  assert.equal(tool.indent().value, '4')
+  assert.equal(tool.editor().value, json.J1)
+  assert.equal(tool.output(), '')
+  await tool.click('压缩')
+  const pending = tool.invoke('复制结果')
+  await nextTick()
+  document.querySelector<HTMLInputElement>('#json-mode-native')!.click()
+  await nextTick()
+  assert.equal(tool.status(), '')
+  assert.equal(tool.button('复制结果').disabled, true)
+  await tool.input(json.J9)
+  await tool.click('压缩')
+  finish()
+  await pending
+  assert.match(tool.status(), /默认原生模式/)
+  assert.doesNotMatch(tool.status(), /已复制|负零/)
+  assert.equal(tool.output(), json.J9)
 })

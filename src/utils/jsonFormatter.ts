@@ -34,7 +34,7 @@ function exceedsDepth(input: string): boolean {
   return false
 }
 
-function processExactJson(input: string, action: JsonRequest['action'], indent: JsonRequest['indent']): JsonResult {
+function processExactJson(input: string, action: JsonRequest['action'], indent: JsonRequest['indent'], diagnostics: boolean): JsonResult {
   try {
     // The input limit also bounds the number of nodes and object keys.
     const value = new JsonReader(input, JSON_INPUT_LIMIT, JSON_DEPTH_LIMIT).read()
@@ -52,15 +52,21 @@ function processExactJson(input: string, action: JsonRequest['action'], indent: 
     }, 0, indent)
     return { status: 'converted', output: parts.join('') }
   } catch (error) {
-    if (error instanceof JsonFailure) return { status: 'error', code: readErrors[error.code] }
+    if (error instanceof JsonFailure) {
+      const result: Extract<JsonResult, { status: 'error' }> = { status: 'error', code: readErrors[error.code] }
+      if (diagnostics && error.offset !== undefined && ['invalid-json', 'duplicate-key', 'unicode'].includes(error.code)) {
+        result.detection = { offset: error.offset, ...(error.end === undefined ? {} : { end: error.end }) }
+      }
+      return result
+    }
     return { status: 'error', code: error instanceof JsonOutputLimit ? 'output-too-large' : 'unexpected' }
   }
 }
 
-export function processJson({ input, action, indent, preserveNumbers = false }: JsonRequest): JsonResult {
+export function processJson({ input, action, indent, preserveNumbers = false, diagnostics = false }: JsonRequest): JsonResult {
   if (input.length > JSON_INPUT_LIMIT) return { status: 'error', code: 'input-too-large' }
   if (/^[\x20\t\r\n]*$/.test(input)) return { status: 'error', code: 'empty' }
-  if (preserveNumbers) return processExactJson(input, action, indent)
+  if (preserveNumbers) return processExactJson(input, action, indent, diagnostics)
   try {
     if (exceedsDepth(input)) return { status: 'error', code: 'too-deep' }
     let value: unknown
@@ -73,11 +79,13 @@ export function processJson({ input, action, indent, preserveNumbers = false }: 
     // Inspect final values only; native parsing has already rounded finite decimals.
     const stack: unknown[] = [value]
     let unsafe = false
+    let negativeZeroNormalized = false
     while (stack.length) {
       const item = stack.pop()
       if (typeof item === 'number') {
         if (!Number.isFinite(item)) return { status: 'error', code: 'non-finite-number' }
         if (Number.isInteger(item) && !Number.isSafeInteger(item)) unsafe = true
+        if (Object.is(item, -0)) negativeZeroNormalized = true
       } else if (item !== null && typeof item === 'object') {
         for (const child of Object.values(item)) stack.push(child)
       }
@@ -85,7 +93,9 @@ export function processJson({ input, action, indent, preserveNumbers = false }: 
     if (unsafe) return { status: 'error', code: 'unsafe-integer' }
     const output = JSON.stringify(value, null, action === 'format' ? indent : undefined)
     if (typeof output !== 'string') return { status: 'error', code: 'unexpected' }
-    return checkOutputLength(output) ? { status: 'converted', output } : { status: 'error', code: 'output-too-large' }
+    return checkOutputLength(output)
+      ? { status: 'converted', output, ...(negativeZeroNormalized ? { negativeZeroNormalized: true } : {}) }
+      : { status: 'error', code: 'output-too-large' }
   } catch {
     return { status: 'error', code: 'unexpected' }
   }

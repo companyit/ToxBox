@@ -21,7 +21,10 @@ test('J12 duplicate and escaped duplicate names', () => { out('{"a":1,"a":2}','{
 test('J13 safe boundaries', () => { for (const s of ['9007199254740991','-9007199254740991']) out(s,s) })
 test('J14 reject unsafe conversion, allow syntax validation', () => { for (const n of ['9007199254740992','9007199254740993','-9007199254740992','9.007199254740992e15']) for (const s of [n,`{"n":${n}}`]) { assert.deepEqual(run(s,'validate'),{status:'validated'});for (const a of ['format','minify'] as const) error(s,'unsafe-integer',a) } })
 test('J15 finite range', () => { for (const s of ['1e400','{"n":-1e400}']) { assert.deepEqual(run(s,'validate'),{status:'validated'});error(s,'non-finite-number') } })
-test('J16 decimal loss, underflow and representation are explicit native semantics', () => { for (const [s,e] of [['1.0000000000000001','1'],['1e-400','0'],['-0','0'],['1.00','1'],['1e2','100'],['9007199254740991.1','9007199254740991']]) out(s!,e!) })
+test('J16 decimal loss, underflow and representation are explicit native semantics', () => {
+  for (const [s,e] of [['1.0000000000000001','1'],['1e-400','0'],['1.00','1'],['1e2','100'],['9007199254740991.1','9007199254740991']]) out(s!,e!)
+  assert.deepEqual(run('-0'), { status: 'converted', output: '0', negativeZeroNormalized: true })
+})
 test('J17 Unicode escaped and emoji', () => { out(String.raw`"\u4F60"`,'"你"');out('"😀"','"😀"') })
 test('J18 escapes and literal newline', () => { const s=String.raw`"a\n\t\"\\b"`;out(s,s);error('"a\nb"','invalid-json') })
 test('J19 lone surrogate and no normalization', () => { out(String.raw`"\ud800"`,String.raw`"\ud800"`);out(String.raw`"e\u0301"`,'"e\u0301"') })

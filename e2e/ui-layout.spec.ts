@@ -242,7 +242,13 @@ for (const [width, height] of [[320, 812], [375, 812], [390, 844], [430, 932], [
   })
 }
 
-// B3-2A：只新增统计卡密度和内容几何验收，保留既有测试原文。
+const desktopStatisticsInputHeight = 384
+// Firefox 的边界框坐标差曾产生 0.000015px 的测量误差。
+function matchesDesktopStatisticsInputHeight(height: number) {
+  return Math.abs(height - desktopStatisticsInputHeight) < 1 / 1024
+}
+
+// B3-2A：检查统计卡密度和内容几何。
 for (const [width, height] of [[320, 812], [375, 812], [390, 844], [430, 932], [1440, 900], [1920, 1080]] as const) {
   test(`UI-B3-2A 统计卡可读性 ${width}`, async ({ page }, info) => {
     await page.setViewportSize({ width, height })
@@ -309,12 +315,27 @@ for (const [width, height] of [[320, 812], [375, 812], [390, 844], [430, 932], [
       if (width >= 1440) {
         const editor = (await page.locator('.editor-pane').boundingBox())!
         expect(group.x).toBeGreaterThan(editor.x + editor.width)
-        expect((await input.boundingBox())!.height).toBe(384)
+        await expect(input).toHaveCSS('height', `${desktopStatisticsInputHeight}px`)
+        const inputHeight = (await input.boundingBox())!.height
+        expect(matchesDesktopStatisticsInputHeight(inputHeight), `桌面输入区实测高度 ${inputHeight}px`).toBe(true)
         expect((await page.locator('main').boundingBox())!.width).toBeLessThanOrEqual(1440)
       }
       evidence.push({ state, width, height, group, cards: geometry, expectedColumns: width === 320 || width >= 1440 ? 1 : 2 })
       await page.screenshot({ path: info.outputPath(`b3-2a-text-${width}x${height}-${state}-full.png`), fullPage: true })
       await page.locator('dl.statistics').screenshot({ path: info.outputPath(`b3-2a-statistics-${width}-${state}.png`) })
+    }
+    if (width === 1440) {
+      const previousStyle = await input.getAttribute('style')
+      try {
+        await input.evaluate(element => element.style.setProperty('height', '383px'))
+        await expect(input).toHaveCSS('height', '383px')
+        expect(matchesDesktopStatisticsInputHeight((await input.boundingBox())!.height)).toBe(false)
+      } finally {
+        await input.evaluate((element, style) => {
+          if (style === null) element.removeAttribute('style')
+          else element.setAttribute('style', style)
+        }, previousStyle)
+      }
     }
     await info.attach('b3-2a-statistics-geometry', { body: JSON.stringify(evidence, null, 2), contentType: 'application/json' })
   })

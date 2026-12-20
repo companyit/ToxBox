@@ -3,6 +3,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { nextTick, ref } from 'vue'
 import CsvJsonPage from '../../src/views/pages/CsvJsonPage.vue'
 import { interactionReadyKey } from '../../src/interactionReady'
+import { table } from '../helpers/product003Fixtures'
 
 const wrappers: ReturnType<typeof mount>[] = []
 function setup() {
@@ -11,6 +12,56 @@ function setup() {
   return wrapper
 }
 afterEach(() => { wrappers.forEach(wrapper => wrapper.unmount()); wrappers.length = 0; vi.unstubAllGlobals(); vi.restoreAllMocks() })
+test('CED 焦点事件触发编辑时放弃旧定位，修正后可重新转换', async () => {
+  const w = setup()
+  const input = w.get<HTMLTextAreaElement>('#table-input')
+  await input.setValue('a,b\n"x"z,2')
+  await w.get('button').trigger('click')
+  expect(w.get('#table-status').text()).toContain('第 2 行，第 4 列')
+  const editor = input.element
+  const selection = vi.spyOn(editor, 'setSelectionRange')
+  editor.addEventListener('focus', () => {
+    editor.value = 'a,b\n1,2'
+    editor.dispatchEvent(new Event('input', { bubbles: true }))
+  }, { once: true })
+  const locate = w.findAll('button').find(button => button.text() === '定位到输入')!
+  locate.element.focus()
+  await locate.trigger('click')
+  expect(selection).not.toHaveBeenCalled()
+  expect(w.get('#table-status').text()).toBe('')
+  expect(w.findAll('button').some(button => button.text() === '定位到输入')).toBe(false)
+  await w.get('button').trigger('click')
+  expect(JSON.parse(w.get<HTMLTextAreaElement>('#table-result').element.value)).toEqual([['a','b'],['1','2']])
+})
+test('JMP 按方向和实际结果解释保真，展开选项不冒充已展开', async () => {
+  const w = setup()
+  expect(w.get('#table-rules').text()).toContain('不推断类型')
+  expect(w.find('#table-fidelity').exists()).toBe(false)
+  await w.get('#table-direction').setValue('json-to-csv')
+  await w.get('#table-nested-mode').setValue(true)
+  await w.get('#table-input').setValue('[{"id":"001","arr":[1]}]')
+  await w.get('button').trigger('click')
+  expect(w.get('#table-fidelity').text()).toContain('CSV 不携带原始 JSON 类型')
+  expect(w.get('#table-fidelity').text()).toContain('空字符串与缺失字段')
+  expect(w.get('#table-status').text()).toContain('作为 JSON 文本')
+  expect(w.get('#table-status').text()).not.toContain('已展开')
+  await w.get('#table-input').setValue(table.T2)
+  expect(w.find('#table-fidelity').exists()).toBe(false)
+  await w.get('#table-record-scope').setValue('each')
+  await w.get('#table-record-path').setValue('/data')
+  await w.get('button').trigger('click')
+  expect(w.get('#table-status').text()).toContain('已展开为点分字段')
+  expect(w.get('#table-status').text()).toContain('已补为空字段')
+  expect(w.get('#table-result').element).toHaveProperty('value', String.raw`"id","a\.b","a.b","arr","empty"` + '\n"001","literal","9007199254740993","[1,2]","{}"\n"002","","2","[]",""')
+  await w.get('#table-record-scope').setValue('root')
+  await w.get('#table-record-path').setValue('')
+  await w.get('#table-input').setValue('[]')
+  await w.get('button').trigger('click')
+  expect(w.get('#table-status').text()).toContain('结果为空')
+  expect(w.get('#table-status').text()).not.toMatch(/已展开|已补为空字段|作为 JSON 文本/)
+  expect(w.find('#table-fidelity').exists()).toBe(false)
+  expect(w.findAll('button')[4]!.attributes()).not.toHaveProperty('disabled')
+})
 test('两方向转换保留输入，切换/编辑撤销结果及记录列数，空表格明确播报', async () => {
   const w = setup()
   await w.get('#table-input').setValue('001,"甲,乙"')

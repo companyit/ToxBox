@@ -1,5 +1,46 @@
 import { readFile } from 'node:fs/promises'
 import { test, expect, hydrated } from './helpers'
+import { table } from '../tests/helpers/product003Fixtures'
+
+test('JMP 保真说明只关联当前结果，键盘可展开，下载不含说明', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 })
+  await page.goto('/office/csv-json/')
+  await hydrated(page)
+  await page.locator('#table-direction').selectOption('json-to-csv')
+  const input = page.locator('#table-input')
+  const output = page.locator('#table-result')
+  const run = page.getByRole('button', { name: '转换表格' })
+  const download = page.getByRole('button', { name: '下载 CSV' })
+  await input.fill(table.T1)
+  await run.click()
+  const summary = page.getByText('往返转换限制', { exact: true })
+  await expect(download).toHaveAccessibleDescription(/CSV 不携带原始 JSON 类型/)
+  await expect(page.getByText(/空字符串与缺失字段补空后/)).toBeHidden()
+  await summary.press('Enter')
+  await expect(summary).toBeFocused()
+  await expect(page.getByText(/空字符串与缺失字段补空后/)).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+  const expected = await output.inputValue()
+  expect(expected).toContain('"9007199254740993","1.2300","1.20e+03","-0"')
+  const pending = page.waitForEvent('download')
+  await download.press('Enter')
+  const file = await pending
+  const bytes = await readFile((await file.path())!)
+  expect(file.suggestedFilename()).toBe('converted.csv')
+  expect(bytes.equals(Buffer.from(expected, 'utf8'))).toBe(true)
+  expect(bytes).toHaveLength(282)
+  await input.fill(table.T4)
+  await run.click()
+  await expect(download).toBeDisabled()
+  await expect(summary).toHaveCount(0)
+  await input.fill(table.T7)
+  await run.click()
+  await expect(download).toBeEnabled()
+  await expect(summary).toHaveCount(0)
+  const empty = page.waitForEvent('download')
+  await download.press('Enter')
+  expect(await readFile((await (await empty).path())!)).toHaveLength(0)
+})
 
 for (const width of [375, 768, 1440]) test(`TDL UTF-8真实下载、三种转换和空结果 ${width}`, async ({ page }, info) => {
   await page.setViewportSize({ width, height: 900 })
