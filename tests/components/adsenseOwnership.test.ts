@@ -46,3 +46,17 @@ test('客户端接管保留单个已执行加载器，广告组内导航不重�
  applyPageHead(document,createPageHead(getPage('file-diff'),production))
  expect(document.querySelectorAll('script#workdev-adsense')).toHaveLength(0)
 })
+
+test('广告声明不能在带参数、片段或非许可的实际文档上激活', () => {
+ const initial = window.location.href
+ try {
+  const home = createPageHead(getPage('home'), production)
+  for (const path of ['/?empty=', '/?q=1&q=2', '/#PRIVATE', '/index.html', '/developer/2fa/']) {
+   history.replaceState(null, '', path)
+   applyPageHead(document, home)
+   expect(document.querySelector('script#workdev-adsense[src]')).toBeNull()
+  }
+ } finally {
+  history.replaceState(null, '', initial)
+ }
+})

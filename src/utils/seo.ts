@@ -80,7 +80,9 @@ export function applyPageHead(document: Document, head: PageHead): void {
   const ads = [...document.head.querySelectorAll<HTMLScriptElement>(`script[id="${ADSENSE_SCRIPT_ID}"]`)]
   const existingAd = ads.shift()
   ads.forEach(node => node.remove())
-  if (head.adsenseScript) {
+  if (head.adsenseScript && document.location &&
+      document.location.href === document.location.origin + document.location.pathname &&
+      adsense.allowedPaths.includes(document.location.pathname)) {
     if (!existingAd || existingAd.getAttribute('src') !== head.adsenseScript) {
       existingAd?.remove()
       const script = document.createElement('script')

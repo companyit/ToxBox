@@ -6,6 +6,7 @@ import { preview } from 'vite'
 import config from '../../config/adsense-readiness.json' with { type: 'json' }
 import { pages } from '../../src/data/pages.ts'
 import { isSensitivePath, isSensitiveRoute } from '../../src/utils/sensitivePages.ts'
+import { verifyBoundary } from './privacy-boundary.mjs'
 import { verifyCandidate } from '../../scripts/release-candidate.mjs'
 import { adPages, checkHttp, directories, exactPaths, tools } from './approved-pages.mjs'
 
@@ -89,8 +90,8 @@ async function scriptNavigation(browser, candidate) {
     await page.waitForURL(origin + path + suffix, { waitUntil: 'load' })
     await loaded(page)
     const known = definition(path)
-    const hasAds = adPages.includes(path)
-    const hasAnalytics = Boolean(known && !isolated.includes(path) && !suffix.startsWith('?'))
+    const hasAds = adPages.includes(path) && !suffix
+    const hasAnalytics = Boolean(known && !isolated.includes(path) && !suffix)
     if (hasAds) await page.waitForFunction(() => window.adLoadedAt !== undefined)
     if (hasAnalytics) await page.waitForFunction(() => window.gaLoadedAt !== undefined)
     const state = await page.evaluate(() => ({
@@ -190,6 +191,7 @@ test('070 发布候选全路径、无脚本、裸文件接管及第三方隔离'
         try {
           await staticNavigation(browser, base)
           await scriptNavigation(browser, candidate)
+          await verifyBoundary(browser, candidate, origin, ads, analytics)
         } finally { await browser.close() }
       })
     }

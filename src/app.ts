@@ -3,9 +3,9 @@ import type { RouterHistory } from 'vue-router'
 import App from './App.vue'
 import { createSiteRouter } from './router'
 import { interactionReadyKey } from './interactionReady'
-export function createSiteApp(history: RouterHistory, hydrate = true, browser = false) {
+export function createSiteApp(history: RouterHistory, hydrate = true, browser = false, boundary?: (fullPath: string) => boolean) {
   const app = (hydrate ? createSSRApp : createApp)(App)
-  const router = createSiteRouter(history, browser)
+  const router = createSiteRouter(history, browser, boundary)
   const ready = ref(false)
   app.provide(interactionReadyKey, ready)
   app.use(router)

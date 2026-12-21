@@ -1,6 +1,3 @@
-import { permitsAnalytics } from '../utils/analytics'
-import { adSenseDocumentTransition } from '../utils/adsense'
-import { siteSeoEnvironment } from '../config/seo'
 import { legacyToolPath } from '../utils/legacyToolLinks'
 import { isSensitivePath, isSensitiveRoute } from '../utils/sensitivePages'
 import { nextTick } from 'vue'
@@ -9,7 +6,7 @@ import { routes, normalizeKnownPath } from './routes'
 export function hashTarget(hash: string): HTMLElement | null {
   try { return hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null } catch { return null }
 }
-export function createSiteRouter(history: RouterHistory, browser = false) {
+export function createSiteRouter(history: RouterHistory, browser = false, boundary?: (fullPath: string) => boolean) {
 const router = createRouter({
   history, routes: routes.map(route => ({ ...route })), strict: true, sensitive: true,
   async scrollBehavior(to, _from, savedPosition) {
@@ -28,7 +25,7 @@ const router = createRouter({
 const documentPath = browser ? window.location.pathname : ''
 const documentIsSensitive = browser && isSensitivePath(documentPath)
 router.beforeEach(normalizeKnownPath)
-if (browser) router.beforeEach((to, from) => {
+if (browser) router.beforeEach(to => {
   const legacyPath = legacyToolPath(to.path, to.hash)
   if (legacyPath) {
     window.location.replace(legacyPath)
@@ -37,12 +34,7 @@ if (browser) router.beforeEach((to, from) => {
     return new Promise<never>(() => {})
   }
 
-  const crossingAnalytics = siteSeoEnvironment.mode === 'production' && from.name !== undefined &&
-    permitsAnalytics(from) !== permitsAnalytics(to)
-  if (crossingAnalytics || adSenseDocumentTransition(documentPath, to.path, siteSeoEnvironment)) {
-    window.location.assign(to.fullPath)
-    return new Promise<never>(() => {})
-  }
+  if (boundary?.(to.fullPath)) return new Promise<never>(() => {})
   if (isSensitiveRoute(to.name) !== documentIsSensitive) {
     window.location.assign(to.fullPath)
     return false

@@ -1,5 +1,22 @@
 # 真机、辅助技术与键盘验收
 
+## 2026-12-20 · 010B-R1 WebKit 对照调查
+
+**默认 Tab 复现 FAIL，未确认产品缺陷，人工验收 BLOCKED。** 本机 macOS 27.0 arm64、Playwright WebKit 27.2。通过本地受控请求加载 [R1 干净检查点 A 包](../verification/product-010b-r1.md)。读取系统键盘导航偏好未取得键值，当前执行环境未取得 Safari 偏好域。没有修改设置，也不能从缺失值推断开关状态。
+
+|可用目标|语义|实际站点和去脚本样本的 Option+Tab 步数|
+|---|---|---:|
+|JSON 校验语法|button type=button|13|
+|CSV 转换表格|button type=button|12|
+|2FA 生成验证码|button type=submit|12|
+|图片、PDF 选择器|input type=file|各 9|
+
+五个目标均可见，无显式 tabindex、无 inert 祖先，DOM tabIndex 为 0。2FA 空输入时原生 disabled，补入合成占位符使其启用后单独测试，未生成真实验证码。每个目标分别用正向 Tab 和 Shift+Tab 最多 48 步。实际页面、移除脚本样式后的 DOM 副本和只有文本框、原生按钮、文件框、文本域的独立页面均跳过这些按钮或文件控件。独立样本中 Option+Tab 第 2 步到按钮、第 3 步到文件框。证据见本机 `.ci/product010b-r1/{probe,enabled}.mjs` 及同名日志。
+
+[Apple Safari 键盘说明](https://support.apple.com/guide/safari/keyboard-and-other-shortcuts-cpsh003/mac)区分 Tab、Option+Tab 和键盘导航设置（2026-12-20 核对）。原生对照复现支持浏览器焦点策略解释。未发现站点特有拦截，未添加强制焦点或修改 tabindex。仍须在真实 Safari 记录系统键盘导航和网页逐项聚焦设置，在不同组合下比较原生页和站点的双向顺序、焦点可见性、控件激活及 VoiceOver 播报。若站点在相同设置下单独失败，重新立项定位。以下原始记录继续保留。
+
+## 历史记录 · 010B
+
 2026-12-20 · PRODUCT-010B · **BLOCKED**。仅获本机授权。以下自动化使用 070 解包文件，所有浏览器页面请求由本地文件响应或阻断。未读取设备个人数据，未更改系统偏好。
 
 ## 本地实测

@@ -15,15 +15,23 @@ const analyticsPages = new Set([
   'json-formatter', 'base64', 'timestamp', 'uuid', 'url-encoder',
   'text-statistics', 'text-cleanup', 'csv-json', 'date-calculator',
 ])
+export function analyticsPage(name: string) {
+  return analyticsPages.has(name) && !isSensitiveRoute(name)
+}
 export function permitsAnalytics(route: RouteLocationNormalized) {
-  return typeof route.name === 'string' && analyticsPages.has(route.name) &&
-    !isSensitiveRoute(route.name) && getPage(route.name).path === route.path &&
+  return typeof route.name === 'string' && analyticsPage(route.name) &&
+    getPage(route.name).path === route.path && route.fullPath === route.path &&
     Object.keys(route.query).length === 0
+}
+
+function cleanLocation(target: Window, route: RouteLocationNormalized) {
+  const { href, origin, search, hash } = target.location
+  return !search && !hash && href === origin + route.path && permitsAnalytics(route)
 }
 
 // 统计独立于 SEO 索引模式；仅发布构建在正式 origin 启用。
 export function startAnalytics(router: Router, releaseBuild: boolean, target: Window = window) {
-  if (!releaseBuild || target.location.origin !== productionOrigin || target.location.search || !permitsAnalytics(router.currentRoute.value)) return
+  if (!releaseBuild || target.location.origin !== productionOrigin || !cleanLocation(target, router.currentRoute.value)) return
   const client = target as AnalyticsWindow
   if (client.document.getElementById('workdev-google-tag')) return
   client.dataLayer ??= []
@@ -32,7 +40,7 @@ export function startAnalytics(router: Router, releaseBuild: boolean, target: Wi
   let previousLocation = ''
   let previousName: unknown
   const report = (route: RouteLocationNormalized) => {
-    if (!permitsAnalytics(route) || target.location.search) return
+    if (!cleanLocation(target, route)) return
     const name = route.name
     if (name === previousName) return
     const page = getPage(name)

@@ -1,4 +1,5 @@
 import './assets/main.css'
+import { installDocumentBoundary } from './utils/documentBoundary'
 import { createWebHistory } from 'vue-router'
 import { createSiteApp } from './app'
 import { canonicalPath } from './data/pages'
@@ -14,8 +15,9 @@ if (directory && directory !== window.location.pathname) {
 } else if (legacyPath) {
   window.location.replace(legacyPath)
 } else {
+  const boundary = siteSeoEnvironment.mode === 'production' ? installDocumentBoundary(siteSeoEnvironment) : undefined
   const hydrate = document.getElementById('app')?.dataset.renderMode === 'ssg'
-  const { app, router } = createSiteApp(createWebHistory(import.meta.env.BASE_URL), hydrate, true)
+  const { app, router } = createSiteApp(createWebHistory(import.meta.env.BASE_URL), hydrate, true, boundary)
   await router.isReady()
   app.mount('#app')
 
