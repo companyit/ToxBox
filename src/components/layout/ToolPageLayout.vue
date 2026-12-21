@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { inject, ref } from 'vue'
+import { computed, inject, nextTick, ref, watch } from 'vue'
 import { RouterLink, routeLocationKey } from 'vue-router'
 import { interactionReadyKey } from '@/interactionReady'
 import { getPage } from '@/data/pages'
@@ -13,15 +13,87 @@ const page = getPage(props.pageName)
 const hasOwnWorkspace = ['ndjson', 'base64', 'uuid', 'timestamp', 'url-query', 'regex-tester'].includes(props.pageName)
 const guide = toolGuides[props.pageName]
 const category = ['image-crop', 'pdf-organizer', 'text-workbench', 'text-diff', 'file-diff', 'record-diff', 'image-convert', 'images-to-pdf', 'date-calculator', 'csv-json', 'markdown-table', 'text-cleanup', 'text-statistics', 'pdf-merge', 'word-to-pdf', 'pdf-split'].includes(props.pageName) ? 'office' : 'developer'
+
+// Keep the SSG links and readable guide until hydration. Only JSON opts in.
+const inlineGuide = computed(() => props.pageName === 'json-formatter' && ready.value)
+const expanded = ref(false)
+const trigger = ref<HTMLButtonElement>()
+const panel = ref<HTMLElement>()
+let position: number | undefined
+let revision = 0
+let selection: { start: number; end: number; direction: HTMLTextAreaElement['selectionDirection'] } | undefined
+
+if (props.pageName === 'json-formatter') {
+  watch(() => route?.hash, hash => {
+    revision++
+    position = undefined
+    expanded.value = hash === '#tool-guide'
+    // A history traversal can restore the old offset while the guide is still hidden.
+    if (expanded.value && panel.value) {
+      const current = revision
+      requestAnimationFrame(() => {
+        const node = panel.value
+        if (current !== revision || !node || document.activeElement !== node) return
+        const bounds = node.getBoundingClientRect()
+        if (bounds.top >= innerHeight || bounds.bottom <= 0) node.scrollIntoView({ block: 'start' })
+      })
+    }
+  }, { immediate: true })
+}
+
+function rememberSelection() {
+  const input = document.activeElement
+  if (input instanceof HTMLTextAreaElement && input.id === 'json-input') {
+    selection = { start: input.selectionStart, end: input.selectionEnd, direction: input.selectionDirection }
+  }
+}
+function onKey(event: KeyboardEvent) {
+  if (event.key === 'Tab') rememberSelection()
+}
+function resetSelection(event: Event) {
+  if ((event.target as HTMLElement).id === 'json-input') selection = undefined
+}
+async function toggleGuide() {
+  const current = ++revision
+  if (!expanded.value) position = window.scrollY
+  expanded.value = !expanded.value
+  await nextTick()
+  if (current !== revision || !trigger.value || !panel.value) return
+  const input = document.querySelector<HTMLTextAreaElement>('#json-input')
+  if (input && selection) {
+    const { scrollTop, scrollLeft } = input
+    input.setSelectionRange(selection.start, selection.end, selection.direction)
+    input.scrollTop = scrollTop
+    input.scrollLeft = scrollLeft
+  }
+  if (expanded.value) {
+    panel.value.focus({ preventScroll: true })
+    panel.value.scrollIntoView({ block: 'start' })
+  } else {
+    trigger.value.focus({ preventScroll: true })
+    if (position === undefined) trigger.value.scrollIntoView({ block: 'center' })
+    else {
+      // Firefox may carry a fractional offset from the collapsed layout into scrollTo.
+      // Reset the origin in the same paint when restoring an integral position.
+      if (Number.isInteger(position) && !Number.isInteger(window.scrollY)) window.scrollTo(0, 0)
+      window.scrollTo(0, position)
+    }
+    position = undefined
+  }
+}
 </script>
 <template>
-  <div class="page-content tool-page">
+  <div class="page-content tool-page" v-on="inlineGuide ? {
+    pointerdownCapture: rememberSelection, keydownCapture: onKey, input: resetSelection, focusin: resetSelection
+  } : {}">
     <div class="tool-topline">
       <nav class="breadcrumbs" aria-label="面包屑">
         <RouterLink :to="{ name: 'home' }">首页</RouterLink><span aria-hidden="true"> / </span>
         <RouterLink :to="{ name: category }">{{ category === 'office' ? '办公工具' : '开发者工具' }}</RouterLink>
       </nav>
-      <RouterLink :to="{ path: route?.path ?? page.path, query: route?.query, hash: '#tool-guide' }" custom v-slot="{ navigate }">
+      <button v-if="inlineGuide" ref="trigger" type="button" class="tool-jump"
+        aria-controls="tool-guide" :aria-expanded="expanded" @click="toggleGuide">查看使用指南</button>
+      <RouterLink v-else :to="{ path: route?.path ?? page.path, query: route?.query, hash: '#tool-guide' }" custom v-slot="{ navigate }">
         <a class="tool-jump" href="#tool-guide" @click="navigate">查看使用指南</a>
       </RouterLink>
     </div>
@@ -37,10 +109,12 @@ const category = ['image-crop', 'pdf-organizer', 'text-workbench', 'text-diff', 
       tabindex="-1"
       aria-label="工具操作"
     ><slot /></fieldset>
-    <section id="tool-guide" class="tool-guide" tabindex="-1" aria-labelledby="guide-heading">
+    <section id="tool-guide" ref="panel" :hidden="inlineGuide && !expanded"
+      @keydown.esc="inlineGuide && expanded && toggleGuide()" class="tool-guide" tabindex="-1" aria-labelledby="guide-heading">
       <div class="guide-header">
         <h2 id="guide-heading">使用指南</h2>
-        <RouterLink :to="{ path: route?.path ?? page.path, query: route?.query, hash: '#tool-operation' }" custom v-slot="{ navigate }">
+        <button v-if="inlineGuide && expanded" type="button" class="tool-jump" @click="toggleGuide">关闭指南并返回</button>
+        <RouterLink v-else-if="!inlineGuide" :to="{ path: route?.path ?? page.path, query: route?.query, hash: '#tool-operation' }" custom v-slot="{ navigate }">
           <a class="tool-jump" href="#tool-operation" @click="navigate">返回工具操作</a>
         </RouterLink>
       </div>
@@ -69,6 +143,7 @@ const category = ['image-crop', 'pdf-organizer', 'text-workbench', 'text-diff', 
           </div>
         </div>
       </div>
+      <button v-if="inlineGuide && expanded" type="button" class="tool-jump guide-end" @click="toggleGuide">关闭使用指南</button>
       <p v-if="guide.nextStep" class="next-step">
         <RouterLink class="tool-jump" :to="{ name: guide.nextStep.routeName }">{{ guide.nextStep.label }}</RouterLink>
         请先复制需要的内容，离页后输入会清除。
@@ -115,6 +190,7 @@ const category = ['image-crop', 'pdf-organizer', 'text-workbench', 'text-diff', 
   font-size: .875rem;
   font-weight: 650;
 }
+.guide-end { margin-top: 16px; }
 .tool-jump:hover { border-color: var(--color-accent); background: var(--color-accent-soft); }
 .tool-guide {
   margin-block: 32px;

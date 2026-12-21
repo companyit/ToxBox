@@ -1,5 +1,9 @@
 # 广告、统计和隐私核验
 
+## TASK-PRODUCT-011 · JSON 页内指南
+
+指南在当前文档展开，不存储或传输草稿，保留正式离页清除。独立返回的 draftOnBack 四次 FAIL，包含 Chromium 真实缓存恢复。仅实验脚本记录合成步骤与文档标识。既有顶层脚本的读取能力、旧端片段风险及账户核验仍未关闭。 见 [074 验证](../verification/074-json-guide-interaction.md)。
+
 ## 2026-12-20 · 010B-R2 当前隐私边界
 
 **NO-GO。** 负责人批准仅无查询、无片段规范文档可以加载原许可脚本，站内跨界完整换页。另行裁决为保留旧浏览器无参入口，兼容风险继续阻塞。R1 及之前的记录保留在下文。[071 设计](../specs/071-privacy-boundary/design.md)及[验证记录](../verification/071-privacy-boundary.md)为本轮依据。

@@ -18,6 +18,14 @@ for (const width of [375, 768, 1440]) {
           await hydrated(page)
           const operation = page.getByRole('group', { name: '工具操作', exact: true })
           const guide = page.getByRole('region', { name: '使用指南', exact: true })
+          const json = definition.routeName === 'json-formatter'
+          const role = json ? 'button' : 'link'
+          const trigger = page.getByRole(role, { name: '查看使用指南', exact: true })
+          if (json) {
+            await expect(page.locator('#tool-guide')).toBeHidden()
+            await trigger.press('Enter')
+            await expect(guide).toBeFocused()
+          }
           await expect(operation).toBeEnabled()
           await expect(guide.getByRole('heading', { level: 3 })).toHaveCount(4)
           await expect(guide.getByRole('heading', { level: 4 })).toHaveCount(2)
@@ -30,17 +38,26 @@ for (const width of [375, 768, 1440]) {
             expect(await input.evaluate(element => element.scrollHeight <= element.clientHeight)).toBe(true)
           }
           expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
-          const guideLink = page.getByRole('link', { name: '查看使用指南', exact: true })
+          const guideLink = trigger
           const topLine = page.locator('.tool-topline')
-          await expect(topLine.getByRole('link', { name: '查看使用指南', exact: true })).toBeVisible()
+          await expect(topLine.getByRole(role, { name: '查看使用指南', exact: true })).toBeVisible()
           const guideLinkBox = (await guideLink.boundingBox())!
           const titleBox = (await page.getByRole('heading', { level: 1 }).boundingBox())!
           expect(guideLinkBox.height).toBeGreaterThanOrEqual(44)
           expect(guideLinkBox.y + guideLinkBox.height).toBeLessThanOrEqual(titleBox.y)
-          await guideLink.press('Enter')
+          if (json) {
+            await expect(page).toHaveURL(definition.path)
+            await guide.getByRole('button', { name: '关闭指南并返回' }).press('Enter')
+            await expect(trigger).toBeFocused()
+            await expect(page.locator('#tool-guide')).toBeHidden()
+            await expect(page).toHaveURL(definition.path)
+            // Explicit deep links still need their original destinations and focus.
+            await page.evaluate(() => { location.hash = 'tool-guide' })
+          } else await guideLink.press('Enter')
           await expect(page).toHaveURL(/#tool-guide$/)
           await expect(guide).toBeFocused()
-          await guide.getByRole('link', { name: '返回工具操作', exact: true }).press('Enter')
+          if (json) await page.evaluate(() => { location.hash = 'tool-operation' })
+          else await guide.getByRole('link', { name: '返回工具操作', exact: true }).press('Enter')
           await expect(page).toHaveURL(/#tool-operation$/)
           await expect(operation).toBeFocused()
         } finally {
@@ -81,10 +98,20 @@ test('短视口可见指南首节，历史导航恢复指南位置', async ({ pa
         await hydrated(page)
         const guide = page.getByRole('region', { name: '使用指南', exact: true })
         const firstSection = guide.getByRole('heading', { name: '使用步骤', exact: true })
-        await page.getByRole('link', { name: '查看使用指南', exact: true }).press('Enter')
+        const json = definition.routeName === 'json-formatter'
+        const trigger = page.getByRole(json ? 'button' : 'link', { name: '查看使用指南', exact: true })
+        await trigger.press('Enter')
         await expect(guide).toBeFocused()
         await expect(firstSection).toBeInViewport({ ratio: 1 })
-        await guide.getByRole('link', { name: '返回工具操作', exact: true }).press('Enter')
+        if (json) {
+          await guide.press('Escape')
+          await expect(trigger).toBeFocused()
+          await expect(page).toHaveURL(definition.path)
+          await page.evaluate(() => { location.hash = 'tool-guide' })
+          await expect(guide).toBeFocused()
+          await expect(firstSection).toBeInViewport({ ratio: 1 })
+          await page.evaluate(() => { location.hash = 'tool-operation' })
+        } else await guide.getByRole('link', { name: '返回工具操作', exact: true }).press('Enter')
         await expect(page.getByRole('group', { name: '工具操作', exact: true })).toBeFocused()
         await page.goBack()
         await expect(page).toHaveURL(/#tool-guide$/)

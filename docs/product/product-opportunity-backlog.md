@@ -1,5 +1,9 @@
 # Toolbox 产品机会积压清单
 
+## TASK-PRODUCT-011 · JSON 页内指南
+
+P0 仅试点 JSON Formatter。保留独立离页清除及默认 WebKit 键盘策略的验收缺口。后续需在真机区分系统设置、辅助技术及产品行为。跨文档草稿恢复涉及隐私承诺变更，未经单独批准不得实施或推广到其他工具。 见 [074 验证](../verification/074-json-guide-interaction.md)。
+
 审查日期 2026-12-19。实际代码基线为 `59e20a479e3fecd3f7fe1ee82e068923f924cbf5`，与战略 V1.0 一致。开始时已有 `docs/product/roadmap.md` 的修改和未跟踪的 `docs/product/strategy-roadmap.md`，本次保留两项既有改动。
 
 这是研究排序，交付后的下一步由负责人审核。30 个现有工具与功能边界见[工具清单](tool-inventory.md)，市场采样、评分刻度和现有工具优化见[产品矩阵审查](product-matrix-review.md)。已完成源码重复核对和英文竞品页面抽样。各方向的用户访谈、使用频率、Google 地区搜索量、可触达自然流量、转化及广告收益仍待验证。已有方案和下文最小范围均属于规划，开发单独授权。
