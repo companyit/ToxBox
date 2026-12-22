@@ -1,23 +1,40 @@
 :root {
   color-scheme: light dark;
-  --color-background: #f3f6fb;
+  --color-background: #f5f8fd;
   --color-surface: #ffffff;
-  --color-text: #14273b;
-  --color-muted: #4d6075;
-  --color-border: #d3dfe9;
-  --color-control-border: #75879b;
-  --color-accent: #08705d;
-  --color-accent-soft: #e6f4f0;
+  --color-text: #102347;
+  --color-muted: #51637f;
+  --color-border: #dce4f0;
+  --color-control-border: #798da9;
+  --color-accent: #1855d8;
+  --color-accent-soft: #eaf1ff;
   --color-on-accent: #ffffff;
-  --color-focus: #1769c2;
-  --color-secondary: #087d9a;
-  --header-surface: rgb(255 255 255 / .96);
-  --hero-surface: #ffffff;
-  --hero-glow: rgb(8 125 154 / .09);
-  --hero-glow-alt: rgb(8 112 93 / .08);
-  --grid-line: rgb(20 39 59 / .035);
-  --card-shadow: 0 8px 28px rgb(25 57 87 / .055);
-  --card-hover-shadow: 0 12px 32px rgb(8 112 93 / .12);
+  --color-focus: #1754c5;
+  --color-secondary: #007981;
+  --color-success: #037450;
+  --color-warning: #a65005;
+  --color-error: #b8273b;
+  --color-field: #f8faff;
+  --color-hover: #103eb2;
+  --color-violet: #6744c9;
+  --color-coral: #c24732;
+  --hero-surface: #edf4ff;
+  --hero-glow: #ccedff;
+  --grid-line: rgb(47 106 223 / .09);
+  --header-surface: #fff;
+  --card-shadow: 0 2px 5px rgb(22 52 108 / .035);
+  --card-hover-shadow: 0 9px 24px rgb(26 65 144 / .10);
+  --brand-blue: #1957e1;
+  --brand-cyan: #78f5f2;
+  --brand-ink: #fff;
+  --radius-hero: 22px;
+  --control-size: 44px;
+  --touch-size: 46px;
+  --page-start: 32px;
+  --type-title: clamp(1.625rem, 2.5vw, 2.125rem);
+  --type-label: .875rem;
+  --type-small: .8125rem;
+  --type-section: clamp(1.125rem, 2vw, 1.375rem);
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
@@ -25,30 +42,36 @@
   --space-6: 2rem;
   --space-8: 3rem;
   --radius-small: 0.5rem;
-  --radius-card: 1rem;
-  --content-width: 1200px;
+  --radius-card: 14px;
+  --content-width: 1280px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background: #0b1220;
-    --color-surface: #121e30;
-    --color-text: #e8f0fc;
-    --color-muted: #abbdd4;
-    --color-border: #30445e;
-    --color-control-border: #7088a3;
-    --color-accent: #64dfc4;
-    --color-accent-soft: #153c3b;
-    --color-on-accent: #09221f;
-    --color-focus: #80caff;
-    --color-secondary: #7cdbf2;
-    --header-surface: rgb(11 18 32 / .96);
-    --hero-surface: #101d2e;
-    --hero-glow: rgb(60 164 205 / .12);
-    --hero-glow-alt: rgb(47 182 148 / .09);
-    --grid-line: rgb(175 206 244 / .045);
-    --card-shadow: 0 8px 28px rgb(0 0 0 / .12);
-    --card-hover-shadow: 0 12px 32px rgb(0 0 0 / .24);
+    --color-background: #091225;
+    --color-surface: #111f37;
+    --color-text: #e9f1ff;
+    --color-muted: #b2c1da;
+    --color-border: #2b405f;
+    --color-control-border: #7188ab;
+    --color-accent: #91bcff;
+    --color-accent-soft: #19335e;
+    --color-on-accent: #061934;
+    --color-focus: #a5d5ff;
+    --color-secondary: #5de0df;
+    --color-success: #5de8ab;
+    --color-warning: #ffc478;
+    --color-error: #ff98a6;
+    --color-field: #0d192f;
+    --color-hover: #b6d4ff;
+    --color-violet: #c3acff;
+    --color-coral: #ffaa91;
+    --hero-surface: #122955;
+    --hero-glow: #113c59;
+    --grid-line: rgb(139 193 255 / .10);
+    --header-surface: #0e1a31;
+    --card-shadow: 0 2px 6px rgb(0 0 0 / .1);
+    --card-hover-shadow: 0 9px 24px rgb(0 0 0 / .22);
   }
 }
 
@@ -59,7 +82,7 @@ h1, h2, h3 { font-weight: 750; }
 a { color: var(--color-accent); text-decoration: none; }
 :where(a, button, [tabindex]):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 
-/* B1角色Token：通用容器及旧间距保持不变。 */
-:root { --layout-home-width: 1280px; --layout-workspace-width: 1440px; --layout-prose-width: 52rem; --ui-control-radius: 12px; --ui-panel-radius: 16px; --ui-gutter: 16px; }
+/* 目录、工具及长文共享外边距。 */
+:root { --layout-home-width: 1280px; --layout-workspace-width: 1440px; --layout-prose-width: 52rem; --ui-control-radius: 9px; --ui-panel-radius: 14px; --ui-gutter: 16px; }
 @media (min-width: 640px) { :root { --ui-gutter: 24px; } }
 @media (min-width: 960px) { :root { --ui-gutter: 32px; } }

@@ -20,8 +20,7 @@ const page = getPage(props.category)
 <style scoped>
 .directory-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
 .directory-heading span { color: var(--color-muted); font-size: .875rem; }
-.category-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: none; }
-@media (min-width: 640px) { .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1280px) { .category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.page-heading { padding: clamp(20px,3vw,36px); margin-top: 12px; background: linear-gradient(105deg,var(--color-surface),var(--hero-surface)); border-radius: var(--ui-panel-radius); border: 1px solid var(--color-border); }
+.page-heading p { max-width: var(--layout-prose-width); }
+.directory-heading h2 { font-size: var(--type-section); }
 </style>

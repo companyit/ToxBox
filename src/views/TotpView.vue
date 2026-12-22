@@ -74,7 +74,7 @@ onUnmounted(() => { clear(); document.removeEventListener('visibilitychange', re
       <p id="totp-help">输入已有密钥，支持字母 A–Z、数字 2–7 及分隔空白；最多 1024 个字符。手动编辑会恢复默认 SHA-1 / 6 位 / 30 秒。</p>
       <div class="actions">
         <button type="button" :aria-pressed="visible" @click="visible = !visible">{{ visible ? '隐藏密钥' : '显示密钥' }}</button>
-        <button type="submit" :disabled="!secret.trim() || busy">{{ busy ? '计算中…' : '生成验证码' }}</button>
+        <button class="primary-action" type="submit" :disabled="!secret.trim() || busy">{{ busy ? '计算中…' : '生成验证码' }}</button>
         <button type="button" @click="clear">清空</button>
       </div>
     </form>

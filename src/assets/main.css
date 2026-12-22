@@ -1,7 +1,7 @@
 @import './base.css';
 
 #app { min-height: 100vh; display: flex; flex-direction: column; }
-.container { width: calc(100% - 2rem); max-width: var(--content-width); margin-inline: auto; overflow-wrap: anywhere; }
+.container { width: calc(100% - 2 * var(--ui-gutter)); max-width: var(--content-width); margin-inline: auto; overflow-wrap: anywhere; }
 main { flex: 1; }
 html { scroll-padding-top: calc(var(--site-header-height, 128px) + 24px); }
 .site-header, .site-footer { background: var(--color-surface); }
@@ -16,16 +16,13 @@ section[id] { scroll-margin-top: var(--space-5); }
 .skip-link:focus { transform: translateY(0); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.page-content { padding-block: var(--space-6) var(--space-8); }
+.page-content { padding-block: var(--page-start) var(--space-8); }
 .page-heading { margin-block: var(--space-5) var(--space-6); }
-.page-heading h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.3; margin-bottom: var(--space-4); }
+.page-heading h1 { font-size: var(--type-title); line-height: 1.3; margin-bottom: var(--space-4); }
 .page-heading p, .breadcrumbs { color: var(--color-muted); }
 .related-tools { margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--color-border); }
 .related-tools p, .related-tools ul { margin-top: var(--space-3); }
-.prose { max-width: 52rem; }
-.prose h2 { margin-top: var(--space-6); margin-bottom: var(--space-3); }
-.prose > p { margin-bottom: var(--space-4); }
-.category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-5); padding: 0; margin-top: var(--space-5); list-style: none; }
+.category-grid { margin-top: var(--space-4); }
 .category-grid li { min-width: 0; }
 .navigation-error { padding: var(--space-5); border: 1px solid var(--color-border); }
 nav a[aria-current="page"] { color: var(--color-accent); text-decoration: none; font-weight: 650; }
@@ -33,8 +30,136 @@ h1[tabindex="-1"]:focus-visible, #main-content:focus-visible { outline: 3px soli
 
 .container--home, .container--directory, .site-header .container, .site-footer .container { width: calc(100% - 2 * var(--ui-gutter)); max-width: var(--layout-home-width); }
 
-/* B2仅工具页消费宽屏工作台Token；B1角色及通用正文保持原样。 */
+/* 工作区与目录共享边距，按页面用途切换上限。 */
 .container--workspace { width: calc(100% - 2 * var(--ui-gutter)); max-width: var(--layout-workspace-width); }
 
 .file-read-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .file-read-limits { margin: 0; color: var(--color-muted); font-size: .875rem; }
+
+/* 目录和首页的卡片使用相同的行高计算，长描述可自然撑开。 */
+.tool-grid, .category-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+.tool-grid li { min-width: 0; }
+@media (min-width: 640px) { .tool-grid, .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .tool-grid, .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .tool-grid, .category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+main:has(.tool-page), #app:has(.tool-page) :is(.site-header,.site-footer) .container { max-width: var(--layout-workspace-width); }
+.breadcrumbs { font-size: var(--type-label); }
+.breadcrumbs a { display: inline-flex; align-items: center; min-height: var(--control-size); color: var(--color-muted); }
+.breadcrumbs a:hover { color: var(--color-accent); }
+.prose {
+  max-width: var(--layout-prose-width);
+  margin: var(--page-start) auto var(--space-8);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--ui-panel-radius);
+  padding: clamp(18px, 4vw, 48px);
+  line-height: 1.85;
+}
+.prose .page-heading { margin-top: 0; padding-bottom: var(--space-5); border-bottom: 1px solid var(--color-border); }
+.prose > p { margin-bottom: var(--space-4); }
+.prose h2 { margin-block: var(--space-6) var(--space-3); font-size: var(--type-section); line-height: 1.45; }
+.prose :is(p,li) { color: var(--color-muted); }
+.prose ul { padding-left: 1.25em; }
+.prose li + li { margin-top: 8px; }
+.prose li::marker, .eyebrow { color: var(--color-accent); }
+.prose a:hover { text-decoration: underline; }
+.page-content:has(.eyebrow) { text-align: center; padding-block: 12vh; }
+.page-heading .eyebrow { color: var(--color-accent); font-size: 3rem; font-weight: 800; }
+
+/* 只统一控件外观，保留工作台自己的布局、预览和打印尺寸。 */
+@media screen {
+  #tool-operation.tool-operation-panel { box-shadow: var(--card-shadow); }
+  #tool-operation > :first-child { margin-top: 0; }
+  #tool-operation > :last-child { margin-bottom: 0; }
+  #tool-operation :is(textarea,select,input:not([type=file],[type=radio],[type=checkbox],[type=range],[type=color])) {
+    border-color: var(--color-control-border);
+    border-radius: var(--ui-control-radius);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+  #tool-operation :is(textarea,input)[readonly] { background-color: var(--color-field); border-color: var(--color-border); }
+  #tool-operation :is(textarea,select,input)[aria-invalid=true] { border-color: var(--color-error); }
+  #tool-operation :is(input,textarea,select,button,summary):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  #tool-operation :is(input,progress) { accent-color: var(--color-accent); }
+  #tool-operation :is(button,select) { border-radius: var(--ui-control-radius); }
+  #tool-operation button:enabled:not(.primary,.action-primary,.primary-action):hover {
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  #tool-operation button:is(.primary,.primary-action,.action-primary) {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-color: var(--color-accent);
+    font-weight: 650;
+  }
+  #tool-operation button:is(.primary,.primary-action,.action-primary):enabled:hover { background: var(--color-hover); }
+  #tool-operation button:disabled { cursor: not-allowed; }
+  #tool-operation [role=alert]:not(:empty), #tool-operation :is(.error,.is-error) { color: var(--color-error); }
+  #tool-operation .pagination { padding-block: var(--space-3); border-block: 1px solid var(--color-border); }
+  #tool-operation :is(.actions,.result-panel) a[download] { font-weight: 650; }
+  #tool-operation :is(.local-workspace,.editor-pane,.output-pane) { box-shadow: var(--card-shadow); }
+  #tool-operation :is(.file-read-limits,.field-hint,p[id$="-rules"],p[id$="-limits"]) { font-size: var(--type-label); color: var(--color-muted); }
+  #tool-operation :is(.diff-editors,.editors,.record-editors) { row-gap: var(--space-4); }
+  #tool-operation input[type=file]::file-selector-button { color: var(--color-accent); background: var(--color-accent-soft); border-color: var(--color-control-border); }
+  #tool-operation :is(.json-options,.format-options,.query-options,.record-options) { background: var(--color-field); }
+  #tool-operation .actions { align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(button,.tool-jump,.site-header nav a) { transition: background-color .14s, border-color .14s; }
+}
+
+.conversion-pair, .conversion-pane { display: grid; align-content: start; gap: var(--space-3); min-width: 0; }
+@media (min-width: 960px) {
+  .conversion-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+}
+#tool-operation :is(.conversion-pane,.json-options) p { font-size: var(--type-label); }
+#tool-operation .conversion-pane [role=status] ul { padding-inline-start: 1.25rem; color: var(--color-warning); }
+#tool-operation :is(.editor-pane,.conversion-pane,.local-tool):has([aria-invalid=true]) [role=status],
+#tool-operation .table-tool:has([aria-invalid=true]) #table-status p { color: var(--color-error); }
+#tool-operation :is(.pdf-controls,.image-controls,.docx-controls,.split-controls,.crop-controls,.convert-controls,.organizer) input[type=file] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 12px;
+  background: var(--color-field);
+  border-radius: var(--ui-control-radius);
+  border: 1px dashed var(--color-control-border);
+}
+#tool-operation :is(.workspace,.local-workspace) { align-items: stretch; }
+#tool-operation :is(.editor-heading,.result-heading) label { font-weight: 650; }
+#tool-operation .local-workspace .result-panel { background: var(--color-field); }
+#tool-operation .local-workspace textarea { font-size: 1rem; }
+#tool-operation .local-workspace textarea[readonly] { background: var(--color-surface); }
+#tool-operation .actions button:disabled { opacity: .58; }
+:where(input,textarea)::placeholder { color: var(--color-muted); opacity: 1; }
+
+/* WebKit 原生菜单外观会忽略最小高度。仅在普通配色下绘制箭头。 */
+@media screen and (forced-colors: none) {
+  #tool-operation select:not([multiple]) {
+    appearance: none;
+    padding-inline-end: 2rem;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: right 17px center, right 12px center;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+  }
+}
+
+/* 文本工作区用整齐的行距建立基线，触控目标为亚像素取整留出余量。 */
+@media screen {
+  .tool-page .page-heading h1 { line-height: 1.25; }
+  .tool-page .page-heading p { line-height: 1.625rem; }
+  #tool-operation .editor-heading { line-height: 1.75rem; }
+  #tool-operation .rules { line-height: 1.5rem; }
+  #tool-operation :is(button, select, summary) { min-height: var(--touch-size); }
+}

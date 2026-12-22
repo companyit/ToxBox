@@ -154,11 +154,17 @@ button { cursor:pointer; justify-self:start; } button:disabled,input:disabled { 
 .actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; } a { display:inline-flex; align-items:center; min-height:44px; }
 .preview-space { padding:24px; min-width:0; border:1px solid var(--color-border); border-radius:12px; }
 .crop-preview { position:relative; width:fit-content; max-width:100%; margin-inline:auto; line-height:0; background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 / 16px 16px; }
+/* 为拖动把手保留 24px 内距，窄屏回收外层重复留白。
+   预览宽度向下对齐 8px 网格，减少缩放后的指针取整误差。 */
+@media (min-width: 360px) and (max-width: 639px) {
+  .preview-space { margin-inline: -8px; }
+  .crop-preview { max-width: round(down, 100%, 8px); }
+}
 .crop-preview > img { display:block; width:auto; height:auto; max-width:100%; user-select:none; }
-.crop-box { position:absolute; border:2px solid #005fcc; box-shadow:0 0 0 1px #fff; cursor:move; touch-action:none; }
-.crop-caption { position:absolute; left:0; top:0; background:#005fcc; color:white; font-size:12px; line-height:1.3; padding:2px; white-space:nowrap; pointer-events:none; max-width:100%; overflow:hidden; }
+.crop-box { position:absolute; border:2px solid var(--brand-blue); box-shadow:0 0 0 1px var(--brand-ink); cursor:move; touch-action:none; }
+.crop-caption { position:absolute; left:0; top:0; background:var(--brand-blue); color:var(--brand-ink); font-size:12px; line-height:1.3; padding:2px; white-space:nowrap; pointer-events:none; max-width:100%; overflow:hidden; }
 .crop-handle { position:absolute; width:44px; height:44px; touch-action:none; }
-.crop-handle::after { content:''; position:absolute; top:16px; left:16px; width:12px; height:12px; border:2px solid white; background:#005fcc; outline:1px solid #005fcc; }
+.crop-handle::after { content:''; position:absolute; top:16px; left:16px; width:12px; height:12px; border:2px solid var(--brand-ink); background:var(--brand-blue); outline:1px solid var(--brand-blue); }
 .nw { left:-23px; top:-23px; cursor:nwse-resize; } .ne { right:-23px; top:-23px; cursor:nesw-resize; } .sw { left:-23px; bottom:-23px; cursor:nesw-resize; } .se { right:-23px; bottom:-23px; cursor:nwse-resize; }
 .result-preview { max-width:100%; max-height:480px; object-fit:contain; background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 / 16px 16px; }
 input:focus-visible,select:focus-visible { outline:3px solid var(--color-focus); outline-offset:3px; } [role=alert]:not(:empty) { color:var(--color-text); font-weight:650; }

@@ -154,3 +154,7 @@ P0 两批均完成定向验收，已实施模式选择、数值阻断后的切�
 - 运维提供授权环境、有效配置、边缘与源站记录，复验[托管矩阵](production-environment-readiness.md)。确认是否首发，提供旧包与配置或安全停服目标，完成[回滚演练](rollback-rehearsal.md)。
 - 隐私与商业负责人裁决[候选 A/B](privacy-and-consent-verification.md)。优先提请 B，保持当前配置至单独批准。未验证的实际事件、地区同意和账户状态不得据本地替身关闭。
 - QA 补齐[真机和辅助技术](real-device-acceptance.md)，重点复查 WebKit 键盘设置、真实文件与缓存恢复。缺陷即时处理，签收和发布分别授权。
+
+## TASK-PRODUCT-013 · 视觉统一
+
+[076 复核记录](../verification/076-global-design-system.md) 覆盖目录等高、工具工作区、帮助和政策阅读。待验收项为真实 Safari 的菜单、软键盘、读屏与深浅色切换，低端设备首屏开销及负责人视觉评审。未授权新增页面、第三方测量或发布。

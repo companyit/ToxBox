@@ -49,7 +49,7 @@ onBeforeUnmount(() => { clear(); window.removeEventListener('pagehide', clear) }
 <p>文件只在浏览器中处理，不上传。2～10 份，每份最多 20 MiB，总计最多 50 MiB、500 页。</p>
 <label for="pdf-files">选择或追加 PDF 文件</label><input id="pdf-files" ref="picker" type="file" accept=".pdf,application/pdf" multiple :disabled="busy" @change="select">
 <ol><li v-for="(file, i) in files" :key="i"><span>{{ file.name }} · {{ (file.size / 1024).toFixed(1) }} KiB · {{ counts[i] }} 页</span><div><button :disabled="busy || i === 0" :aria-label="`上移第 ${i + 1} 份文件`" @click="move(i, -1)">上移</button><button :disabled="busy || i === files.length - 1" :aria-label="`下移第 ${i + 1} 份文件`" @click="move(i, 1)">下移</button><button :disabled="busy" :aria-label="`删除第 ${i + 1} 份文件`" @click="remove(i)">删除</button></div></li></ol>
-<div class="actions"><button :disabled="busy || files.length < 2" @click="run([...files], true)">合并 PDF</button><button v-if="busy" @click="cancel">取消处理</button><button @click="clear">清空</button><a v-if="url" :href="url" download="merged.pdf">下载 merged.pdf</a></div>
+<div class="actions"><button class="primary-action" :disabled="busy || files.length < 2" @click="run([...files], true)">合并 PDF</button><button v-if="busy" @click="cancel">取消处理</button><button @click="clear">清空</button><a v-if="url" :href="url" download="merged.pdf">下载 merged.pdf</a></div>
 <p role="status" aria-live="polite">{{ status }}</p><p>拒绝加密及带 AcroForm 表单的文件。输出为新文档，不保留签名有效性、书签、附件或文档结构；本工具不是安全清洗器，不嵌入预览未知 PDF。</p>
 </section></ToolPageLayout></template>
 <style scoped>

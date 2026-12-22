@@ -195,7 +195,14 @@ onBeforeUnmount(() => {
 .precision-option { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-inline-end: var(--space-3); color: var(--color-text); cursor: pointer; }
 .precision-option input { accent-color: var(--color-accent); }
 .precision-option input:focus-visible, .mode-details summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
-.mode-details { margin-top: var(--space-2); }
+.mode-details { margin-top: var(--space-2); color: var(--color-accent); }
+.mode-details p { color: var(--color-muted); }
+@media (min-width: 960px) {
+  .rules { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-content: start; }
+  .precision-options { grid-column: 2; grid-row: 1 / 4; margin: 0; padding-left: 24px; border-left: 1px solid var(--color-border); }
+  .precision-options legend { padding: 0; }
+  .mode-details { grid-column: 1; }
+}
 .mode-details summary { display: list-item; min-height: 44px; align-content: center; cursor: pointer; }
 .editor-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
 .editor-heading span { color: var(--color-muted); font-size: 0.875rem; }

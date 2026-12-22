@@ -72,18 +72,24 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
         <option value="json-to-yaml">JSON → YAML</option>
         <option value="yaml-to-json">YAML → JSON</option>
       </select>
-      <label for="table-input">待转换的 JSON 或 YAML</label>
-      <textarea id="table-input" ref="editor" v-model="input" rows="9" autocomplete="off" autocapitalize="off" :spellcheck="false" :aria-invalid="!!error" aria-describedby="table-rules table-limits table-status" @compositionstart="compositionStart" @compositionend="composing = false" />
-      <div class="actions">
-        <button class="primary-action" type="button" :disabled="composing || busy" @click="run">转换格式</button>
-        <button type="button" :disabled="composing" @click="example">填入示例</button>
-        <button type="button" :disabled="composing" @click="clear">清空</button>
+      <div class="conversion-pair">
+        <div class="conversion-pane">
+          <label for="table-input">待转换的 JSON 或 YAML</label>
+          <textarea id="table-input" ref="editor" v-model="input" rows="9" autocomplete="off" autocapitalize="off" :spellcheck="false" :aria-invalid="!!error" aria-describedby="table-rules table-limits table-status" @compositionstart="compositionStart" @compositionend="composing = false" />
+          <div class="actions">
+            <button class="primary-action" type="button" :disabled="composing || busy" @click="run">转换格式</button>
+            <button type="button" :disabled="composing" @click="example">填入示例</button>
+            <button type="button" :disabled="composing" @click="clear">清空</button>
+          </div>
+          <button v-if="busy" type="button" @click="cancel">取消转换</button>
+          <p id="table-status" role="status" aria-live="polite">{{ error || message }} {{ dimensions }}</p>
+        </div>
+        <div class="conversion-pane">
+          <label for="table-result">转换结果（只读）</label>
+          <textarea id="table-result" ref="resultEditor" :value="output" readonly rows="9" :spellcheck="false" aria-describedby="table-status" />
+          <button type="button" :disabled="!output || copying || composing" @click="copy">复制结果</button>
+        </div>
       </div>
-      <button v-if="busy" type="button" @click="cancel">取消转换</button>
-      <p id="table-status" role="status" aria-live="polite">{{ error || message }} {{ dimensions }}</p>
-      <label for="table-result">转换结果（只读）</label>
-      <textarea id="table-result" ref="resultEditor" :value="output" readonly rows="9" :spellcheck="false" aria-describedby="table-status" />
-      <button type="button" :disabled="!output || copying || composing" @click="copy">复制结果</button>
     </div>
   </ToolPageLayout>
 </template>

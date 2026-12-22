@@ -160,35 +160,41 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
           <option v-for="(sample, key) in jsonExamples" :key="key" :value="key">{{ sample.label }}</option>
         </select>
       </fieldset>
-      <label for="table-input">待转换的表格文本</label>
-      <textarea id="table-input" ref="editor" v-model="input" rows="9" autocomplete="off" autocapitalize="off" :spellcheck="false" :aria-invalid="!!error && errorCode !== 'record-path'" aria-describedby="table-rules table-limits table-status" @compositionstart="compositionStart" @compositionend="composing = false" />
-      <div class="actions">
-        <button type="button" :disabled="composing" @click="run">转换表格</button>
-        <button type="button" :disabled="composing" @click="example">填入示例</button>
-        <button type="button" :disabled="composing" @click="clear">清空</button>
+      <div class="conversion-pair">
+        <div class="conversion-pane">
+          <label for="table-input">待转换的表格文本</label>
+          <textarea id="table-input" ref="editor" v-model="input" rows="9" autocomplete="off" autocapitalize="off" :spellcheck="false" :aria-invalid="!!error && errorCode !== 'record-path'" aria-describedby="table-rules table-limits table-status" @compositionstart="compositionStart" @compositionend="composing = false" />
+          <div class="actions">
+            <button class="primary-action" type="button" :disabled="composing" @click="run">转换表格</button>
+            <button type="button" :disabled="composing" @click="example">填入示例</button>
+            <button type="button" :disabled="composing" @click="clear">清空</button>
+          </div>
+          <div id="table-status" role="status" aria-live="polite">
+            <p>{{ error || message }} {{ dimensions }}</p>
+            <p v-if="format">识别格式：{{ format }}</p>
+            <ul v-if="notices.length" aria-label="转换兼容提示"><li v-for="notice in notices" :key="notice">{{ jsonTableNotices[notice] }}</li></ul>
+          </div>
+          <button v-if="location && !composing" type="button" aria-describedby="table-status" @click="locateError">定位到输入</button>
+        </div>
+        <div class="conversion-pane">
+          <label for="table-result">表格结果（只读）</label>
+          <textarea id="table-result" ref="resultEditor" :value="output" readonly rows="9" :spellcheck="false" aria-describedby="table-status" />
+          <div v-if="showFidelity" id="table-fidelity">
+            <p id="table-fidelity-summary">数字写法以文本保留。CSV 不携带原始 JSON 类型，往返转换可能丢失信息。</p>
+            <details>
+              <summary>往返转换限制</summary>
+              <p>例如，JSON 的 null 和字符串 "null" 可写成同一字段。空字符串与缺失字段补空后可能相同。回读时，嵌套 JSON 文本不会自动变回对象或数组。</p>
+              <p>空 JSON 键可导出为空表头，但对象模式拒绝回读。含表头的 1,000 条数据用对象模式回读，二维模式把表头也计为一条记录。</p>
+              <p>直接字段内的 CRLF、CR 统一为 LF；嵌套 JSON 文本中的转义保留。回读不能还原原始字节。</p>
+            </details>
+          </div>
+          <div class="actions">
+            <button type="button" :disabled="!output || copying || composing" :aria-describedby="showFidelity ? 'table-fidelity-summary' : undefined" @click="copy">复制结果</button>
+            <button type="button" :disabled="!hasResult || composing" :aria-describedby="showFidelity ? 'table-download-note table-fidelity-summary' : 'table-download-note'" @click="downloadResult">{{ direction === 'csv-to-json' ? '下载 JSON' : '下载 CSV' }}</button>
+          </div>
+          <p id="table-download-note">下载为 UTF-8 文件，不额外添加 BOM 或换行，内容与结果框一致；空 CSV 结果保存为零字节文件。文件仅在本地生成，是否保存由浏览器和系统处理。</p>
+        </div>
       </div>
-      <div id="table-status" role="status" aria-live="polite">
-        <p>{{ error || message }} {{ dimensions }}</p>
-        <p v-if="format">识别格式：{{ format }}</p>
-        <ul v-if="notices.length" aria-label="转换兼容提示"><li v-for="notice in notices" :key="notice">{{ jsonTableNotices[notice] }}</li></ul>
-      </div>
-      <button v-if="location && !composing" type="button" aria-describedby="table-status" @click="locateError">定位到输入</button>
-      <label for="table-result">表格结果（只读）</label>
-      <textarea id="table-result" ref="resultEditor" :value="output" readonly rows="9" :spellcheck="false" aria-describedby="table-status" />
-      <div v-if="showFidelity" id="table-fidelity">
-        <p id="table-fidelity-summary">数字写法以文本保留。CSV 不携带原始 JSON 类型，往返转换可能丢失信息。</p>
-        <details>
-          <summary>往返转换限制</summary>
-          <p>例如，JSON 的 null 和字符串 "null" 可写成同一字段。空字符串与缺失字段补空后可能相同。回读时，嵌套 JSON 文本不会自动变回对象或数组。</p>
-          <p>空 JSON 键可导出为空表头，但对象模式拒绝回读。含表头的 1,000 条数据用对象模式回读，二维模式把表头也计为一条记录。</p>
-          <p>直接字段内的 CRLF、CR 统一为 LF；嵌套 JSON 文本中的转义保留。回读不能还原原始字节。</p>
-        </details>
-      </div>
-      <div class="actions">
-        <button type="button" :disabled="!output || copying || composing" :aria-describedby="showFidelity ? 'table-fidelity-summary' : undefined" @click="copy">复制结果</button>
-        <button type="button" :disabled="!hasResult || composing" :aria-describedby="showFidelity ? 'table-download-note table-fidelity-summary' : 'table-download-note'" @click="downloadResult">{{ direction === 'csv-to-json' ? '下载 JSON' : '下载 CSV' }}</button>
-      </div>
-      <p id="table-download-note">下载为 UTF-8 文件，不额外添加 BOM 或换行，内容与结果框一致；空 CSV 结果保存为零字节文件。文件仅在本地生成，是否保存由浏览器和系统处理。</p>
     </div>
   </ToolPageLayout>
 </template>

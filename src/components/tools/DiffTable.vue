@@ -10,7 +10,8 @@ table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 
 th,td { border-bottom: 1px solid var(--color-border); padding: 10px 6px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 th:first-child { width: 22%; } th:nth-child(2),th:nth-child(3) { width: 14%; }
 .diff-text { white-space: pre-wrap; font-family: ui-monospace,monospace; } .empty-line { color: var(--color-muted); }
-.diff-add { background: var(--color-accent-soft); } .diff-add td:first-child { color: var(--color-accent); font-weight: 650; }
-.diff-remove { background: #fff0ef; } .diff-remove td:first-child { color: #963b33; font-weight: 650; }
-@media(prefers-color-scheme:dark){.diff-remove { background: #352324; }.diff-remove td:first-child { color: #ffb4ac; }}
+.diff-add { color: var(--color-success); }
+.diff-remove { color: var(--color-error); }
+.diff-add, .diff-remove { background: color-mix(in srgb, currentColor 6%, var(--color-surface)); }
+:is(.diff-add,.diff-remove) td:first-child { font-weight: 650; }
 </style>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, ref, watch } from 'vue'
 import { RouterLink, routeLocationKey } from 'vue-router'
+import ToolIcon from '@/components/tools/ToolIcon.vue'
 import { interactionReadyKey } from '@/interactionReady'
 import { getPage } from '@/data/pages'
 import type { ToolPageName } from '@/data/pages'
@@ -92,12 +93,13 @@ async function toggleGuide() {
         <RouterLink :to="{ name: category }">{{ category === 'office' ? '办公工具' : '开发者工具' }}</RouterLink>
       </nav>
       <button v-if="inlineGuide" ref="trigger" type="button" class="tool-jump"
-        aria-controls="tool-guide" :aria-expanded="expanded" @click="toggleGuide">查看使用指南</button>
+        aria-controls="tool-guide" :aria-expanded="expanded" @click="toggleGuide"><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>查看使用指南</button>
       <RouterLink v-else :to="{ path: route?.path ?? page.path, query: route?.query, hash: '#tool-guide' }" custom v-slot="{ navigate }">
-        <a class="tool-jump" href="#tool-guide" @click="navigate">查看使用指南</a>
+        <a class="tool-jump" href="#tool-guide" @click="navigate"><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>查看使用指南</a>
       </RouterLink>
     </div>
     <header class="page-heading">
+      <ToolIcon :name="pageName" />
       <h1 tabindex="-1">{{ page.heading }}</h1>
       <p>{{ page.description }}</p>
     </header>
@@ -162,11 +164,13 @@ async function toggleGuide() {
 .tool-operation-panel {
   padding: clamp(10px, 2vw, 20px);
   border: 1px solid var(--color-border);
-  border-radius: var(--ui-card-radius, 20px);
+  border-radius: var(--ui-panel-radius);
   background: var(--color-surface);
 }
 @media (max-width: 359px) {
   .tool-operation-panel { padding-inline: 0; border-inline: 0; background: transparent; }
+  .tool-topline { column-gap: 4px; }
+  .tool-topline .tool-jump { padding-inline: 5px; }
 }
 .tool-page :is(#tool-operation, #tool-guide):focus-visible {
   outline: 3px solid var(--color-focus);
@@ -180,14 +184,18 @@ async function toggleGuide() {
   gap: 8px 16px;
 }
 .tool-jump {
+  gap: 6px;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--touch-size);
   padding: 6px 12px;
-  border: 1px solid var(--color-control-border);
+  border: 1px solid var(--color-border);
   border-radius: var(--ui-control-radius);
   background: var(--color-surface);
-  font-size: .875rem;
+  font: inherit;
+  font-size: var(--type-label);
+  color: var(--color-accent);
+  cursor: pointer;
   font-weight: 650;
 }
 .guide-end { margin-top: 16px; }
@@ -215,7 +223,14 @@ async function toggleGuide() {
   border-radius: var(--ui-control-radius);
   background: var(--color-surface);
 }
-.guide-block h3 { font-size: 1.125rem; }
+.guide-block h3 { display: flex; align-items: center; gap: 10px; font-size: 1.125rem; }
+.guide-block h3::before { content: ''; background: var(--color-accent); width: 4px; height: 1em; border-radius: 4px; }
+.guide-block { box-shadow: var(--card-shadow); font-size: .9375rem; }
+.guide-block :is(p, li) { color: var(--color-muted); }
+.guide-block li::marker { color: var(--color-accent); font-weight: 650; }
+.guide-example > div { background: var(--color-field); padding: 12px; border-radius: var(--radius-small); }
+.guide-example dd { font-family: ui-monospace, monospace; font-size: var(--type-label); }
+
 .guide-block h4 { font-size: 1rem; margin-top: 12px; }
 .guide-block p, .guide-block ol, .guide-block ul { margin: 8px 0 0; }
 .next-step { margin-top: 16px; font-size: .875rem; }
@@ -224,8 +239,10 @@ async function toggleGuide() {
 .guide-example dd { margin: 4px 0 0; white-space: pre-wrap; }
 .guide-block :is(ol, ul) { padding-inline-start: 1.4rem; }
 .guide-block li + li { margin-top: 8px; }
-.tool-page .page-heading { max-width: var(--layout-prose-width); margin-block: 12px 24px; }
-.tool-page .page-heading h1 { font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: 8px; }
+.tool-page .page-heading { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: center; margin-block: 12px 24px; }
+.page-heading p { grid-column: 2; max-width: 60rem; text-wrap: pretty; }
+@media(max-width: 639px) { .page-heading p { grid-column: 1 / -1; font-size: var(--type-label); } }
+.tool-page .page-heading h1 { font-size: var(--type-title); margin: 0; }
 .breadcrumbs { font-size: .875rem; }
 .tool-privacy { font-size: .875rem; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); }
 .hydration-controls :deep(input[type="file"]) { min-height: 44px; width: 100%; min-width: 0; max-width: 100%; color: var(--color-muted); font: inherit; }
@@ -238,5 +255,7 @@ async function toggleGuide() {
 @media print {
   .tool-jump, .tool-guide, .tool-privacy { display: none; }
   .tool-operation-panel { padding: 0; border: 0; background: transparent; }
+  .tool-topline { column-gap: 4px; }
+  .tool-topline .tool-jump { padding-inline: 5px; }
 }
 </style>

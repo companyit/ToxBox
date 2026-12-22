@@ -134,29 +134,35 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
         <option v-for="item in operations" :key="item.value" :value="item.value">{{ item.label }}</option>
       </select>
       <p id="cleanup-operation-help">{{ currentOperation.description }}</p>
-      <label for="cleanup-input">待整理文本</label>
-      <textarea id="cleanup-input" ref="editor" v-model="input" rows="8" autocomplete="off" autocapitalize="off" :spellcheck="false" :aria-invalid="!!error" aria-describedby="cleanup-rules cleanup-status" @compositionstart="compositionStart" @compositionend="composing = false" />
-      <template v-if="operation === 'replace'">
-        <label for="cleanup-find">查找文本</label>
-        <textarea id="cleanup-find" v-model="find" rows="2" autocomplete="off" :spellcheck="false" aria-describedby="cleanup-operation-help cleanup-status" @compositionstart="compositionStart" @compositionend="composing = false" />
-        <label for="cleanup-replacement">替换为（可为空）</label>
-        <textarea id="cleanup-replacement" v-model="replacement" rows="2" autocomplete="off" :spellcheck="false" aria-describedby="cleanup-operation-help cleanup-status" @compositionstart="compositionStart" @compositionend="composing = false" />
-      </template>
-      <div class="actions">
-        <button type="button" :disabled="composing" @click="run">处理文本</button>
-        <button type="button" :disabled="composing" @click="example">填入示例</button>
-        <button type="button" :disabled="composing" @click="clear">清空</button>
+      <div class="conversion-pair">
+        <div class="conversion-pane">
+          <label for="cleanup-input">待整理文本</label>
+          <textarea id="cleanup-input" ref="editor" v-model="input" rows="8" autocomplete="off" autocapitalize="off" :spellcheck="false" :aria-invalid="!!error" aria-describedby="cleanup-rules cleanup-status" @compositionstart="compositionStart" @compositionend="composing = false" />
+          <template v-if="operation === 'replace'">
+            <label for="cleanup-find">查找文本</label>
+            <textarea id="cleanup-find" v-model="find" rows="2" autocomplete="off" :spellcheck="false" aria-describedby="cleanup-operation-help cleanup-status" @compositionstart="compositionStart" @compositionend="composing = false" />
+            <label for="cleanup-replacement">替换为（可为空）</label>
+            <textarea id="cleanup-replacement" v-model="replacement" rows="2" autocomplete="off" :spellcheck="false" aria-describedby="cleanup-operation-help cleanup-status" @compositionstart="compositionStart" @compositionend="composing = false" />
+          </template>
+          <div class="actions">
+            <button class="primary-action" type="button" :disabled="composing" @click="run">处理文本</button>
+            <button type="button" :disabled="composing" @click="example">填入示例</button>
+            <button type="button" :disabled="composing" @click="clear">清空</button>
+          </div>
+          <p id="cleanup-status" role="status" aria-live="polite">{{ error || message }}</p>
+        </div>
+        <div class="conversion-pane">
+          <label for="cleanup-result">整理结果（只读）</label>
+          <textarea id="cleanup-result" ref="resultEditor" :value="output" readonly rows="8" :spellcheck="false" aria-describedby="cleanup-status" />
+          <div class="actions">
+            <button type="button" :disabled="!output || copying || composing" @click="copy">复制结果</button>
+            <button v-if="hasResult" ref="compareButton" type="button" :aria-disabled="comparing"
+              @click="compareResult">查看原文与结果差异</button>
+            <button v-if="comparing" type="button" @click="cancelComparison">取消对比</button>
+          </div>
+          <p v-if="hasResult" role="status">{{ comparisonMessage }}</p>
+        </div>
       </div>
-      <p id="cleanup-status" role="status" aria-live="polite">{{ error || message }}</p>
-      <label for="cleanup-result">整理结果（只读）</label>
-      <textarea id="cleanup-result" ref="resultEditor" :value="output" readonly rows="8" :spellcheck="false" aria-describedby="cleanup-status" />
-      <div class="actions">
-        <button type="button" :disabled="!output || copying || composing" @click="copy">复制结果</button>
-        <button v-if="hasResult" ref="compareButton" type="button" :aria-disabled="comparing"
-          @click="compareResult">查看原文与结果差异</button>
-        <button v-if="comparing" type="button" @click="cancelComparison">取消对比</button>
-      </div>
-      <p v-if="hasResult" role="status">{{ comparisonMessage }}</p>
       <section v-if="comparison" class="cleanup-diff" aria-labelledby="cleanup-diff-heading">
         <h2 id="cleanup-diff-heading">原文与结果差异</h2>
         <p>新增 {{ comparison.added }} 行 · 删除 {{ comparison.removed }} 行</p>

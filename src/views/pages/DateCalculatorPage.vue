@@ -54,7 +54,7 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
         <label for="date-base">基准日期</label><input id="date-base" v-model="base" type="text" placeholder="YYYY-MM-DD" autocomplete="off" :aria-invalid="!!error" aria-describedby="date-rules date-status" @compositionstart="compositionStart" @compositionend="composing = false">
         <label for="date-days">加减天数</label><input id="date-days" v-model="days" type="text" placeholder="例如 -1、0、2" autocomplete="off" :aria-invalid="!!error" aria-describedby="date-rules date-status" @compositionstart="compositionStart" @compositionend="composing = false">
       </template>
-      <div class="actions"><button :disabled="composing" @click="run">计算日期</button><button :disabled="composing" @click="example">填入示例</button><button :disabled="composing" @click="clear">清空</button></div>
+      <div class="actions"><button class="primary-action" :disabled="composing" @click="run">计算日期</button><button :disabled="composing" @click="example">填入示例</button><button :disabled="composing" @click="clear">清空</button></div>
       <p id="date-status" role="status" aria-live="polite">{{ error || message }}</p>
       <label for="date-result">日期计算结果（只读）</label><textarea id="date-result" ref="resultEditor" :value="output" readonly rows="2" aria-describedby="date-status" />
       <button :disabled="!output || copying || composing" @click="copy">复制结果</button>

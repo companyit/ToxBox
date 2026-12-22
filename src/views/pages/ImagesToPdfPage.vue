@@ -61,7 +61,7 @@ onBeforeUnmount(() => { window.removeEventListener('pagehide', release); release
     <label for="image-direction">A4 页面方向</label><select id="image-direction" v-model="direction" :disabled="busy"><option value="portrait">纵向（210 × 297 mm）</option><option value="landscape">横向（297 × 210 mm）</option></select>
     <label for="image-margin">页面边距</label><select id="image-margin" v-model="margin" :disabled="busy"><option :value="0">0 mm</option><option :value="12">12 mm</option><option :value="20">20 mm</option></select>
     <p>每图一页，等比完整居中，不裁剪；允许放大，低分辨率图片可能模糊。透明区域铺白底，JPEG 按手机照片方向解码后重绘；不保证原字节、原色彩配置或打印色彩。30 秒超时可取消，结果最多 100 MiB。</p>
-    <div class="actions"><button :disabled="busy || !files.length" @click="run([...files], true)">生成 PDF</button><button v-if="busy" @click="cancel">取消处理</button><button @click="clear">清空</button><a v-if="url" :href="url" download="images.pdf">下载 images.pdf</a></div>
+    <div class="actions"><button class="primary-action" :disabled="busy || !files.length" @click="run([...files], true)">生成 PDF</button><button v-if="busy" @click="cancel">取消处理</button><button @click="clear">清空</button><a v-if="url" :href="url" download="images.pdf">下载 images.pdf</a></div>
     <p role="status" aria-live="polite">{{ status }}</p>
   </section></ToolPageLayout>
 </template>
