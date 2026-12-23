@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useHistoryClear } from '@/composables/useHistoryClear'
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { analyzeText, TEXT_CODE_UNIT_LIMIT } from '@/utils/textStatistics'
 import type { TextAnalysis, TextStatistics } from '@/types/textStatistics'
@@ -11,6 +12,7 @@ const calculationError = ref(false)
 const message = ref('')
 const copying = ref(false)
 let revision = 0
+let copyGeneration = 0
 let disposed = false
 
 const fields: readonly { key: keyof TextStatistics; label: string }[] = [
@@ -73,6 +75,7 @@ function fillExample() {
 async function copyText() {
   if (!text.value || copying.value || composing.value) return
   const copiedRevision = revision
+  const generation = copyGeneration
   const snapshot = text.value
   copying.value = true
   message.value = '正在复制…'
@@ -87,9 +90,16 @@ async function copyText() {
       message.value = '无法自动复制，请选中文本后手动复制。'
     }
   } finally {
-    if (!disposed) copying.value = false
+    if (!disposed && generation === copyGeneration) copying.value = false
   }
 }
+useHistoryClear(() => {
+  copyGeneration++
+  copying.value = false
+  composing.value = false
+  if (editor.value) editor.value.value = ''
+  updateText('')
+})
 onBeforeUnmount(() => { disposed = true; revision++ })
 </script>
 

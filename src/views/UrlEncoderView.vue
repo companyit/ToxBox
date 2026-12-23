@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useHistoryClear } from '@/composables/useHistoryClear'
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { processUrl, URL_INPUT_LIMIT } from '@/utils/urlEncoder'
 import type { UrlAction, UrlErrorCode, UrlMode, UrlResult } from '@/types/urlEncoder'
@@ -13,6 +14,7 @@ const processing = ref(false)
 const copying = ref(false)
 const message = ref('')
 let revision = 0
+let copyGeneration = 0
 let disposed = false
 const messages: Record<UrlErrorCode, string> = {
   'input-too-large': '输入超过 100,000 个 UTF-16 码元，原文已保留，请缩短后重试。',
@@ -58,6 +60,7 @@ async function copyResult() {
   if (!output.value || copying.value || composing.value) return
   const snapshot = output.value
   const copiedRevision = revision
+  const generation = copyGeneration
   copying.value = true
   message.value = '正在复制…'
   try {
@@ -70,8 +73,18 @@ async function copyResult() {
       outputEditor.value?.select()
       message.value = '无法自动复制，请选中结果后手动复制。'
     }
-  } finally { if (!disposed) copying.value = false }
+  } finally { if (!disposed && generation === copyGeneration) copying.value = false }
 }
+useHistoryClear(() => {
+  copyGeneration++
+  copying.value = false
+  composing.value = false
+  if (editor.value) editor.value.value = ''
+  invalidate()
+  input.value = ''
+  mode.value = 'component'
+  if (outputEditor.value) outputEditor.value.value = ''
+})
 onBeforeUnmount(() => { disposed = true; revision++ })
 </script>
 
@@ -81,16 +94,15 @@ onBeforeUnmount(() => { disposed = true; revision++ })
       <p>URI 组件模式用于单个路径片段或参数值；完整 URI 模式保留 /、?、&、=、# 等结构分隔符，不会保护参数值中已有的分隔符。</p>
       <p>空格编码为 %20；解码时 + 始终保持加号，不使用表单查询参数的加号空格规则。完整 URI 解码保留 %2F 等结构转义。</p>
       <p>每次只处理当前输入一轮，不自动重复编解码，不把结果写回输入，也不会访问结果地址。结果仅作纯文本显示，不代表可信链接或 HTML。</p>
-      <p>编码孤立 UTF-16 代理项会失败；解码原样存在的孤立代理项会保留，但其非法 UTF-8 百分号编码会失败。解码成功不等于 Unicode 有效性校验。不可见字符及换行可能受显示或系统剪贴板规范化影响。</p>
       <p>最多 100,000 个 UTF-16 码元。仅在当前浏览器内存中处理，不上传或保存；刷新或收起工具后清空。</p>
     </div>
     <div class="workspace">
     <div class="editor-pane">
     <div class="editor-heading"><label for="url-input">输入或粘贴文本</label><span>{{ input.length.toLocaleString('zh-CN') }} / {{ URL_INPUT_LIMIT.toLocaleString('zh-CN') }} UTF-16 码元</span></div>
-    <textarea id="url-input" ref="editor" :value="input" rows="10" aria-describedby="url-rules url-status" :aria-invalid="error ? 'true' : undefined" autocomplete="off" autocapitalize="off" :spellcheck="false" placeholder="例如：你好 world 😀" @input="onInput" @compositionstart="onCompositionStart" @compositionend="onCompositionEnd" />
+    <textarea id="url-input" ref="editor" :value="input" rows="10" aria-describedby="url-rules url-unicode url-status" :aria-invalid="error ? 'true' : undefined" autocomplete="off" autocapitalize="off" :spellcheck="false" placeholder="例如：你好 world 😀" @input="onInput" @compositionstart="onCompositionStart" @compositionend="onCompositionEnd" />
     <div class="actions">
       <label for="url-mode">处理模式</label>
-      <select id="url-mode" :value="mode" :disabled="composing" aria-describedby="url-rules" @change="changeMode"><option value="component">URI 组件</option><option value="uri">完整 URI</option></select>
+      <select id="url-mode" autocomplete="off" :value="mode" :disabled="composing" aria-describedby="url-rules url-unicode" @change="changeMode"><option value="component">URI 组件</option><option value="uri">完整 URI</option></select>
       <button type="button" :disabled="composing || processing || tooLong" class="action-primary" @click="execute('encode')">编码</button>
       <button type="button" :disabled="composing || processing || tooLong" @click="execute('decode')">解码</button>
       <button type="button" :disabled="input !== '' || composing" class="action-quiet" @click="fillExample">填入示例</button>
@@ -100,15 +112,19 @@ onBeforeUnmount(() => { disposed = true; revision++ })
     </div>
     <div class="output-pane">
     <div class="editor-heading"><label for="url-output">处理结果（只读）</label></div>
-    <textarea id="url-output" ref="outputEditor" :value="output" rows="10" readonly aria-describedby="url-rules url-status" autocomplete="off" :spellcheck="false" />
+    <textarea id="url-output" ref="outputEditor" :value="output" rows="10" readonly aria-describedby="url-rules url-unicode url-status" autocomplete="off" :spellcheck="false" />
     <div class="actions"><button type="button" :disabled="!output || copying || composing" @click="copyResult">{{ copying ? '复制中…' : '复制结果' }}</button></div>
     </div>
+    </div>
+    <div id="url-unicode" class="rules">
+      <p>编码孤立 UTF-16 代理项会失败；解码原样存在的孤立代理项会保留，但其非法 UTF-8 百分号编码会失败。解码成功不等于 Unicode 有效性校验。不可见字符及换行可能受显示或系统剪贴板规范化影响。</p>
     </div>
   </div>
 </template>
 <style scoped>
 .url-tool { margin-top: var(--space-5); min-width: 0; }
 .rules { color: var(--color-muted); font-size: 0.875rem; margin-bottom: var(--space-5); }
+#url-unicode { margin-block: var(--space-4) 0; }
 .rules p + p { margin-top: var(--space-3); }
 .editor-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
 .editor-heading span { color: var(--color-muted); font-size: 0.875rem; }
