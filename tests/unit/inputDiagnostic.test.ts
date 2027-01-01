@@ -18,7 +18,7 @@ test('CED-02 CRLF、CR、LF、tab、代理对、EOF 与坏区间', () => {
   expect(inputLocation(source, { offset: -1 })).toBeUndefined()
 })
 
-test('CED-03/04 仅精确 Formatter 提供语法、重复键及字符串检测点', () => {
+test('CED-03/04 Formatter 两模式语法检测点及精确模式重复键、字符串位置', () => {
   for (const [input, code, line, column] of [
     [json.J3,'duplicate-key',3,2], [json.J4,'invalid-unicode',1,6], [json.J8,'invalid-unicode',1,6],
     [json.J5,'invalid-json',2,7], [json.J10,'invalid-json',2,20],
@@ -32,7 +32,7 @@ test('CED-03/04 仅精确 Formatter 提供语法、重复键及字符串检测�
     else expect(where!.start).toBe(where!.end)
   }
   expect(processJson({input:json.J10,action:'validate',indent:2,diagnostics:true}))
-    .toEqual({status:'error',code:'invalid-json'})
+    .toEqual({status:'error',code:'invalid-json',detection:{offset:json.J10.lastIndexOf('}')}})
 })
 
 test('CED-03/05/06 转换诊断回映 BOM 和带引号的物理换行，表头错误没有猜测位置', () => {

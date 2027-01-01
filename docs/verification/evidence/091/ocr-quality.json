@@ -1,0 +1,106 @@
+[
+  {
+    "engine": "chromium",
+    "language": "eng",
+    "expected": [
+      "LOCAL OCR TEST",
+      "HELLO WORLD"
+    ],
+    "actual": "LOCAL OCR TEST\nHELLO WORLD\n",
+    "resources": [
+      "/ocr-assets/worker-local.js",
+      "/ocr-assets/worker.min.js",
+      "/ocr-assets/tesseract-core-lstm.js",
+      "/ocr-assets/tesseract-core-lstm.wasm",
+      "/ocr-assets/lang/eng.traineddata.gz"
+    ],
+    "storageUnchanged": true
+  },
+  {
+    "engine": "chromium",
+    "language": "chi_sim",
+    "expected": [
+      "本地文字识别",
+      "图片识别测试"
+    ],
+    "actual": "本 地 文字 识别\n图 片 识 别 测试\n",
+    "resources": [
+      "/ocr-assets/worker-local.js",
+      "/ocr-assets/worker.min.js",
+      "/ocr-assets/tesseract-core-lstm.js",
+      "/ocr-assets/tesseract-core-lstm.wasm",
+      "/ocr-assets/lang/chi_sim.traineddata.gz"
+    ],
+    "storageUnchanged": true
+  },
+  {
+    "engine": "chromium",
+    "language": "eng+chi_sim",
+    "expected": [
+      "本地文字识别",
+      "HELLO WORLD"
+    ],
+    "actual": "本 地 文字 识别\nHELLO WORLD\n",
+    "resources": [
+      "/ocr-assets/worker-local.js",
+      "/ocr-assets/worker.min.js",
+      "/ocr-assets/tesseract-core-lstm.js",
+      "/ocr-assets/tesseract-core-lstm.wasm",
+      "/ocr-assets/lang/eng.traineddata.gz",
+      "/ocr-assets/lang/chi_sim.traineddata.gz"
+    ],
+    "storageUnchanged": true
+  },
+  {
+    "engine": "webkit",
+    "language": "eng",
+    "expected": [
+      "LOCAL OCR TEST",
+      "HELLO WORLD"
+    ],
+    "actual": "LOCAL OCR TEST\nHELLO WORLD\n",
+    "resources": [
+      "/ocr-assets/worker-local.js",
+      "/ocr-assets/worker.min.js",
+      "/ocr-assets/tesseract-core-lstm.js",
+      "/ocr-assets/tesseract-core-lstm.wasm",
+      "/ocr-assets/lang/eng.traineddata.gz"
+    ],
+    "storageUnchanged": true
+  },
+  {
+    "engine": "webkit",
+    "language": "chi_sim",
+    "expected": [
+      "本地文字识别",
+      "图片识别测试"
+    ],
+    "actual": "本 地 文字 识别\n图 片 识 别 测试\n",
+    "resources": [
+      "/ocr-assets/worker-local.js",
+      "/ocr-assets/worker.min.js",
+      "/ocr-assets/tesseract-core-lstm.js",
+      "/ocr-assets/tesseract-core-lstm.wasm",
+      "/ocr-assets/lang/chi_sim.traineddata.gz"
+    ],
+    "storageUnchanged": true
+  },
+  {
+    "engine": "webkit",
+    "language": "eng+chi_sim",
+    "expected": [
+      "本地文字识别",
+      "HELLO WORLD"
+    ],
+    "actual": "本 地 文字 识别\nHELLO WORLD\n",
+    "resources": [
+      "/ocr-assets/worker-local.js",
+      "/ocr-assets/worker.min.js",
+      "/ocr-assets/tesseract-core-lstm.js",
+      "/ocr-assets/tesseract-core-lstm.wasm",
+      "/ocr-assets/lang/eng.traineddata.gz",
+      "/ocr-assets/lang/chi_sim.traineddata.gz"
+    ],
+    "storageUnchanged": true
+  }
+]

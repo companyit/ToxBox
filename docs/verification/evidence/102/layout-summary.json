@@ -1,0 +1,43 @@
+{
+  "stats": {
+    "startTime": "2026-12-27T12:35:43.665Z",
+    "duration": 158127.385,
+    "expected": 150,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "mobile": [
+    {
+      "project": "chromium",
+      "min": 178.78125,
+      "max": 212.5625,
+      "tools": 35
+    },
+    {
+      "project": "webkit",
+      "min": 178.78125,
+      "max": 212.5625,
+      "tools": 35
+    },
+    {
+      "project": "chromium",
+      "min": 178.78125,
+      "max": 212.5625,
+      "tools": 35
+    },
+    {
+      "project": "webkit",
+      "min": 178.78125,
+      "max": 212.5625,
+      "tools": 35
+    }
+  ],
+  "minimumContrast": {
+    "body": 14.340850795965691,
+    "description": 6.102764693884807,
+    "link": 6.3066634082889745,
+    "input": 3.3301622318118502,
+    "focus": 6.632753658057467
+  }
+}

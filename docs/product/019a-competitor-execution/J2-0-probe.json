@@ -1,0 +1,271 @@
+{
+  "id": "J2",
+  "key": "J2-0",
+  "url": "https://jsonformatter.org/",
+  "date": "2026-12-24T12:10:45.642Z",
+  "browser": "159.0.8154.113",
+  "os": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+  "viewport": [
+    1440,
+    900
+  ],
+  "http": 200,
+  "finalOrigin": "https://jsonformatter.org",
+  "title": "Best JSON Formatter and JSON Validator: Online JSON Formatter",
+  "controls": [
+    {
+      "tag": "INPUT",
+      "id": "default_file",
+      "cls": "",
+      "type": "file",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-format",
+      "type": "button",
+      "label": "",
+      "title": "使用适当的缩进和换行符格式化JSON数据 (Ctrl+I)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-compact",
+      "type": "button",
+      "label": "",
+      "title": "压缩JSON数据，删除所有空格 (Ctrl+Shift+I)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-sort",
+      "type": "button",
+      "label": "",
+      "title": "内容排序",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-transform",
+      "type": "button",
+      "label": "",
+      "title": "筛选，排序，或者转换内容",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-repair",
+      "type": "button",
+      "label": "",
+      "title": "修复JSON：修复引号和转义符，删除注释和JSONP表示法，将JavaScript对象转换为JSON。",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-undo jsoneditor-separator",
+      "type": "button",
+      "label": "",
+      "title": "撤销上次动作 (Ctrl+Z)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-redo",
+      "type": "button",
+      "label": "",
+      "title": "重做 (Ctrl+Shift+Z)",
+      "readonly": false
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "",
+      "cls": "ace_text-input",
+      "type": null,
+      "label": "Cursor at row 1",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn btn-xs btn-outline btn-block",
+      "type": "button",
+      "label": "Upload Data",
+      "title": "JSON URL or Browse File",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn btn-xs btn-outline btn-block",
+      "type": "button",
+      "label": "Validate",
+      "title": "JSON Validator",
+      "readonly": false
+    },
+    {
+      "tag": "SELECT",
+      "id": "sel1",
+      "cls": "form-control",
+      "type": null,
+      "label": "2 Tab Space3 Tab Space4 Tab Space",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "defaultaction",
+      "cls": "btn btn-xs btn-outline btn-block",
+      "type": "button",
+      "label": "Format / Beautify",
+      "title": "JSON Formatter",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn btn-xs btn-outline btn-block",
+      "type": "button",
+      "label": "Minify / Compact",
+      "title": "JSON Minify or JSON Compact",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn btn-xs btn-outline btn-block dropdown-toggle",
+      "type": "button",
+      "label": "Convert JSON to",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn btn-xs btn-outline btn-block hidden-xs",
+      "type": "button",
+      "label": "Download",
+      "title": "JSON Download",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-format",
+      "type": "button",
+      "label": "",
+      "title": "使用适当的缩进和换行符格式化JSON数据 (Ctrl+I)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-compact",
+      "type": "button",
+      "label": "",
+      "title": "压缩JSON数据，删除所有空格 (Ctrl+Shift+I)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-sort",
+      "type": "button",
+      "label": "",
+      "title": "内容排序",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-transform",
+      "type": "button",
+      "label": "",
+      "title": "筛选，排序，或者转换内容",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-repair",
+      "type": "button",
+      "label": "",
+      "title": "修复JSON：修复引号和转义符，删除注释和JSONP表示法，将JavaScript对象转换为JSON。",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-undo jsoneditor-separator",
+      "type": "button",
+      "label": "",
+      "title": "撤销上次动作 (Ctrl+Z)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-redo",
+      "type": "button",
+      "label": "",
+      "title": "重做 (Ctrl+Shift+Z)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-modes jsoneditor-separator",
+      "type": "button",
+      "label": "代码 ▾",
+      "title": "Switch Editor Mode",
+      "readonly": false
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "",
+      "cls": "ace_text-input",
+      "type": null,
+      "label": "Cursor at row 1",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "pmLink",
+      "cls": "",
+      "type": null,
+      "label": "Privacy Manager",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "fs-close-button fs-close-button-sticky",
+      "type": null,
+      "label": "Close Ad",
+      "title": "",
+      "readonly": false
+    }
+  ],
+  "editors": {
+    "ace": true,
+    "cm": false,
+    "monaco": false,
+    "aceNodes": [
+      "",
+      ""
+    ],
+    "cmNodes": 0,
+    "monacoNodes": 0
+  }
+}

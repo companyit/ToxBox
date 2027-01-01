@@ -1,0 +1,103 @@
+{
+  "id": "C1",
+  "key": "C1-1",
+  "url": "https://www.convertcsv.com/json-to-csv.htm",
+  "date": "2026-12-24T12:13:42.266Z",
+  "browser": "159.0.8154.113",
+  "os": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+  "viewport": [
+    1440,
+    900
+  ],
+  "results": [
+    {
+      "sid": "C04",
+      "source": "[{\"id\":9007199254740993,\"note\":null},{\"id\":2,\"note\":\"\"},{\"id\":3}]",
+      "sourceSha256": "c5ed5e93beab67ffc2b8ce8736837a4e5a2e15a0cf49209a4388ba28c8dbdcbd",
+      "mode": "default",
+      "date": "2026-12-24T12:13:40.769Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "txt1",
+            "label": "Enter or paste here",
+            "value": "[{\"id\":9007199254740993,\"note\":null},{\"id\":2,\"note\":\"\"},{\"id\":3}]"
+          },
+          {
+            "id": "txta",
+            "label": "Output Results",
+            "value": "id,note\n9007199254740992,\n2,\n3,\n"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": "id,note\n9007199254740992,\n2,\n3,\n",
+      "outputSha256": "169da6097219d9a75f648b3667d176117ab6208ba8547b925b12e122922ca575"
+    },
+    {
+      "sid": "C06",
+      "source": "[{\"id\":9007199254740993,\"user\":{\"code\":\"001\"},\"note\":null},{\"id\":2,\"note\":\"\"}]",
+      "sourceSha256": "3c0b911cecc9e85ce346f2e03adde919b96721a1167c741a63a6f93a7668705c",
+      "mode": "default",
+      "date": "2026-12-24T12:13:41.197Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "txt1",
+            "label": "Enter or paste here",
+            "value": "[{\"id\":9007199254740993,\"user\":{\"code\":\"001\"},\"note\":null},{\"id\":2,\"note\":\"\"}]"
+          },
+          {
+            "id": "txta",
+            "label": "Output Results",
+            "value": "id,user/code,note\n9007199254740992,001,\n2,,\n"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": "id,user/code,note\n9007199254740992,001,\n2,,\n",
+      "outputSha256": "e20cf83b2055d0851efe9ea75bfb214f2f48f610a587d9f323f8be9dae861776",
+      "screenshot": "C1-1-C06.png",
+      "download": {
+        "status": "FAIL",
+        "sha256": "739124f91f854d5c9e104b9fa51b9c32927dea235f09740ffef8409c40b94e81",
+        "bytes": 47,
+        "bom": false,
+        "terminalNewline": true,
+        "crlf": true,
+        "content": "id,user/code,note\r\n9007199254740992,001,\r\n2,,\r\n",
+        "compare": "decoded UTF-8 vs result editor"
+      }
+    },
+    {
+      "sid": "C08",
+      "source": "[{\"id\":1,\"id\":2}]",
+      "sourceSha256": "36d1ae1c78066a81cd13c4cac6a29023c4b35e9e532b6cc03cdf3675d35e6356",
+      "mode": "default",
+      "date": "2026-12-24T12:13:41.699Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "txt1",
+            "label": "Enter or paste here",
+            "value": "[{\"id\":1,\"id\":2}]"
+          },
+          {
+            "id": "txta",
+            "label": "Output Results",
+            "value": "id\n2\n"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": "id\n2\n",
+      "outputSha256": "4ece338a824893ad18a76a3173acce24b5e60addef0d55bf47ea13070ea88daa"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "url": "https://www.browserling.com/tools/csv-to-json",
+  "browser": "159.0.8154.113",
+  "records": [
+    {
+      "sid": "C01",
+      "source": "id,note\n00123,blue",
+      "sourceSha256": "ed94de3cacca47304b4d5fe301dbbfac12f0abfa9002e314d3c20b1f1a01cc17",
+      "date": "2026-12-24T12:16:18.413Z",
+      "mode": "default, actual clipboard paste",
+      "error": "TimeoutError: locator.click: Timeout 3000ms exceeded."
+    },
+    {
+      "sid": "C02",
+      "source": "id,value\n9007199254740993,1.2300\n00123,1e3\n000,-0",
+      "sourceSha256": "98d7b1594c951708c31536c223a7ace87f1631a3dbd83e23df3eb429bcfba3dd",
+      "date": "2026-12-24T12:16:24.639Z",
+      "mode": "default, actual clipboard paste",
+      "error": "TimeoutError: locator.click: Timeout 3000ms exceeded."
+    }
+  ]
+}

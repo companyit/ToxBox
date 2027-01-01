@@ -1,12 +1,18 @@
 <script setup lang="ts">
-import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import TransferActions from "@/components/tools/TransferActions.vue"
+
+import { defineAsyncComponent, shallowRef, ref, watch, onMounted, onBeforeUnmount } from 'vue'
+
 import ToolPageLayout from '@/components/layout/ToolPageLayout.vue'
 import { imagePdfErrors, validateImageFiles, type ImagePdfErrorCode } from '@/utils/imagePdfLimits'
 import type { ImageInfo, ImagePdfOptions } from '@/utils/imagePdf'
+const PdfResultCompress = defineAsyncComponent(() => import('@/components/tools/PdfResultCompress.vue'))
 const files = ref<File[]>([]), infos = ref<ImageInfo[]>([]), busy = ref(false), status = ref('请选择本地 JPG/PNG 图片。'), url = ref('')
 const direction = ref<ImagePdfOptions['direction']>('portrait'), margin = ref<ImagePdfOptions['margin']>(12), picker = ref<HTMLInputElement>()
+const pdfResult = shallowRef<File>()
 let worker: Worker | undefined, timer: ReturnType<typeof setTimeout> | undefined, version = 0
-function invalidate() { version++; worker?.terminate(); worker = undefined; clearTimeout(timer); busy.value = false; if (url.value) URL.revokeObjectURL(url.value); url.value = '' }
+function invalidate() {
+  pdfResult.value = undefined; version++; worker?.terminate(); worker = undefined; clearTimeout(timer); busy.value = false; if (url.value) URL.revokeObjectURL(url.value); url.value = '' }
 watch([direction, margin], () => { invalidate(); status.value = '页面设置已更新，请重新生成。' }, { flush: 'sync' })
 function release() { invalidate(); files.value = []; infos.value = []; direction.value = 'portrait'; margin.value = 12; if (picker.value) picker.value.value = ''; status.value = '已清空。' }
 function clear() { release(); picker.value?.focus() }
@@ -25,7 +31,7 @@ function run(next: File[], generate: boolean) {
       invalidate()
       if (!result.ok) { status.value = imagePdfErrors[result.code as ImagePdfErrorCode] ?? imagePdfErrors.failed; return }
       files.value = next; infos.value = result.infos
-      if (generate) { url.value = URL.createObjectURL(new Blob([result.bytes], { type: 'application/pdf' })); status.value = '生成完成，可以下载。请在浏览器中确认实际保存。' }
+      if (generate) { const output = new File([result.bytes], 'images.pdf', { type: 'application/pdf' }); url.value = URL.createObjectURL(output); pdfResult.value = output; status.value = '生成完成，可以下载。请在浏览器中确认实际保存。' }
       else status.value = '图片检查通过，可排序并设置页面后生成。'
     }
     worker.postMessage({ files: next, options: generate ? { direction: direction.value, margin: margin.value } : undefined })
@@ -63,7 +69,9 @@ onBeforeUnmount(() => { window.removeEventListener('pagehide', release); release
     <p>每图一页，等比完整居中，不裁剪；允许放大，低分辨率图片可能模糊。透明区域铺白底，JPEG 按手机照片方向解码后重绘；不保证原字节、原色彩配置或打印色彩。30 秒超时可取消，结果最多 100 MiB。</p>
     <div class="actions"><button class="primary-action" :disabled="busy || !files.length" @click="run([...files], true)">生成 PDF</button><button v-if="busy" @click="cancel">取消处理</button><button @click="clear">清空</button><a v-if="url" :href="url" download="images.pdf">下载 images.pdf</a></div>
     <p role="status" aria-live="polite">{{ status }}</p>
-  </section></ToolPageLayout>
+  <TransferActions v-if="pdfResult" source="images-to-pdf" :data="{kind:'file',file:pdfResult}" />
+  <PdfResultCompress v-if="pdfResult" :file="pdfResult" :pages="files.length" />
+</section></ToolPageLayout>
 </template>
 <style scoped>
 .image-controls { display: grid; gap: 16px; min-width: 0; margin-block: 24px; }

@@ -1,0 +1,40 @@
+{
+  "handoff": {
+    "candidateId": "toolhug-20261226140539182-8db3fe11",
+    "receipt": ".ci/release-01/candidates/toolhug-20261226140539182-8db3fe11/receipt.json",
+    "receiptSha256": "75a9c867134c8e14b79528c749dabdb0b9343e16763707f498a8737617a6fbf8",
+    "packageId": "toolhug-20261226140539182-8db3fe11",
+    "root": "/Users/user/development/ToxBox/ToolHug-013/.ci/release-01/packages/toolhug-20261226140539182-8db3fe11",
+    "site": "/Users/user/development/ToxBox/ToolHug-013/.ci/release-01/packages/toolhug-20261226140539182-8db3fe11/site",
+    "manifestSha256": "8148dee8791d7713b7d5358667eedb602ec8f870467e09e776432e4d35774d42",
+    "files": 361,
+    "origin": "https://www.v7luck.com",
+    "archive": "/Users/user/development/ToxBox/ToolHug-013/.ci/handoff/toolhug-20261226140539182-8db3fe11/toolhug-20261226140539182-8db3fe11-site.tar.gz",
+    "archiveSha256": "cc5d8dc544bf894449bb511d56fe817c49e3d07bba159aa4c5cfb90c66b8bb11",
+    "dist": "/Users/user/development/ToxBox/ToolHug-013/dist",
+    "previousDist": "/Users/user/development/ToxBox/ToolHug-013/.ci/handoff/toolhug-20261226140539182-8db3fe11/previous-dist"
+  },
+  "html": 41,
+  "tools": 33,
+  "results": [
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "crop": true,
+      "pdfOrganizer": true,
+      "jsonYaml": true,
+      "errors": [],
+      "external": []
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "crop": true,
+      "pdfOrganizer": true,
+      "jsonYaml": true,
+      "errors": [],
+      "external": []
+    }
+  ],
+  "distMatchesPackage": true
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "engine": "chromium",
+    "productionBytes": true,
+    "viewport": 320,
+    "sourceBytes": 88826,
+    "outputBytes": 1633,
+    "pages": 2,
+    "contentStreamsEqual": true,
+    "pageGeometryEqual": true,
+    "noExternalRequests": true,
+    "storageUnchanged": true,
+    "privateFilenameAbsentFromRequests": true,
+    "pagehideClear": true
+  },
+  {
+    "engine": "webkit",
+    "productionBytes": true,
+    "viewport": 320,
+    "sourceBytes": 88826,
+    "outputBytes": 1633,
+    "pages": 2,
+    "contentStreamsEqual": true,
+    "pageGeometryEqual": true,
+    "noExternalRequests": true,
+    "storageUnchanged": true,
+    "privateFilenameAbsentFromRequests": true,
+    "pagehideClear": true
+  }
+]

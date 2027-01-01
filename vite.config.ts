@@ -8,6 +8,7 @@ import { resolveViteSeoContext, readSafeFile, repositoryRoot } from './scripts/r
 import path from 'node:path'
 import { canonicalPath } from './src/data/pages.ts'
 import { pdfResourcesPlugin } from './scripts/pdf-resources.mjs'
+import { ocrResourcesPlugin } from './scripts/ocr-resources.mjs'
 
 // https://vite.dev/config/
 export default defineConfig(async ({ command, isPreview }): Promise<UserConfig> => {
@@ -20,6 +21,7 @@ export default defineConfig(async ({ command, isPreview }): Promise<UserConfig> 
   plugins: [
     vue(),
     pdfResourcesPlugin(),
+    ocrResourcesPlugin(),
     { name: 'approved-seo-envelope', configResolved(config) {
       if (config.define?.__WORKDEV_SEO_CONFIG__ !== envelope || path.resolve(config.root) !== repositoryRoot) throw Error('最终构建SEO配置被覆盖')
       if (context.candidate && path.resolve(config.root, config.build.outDir) !== publicRoot) throw Error('preview真实根与receipt不一致')
@@ -59,7 +61,7 @@ export default defineConfig(async ({ command, isPreview }): Promise<UserConfig> 
               res.setHeader('Content-Type', contentTypeFor(filename)); res.end(bytes); return
             }
             res.statusCode = 404
-            if (pathname === '/robots.txt' || pathname === '/sitemap.xml' || pathname.startsWith('/assets/') || pathname.startsWith('/pdf-assets/') || ['/favicon.ico', '/favicon.svg'].includes(pathname) || pathname.startsWith('/api/')) {
+            if (pathname === '/robots.txt' || pathname === '/sitemap.xml' || pathname.startsWith('/assets/') || (pathname.startsWith('/pdf-assets/') || pathname.startsWith('/ocr-assets/')) || ['/favicon.ico', '/favicon.svg'].includes(pathname) || pathname.startsWith('/api/')) {
               res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end('Not Found'); return
             }
             res.setHeader('Content-Type', 'text/html; charset=utf-8')
@@ -69,7 +71,7 @@ export default defineConfig(async ({ command, isPreview }): Promise<UserConfig> 
           }
         }
         const { pathname } = request
-        if (pathname.startsWith('/assets/') || pathname.startsWith('/pdf-assets/') || ['/favicon.ico', '/favicon.svg', '/robots.txt', '/sitemap.xml', '/third-party-notices.txt'].includes(pathname)) return next()
+        if (pathname.startsWith('/assets/') || (pathname.startsWith('/pdf-assets/') || pathname.startsWith('/ocr-assets/')) || ['/favicon.ico', '/favicon.svg', '/robots.txt', '/sitemap.xml', '/third-party-notices.txt'].includes(pathname)) return next()
         if (/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+$/.test(pathname)) {
           try {
             await readFile(path.join(previewRoot, pathname.slice(1), 'index.html'))

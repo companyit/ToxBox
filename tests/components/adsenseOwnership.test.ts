@@ -1,7 +1,12 @@
-import { afterEach, expect, test } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
 import { getPage } from '../../src/data/pages'
 import { applyPageHead, createPageHead } from '../../src/utils/seo'
 import { validateAdSenseDocument } from '../../scripts/adsense-ownership.mjs'
+// Preserve the enabled integration branch as a test fixture.
+vi.mock('../../config/adsense-readiness.json', async (importOriginal) => {
+ const actual = await importOriginal<{ default: Record<string, unknown> }>()
+ return { default: { ...actual.default, adScriptEnabled: true } }
+})
 const original=document.head.innerHTML
 const production={mode:'production' as const,approvedOrigin:'https://www.v7luck.com'}
 afterEach(()=>{document.head.innerHTML=original;document.body.innerHTML=''})

@@ -1,0 +1,21 @@
+{
+  "id": "J4",
+  "url": "https://www.jsonfyi.com/",
+  "source": "{\"b\":2,\"a\":[true,\"x\"]}",
+  "date": "2026-12-24T12:17:59.922Z",
+  "browser": "159.0.8154.113",
+  "output": "{\"b\":2,\"a\":[true,\"x\"]}",
+  "copy": {
+    "matches": true,
+    "output": "{\"b\":2,\"a\":[true,\"x\"]}"
+  },
+  "download": {
+    "content": "{\"b\":2,\"a\":[true,\"x\"]}",
+    "sha256": "00999e867fce39ad63271bce3cdc726c8ee54e719501afd13cf796d11c5664af",
+    "bytes": 22,
+    "bom": false,
+    "terminalNewline": false,
+    "crlf": false,
+    "matches": true
+  }
+}

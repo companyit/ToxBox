@@ -1,0 +1,1474 @@
+{
+  "browser-accepted": {
+    "stats": {
+      "startTime": "2026-12-27T12:46:44.941Z",
+      "duration": 40318.914,
+      "expected": 34,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "items": [
+      {
+        "project": "chromium",
+        "name": "slot-gap-measurements",
+        "data": [
+          {
+            "route": "file-translation",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "file-translation",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "image-ocr",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "image-ocr",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-compress",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-compress",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "excel-csv",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "excel-csv",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "csv-viewer",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "csv-viewer",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "image-crop",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "image-crop",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-organizer",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-organizer",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-workbench",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-workbench",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-diff",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-diff",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "record-diff",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "record-diff",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "file-diff",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "file-diff",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-yaml",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-yaml",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "ndjson",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "ndjson",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "cron-preview",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "cron-preview",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "regex-tester",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "regex-tester",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "url-query",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "url-query",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "ipv4-subnet",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "ipv4-subnet",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-redact",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-redact",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-diff",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-diff",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "image-convert",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "image-convert",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "images-to-pdf",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "images-to-pdf",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "date-calculator",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "date-calculator",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-merge",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-merge",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "word-to-pdf",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "word-to-pdf",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-split",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-split",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-cleanup",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-cleanup",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "markdown-table",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "markdown-table",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "csv-json",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "csv-json",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-statistics",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-statistics",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-formatter",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-formatter",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "url-encoder",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "url-encoder",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "totp",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "totp",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "base64",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "base64",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "timestamp",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "timestamp",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "uuid",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "uuid",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          }
+        ]
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "enabled-fixture-geometry",
+        "data": [
+          {
+            "width": 320,
+            "height": 100,
+            "downstreamBefore": 224,
+            "downstreamAfter": 224
+          },
+          {
+            "width": 375,
+            "height": 100,
+            "downstreamBefore": 224,
+            "downstreamAfter": 224
+          },
+          {
+            "width": 768,
+            "height": 120,
+            "downstreamBefore": 244,
+            "downstreamAfter": 244
+          },
+          {
+            "width": 1440,
+            "height": 120,
+            "downstreamBefore": 244,
+            "downstreamAfter": 244
+          }
+        ]
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "slot-gap-measurements",
+        "data": [
+          {
+            "route": "file-translation",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "file-translation",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "image-ocr",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "image-ocr",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-compress",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-compress",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "excel-csv",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "excel-csv",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "csv-viewer",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "csv-viewer",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "image-crop",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "image-crop",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-organizer",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-organizer",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-workbench",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-workbench",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-diff",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-diff",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "record-diff",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "record-diff",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "file-diff",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "file-diff",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-yaml",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-yaml",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "ndjson",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "ndjson",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "cron-preview",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "cron-preview",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "regex-tester",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "regex-tester",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "url-query",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "url-query",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "ipv4-subnet",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "ipv4-subnet",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-redact",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-redact",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-diff",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-diff",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "image-convert",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "image-convert",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "images-to-pdf",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "images-to-pdf",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "date-calculator",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "date-calculator",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-merge",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-merge",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "word-to-pdf",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "word-to-pdf",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-split",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "pdf-split",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-cleanup",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-cleanup",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "markdown-table",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "markdown-table",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "csv-json",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "csv-json",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-statistics",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "text-statistics",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-formatter",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "json-formatter",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "url-encoder",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "url-encoder",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "totp",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "totp",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "base64",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "base64",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "timestamp",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "timestamp",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "uuid",
+            "width": 375,
+            "actual": 24,
+            "expected": 24
+          },
+          {
+            "route": "uuid",
+            "width": 1440,
+            "actual": 24,
+            "expected": 24
+          }
+        ]
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "enabled-fixture-geometry",
+        "data": [
+          {
+            "width": 320,
+            "height": 100,
+            "downstreamBefore": 224,
+            "downstreamAfter": 224
+          },
+          {
+            "width": 375,
+            "height": 100,
+            "downstreamBefore": 224,
+            "downstreamAfter": 224
+          },
+          {
+            "width": 768,
+            "height": 120,
+            "downstreamBefore": 244,
+            "downstreamAfter": 244
+          },
+          {
+            "width": 1440,
+            "height": 120,
+            "downstreamBefore": 244,
+            "downstreamAfter": 244
+          }
+        ]
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      }
+    ]
+  },
+  "browser-cls": {
+    "stats": {
+      "startTime": "2026-12-27T12:47:33.940Z",
+      "duration": 2376.039,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "items": [
+      {
+        "project": "chromium",
+        "name": "enabled-fixture-geometry",
+        "data": [
+          {
+            "width": 320,
+            "height": 100,
+            "downstreamBefore": 224,
+            "downstreamAfter": 224,
+            "measuredCLS": 0
+          },
+          {
+            "width": 375,
+            "height": 100,
+            "downstreamBefore": 224,
+            "downstreamAfter": 224,
+            "measuredCLS": 0
+          },
+          {
+            "width": 768,
+            "height": 120,
+            "downstreamBefore": 244,
+            "downstreamAfter": 244,
+            "measuredCLS": 0
+          },
+          {
+            "width": 1440,
+            "height": 120,
+            "downstreamBefore": 244,
+            "downstreamAfter": 244,
+            "measuredCLS": 0
+          }
+        ]
+      },
+      {
+        "project": "chromium",
+        "name": "运行摘要",
+        "data": {
+          "browser": "156.0.8078.4",
+          "project": "chromium",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      },
+      {
+        "project": "webkit",
+        "name": "enabled-fixture-geometry",
+        "data": [
+          {
+            "width": 320,
+            "height": 100,
+            "downstreamBefore": 224,
+            "downstreamAfter": 224,
+            "measuredCLS": null
+          },
+          {
+            "width": 375,
+            "height": 100,
+            "downstreamBefore": 224,
+            "downstreamAfter": 224,
+            "measuredCLS": null
+          },
+          {
+            "width": 768,
+            "height": 120,
+            "downstreamBefore": 244,
+            "downstreamAfter": 244,
+            "measuredCLS": null
+          },
+          {
+            "width": 1440,
+            "height": 120,
+            "downstreamBefore": 244,
+            "downstreamAfter": 244,
+            "measuredCLS": null
+          }
+        ]
+      },
+      {
+        "project": "webkit",
+        "name": "运行摘要",
+        "data": {
+          "browser": "27.2",
+          "project": "webkit",
+          "mismatch": [],
+          "errors": [],
+          "external": 0,
+          "resources": [],
+          "expectedBlockErrors": 0
+        }
+      }
+    ]
+  }
+}

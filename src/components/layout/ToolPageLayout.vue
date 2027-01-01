@@ -1,22 +1,35 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, ref, watch } from 'vue'
 import { RouterLink, routeLocationKey } from 'vue-router'
+import AdSlot from '@/components/monetization/AdSlot.vue'
 import ToolIcon from '@/components/tools/ToolIcon.vue'
 import { interactionReadyKey } from '@/interactionReady'
 import { getPage } from '@/data/pages'
 import type { ToolPageName } from '@/data/pages'
-import { toolGuides } from '@/data/toolGuides'
+import { toolPresets, getToolPreset, type PresetPageName } from '@/data/toolPresets'
+import { toolGuides, type ToolGuide } from '@/data/toolGuides'
+import ToolReference from '@/components/tools/ToolReference.vue'
+import type { ToolReference as ToolReferenceData } from '@/data/toolReferences/types'
+import { relatedWorkflows } from '@/data/relatedTools'
+import { getToolCategory, tools } from '@/data/tools'
 
 const ready = inject(interactionReadyKey, ref(false))
-const props = defineProps<{ pageName: ToolPageName }>()
+const props = defineProps<{ pageName: ToolPageName; reference?: ToolReferenceData; presetName?: PresetPageName }>()
 const route = inject(routeLocationKey, null)
-const page = getPage(props.pageName)
+const preset = getToolPreset(props.presetName)
+const page = getPage(props.presetName ?? props.pageName)
+const presetLinks = Object.entries(toolPresets).filter(([, entry]) => entry.parent === props.pageName)
 const hasOwnWorkspace = ['ndjson', 'base64', 'uuid', 'timestamp', 'url-query', 'regex-tester'].includes(props.pageName)
-const guide = toolGuides[props.pageName]
-const category = ['image-crop', 'pdf-organizer', 'text-workbench', 'text-diff', 'file-diff', 'record-diff', 'image-convert', 'images-to-pdf', 'date-calculator', 'csv-json', 'markdown-table', 'text-cleanup', 'text-statistics', 'pdf-merge', 'word-to-pdf', 'pdf-split'].includes(props.pageName) ? 'office' : 'developer'
+const guide: ToolGuide = preset?.guide ?? toolGuides[props.pageName]
+const recommendations = relatedWorkflows[props.pageName].map(([name, role]) => {
+  const tool = tools.find(item => item.status === 'preview' && item.routeName === name)
+  return { name, role, title: tool?.name ?? getPage(name).heading, description: tool?.description ?? getPage(name).description }
+})
+const category = getToolCategory(props.pageName)
+if (!category) throw new Error('工具目录缺少分类。')
 
 // Keep the SSG links and readable guide until hydration. Only JSON opts in.
-const inlineGuide = computed(() => props.pageName === 'json-formatter' && ready.value)
+const inlineGuide = computed(() => props.pageName === 'json-formatter' && !preset && ready.value)
 const expanded = ref(false)
 const trigger = ref<HTMLButtonElement>()
 const panel = ref<HTMLElement>()
@@ -24,7 +37,7 @@ let position: number | undefined
 let revision = 0
 let selection: { start: number; end: number; direction: HTMLTextAreaElement['selectionDirection'] } | undefined
 
-if (props.pageName === 'json-formatter') {
+if (props.pageName === 'json-formatter' && !preset) {
   watch(() => route?.hash, hash => {
     revision++
     position = undefined
@@ -101,7 +114,7 @@ async function toggleGuide() {
     <header class="page-heading">
       <ToolIcon :name="pageName" />
       <h1 tabindex="-1">{{ page.heading }}</h1>
-      <p>{{ page.description }}</p>
+      <p>{{ page.description }} <span class="trust-strip"><span>本地处理 · 不上传</span><span>离页即清</span></span></p>
     </header>
     <fieldset
       id="tool-operation"
@@ -111,6 +124,24 @@ async function toggleGuide() {
       tabindex="-1"
       aria-label="工具操作"
     ><slot /></fieldset>
+    <AdSlot :page-name="presetName ?? pageName" />
+    <nav v-if="presetLinks.length" class="preset-links" aria-label="专用转换场景">
+      <RouterLink v-if="preset" :to="{ name: pageName }">返回完整工具</RouterLink>
+      <template v-else><h2>专用转换场景</h2><ul><li v-for="[name, entry] in presetLinks" :key="name"><RouterLink :to="{ name }">{{ entry.heading }}</RouterLink></li></ul></template>
+    </nav>
+    <nav class="related-tools" aria-label="相关工具">
+      <h2>相关工具</h2>
+      <p>相关链接打开目标工具；结果区提供接力按钮时，可主动传入结果。切换前请保存结果，离页后输入会清除。</p>
+      <ul>
+        <li v-for="item in recommendations" :key="item.name">
+          <RouterLink :to="{ name: item.name }" :aria-labelledby="`related-title-${item.name}`" :aria-describedby="`related-role-${item.name} related-description-${item.name}`">
+            <span :id="`related-title-${item.name}`" class="related-title">{{ item.title }} <span aria-hidden="true">→</span></span>
+            <span :id="`related-role-${item.name}`" class="related-role">{{ item.role }}</span>
+            <span :id="`related-description-${item.name}`" class="related-description">{{ item.description }}</span>
+          </RouterLink>
+        </li>
+      </ul>
+    </nav>
     <section id="tool-guide" ref="panel" :hidden="inlineGuide && !expanded"
       @keydown.esc="inlineGuide && expanded && toggleGuide()" class="tool-guide" tabindex="-1" aria-labelledby="guide-heading">
       <div class="guide-header">
@@ -140,9 +171,9 @@ async function toggleGuide() {
         </div>
         <div class="guide-block">
           <h3>常见问题</h3>
-          <div v-for="item in guide.questions" :key="item.question">
-            <h4>{{ item.question }}</h4><p>{{ item.answer }}</p>
-          </div>
+          <details v-for="item in guide.questions" :key="item.question" class="guide-faq">
+            <summary><h4>{{ item.question }}</h4></summary><p>{{ item.answer }}</p>
+          </details>
         </div>
       </div>
       <button v-if="inlineGuide && expanded" type="button" class="tool-jump guide-end" @click="toggleGuide">关闭使用指南</button>
@@ -151,6 +182,7 @@ async function toggleGuide() {
         请先复制需要的内容，离页后输入会清除。
       </p>
     </section>
+    <ToolReference v-if="reference" :reference="reference" />
     <div class="tool-privacy">
       <p>离开页面后清除工具输入，不自动保存。</p>
       <RouterLink class="tool-jump" :to="{ name: 'privacy' }">查看隐私说明</RouterLink>
@@ -165,7 +197,7 @@ async function toggleGuide() {
   padding: clamp(10px, 2vw, 20px);
   border: 1px solid var(--color-border);
   border-radius: var(--ui-panel-radius);
-  background: var(--color-surface);
+  background: var(--color-elevated);
 }
 @media (max-width: 359px) {
   .tool-operation-panel { padding-inline: 0; border-inline: 0; background: transparent; }
@@ -198,6 +230,21 @@ async function toggleGuide() {
   cursor: pointer;
   font-weight: 650;
 }
+.preset-links { margin-top: 20px; overflow-wrap: anywhere; }
+.preset-links h2 { font-size: 1.125rem; }
+.preset-links ul { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 0; padding: 0; list-style: none; }
+.preset-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.related-tools { margin-top: 24px; min-width: 0; }
+.related-tools h2 { font-size: 1.125rem; }
+.related-tools p { margin: 6px 0 12px; color: var(--color-muted); font-size: var(--type-label); overflow-wrap: anywhere; }
+.related-tools ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 10px; padding: 0; margin: 0; }
+.related-tools li { min-width: 0; }
+.related-tools a { height: 100%; min-height: 44px; display: grid; align-content: start; gap: 6px; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--ui-control-radius); background: var(--color-surface); text-decoration: none; overflow-wrap: anywhere; }
+.related-tools a:hover { border-color: var(--color-accent); background: var(--color-accent-soft); }
+.related-tools a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.related-title { color: var(--color-accent); font-weight: 650; }
+.related-role { color: var(--color-text); font-size: var(--type-label); font-weight: 600; }
+.related-description { color: var(--color-muted); font-size: var(--type-label); line-height: 1.5; }
 .guide-end { margin-top: 16px; }
 .tool-jump:hover { border-color: var(--color-accent); background: var(--color-accent-soft); }
 .tool-guide {
@@ -229,9 +276,16 @@ async function toggleGuide() {
 .guide-block :is(p, li) { color: var(--color-muted); }
 .guide-block li::marker { color: var(--color-accent); font-weight: 650; }
 .guide-example > div { background: var(--color-field); padding: 12px; border-radius: var(--radius-small); }
-.guide-example dd { font-family: ui-monospace, monospace; font-size: var(--type-label); }
+.guide-example dd { font-family: var(--font-mono); font-size: var(--type-label); }
 
-.guide-block h4 { font-size: 1rem; margin-top: 12px; }
+.guide-block h4 { display:inline; font-size: .9375rem; font-weight:650; }
+.guide-faq { border-top:1px solid var(--color-border); margin-top:10px; }
+.guide-faq summary { cursor:pointer; padding-block:10px; min-height:44px; color:var(--color-text); }
+.guide-faq > p { padding:0 8px 8px; }
+.trust-strip { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; margin-top:6px; font-size:var(--type-small); }
+.trust-strip span { color:var(--color-secondary); background:var(--color-field); border-radius:5px; padding:1px 6px; }
+@media(max-width:639px) { .trust-strip { display:inline; margin:0; font-size:.75rem; } .trust-strip span { display:inline; padding:0 3px; } }
+@media print { .trust-strip { display:none; } }
 .guide-block p, .guide-block ol, .guide-block ul { margin: 8px 0 0; }
 .next-step { margin-top: 16px; font-size: .875rem; }
 .guide-example { display: grid; gap: 8px; margin: 8px 0 0; }
@@ -253,9 +307,10 @@ async function toggleGuide() {
   .tool-guide { padding-top: 12px; scroll-margin-top: 0; }
 }
 @media print {
-  .tool-jump, .tool-guide, .tool-privacy { display: none; }
+  .tool-jump, .tool-guide, .tool-privacy, .related-tools, .preset-links { display: none; }
   .tool-operation-panel { padding: 0; border: 0; background: transparent; }
   .tool-topline { column-gap: 4px; }
   .tool-topline .tool-jump { padding-inline: 5px; }
 }
+@media(max-width:639px) { .tool-page { padding-top:4px; } .tool-topline { gap:4px; } .tool-page .page-heading { margin-block:2px 6px; gap:2px 8px; } .tool-page .page-heading :deep(.tool-icon) { width:28px; height:28px; border-radius:8px; } .tool-page .page-heading h1 { font-size:clamp(1.125rem,5vw,1.5rem); } .tool-page .page-heading p { font-size:.8125rem; line-height:1.3; } }
 </style>

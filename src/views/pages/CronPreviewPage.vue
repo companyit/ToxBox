@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { reference } from '@/data/toolReferences/cronPreview'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import ToolPageLayout from '@/components/layout/ToolPageLayout.vue'
 import { generateCron, parseCronStart, previewCron, type CronSchedule } from '@/utils/cronPreview'
@@ -61,6 +62,11 @@ function selectStart(event: Event) {
 }
 
 function fillExample() {
+  if ((expression.value && expression.value !== '0 9 * * 1-5') || (start.value && start.value !== '2026-11-20 09:00')) {
+    notice.value = '请先清空现有输入，再填入示例。'
+    expressionInput.value?.focus()
+    return
+  }
   expression.value = '0 9 * * 1-5'
   start.value = '2026-11-20 09:00'
   expressionInput.value?.focus()
@@ -89,7 +95,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <ToolPageLayout page-name="cron-preview">
+  <ToolPageLayout page-name="cron-preview" :reference="reference">
     <form class="cron-tool" aria-label="Cron 执行时间预览操作" @submit.prevent="preview">
       <details class="cron-generator">
         <summary>可视化生成 Cron 表达式</summary>
@@ -148,7 +154,7 @@ onBeforeUnmount(() => {
         <button type="button" @click="clear">清空</button>
       </div>
       <p id="cron-status" role="status">
-        <template v-if="error">{{ error }}</template>
+        <template v-if="error">{{ error }}{{ notice ? ` ${notice}` : '' }}</template>
         <template v-else-if="notice">{{ notice }}</template>
         <template v-else-if="results?.length === 0">查找范围内没有匹配的触发时间。</template>
         <template v-else-if="results && results.length < 10">查找范围内仅找到 {{ results.length }} 次触发。</template>

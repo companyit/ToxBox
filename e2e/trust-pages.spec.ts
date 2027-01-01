@@ -32,7 +32,7 @@ test('首页隐私摘要说明正式广告范围，并可打开完整政策', as
   await page.goto('/')
   await hydrated(page)
   const summary = page.locator('#privacy')
-  await expect(summary).toContainText('AdSense 仅接入首页、办公工具分类、开发者工具分类和关于页')
+  await expect(summary).toContainText('当前版本暂不加载 Google Analytics 访问统计或 Google AdSense 广告脚本')
   await expect(page.locator('script#workdev-adsense')).toHaveCount(0)
   await summary.getByRole('link', { name: '查看完整隐私说明' }).press('Enter')
   await expect(page).toHaveURL('/privacy/')

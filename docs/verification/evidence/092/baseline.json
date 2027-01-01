@@ -1,0 +1,15 @@
+{
+  "candidate": "toolhug-20261227005006473-2b4ee8ea",
+  "excelPageJs": [
+    {
+      "file": "/assets/ExcelCsvPage-uP11kZnL.js",
+      "bytes": 109990,
+      "gzipBytes": 34092,
+      "sha256": "1fdcf693eb88051281761a8d6aae9a3cdfc2e826208601a1f8f52754c73932f5"
+    }
+  ],
+  "jszip": [
+    "/assets/ExcelCsvPage-uP11kZnL.js",
+    "/assets/ExcelCsvPage-nMMm5CK6.css"
+  ]
+}

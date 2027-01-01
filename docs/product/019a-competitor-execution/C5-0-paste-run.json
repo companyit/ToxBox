@@ -1,0 +1,49 @@
+{
+  "url": "https://jsonformatter.org/csv-to-json",
+  "browser": "159.0.8154.113",
+  "records": [
+    {
+      "sid": "C01",
+      "source": "id,note\n00123,blue",
+      "sourceSha256": "ed94de3cacca47304b4d5fe301dbbfac12f0abfa9002e314d3c20b1f1a01cc17",
+      "date": "2026-12-24T12:16:28.558Z",
+      "mode": "default, actual clipboard paste",
+      "editors": {
+        "text": [],
+        "ace": [
+          "id,note\n00123,blue",
+          "{\n  \"Employees\": {\n    \"Employee\": [\n      {\n        \"id\": \"00123\",\n        \"note\": \"blue\"\n      }\n    ]\n  }\n}"
+        ],
+        "alerts": [
+          "Copied to Clipboard"
+        ]
+      },
+      "output": "{\n  \"Employees\": {\n    \"Employee\": [\n      {\n        \"id\": \"00123\",\n        \"note\": \"blue\"\n      }\n    ]\n  }\n}",
+      "copy": {
+        "output": "[非结果页面文本，保留摘要]",
+        "matches": false,
+        "nonResultSha256": "6707c6ce8f4d4d3fc409339859eac72d08e56d0c3ba8810dc5704196ed088c27",
+        "nonResultLength": 3890
+      },
+      "screenshot": "C5-0-paste-C01.png"
+    },
+    {
+      "sid": "C02",
+      "source": "id,value\n9007199254740993,1.2300\n00123,1e3\n000,-0",
+      "sourceSha256": "98d7b1594c951708c31536c223a7ace87f1631a3dbd83e23df3eb429bcfba3dd",
+      "date": "2026-12-24T12:16:30.514Z",
+      "mode": "default, actual clipboard paste",
+      "editors": {
+        "text": [],
+        "ace": [
+          "id,note\n00123,blueid,value\n9007199254740993,1.2300\n00123,1e3\n000,-0",
+          "{\n  \"Employees\": {\n    \"Employee\": [\n      {\n        \"id\": \"00123\",\n        \"note\": \"blueid\"\n      },\n      {\n        \"id\": \"9007199254740993\",\n        \"note\": \"1.2300\"\n      },\n      {\n        \"id\": \"00123\",\n        \"note\": \"1e3\"\n      },\n      {\n        \"id\": \"000\",\n        \"note\": \"-0\"\n      }\n    ]\n  }\n}"
+        ],
+        "alerts": [
+          "Copied to Clipboard"
+        ]
+      },
+      "output": "{\n  \"Employees\": {\n    \"Employee\": [\n      {\n        \"id\": \"00123\",\n        \"note\": \"blueid\"\n      },\n      {\n        \"id\": \"9007199254740993\",\n        \"note\": \"1.2300\"\n      },\n      {\n        \"id\": \"00123\",\n        \"note\": \"1e3\"\n      },\n      {\n        \"id\": \"000\",\n        \"note\": \"-0\"\n      }\n    ]\n  }\n}"
+    }
+  ]
+}

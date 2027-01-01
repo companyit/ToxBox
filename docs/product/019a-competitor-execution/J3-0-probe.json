@@ -1,0 +1,34 @@
+{
+  "id": "J3",
+  "key": "J3-0",
+  "url": "https://jsonformatter.curiousconcept.com/",
+  "date": "2026-12-24T12:10:47.535Z",
+  "browser": "159.0.8154.113",
+  "os": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+  "viewport": [
+    1440,
+    900
+  ],
+  "http": 403,
+  "finalOrigin": "https://jsonformatter.curiousconcept.com",
+  "title": "Attention Required! | Cloudflare",
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "id": "cf-footer-ip-reveal",
+      "cls": "cf-footer-ip-reveal-btn",
+      "type": "button",
+      "label": "Click to reveal",
+      "title": "",
+      "readonly": false
+    }
+  ],
+  "editors": {
+    "ace": false,
+    "cm": false,
+    "monaco": false,
+    "aceNodes": [],
+    "cmNodes": 0,
+    "monacoNodes": 0
+  }
+}

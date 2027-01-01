@@ -1,0 +1,52 @@
+{
+  "candidateVerifiedFiles": 349,
+  "seo": {
+    "dist": {
+      "html": 38,
+      "indexed": 24,
+      "internalAnchors": 508
+    },
+    "dist-ssg": {
+      "html": 38,
+      "indexed": 0,
+      "internalAnchors": 508
+    }
+  },
+  "adScriptEnabled": false,
+  "analyticsEnabled": false,
+  "scenarios": [
+    {
+      "visits": 5000,
+      "pageviews": 6000,
+      "reportPV": 300,
+      "impressions": 300,
+      "income": "0.1500",
+      "cashNet": "-4.8500",
+      "laborNet": "-79.8500",
+      "cashBreakEven": 166667,
+      "laborBreakEven": 2666667
+    },
+    {
+      "visits": 25000,
+      "pageviews": 35000,
+      "reportPV": 4900,
+      "impressions": 6370,
+      "income": "7.3500",
+      "cashNet": "2.3500",
+      "laborNet": "-122.6500",
+      "cashBreakEven": 17007,
+      "laborBreakEven": 442177
+    },
+    {
+      "visits": 100000,
+      "pageviews": 160000,
+      "reportPV": 38400,
+      "impressions": 57600,
+      "income": "115.200",
+      "cashNet": "110.200",
+      "laborNet": "-89.800",
+      "cashBreakEven": 4341,
+      "laborBreakEven": 177952
+    }
+  ]
+}

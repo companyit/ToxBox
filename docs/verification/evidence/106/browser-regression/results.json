@@ -1,0 +1,2796 @@
+{
+  "config": {
+    "argv": [
+      "/Users/user/.local/share/fnm/node-versions/v24.21.0/installation/bin/node",
+      "/Users/user/development/ToxBox/ToolHug-013/node_modules/.bin/playwright",
+      "test",
+      "e2e/batch-c4-reference.spec.ts",
+      "e2e/json-guide.spec.ts",
+      "e2e/batch-b-workflow.spec.ts",
+      "--project=chromium",
+      "--project=webkit",
+      "--project=firefox"
+    ],
+    "configFile": "/Users/user/development/ToxBox/ToolHug-013/playwright.config.ts",
+    "rootDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 900000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "firefox",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "firefox"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "firefox"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview:local -- --host 127.0.0.1 --port 4177 --strictPort",
+      "url": "http://127.0.0.1:4177/",
+      "reuseExistingServer": false,
+      "timeout": 60000,
+      "gracefulShutdown": {
+        "signal": "SIGTERM",
+        "timeout": 5000
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "batch-b-workflow.spec.ts",
+      "file": "batch-b-workflow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "B1 filtered CSV handoff preserves text and is cleared on reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 354,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:15:48.084Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-20c77ce8604f86e54958",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "B1 merged PDF passes to split without selecting another file",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 434,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:15:48.517Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-79a819dee9e4115bd1ec",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "B2 scene, keyboard search, dialog focus and navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 306,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:15:48.955Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-bedddfe104f176379f80",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "B3 mobile entry coordinates across all tools",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3206,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:15:49.264Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mobile-positions",
+                      "contentType": "application/json",
+                      "body": "W3sicGF0aCI6Ii9vZmZpY2UvZmlsZS10cmFuc2xhdGlvbi8iLCJ5IjoyMTIuNTYyNX0seyJwYXRoIjoiL29mZmljZS9pbWFnZS1vY3IvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9wZGYtY29tcHJlc3MvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9leGNlbC1jc3YvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9jc3Ytdmlld2VyLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2UvaW1hZ2UtY3JvcC8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3BkZi1vcmdhbml6ZXIvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS90ZXh0LXdvcmtiZW5jaC8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3RleHQtZGlmZi8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3JlY29yZC1kaWZmLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2UvZmlsZS1kaWZmLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvanNvbi15YW1sLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvbmRqc29uLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvY3Jvbi1wcmV2aWV3LyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvcmVnZXgtdGVzdGVyLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvdXJsLXF1ZXJ5LyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvaXB2NC1zdWJuZXQvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL2RldmVsb3Blci9qc29uLXJlZGFjdC8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvZGV2ZWxvcGVyL2pzb24tZGlmZi8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL2ltYWdlLWNvbnZlcnQvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9pbWFnZXMtdG8tcGRmLyIsInkiOjE3OC43ODEyNX0seyJwYXRoIjoiL29mZmljZS9kYXRlLWNhbGN1bGF0b3IvIiwieSI6MTc4Ljc4MTI1fSx7InBhdGgiOiIvb2ZmaWNlL3BkZi1tZXJnZS8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3dvcmQtdG8tcGRmLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2UvcGRmLXNwbGl0LyIsInkiOjE3OC43ODEyNX0seyJwYXRoIjoiL29mZmljZS90ZXh0LWNsZWFudXAvIiwieSI6MTc4Ljc4MTI1fSx7InBhdGgiOiIvb2ZmaWNlL21hcmtkb3duLXRhYmxlLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2UvY3N2LWpzb24vIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS90ZXh0LXN0YXRpc3RpY3MvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL2RldmVsb3Blci9qc29uLWZvcm1hdHRlci8iLCJ5IjoyMTIuNTYyNX0seyJwYXRoIjoiL2RldmVsb3Blci91cmwtZW5jb2Rlci8iLCJ5IjoxNzguNzgxMjV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvMmZhLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvYmFzZTY0LyIsInkiOjE3OC43ODEyNX0seyJwYXRoIjoiL2RldmVsb3Blci90aW1lc3RhbXAvIiwieSI6MTc4Ljc4MTI1fSx7InBhdGgiOiIvZGV2ZWxvcGVyL3V1aWQvIiwieSI6MTc4Ljc4MTI1fV0="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-7126c0f7030a921d69aa",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "B1 translation transfers text to all three destinations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 675,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:15:52.474Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-7d3394a86bc42cff2078",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "B3 four new examples preserve existing user content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 734,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:15:53.152Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-6762db93e0247da4db38",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "B1 Excel CSV output can continue to viewer, then filtered Excel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 520,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:15:53.889Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-472a5262632450ad419f",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "B1 actual local OCR hands recognized text to cleanup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 552,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:15:54.413Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-e96c67062b65e99d0ff3",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "B1 split multiple PDFs, merge, compress, reorganize and split again",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1086,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:15:54.969Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-386abda8d476cbc45930",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 126,
+          "column": 1
+        },
+        {
+          "title": "B1 filtered CSV handoff preserves text and is cleared on reload",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-S85zQR -juggler-pipe -silent\n<launched> pid=4472\n[pid=4472][err] *** You are running in headless mode.\n[pid=4472][err] Could not find profile folder.\n[pid=4472] <process did exit: exitCode=1, signal=null>\n[pid=4472] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-S85zQR -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4472\u001b[22m\n\u001b[2m  - [pid=4472][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4472][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4472] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4472] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4472] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4472] <kill>\u001b[22m\n\u001b[2m  - [pid=4472] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4472] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4472] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-S85zQR -juggler-pipe -silent\n<launched> pid=4472\n[pid=4472][err] *** You are running in headless mode.\n[pid=4472][err] Could not find profile folder.\n[pid=4472] <process did exit: exitCode=1, signal=null>\n[pid=4472] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-S85zQR -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4472\u001b[22m\n\u001b[2m  - [pid=4472][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4472][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4472] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4472] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4472] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4472] <kill>\u001b[22m\n\u001b[2m  - [pid=4472] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4472] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4472] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-S85zQR -juggler-pipe -silent\n<launched> pid=4472\n[pid=4472][err] *** You are running in headless mode.\n[pid=4472][err] Could not find profile folder.\n[pid=4472] <process did exit: exitCode=1, signal=null>\n[pid=4472] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-S85zQR -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4472\u001b[22m\n\u001b[2m  - [pid=4472][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4472][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4472] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4472] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4472] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4472] <kill>\u001b[22m\n\u001b[2m  - [pid=4472] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4472] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4472] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:17.143Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B1-filter-72eae-xt-and-is-cleared-on-reload-firefox/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B1-filter-72eae-xt-and-is-cleared-on-reload-firefox/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-5250bc47eca5b84b3b5c",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "B1 merged PDF passes to split without selecting another file",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-HFj7YT -juggler-pipe -silent\n<launched> pid=4474\n[pid=4474][err] *** You are running in headless mode.\n[pid=4474][err] Could not find profile folder.\n[pid=4474] <process did exit: exitCode=1, signal=null>\n[pid=4474] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-HFj7YT -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4474\u001b[22m\n\u001b[2m  - [pid=4474][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4474][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4474] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4474] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4474] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4474] <kill>\u001b[22m\n\u001b[2m  - [pid=4474] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4474] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4474] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-HFj7YT -juggler-pipe -silent\n<launched> pid=4474\n[pid=4474][err] *** You are running in headless mode.\n[pid=4474][err] Could not find profile folder.\n[pid=4474] <process did exit: exitCode=1, signal=null>\n[pid=4474] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-HFj7YT -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4474\u001b[22m\n\u001b[2m  - [pid=4474][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4474][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4474] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4474] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4474] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4474] <kill>\u001b[22m\n\u001b[2m  - [pid=4474] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4474] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4474] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-HFj7YT -juggler-pipe -silent\n<launched> pid=4474\n[pid=4474][err] *** You are running in headless mode.\n[pid=4474][err] Could not find profile folder.\n[pid=4474] <process did exit: exitCode=1, signal=null>\n[pid=4474] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-HFj7YT -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4474\u001b[22m\n\u001b[2m  - [pid=4474][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4474][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4474] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4474] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4474] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4474] <kill>\u001b[22m\n\u001b[2m  - [pid=4474] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4474] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4474] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:17.703Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B1-merged-88954-hout-selecting-another-file-firefox/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B1-merged-88954-hout-selecting-another-file-firefox/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-cfdead8886ae056f360e",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "B2 scene, keyboard search, dialog focus and navigation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-XvnJKF -juggler-pipe -silent\n<launched> pid=4476\n[pid=4476][err] *** You are running in headless mode.\n[pid=4476][err] Could not find profile folder.\n[pid=4476] <process did exit: exitCode=1, signal=null>\n[pid=4476] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-XvnJKF -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4476\u001b[22m\n\u001b[2m  - [pid=4476][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4476][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4476] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4476] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4476] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4476] <kill>\u001b[22m\n\u001b[2m  - [pid=4476] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4476] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4476] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-XvnJKF -juggler-pipe -silent\n<launched> pid=4476\n[pid=4476][err] *** You are running in headless mode.\n[pid=4476][err] Could not find profile folder.\n[pid=4476] <process did exit: exitCode=1, signal=null>\n[pid=4476] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-XvnJKF -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4476\u001b[22m\n\u001b[2m  - [pid=4476][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4476][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4476] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4476] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4476] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4476] <kill>\u001b[22m\n\u001b[2m  - [pid=4476] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4476] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4476] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-XvnJKF -juggler-pipe -silent\n<launched> pid=4476\n[pid=4476][err] *** You are running in headless mode.\n[pid=4476][err] Could not find profile folder.\n[pid=4476] <process did exit: exitCode=1, signal=null>\n[pid=4476] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-XvnJKF -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4476\u001b[22m\n\u001b[2m  - [pid=4476][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4476][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4476] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4476] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4476] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4476] <kill>\u001b[22m\n\u001b[2m  - [pid=4476] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4476] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4476] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:18.022Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B2-scene--533be-dialog-focus-and-navigation-firefox/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B2-scene--533be-dialog-focus-and-navigation-firefox/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-2769ab5f99c1fdf0c1f7",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "B3 mobile entry coordinates across all tools",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-6WZA3c -juggler-pipe -silent\n<launched> pid=4478\n[pid=4478][err] *** You are running in headless mode.\n[pid=4478][err] Could not find profile folder.\n[pid=4478] <process did exit: exitCode=1, signal=null>\n[pid=4478] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-6WZA3c -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4478\u001b[22m\n\u001b[2m  - [pid=4478][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4478][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4478] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4478] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4478] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4478] <kill>\u001b[22m\n\u001b[2m  - [pid=4478] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4478] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4478] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-6WZA3c -juggler-pipe -silent\n<launched> pid=4478\n[pid=4478][err] *** You are running in headless mode.\n[pid=4478][err] Could not find profile folder.\n[pid=4478] <process did exit: exitCode=1, signal=null>\n[pid=4478] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-6WZA3c -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4478\u001b[22m\n\u001b[2m  - [pid=4478][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4478][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4478] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4478] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4478] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4478] <kill>\u001b[22m\n\u001b[2m  - [pid=4478] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4478] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4478] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-6WZA3c -juggler-pipe -silent\n<launched> pid=4478\n[pid=4478][err] *** You are running in headless mode.\n[pid=4478][err] Could not find profile folder.\n[pid=4478] <process did exit: exitCode=1, signal=null>\n[pid=4478] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-6WZA3c -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4478\u001b[22m\n\u001b[2m  - [pid=4478][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4478][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4478] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4478] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4478] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4478] <kill>\u001b[22m\n\u001b[2m  - [pid=4478] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4478] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4478] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:18.342Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B3-mobile-907b4-oordinates-across-all-tools-firefox/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B3-mobile-907b4-oordinates-across-all-tools-firefox/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-37980669d86eaac69f36",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "B1 translation transfers text to all three destinations",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-NaLpl6 -juggler-pipe -silent\n<launched> pid=4480\n[pid=4480][err] *** You are running in headless mode.\n[pid=4480][err] Could not find profile folder.\n[pid=4480] <process did exit: exitCode=1, signal=null>\n[pid=4480] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-NaLpl6 -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4480\u001b[22m\n\u001b[2m  - [pid=4480][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4480][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4480] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4480] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4480] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4480] <kill>\u001b[22m\n\u001b[2m  - [pid=4480] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4480] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4480] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-NaLpl6 -juggler-pipe -silent\n<launched> pid=4480\n[pid=4480][err] *** You are running in headless mode.\n[pid=4480][err] Could not find profile folder.\n[pid=4480] <process did exit: exitCode=1, signal=null>\n[pid=4480] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-NaLpl6 -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4480\u001b[22m\n\u001b[2m  - [pid=4480][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4480][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4480] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4480] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4480] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4480] <kill>\u001b[22m\n\u001b[2m  - [pid=4480] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4480] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4480] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-NaLpl6 -juggler-pipe -silent\n<launched> pid=4480\n[pid=4480][err] *** You are running in headless mode.\n[pid=4480][err] Could not find profile folder.\n[pid=4480] <process did exit: exitCode=1, signal=null>\n[pid=4480] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-NaLpl6 -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4480\u001b[22m\n\u001b[2m  - [pid=4480][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4480][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4480] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4480] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4480] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4480] <kill>\u001b[22m\n\u001b[2m  - [pid=4480] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4480] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4480] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:18.665Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B1-transl-839e0-t-to-all-three-destinations-firefox/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B1-transl-839e0-t-to-all-three-destinations-firefox/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-1208a3a5614b46c4bc5a",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "B3 four new examples preserve existing user content",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-JA6QZy -juggler-pipe -silent\n<launched> pid=4482\n[pid=4482][err] *** You are running in headless mode.\n[pid=4482][err] Could not find profile folder.\n[pid=4482] <process did exit: exitCode=1, signal=null>\n[pid=4482] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-JA6QZy -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4482\u001b[22m\n\u001b[2m  - [pid=4482][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4482][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4482] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4482] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4482] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4482] <kill>\u001b[22m\n\u001b[2m  - [pid=4482] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4482] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4482] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-JA6QZy -juggler-pipe -silent\n<launched> pid=4482\n[pid=4482][err] *** You are running in headless mode.\n[pid=4482][err] Could not find profile folder.\n[pid=4482] <process did exit: exitCode=1, signal=null>\n[pid=4482] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-JA6QZy -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4482\u001b[22m\n\u001b[2m  - [pid=4482][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4482][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4482] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4482] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4482] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4482] <kill>\u001b[22m\n\u001b[2m  - [pid=4482] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4482] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4482] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-JA6QZy -juggler-pipe -silent\n<launched> pid=4482\n[pid=4482][err] *** You are running in headless mode.\n[pid=4482][err] Could not find profile folder.\n[pid=4482] <process did exit: exitCode=1, signal=null>\n[pid=4482] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-JA6QZy -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4482\u001b[22m\n\u001b[2m  - [pid=4482][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4482][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4482] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4482] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4482] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4482] <kill>\u001b[22m\n\u001b[2m  - [pid=4482] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4482] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4482] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:18.983Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B3-four-n-0c940-serve-existing-user-content-firefox/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B3-four-n-0c940-serve-existing-user-content-firefox/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-6b2094ae51383b7cbdba",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "B1 Excel CSV output can continue to viewer, then filtered Excel",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-LRMqZk -juggler-pipe -silent\n<launched> pid=4484\n[pid=4484][err] *** You are running in headless mode.\n[pid=4484][err] Could not find profile folder.\n[pid=4484] <process did exit: exitCode=1, signal=null>\n[pid=4484] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-LRMqZk -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4484\u001b[22m\n\u001b[2m  - [pid=4484][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4484][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4484] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4484] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4484] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4484] <kill>\u001b[22m\n\u001b[2m  - [pid=4484] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4484] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4484] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-LRMqZk -juggler-pipe -silent\n<launched> pid=4484\n[pid=4484][err] *** You are running in headless mode.\n[pid=4484][err] Could not find profile folder.\n[pid=4484] <process did exit: exitCode=1, signal=null>\n[pid=4484] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-LRMqZk -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4484\u001b[22m\n\u001b[2m  - [pid=4484][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4484][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4484] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4484] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4484] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4484] <kill>\u001b[22m\n\u001b[2m  - [pid=4484] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4484] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4484] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-LRMqZk -juggler-pipe -silent\n<launched> pid=4484\n[pid=4484][err] *** You are running in headless mode.\n[pid=4484][err] Could not find profile folder.\n[pid=4484] <process did exit: exitCode=1, signal=null>\n[pid=4484] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-LRMqZk -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4484\u001b[22m\n\u001b[2m  - [pid=4484][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4484][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4484] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4484] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4484] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4484] <kill>\u001b[22m\n\u001b[2m  - [pid=4484] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4484] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4484] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:19.297Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B1-Excel--e4c29--viewer-then-filtered-Excel-firefox/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B1-Excel--e4c29--viewer-then-filtered-Excel-firefox/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-03c25d9e8ca885fbbd6b",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "B1 actual local OCR hands recognized text to cleanup",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-W9XsAS -juggler-pipe -silent\n<launched> pid=4486\n[pid=4486][err] *** You are running in headless mode.\n[pid=4486][err] Could not find profile folder.\n[pid=4486] <process did exit: exitCode=1, signal=null>\n[pid=4486] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-W9XsAS -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4486\u001b[22m\n\u001b[2m  - [pid=4486][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4486][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4486] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4486] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4486] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4486] <kill>\u001b[22m\n\u001b[2m  - [pid=4486] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4486] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4486] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-W9XsAS -juggler-pipe -silent\n<launched> pid=4486\n[pid=4486][err] *** You are running in headless mode.\n[pid=4486][err] Could not find profile folder.\n[pid=4486] <process did exit: exitCode=1, signal=null>\n[pid=4486] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-W9XsAS -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4486\u001b[22m\n\u001b[2m  - [pid=4486][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4486][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4486] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4486] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4486] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4486] <kill>\u001b[22m\n\u001b[2m  - [pid=4486] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4486] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4486] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-W9XsAS -juggler-pipe -silent\n<launched> pid=4486\n[pid=4486][err] *** You are running in headless mode.\n[pid=4486][err] Could not find profile folder.\n[pid=4486] <process did exit: exitCode=1, signal=null>\n[pid=4486] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-W9XsAS -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4486\u001b[22m\n\u001b[2m  - [pid=4486][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4486][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4486] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4486] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4486] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4486] <kill>\u001b[22m\n\u001b[2m  - [pid=4486] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4486] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4486] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:19.613Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B1-actual-dd1e9--recognized-text-to-cleanup-firefox/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B1-actual-dd1e9--recognized-text-to-cleanup-firefox/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-2c0a95059e2c5400bb5a",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "B1 split multiple PDFs, merge, compress, reorganize and split again",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-PBxD2g -juggler-pipe -silent\n<launched> pid=4488\n[pid=4488][err] *** You are running in headless mode.\n[pid=4488][err] Could not find profile folder.\n[pid=4488] <process did exit: exitCode=1, signal=null>\n[pid=4488] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-PBxD2g -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4488\u001b[22m\n\u001b[2m  - [pid=4488][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4488][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4488] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4488] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4488] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4488] <kill>\u001b[22m\n\u001b[2m  - [pid=4488] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4488] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4488] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-PBxD2g -juggler-pipe -silent\n<launched> pid=4488\n[pid=4488][err] *** You are running in headless mode.\n[pid=4488][err] Could not find profile folder.\n[pid=4488] <process did exit: exitCode=1, signal=null>\n[pid=4488] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-PBxD2g -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4488\u001b[22m\n\u001b[2m  - [pid=4488][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4488][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4488] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4488] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4488] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4488] <kill>\u001b[22m\n\u001b[2m  - [pid=4488] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4488] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4488] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-PBxD2g -juggler-pipe -silent\n<launched> pid=4488\n[pid=4488][err] *** You are running in headless mode.\n[pid=4488][err] Could not find profile folder.\n[pid=4488] <process did exit: exitCode=1, signal=null>\n[pid=4488] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-PBxD2g -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4488\u001b[22m\n\u001b[2m  - [pid=4488][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4488][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4488] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4488] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4488] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4488] <kill>\u001b[22m\n\u001b[2m  - [pid=4488] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4488] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4488] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:19.927Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B1-split--fefa4--reorganize-and-split-again-firefox/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-b-workflow-B1-split--fefa4--reorganize-and-split-again-firefox/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-0f6b49faf682600ffa74",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 126,
+          "column": 1
+        },
+        {
+          "title": "B1 filtered CSV handoff preserves text and is cleared on reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 564,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:21.960Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-74130fb1b51d6cf32266",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "B1 merged PDF passes to split without selecting another file",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 539,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:22.682Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-6dc68de942a7f0a75301",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "B2 scene, keyboard search, dialog focus and navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5406,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:23.225Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-4975575977930d701461",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "B3 mobile entry coordinates across all tools",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2569,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:28.640Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mobile-positions",
+                      "contentType": "application/json",
+                      "body": "W3sicGF0aCI6Ii9vZmZpY2UvZmlsZS10cmFuc2xhdGlvbi8iLCJ5IjoyMTIuNTYyNX0seyJwYXRoIjoiL29mZmljZS9pbWFnZS1vY3IvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9wZGYtY29tcHJlc3MvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9leGNlbC1jc3YvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9jc3Ytdmlld2VyLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2UvaW1hZ2UtY3JvcC8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3BkZi1vcmdhbml6ZXIvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS90ZXh0LXdvcmtiZW5jaC8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3RleHQtZGlmZi8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3JlY29yZC1kaWZmLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2UvZmlsZS1kaWZmLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvanNvbi15YW1sLyIsInkiOjE3OC43ODEyNX0seyJwYXRoIjoiL2RldmVsb3Blci9uZGpzb24vIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL2RldmVsb3Blci9jcm9uLXByZXZpZXcvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL2RldmVsb3Blci9yZWdleC10ZXN0ZXIvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL2RldmVsb3Blci91cmwtcXVlcnkvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL2RldmVsb3Blci9pcHY0LXN1Ym5ldC8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvZGV2ZWxvcGVyL2pzb24tcmVkYWN0LyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvanNvbi1kaWZmLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2UvaW1hZ2UtY29udmVydC8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL2ltYWdlcy10by1wZGYvIiwieSI6MTc4Ljc4MTI1fSx7InBhdGgiOiIvb2ZmaWNlL2RhdGUtY2FsY3VsYXRvci8iLCJ5IjoxNzguNzgxMjV9LHsicGF0aCI6Ii9vZmZpY2UvcGRmLW1lcmdlLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2Uvd29yZC10by1wZGYvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9wZGYtc3BsaXQvIiwieSI6MTc4Ljc4MTI1fSx7InBhdGgiOiIvb2ZmaWNlL3RleHQtY2xlYW51cC8iLCJ5IjoxNzguNzgxMjV9LHsicGF0aCI6Ii9vZmZpY2UvbWFya2Rvd24tdGFibGUvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9jc3YtanNvbi8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3RleHQtc3RhdGlzdGljcy8iLCJ5IjoxNzguNzgxMjV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvanNvbi1mb3JtYXR0ZXIvIiwieSI6MjEyLjU2MjV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvdXJsLWVuY29kZXIvIiwieSI6MTc4Ljc4MTI1fSx7InBhdGgiOiIvZGV2ZWxvcGVyLzJmYS8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvZGV2ZWxvcGVyL2Jhc2U2NC8iLCJ5IjoxNzguNzgxMjV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvdGltZXN0YW1wLyIsInkiOjE3OC43ODEyNX0seyJwYXRoIjoiL2RldmVsb3Blci91dWlkLyIsInkiOjE3OC43ODEyNX1d"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-16fd094bc350bd6100ae",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "B1 translation transfers text to all three destinations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 770,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:31.218Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-4de807b24b185b129550",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "B3 four new examples preserve existing user content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 839,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:31.997Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-90fd7a3b28b1bce20f80",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "B1 Excel CSV output can continue to viewer, then filtered Excel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 591,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:32.842Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-0507d9a94e0407e16dcc",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "B1 actual local OCR hands recognized text to cleanup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 622,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:33.437Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-48badde01df11d1bd536",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "B1 split multiple PDFs, merge, compress, reorganize and split again",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1329,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:34.064Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-40917f9a848e15bdccec",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 126,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "batch-c4-reference.spec.ts",
+      "file": "batch-c4-reference.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "全部35工具链接角色及10参考区在320px可阅读",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2561,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "/office/file-translation/",
+                      "duration": 70
+                    },
+                    {
+                      "title": "/office/image-ocr/",
+                      "duration": 152
+                    },
+                    {
+                      "title": "/office/pdf-compress/",
+                      "duration": 95
+                    },
+                    {
+                      "title": "/office/excel-csv/",
+                      "duration": 95
+                    },
+                    {
+                      "title": "/office/csv-viewer/",
+                      "duration": 95
+                    },
+                    {
+                      "title": "/office/image-crop/",
+                      "duration": 46
+                    },
+                    {
+                      "title": "/office/pdf-organizer/",
+                      "duration": 48
+                    },
+                    {
+                      "title": "/office/text-workbench/",
+                      "duration": 54
+                    },
+                    {
+                      "title": "/office/text-diff/",
+                      "duration": 50
+                    },
+                    {
+                      "title": "/office/record-diff/",
+                      "duration": 46
+                    },
+                    {
+                      "title": "/office/file-diff/",
+                      "duration": 47
+                    },
+                    {
+                      "title": "/developer/json-yaml/",
+                      "duration": 47
+                    },
+                    {
+                      "title": "/developer/ndjson/",
+                      "duration": 47
+                    },
+                    {
+                      "title": "/developer/cron-preview/",
+                      "duration": 95
+                    },
+                    {
+                      "title": "/developer/regex-tester/",
+                      "duration": 44
+                    },
+                    {
+                      "title": "/developer/url-query/",
+                      "duration": 45
+                    },
+                    {
+                      "title": "/developer/ipv4-subnet/",
+                      "duration": 78
+                    },
+                    {
+                      "title": "/developer/json-redact/",
+                      "duration": 45
+                    },
+                    {
+                      "title": "/developer/json-diff/",
+                      "duration": 55
+                    },
+                    {
+                      "title": "/office/image-convert/",
+                      "duration": 95
+                    },
+                    {
+                      "title": "/office/images-to-pdf/",
+                      "duration": 150
+                    },
+                    {
+                      "title": "/office/date-calculator/",
+                      "duration": 45
+                    },
+                    {
+                      "title": "/office/pdf-merge/",
+                      "duration": 77
+                    },
+                    {
+                      "title": "/office/word-to-pdf/",
+                      "duration": 46
+                    },
+                    {
+                      "title": "/office/pdf-split/",
+                      "duration": 42
+                    },
+                    {
+                      "title": "/office/text-cleanup/",
+                      "duration": 54
+                    },
+                    {
+                      "title": "/office/markdown-table/",
+                      "duration": 41
+                    },
+                    {
+                      "title": "/office/csv-json/",
+                      "duration": 94
+                    },
+                    {
+                      "title": "/office/text-statistics/",
+                      "duration": 46
+                    },
+                    {
+                      "title": "/developer/json-formatter/",
+                      "duration": 78
+                    },
+                    {
+                      "title": "/developer/url-encoder/",
+                      "duration": 78
+                    },
+                    {
+                      "title": "/developer/2fa/",
+                      "duration": 46
+                    },
+                    {
+                      "title": "/developer/base64/",
+                      "duration": 45
+                    },
+                    {
+                      "title": "/developer/timestamp/",
+                      "duration": 152
+                    },
+                    {
+                      "title": "/developer/uuid/",
+                      "duration": 157
+                    }
+                  ],
+                  "startTime": "2026-12-28T12:15:56.061Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59acb8954e0cdcb8a0fb-994c88d91c0bf366ef07",
+          "file": "batch-c4-reference.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "路由按需加载参考正文且打印隐藏",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1196,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:15:58.626Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59acb8954e0cdcb8a0fb-8ff26667d788a71cb58d",
+          "file": "batch-c4-reference.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "全部35工具链接角色及10参考区在320px可阅读",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-KK6yHs -juggler-pipe -silent\n<launched> pid=4490\n[pid=4490][err] *** You are running in headless mode.\n[pid=4490][err] Could not find profile folder.\n[pid=4490] <process did exit: exitCode=1, signal=null>\n[pid=4490] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-KK6yHs -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4490\u001b[22m\n\u001b[2m  - [pid=4490][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4490][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4490] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4490] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4490] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4490] <kill>\u001b[22m\n\u001b[2m  - [pid=4490] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4490] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4490] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-KK6yHs -juggler-pipe -silent\n<launched> pid=4490\n[pid=4490][err] *** You are running in headless mode.\n[pid=4490][err] Could not find profile folder.\n[pid=4490] <process did exit: exitCode=1, signal=null>\n[pid=4490] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-KK6yHs -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4490\u001b[22m\n\u001b[2m  - [pid=4490][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4490][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4490] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4490] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4490] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4490] <kill>\u001b[22m\n\u001b[2m  - [pid=4490] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4490] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4490] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-KK6yHs -juggler-pipe -silent\n<launched> pid=4490\n[pid=4490][err] *** You are running in headless mode.\n[pid=4490][err] Could not find profile folder.\n[pid=4490] <process did exit: exitCode=1, signal=null>\n[pid=4490] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-KK6yHs -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4490\u001b[22m\n\u001b[2m  - [pid=4490][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4490][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4490] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4490] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4490] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4490] <kill>\u001b[22m\n\u001b[2m  - [pid=4490] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4490] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4490] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:20.212Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-c4-reference-全部35工具链接角色及10参考区在320px可阅读-firefox/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-c4-reference-全部35工具链接角色及10参考区在320px可阅读-firefox/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "59acb8954e0cdcb8a0fb-479fa10b6be48e6939cf",
+          "file": "batch-c4-reference.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "路由按需加载参考正文且打印隐藏",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-YF9eTQ -juggler-pipe -silent\n<launched> pid=4492\n[pid=4492][err] *** You are running in headless mode.\n[pid=4492][err] Could not find profile folder.\n[pid=4492] <process did exit: exitCode=1, signal=null>\n[pid=4492] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-YF9eTQ -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4492\u001b[22m\n\u001b[2m  - [pid=4492][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4492][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4492] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4492] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4492] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4492] <kill>\u001b[22m\n\u001b[2m  - [pid=4492] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4492] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4492] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-YF9eTQ -juggler-pipe -silent\n<launched> pid=4492\n[pid=4492][err] *** You are running in headless mode.\n[pid=4492][err] Could not find profile folder.\n[pid=4492] <process did exit: exitCode=1, signal=null>\n[pid=4492] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-YF9eTQ -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4492\u001b[22m\n\u001b[2m  - [pid=4492][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4492][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4492] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4492] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4492] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4492] <kill>\u001b[22m\n\u001b[2m  - [pid=4492] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4492] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4492] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-YF9eTQ -juggler-pipe -silent\n<launched> pid=4492\n[pid=4492][err] *** You are running in headless mode.\n[pid=4492][err] Could not find profile folder.\n[pid=4492] <process did exit: exitCode=1, signal=null>\n[pid=4492] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-YF9eTQ -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4492\u001b[22m\n\u001b[2m  - [pid=4492][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4492][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4492] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4492] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4492] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4492] <kill>\u001b[22m\n\u001b[2m  - [pid=4492] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4492] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4492] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:20.496Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-c4-reference-路由按需加载参考正文且打印隐藏-firefox/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/batch-c4-reference-路由按需加载参考正文且打印隐藏-firefox/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "59acb8954e0cdcb8a0fb-d04c37555c4ccff14373",
+          "file": "batch-c4-reference.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "全部35工具链接角色及10参考区在320px可阅读",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2921,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "/office/file-translation/",
+                      "duration": 95
+                    },
+                    {
+                      "title": "/office/image-ocr/",
+                      "duration": 57
+                    },
+                    {
+                      "title": "/office/pdf-compress/",
+                      "duration": 93
+                    },
+                    {
+                      "title": "/office/excel-csv/",
+                      "duration": 87
+                    },
+                    {
+                      "title": "/office/csv-viewer/",
+                      "duration": 79
+                    },
+                    {
+                      "title": "/office/image-crop/",
+                      "duration": 78
+                    },
+                    {
+                      "title": "/office/pdf-organizer/",
+                      "duration": 51
+                    },
+                    {
+                      "title": "/office/text-workbench/",
+                      "duration": 88
+                    },
+                    {
+                      "title": "/office/text-diff/",
+                      "duration": 54
+                    },
+                    {
+                      "title": "/office/record-diff/",
+                      "duration": 51
+                    },
+                    {
+                      "title": "/office/file-diff/",
+                      "duration": 76
+                    },
+                    {
+                      "title": "/developer/json-yaml/",
+                      "duration": 104
+                    },
+                    {
+                      "title": "/developer/ndjson/",
+                      "duration": 58
+                    },
+                    {
+                      "title": "/developer/cron-preview/",
+                      "duration": 112
+                    },
+                    {
+                      "title": "/developer/regex-tester/",
+                      "duration": 62
+                    },
+                    {
+                      "title": "/developer/url-query/",
+                      "duration": 57
+                    },
+                    {
+                      "title": "/developer/ipv4-subnet/",
+                      "duration": 131
+                    },
+                    {
+                      "title": "/developer/json-redact/",
+                      "duration": 56
+                    },
+                    {
+                      "title": "/developer/json-diff/",
+                      "duration": 64
+                    },
+                    {
+                      "title": "/office/image-convert/",
+                      "duration": 109
+                    },
+                    {
+                      "title": "/office/images-to-pdf/",
+                      "duration": 57
+                    },
+                    {
+                      "title": "/office/date-calculator/",
+                      "duration": 82
+                    },
+                    {
+                      "title": "/office/pdf-merge/",
+                      "duration": 91
+                    },
+                    {
+                      "title": "/office/word-to-pdf/",
+                      "duration": 58
+                    },
+                    {
+                      "title": "/office/pdf-split/",
+                      "duration": 50
+                    },
+                    {
+                      "title": "/office/text-cleanup/",
+                      "duration": 52
+                    },
+                    {
+                      "title": "/office/markdown-table/",
+                      "duration": 47
+                    },
+                    {
+                      "title": "/office/csv-json/",
+                      "duration": 82
+                    },
+                    {
+                      "title": "/office/text-statistics/",
+                      "duration": 92
+                    },
+                    {
+                      "title": "/developer/json-formatter/",
+                      "duration": 104
+                    },
+                    {
+                      "title": "/developer/url-encoder/",
+                      "duration": 120
+                    },
+                    {
+                      "title": "/developer/2fa/",
+                      "duration": 95
+                    },
+                    {
+                      "title": "/developer/base64/",
+                      "duration": 75
+                    },
+                    {
+                      "title": "/developer/timestamp/",
+                      "duration": 73
+                    },
+                    {
+                      "title": "/developer/uuid/",
+                      "duration": 76
+                    }
+                  ],
+                  "startTime": "2026-12-28T12:16:35.402Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59acb8954e0cdcb8a0fb-cc518737633a6ba0b705",
+          "file": "batch-c4-reference.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "路由按需加载参考正文且打印隐藏",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1320,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:38.332Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59acb8954e0cdcb8a0fb-fcd4416fc90745d2f83c",
+          "file": "batch-c4-reference.spec.ts",
+          "line": 29,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "json-guide.spec.ts",
+      "file": "json-guide.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "JSON 页内指南、选区与双向键盘 375",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5280,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    40,\u001b[22m\n\u001b[2m    58,\u001b[22m\n\u001b[2m    32,\u001b[22m\n\u001b[32m-   8,\u001b[39m\n\u001b[31m+   0,\u001b[39m\n\u001b[2m    2,\u001b[22m\n\u001b[2m    \"http://127.0.0.1:4177/developer/json-formatter/\",\u001b[22m\n\u001b[2m    1798460159860.8,\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    40,\u001b[22m\n\u001b[2m    58,\u001b[22m\n\u001b[2m    32,\u001b[22m\n\u001b[32m-   8,\u001b[39m\n\u001b[31m+   0,\u001b[39m\n\u001b[2m    2,\u001b[22m\n\u001b[2m    \"http://127.0.0.1:4177/developer/json-formatter/\",\u001b[22m\n\u001b[2m    1798460159860.8,\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts:40:33",
+                    "location": {
+                      "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts",
+                      "column": 33,
+                      "line": 40
+                    },
+                    "snippet": "  38 |     await last.click()\n  39 |     await expect(trigger).toBeFocused()\n> 40 |     await expect.poll(snapshot).toEqual(before)\n     |                                 ^\n  41 |     await expect(input).toHaveValue(text)\n  42 |     await expect(page.locator('#json-output')).toHaveValue(JSON.stringify(JSON.parse(text)))\n  43 |     await trigger.press('Space')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts",
+                        "column": 33,
+                        "line": 40
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    40,\u001b[22m\n\u001b[2m    58,\u001b[22m\n\u001b[2m    32,\u001b[22m\n\u001b[32m-   8,\u001b[39m\n\u001b[31m+   0,\u001b[39m\n\u001b[2m    2,\u001b[22m\n\u001b[2m    \"http://127.0.0.1:4177/developer/json-formatter/\",\u001b[22m\n\u001b[2m    1798460159860.8,\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  38 |     await last.click()\n  39 |     await expect(trigger).toBeFocused()\n> 40 |     await expect.poll(snapshot).toEqual(before)\n     |                                 ^\n  41 |     await expect(input).toHaveValue(text)\n  42 |     await expect(page.locator('#json-output')).toHaveValue(JSON.stringify(JSON.parse(text)))\n  43 |     await trigger.press('Space')\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts:40:33"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:15:59.829Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-375-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-375-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-375-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts",
+                    "column": 33,
+                    "line": 40
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-7d588bc5f7f9f092baa5",
+          "file": "json-guide.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "JSON 页内指南、选区与双向键盘 390",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5422,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\nExpected: focused\nReceived: inactive\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('#tool-guide').getByRole('button', { name: '关闭使用指南' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\u001b[22m\n\u001b[2m    14 × locator resolved to <button type=\"button\" data-v-d89c4ed4=\"\" class=\"tool-jump guide-end\">关闭使用指南</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\nExpected: focused\nReceived: inactive\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('#tool-guide').getByRole('button', { name: '关闭使用指南' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\u001b[22m\n\u001b[2m    14 × locator resolved to <button type=\"button\" data-v-d89c4ed4=\"\" class=\"tool-jump guide-end\">关闭使用指南</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts:62:24",
+                    "location": {
+                      "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts",
+                      "column": 24,
+                      "line": 62
+                    },
+                    "snippet": "  60 |     const tab = ordinary ? 'Tab' : 'Alt+Tab'\n  61 |     await page.keyboard.press(tab)\n> 62 |     await expect(last).toBeFocused()\n     |                        ^\n  63 |     await page.keyboard.press('Shift+'+tab)\n  64 |     await expect(close).toBeFocused()\n  65 |     await page.keyboard.press('Enter')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts",
+                        "column": 24,
+                        "line": 62
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\nExpected: focused\nReceived: inactive\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('#tool-guide').getByRole('button', { name: '关闭使用指南' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\u001b[22m\n\u001b[2m    14 × locator resolved to <button type=\"button\" data-v-d89c4ed4=\"\" class=\"tool-jump guide-end\">关闭使用指南</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n\n  60 |     const tab = ordinary ? 'Tab' : 'Alt+Tab'\n  61 |     await page.keyboard.press(tab)\n> 62 |     await expect(last).toBeFocused()\n     |                        ^\n  63 |     await page.keyboard.press('Shift+'+tab)\n  64 |     await expect(close).toBeFocused()\n  65 |     await page.keyboard.press('Enter')\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts:62:24"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:05.317Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "默认 Tab",
+                      "contentType": "application/json",
+                      "body": "eyJvcmRpbmFyeSI6dHJ1ZX0="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-390-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-390-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-390-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts",
+                    "column": 24,
+                    "line": 62
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-ed4b1864f49a377ad2f7",
+          "file": "json-guide.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "JSON 页内指南、选区与双向键盘 1024",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5408,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\nExpected: focused\nReceived: inactive\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('#tool-guide').getByRole('button', { name: '关闭使用指南' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\u001b[22m\n\u001b[2m    14 × locator resolved to <button type=\"button\" data-v-d89c4ed4=\"\" class=\"tool-jump guide-end\">关闭使用指南</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\nExpected: focused\nReceived: inactive\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('#tool-guide').getByRole('button', { name: '关闭使用指南' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\u001b[22m\n\u001b[2m    14 × locator resolved to <button type=\"button\" data-v-d89c4ed4=\"\" class=\"tool-jump guide-end\">关闭使用指南</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts:62:24",
+                    "location": {
+                      "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts",
+                      "column": 24,
+                      "line": 62
+                    },
+                    "snippet": "  60 |     const tab = ordinary ? 'Tab' : 'Alt+Tab'\n  61 |     await page.keyboard.press(tab)\n> 62 |     await expect(last).toBeFocused()\n     |                        ^\n  63 |     await page.keyboard.press('Shift+'+tab)\n  64 |     await expect(close).toBeFocused()\n  65 |     await page.keyboard.press('Enter')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts",
+                        "column": 24,
+                        "line": 62
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\nExpected: focused\nReceived: inactive\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('#tool-guide').getByRole('button', { name: '关闭使用指南' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\u001b[22m\n\u001b[2m    14 × locator resolved to <button type=\"button\" data-v-d89c4ed4=\"\" class=\"tool-jump guide-end\">关闭使用指南</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n\n  60 |     const tab = ordinary ? 'Tab' : 'Alt+Tab'\n  61 |     await page.keyboard.press(tab)\n> 62 |     await expect(last).toBeFocused()\n     |                        ^\n  63 |     await page.keyboard.press('Shift+'+tab)\n  64 |     await expect(close).toBeFocused()\n  65 |     await page.keyboard.press('Enter')\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts:62:24"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:11.009Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "默认 Tab",
+                      "contentType": "application/json",
+                      "body": "eyJvcmRpbmFyeSI6dHJ1ZX0="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-1024-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-1024-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-1024-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts",
+                    "column": 24,
+                    "line": 62
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-e6dfc736f724e1b49883",
+          "file": "json-guide.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "JSON 指南显式书签和历史往返",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 183,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:16.687Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-09461c3f94324fc582e3",
+          "file": "json-guide.spec.ts",
+          "line": 77,
+          "column": 1
+        },
+        {
+          "title": "JSON 页内指南、选区与双向键盘 375",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-5gIIbq -juggler-pipe -silent\n<launched> pid=4494\n[pid=4494][err] *** You are running in headless mode.\n[pid=4494][err] Could not find profile folder.\n[pid=4494] <process did exit: exitCode=1, signal=null>\n[pid=4494] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-5gIIbq -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4494\u001b[22m\n\u001b[2m  - [pid=4494][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4494][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4494] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4494] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4494] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4494] <kill>\u001b[22m\n\u001b[2m  - [pid=4494] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4494] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4494] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-5gIIbq -juggler-pipe -silent\n<launched> pid=4494\n[pid=4494][err] *** You are running in headless mode.\n[pid=4494][err] Could not find profile folder.\n[pid=4494] <process did exit: exitCode=1, signal=null>\n[pid=4494] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-5gIIbq -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4494\u001b[22m\n\u001b[2m  - [pid=4494][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4494][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4494] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4494] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4494] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4494] <kill>\u001b[22m\n\u001b[2m  - [pid=4494] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4494] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4494] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-5gIIbq -juggler-pipe -silent\n<launched> pid=4494\n[pid=4494][err] *** You are running in headless mode.\n[pid=4494][err] Could not find profile folder.\n[pid=4494] <process did exit: exitCode=1, signal=null>\n[pid=4494] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-5gIIbq -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4494\u001b[22m\n\u001b[2m  - [pid=4494][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4494][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4494] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4494] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4494] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4494] <kill>\u001b[22m\n\u001b[2m  - [pid=4494] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4494] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4494] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:20.780Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-375-firefox/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-375-firefox/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-b5111d8cbcb3ae66ca52",
+          "file": "json-guide.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "JSON 页内指南、选区与双向键盘 390",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 16,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-5wdERZ -juggler-pipe -silent\n<launched> pid=4496\n[pid=4496][err] *** You are running in headless mode.\n[pid=4496][err] Could not find profile folder.\n[pid=4496] <process did exit: exitCode=1, signal=null>\n[pid=4496] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-5wdERZ -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4496\u001b[22m\n\u001b[2m  - [pid=4496][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4496][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4496] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4496] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4496] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4496] <kill>\u001b[22m\n\u001b[2m  - [pid=4496] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4496] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4496] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-5wdERZ -juggler-pipe -silent\n<launched> pid=4496\n[pid=4496][err] *** You are running in headless mode.\n[pid=4496][err] Could not find profile folder.\n[pid=4496] <process did exit: exitCode=1, signal=null>\n[pid=4496] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-5wdERZ -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4496\u001b[22m\n\u001b[2m  - [pid=4496][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4496][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4496] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4496] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4496] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4496] <kill>\u001b[22m\n\u001b[2m  - [pid=4496] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4496] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4496] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-5wdERZ -juggler-pipe -silent\n<launched> pid=4496\n[pid=4496][err] *** You are running in headless mode.\n[pid=4496][err] Could not find profile folder.\n[pid=4496] <process did exit: exitCode=1, signal=null>\n[pid=4496] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-5wdERZ -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4496\u001b[22m\n\u001b[2m  - [pid=4496][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4496][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4496] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4496] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4496] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4496] <kill>\u001b[22m\n\u001b[2m  - [pid=4496] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4496] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4496] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:21.064Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-390-firefox/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-390-firefox/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-0b9df2952f922b0c67ef",
+          "file": "json-guide.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "JSON 页内指南、选区与双向键盘 1024",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 17,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-QWqDH5 -juggler-pipe -silent\n<launched> pid=4498\n[pid=4498][err] *** You are running in headless mode.\n[pid=4498][err] Could not find profile folder.\n[pid=4498] <process did exit: exitCode=1, signal=null>\n[pid=4498] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-QWqDH5 -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4498\u001b[22m\n\u001b[2m  - [pid=4498][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4498][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4498] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4498] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4498] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4498] <kill>\u001b[22m\n\u001b[2m  - [pid=4498] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4498] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4498] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-QWqDH5 -juggler-pipe -silent\n<launched> pid=4498\n[pid=4498][err] *** You are running in headless mode.\n[pid=4498][err] Could not find profile folder.\n[pid=4498] <process did exit: exitCode=1, signal=null>\n[pid=4498] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-QWqDH5 -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4498\u001b[22m\n\u001b[2m  - [pid=4498][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4498][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4498] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4498] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4498] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4498] <kill>\u001b[22m\n\u001b[2m  - [pid=4498] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4498] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4498] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-QWqDH5 -juggler-pipe -silent\n<launched> pid=4498\n[pid=4498][err] *** You are running in headless mode.\n[pid=4498][err] Could not find profile folder.\n[pid=4498] <process did exit: exitCode=1, signal=null>\n[pid=4498] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-QWqDH5 -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4498\u001b[22m\n\u001b[2m  - [pid=4498][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4498][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4498] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4498] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4498] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4498] <kill>\u001b[22m\n\u001b[2m  - [pid=4498] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4498] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4498] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:21.350Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-1024-firefox/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-1024-firefox/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-e32bc976333bd4c2eb80",
+          "file": "json-guide.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "JSON 指南显式书签和历史往返",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 18,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-PD1Yr9 -juggler-pipe -silent\n<launched> pid=4506\n[pid=4506][err] *** You are running in headless mode.\n[pid=4506][err] Could not find profile folder.\n[pid=4506] <process did exit: exitCode=1, signal=null>\n[pid=4506] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-PD1Yr9 -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4506\u001b[22m\n\u001b[2m  - [pid=4506][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4506][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4506] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4506] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4506] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4506] <kill>\u001b[22m\n\u001b[2m  - [pid=4506] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4506] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4506] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-PD1Yr9 -juggler-pipe -silent\n<launched> pid=4506\n[pid=4506][err] *** You are running in headless mode.\n[pid=4506][err] Could not find profile folder.\n[pid=4506] <process did exit: exitCode=1, signal=null>\n[pid=4506] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-PD1Yr9 -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4506\u001b[22m\n\u001b[2m  - [pid=4506][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4506][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4506] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4506] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4506] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4506] <kill>\u001b[22m\n\u001b[2m  - [pid=4506] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4506] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4506] <gracefully close end>\u001b[22m\n"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-PD1Yr9 -juggler-pipe -silent\n<launched> pid=4506\n[pid=4506][err] *** You are running in headless mode.\n[pid=4506][err] Could not find profile folder.\n[pid=4506] <process did exit: exitCode=1, signal=null>\n[pid=4506] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/user/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/6f/zq1s88vj7qjgk390n0vq_zqw0000gn/T/playwright_firefoxdev_profile-PD1Yr9 -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=4506\u001b[22m\n\u001b[2m  - [pid=4506][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=4506][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=4506] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=4506] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4506] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=4506] <kill>\u001b[22m\n\u001b[2m  - [pid=4506] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=4506] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=4506] <gracefully close end>\u001b[22m\n"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:21.642Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-指南显式书签和历史往返-firefox/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-指南显式书签和历史往返-firefox/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-a043a86811e50fbe3fe5",
+          "file": "json-guide.spec.ts",
+          "line": 77,
+          "column": 1
+        },
+        {
+          "title": "JSON 页内指南、选区与双向键盘 375",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5430,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    40,\u001b[22m\n\u001b[2m    58,\u001b[22m\n\u001b[2m    32,\u001b[22m\n\u001b[32m-   8,\u001b[39m\n\u001b[31m+   0,\u001b[39m\n\u001b[2m    2,\u001b[22m\n\u001b[2m    \"http://127.0.0.1:4177/developer/json-formatter/\",\u001b[22m\n\u001b[2m    1798460199790,\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    40,\u001b[22m\n\u001b[2m    58,\u001b[22m\n\u001b[2m    32,\u001b[22m\n\u001b[32m-   8,\u001b[39m\n\u001b[31m+   0,\u001b[39m\n\u001b[2m    2,\u001b[22m\n\u001b[2m    \"http://127.0.0.1:4177/developer/json-formatter/\",\u001b[22m\n\u001b[2m    1798460199790,\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts:40:33",
+                    "location": {
+                      "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts",
+                      "column": 33,
+                      "line": 40
+                    },
+                    "snippet": "  38 |     await last.click()\n  39 |     await expect(trigger).toBeFocused()\n> 40 |     await expect.poll(snapshot).toEqual(before)\n     |                                 ^\n  41 |     await expect(input).toHaveValue(text)\n  42 |     await expect(page.locator('#json-output')).toHaveValue(JSON.stringify(JSON.parse(text)))\n  43 |     await trigger.press('Space')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts",
+                        "column": 33,
+                        "line": 40
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    40,\u001b[22m\n\u001b[2m    58,\u001b[22m\n\u001b[2m    32,\u001b[22m\n\u001b[32m-   8,\u001b[39m\n\u001b[31m+   0,\u001b[39m\n\u001b[2m    2,\u001b[22m\n\u001b[2m    \"http://127.0.0.1:4177/developer/json-formatter/\",\u001b[22m\n\u001b[2m    1798460199790,\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  38 |     await last.click()\n  39 |     await expect(trigger).toBeFocused()\n> 40 |     await expect.poll(snapshot).toEqual(before)\n     |                                 ^\n  41 |     await expect(input).toHaveValue(text)\n  42 |     await expect(page.locator('#json-output')).toHaveValue(JSON.stringify(JSON.parse(text)))\n  43 |     await trigger.press('Space')\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts:40:33"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:39.663Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-375-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-375-webkit/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-375-webkit/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts",
+                    "column": 33,
+                    "line": 40
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-f28794d883397322016d",
+          "file": "json-guide.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "JSON 页内指南、选区与双向键盘 390",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 20,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5735,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\nExpected: focused\nReceived: inactive\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('#tool-guide').getByRole('button', { name: '关闭使用指南' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\u001b[22m\n\u001b[2m    14 × locator resolved to <button type=\"button\" data-v-d89c4ed4=\"\" class=\"tool-jump guide-end\">关闭使用指南</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\nExpected: focused\nReceived: inactive\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('#tool-guide').getByRole('button', { name: '关闭使用指南' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\u001b[22m\n\u001b[2m    14 × locator resolved to <button type=\"button\" data-v-d89c4ed4=\"\" class=\"tool-jump guide-end\">关闭使用指南</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts:62:24",
+                    "location": {
+                      "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts",
+                      "column": 24,
+                      "line": 62
+                    },
+                    "snippet": "  60 |     const tab = ordinary ? 'Tab' : 'Alt+Tab'\n  61 |     // FAQ summaries are native keyboard controls, including on Chromium.\n> 62 |     const summaries = guide.locator('.guide-faq summary')\n     |                        ^\n  63 |     for (let index = 0; index < await summaries.count(); index++) {\n  64 |       await page.keyboard.press(tab)\n  65 |       await expect(summaries.nth(index)).toBeFocused()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts",
+                        "column": 24,
+                        "line": 62
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\nExpected: focused\nReceived: inactive\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('#tool-guide').getByRole('button', { name: '关闭使用指南' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tool-guide').getByRole('button', { name: '关闭使用指南' })\u001b[22m\n\u001b[2m    14 × locator resolved to <button type=\"button\" data-v-d89c4ed4=\"\" class=\"tool-jump guide-end\">关闭使用指南</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n\n  60 |     const tab = ordinary ? 'Tab' : 'Alt+Tab'\n  61 |     // FAQ summaries are native keyboard controls, including on Chromium.\n> 62 |     const summaries = guide.locator('.guide-faq summary')\n     |                        ^\n  63 |     for (let index = 0; index < await summaries.count(); index++) {\n  64 |       await page.keyboard.press(tab)\n  65 |       await expect(summaries.nth(index)).toBeFocused()\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts:62:24"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:45.327Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "默认 Shift+Tab",
+                      "contentType": "application/json",
+                      "body": "eyJyZXZlcnNlIjpmYWxzZX0="
+                    },
+                    {
+                      "name": "默认 Tab",
+                      "contentType": "application/json",
+                      "body": "eyJvcmRpbmFyeSI6ZmFsc2V9"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-390-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-390-webkit/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-390-webkit/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts",
+                    "column": 24,
+                    "line": 62
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-93e9d34e42c319b6f803",
+          "file": "json-guide.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "JSON 页内指南、选区与双向键盘 1024",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 21,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5283,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at hydrated (/Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts:51:147)\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts:8:11",
+                    "location": {
+                      "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts",
+                      "column": 147,
+                      "line": 51
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mhelpers.ts:51\n\n  49 |\n  50 | export async function hydrated(page: Page) {\n> 51 |   await expect.poll(() => page.evaluate(() => Boolean((document.querySelector('#app') as HTMLElement & { __vue_app__?: unknown })?.__vue_app__))).toBe(true)\n     |                                                                                                                                                   ^\n  52 | }\n  53 | export async function metadata(page: Page, definition: typeof pages[number]) {\n  54 |   await expect(page).toHaveTitle(definition.title)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts",
+                        "column": 147,
+                        "line": 51
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n   at helpers.ts:51\n\n  49 |\n  50 | export async function hydrated(page: Page) {\n> 51 |   await expect.poll(() => page.evaluate(() => Boolean((document.querySelector('#app') as HTMLElement & { __vue_app__?: unknown })?.__vue_app__))).toBe(true)\n     |                                                                                                                                                   ^\n  52 | }\n  53 | export async function metadata(page: Page, definition: typeof pages[number]) {\n  54 |   await expect(page).toHaveTitle(definition.title)\n    at hydrated (/Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts:51:147)\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/json-guide.spec.ts:8:11"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:51.492Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-1024-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-1024-webkit/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser-regression/artifacts/json-guide-JSON-页内指南、选区与双向键盘-1024-webkit/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts",
+                    "column": 147,
+                    "line": 51
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-7f4fc4e345fa888e7c8c",
+          "file": "json-guide.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "JSON 指南显式书签和历史往返",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 22,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 450,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:16:57.155Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-a06385f7387f9157ad6b",
+          "file": "json-guide.spec.ts",
+          "line": 77,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T12:15:47.422Z",
+    "duration": 70357.361,
+    "expected": 24,
+    "skipped": 0,
+    "unexpected": 21,
+    "flaky": 0
+  }
+}

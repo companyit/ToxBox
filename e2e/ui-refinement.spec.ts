@@ -7,15 +7,15 @@ for (const theme of ['light','dark'] as const) for(const width of [375,768,1440]
   const input=page.getByLabel('搜索工具',{exact:true}),box=await input.boundingBox()
   expect(box!.y).toBeGreaterThanOrEqual(0);expect(box!.y+box!.height).toBeLessThan(width===375?812:900)
   if(width===1440){const entry=await page.locator('.tool-card a').first().boundingBox();expect(entry!.y+entry!.height).toBeLessThan(900)}
-  await expect(page.locator('.office .tool-card')).toHaveCount(16);await expect(page.locator('.developer .tool-card')).toHaveCount(14)
+  await expect(page.locator('.office .tool-card')).toHaveCount(21);await expect(page.locator('.developer .tool-card')).toHaveCount(14)
   for(const section of ['office','developer']){
    const grid=page.locator(`.${section} .tool-grid`),cards=grid.locator('.tool-card'),first=await cards.first().boundingBox()
    const columns=width<640?1:width<1024?2:3
    for(let i=1;i<columns;i++){const b=await cards.nth(i).boundingBox();expect(Math.abs(b!.y-first!.y)).toBeLessThan(1);expect(Math.abs(b!.height-first!.height)).toBeLessThan(1)}
   }
   for (const link of [page.locator('header nav a').first(), page.locator('.tool-card a').first()]) { await link.hover(); await expect(link).toHaveCSS('text-decoration-line','none') }
-  await input.fill('PDF');await expect(page.locator('.tool-grid li')).toHaveCount(5)
-  await page.getByRole('button',{name:'清除搜索',exact:true}).click();await expect(input).toBeFocused();await expect(page.locator('.tool-grid li')).toHaveCount(30)
+  await input.fill('PDF');await expect(page.locator('.tool-grid li')).toHaveCount(6)
+  await page.getByRole('button',{name:'清除搜索',exact:true}).click();await expect(input).toBeFocused();await expect(page.locator('.tool-grid li')).toHaveCount(35)
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
   const colors=await page.evaluate(()=>{
    const rgb=(s:string)=>s.match(/[\d.]+/g)!.slice(0,3).map(Number)
@@ -31,7 +31,7 @@ for (const theme of ['light','dark'] as const) for(const width of [375,768,1440]
  test(`UI2 共享工具层级与文件控件 ${theme} ${width}`,async({page},info)=>{
   await page.emulateMedia({colorScheme:theme});await page.setViewportSize({width,height:900})
   await page.goto('/office/images-to-pdf/');await hydrated(page)
-  await expect(page.locator('.tool-guide')).toBeVisible();await expect(page.locator('.related-tools')).toHaveCount(0);await expect(page.locator('.tool-privacy a')).toBeVisible()
+  await expect(page.locator('.tool-guide')).toBeVisible();await expect(page.getByRole('navigation',{name:'相关工具'}).getByRole('link')).toHaveCount(3);await expect(page.locator('.tool-privacy a')).toBeVisible()
   const input=page.getByLabel('选择或追加 JPG/PNG 图片',{exact:true});await input.focus();await expect(input).toBeFocused();expect((await input.boundingBox())!.height).toBeGreaterThanOrEqual(44)
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
   await page.screenshot({path:info.outputPath(`tool-${theme}-${width}.png`),fullPage:true})
@@ -43,11 +43,11 @@ test('UI2 长名称和200%字号重排，无截断或横向滚动',async({page})
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  const card=page.locator('.tool-card').first(),title=card.locator('h3'),entry=card.locator('a')
  expect((await entry.boundingBox())!.y).toBeGreaterThan((await title.boundingBox())!.y+(await title.boundingBox())!.height)
- await page.getByLabel('搜索工具',{exact:true}).fill('CSV');await expect(page.locator('.tool-grid li')).toHaveCount(3)
+ await page.getByLabel('搜索工具',{exact:true}).fill('CSV');await expect(page.locator('.tool-grid li')).toHaveCount(5)
 })
 
 test('UI3 分类目录无重复底部入口，工具列表保留',async({page})=>{
- for (const [path,count] of [['/office/',16],['/developer/',14]] as const) {
+ for (const [path,count] of [['/office/',21],['/developer/',14]] as const) {
   await page.goto(path);await hydrated(page)
   await expect(page.locator('.category-grid .tool-card')).toHaveCount(count)
   await expect(page.locator('.category-directory .related-tools')).toHaveCount(0)

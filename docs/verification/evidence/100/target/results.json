@@ -1,0 +1,691 @@
+{
+  "config": {
+    "argv": [
+      "/Users/user/.local/share/fnm/node-versions/v24.21.0/installation/bin/node",
+      "/Users/user/development/ToxBox/ToolHug-013/node_modules/.bin/playwright",
+      "test",
+      "e2e/document-workflow-integration.spec.ts",
+      "e2e/seo-growth.spec.ts",
+      "--project=chromium",
+      "--project=webkit"
+    ],
+    "configFile": "/Users/user/development/ToxBox/ToolHug-013/playwright.config.ts",
+    "rootDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 900000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/100/target/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/100/target/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/100/target/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/100/target/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/100/target/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/100/target/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/100/target/html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview:local -- --host 127.0.0.1 --port 4177 --strictPort",
+      "url": "http://127.0.0.1:4177/",
+      "reuseExistingServer": false,
+      "timeout": 60000,
+      "gracefulShutdown": {
+        "signal": "SIGTERM",
+        "timeout": 5000
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "document-workflow-integration.spec.ts",
+      "file": "document-workflow-integration.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "IN33 图片批量结果直接生成、优化PDF及参数失效",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 595,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:06:52.851Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "38210c04a6eee495f966-1c8689da5f2b45fef92b",
+          "file": "document-workflow-integration.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "IN33 合并结果原地无损压缩保留页序与几何",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 605,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:06:53.526Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "38210c04a6eee495f966-8bc1597329be37e99675",
+          "file": "document-workflow-integration.spec.ts",
+          "line": 51,
+          "column": 1
+        },
+        {
+          "title": "IN33 DOCX 同页提取并下载正文",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 438,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:06:54.135Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "38210c04a6eee495f966-90cd6c46c0be20533c64",
+          "file": "document-workflow-integration.spec.ts",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "IN33 裁剪、图片转PDF、拆分与整理结果均可继续处理",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1645,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:06:54.577Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "38210c04a6eee495f966-408cbf76202c393c1821",
+          "file": "document-workflow-integration.spec.ts",
+          "line": 91,
+          "column": 1
+        },
+        {
+          "title": "IN33 图片批量结果直接生成、优化PDF及参数失效",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 740,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:06:56.991Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "38210c04a6eee495f966-41dde2a865b72c2d08f2",
+          "file": "document-workflow-integration.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "IN33 合并结果原地无损压缩保留页序与几何",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 619,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:06:57.891Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "38210c04a6eee495f966-926afebb9937dda8f9af",
+          "file": "document-workflow-integration.spec.ts",
+          "line": 51,
+          "column": 1
+        },
+        {
+          "title": "IN33 DOCX 同页提取并下载正文",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 456,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:06:58.515Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "38210c04a6eee495f966-ba1c3f01ed706efdee33",
+          "file": "document-workflow-integration.spec.ts",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "IN33 裁剪、图片转PDF、拆分与整理结果均可继续处理",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1704,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:06:58.975Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "38210c04a6eee495f966-d55a1d93a85f67b596ca",
+          "file": "document-workflow-integration.spec.ts",
+          "line": 91,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "seo-growth.spec.ts",
+      "file": "seo-growth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "SEO 站内推广顺序与搜索保留、分类和preview隔离 375",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 265,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:06:56.228Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fd09dcdfe82db2fd0116-2686f463a9a1be617090",
+          "file": "seo-growth.spec.ts",
+          "line": 2,
+          "column": 31
+        },
+        {
+          "title": "SEO 站内推广顺序与搜索保留、分类和preview隔离 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 280,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:06:56.496Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fd09dcdfe82db2fd0116-d23d196b571005e23292",
+          "file": "seo-growth.spec.ts",
+          "line": 2,
+          "column": 31
+        },
+        {
+          "title": "SEO 站内推广顺序与搜索保留、分类和preview隔离 375",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 366,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:07:00.686Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fd09dcdfe82db2fd0116-ff7eeedc4e5dc6bf67e4",
+          "file": "seo-growth.spec.ts",
+          "line": 2,
+          "column": 31
+        },
+        {
+          "title": "SEO 站内推广顺序与搜索保留、分类和preview隔离 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 391,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:07:01.056Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fd09dcdfe82db2fd0116-2d2593ec89060db0700a",
+          "file": "seo-growth.spec.ts",
+          "line": 2,
+          "column": 31
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T12:06:52.163Z",
+    "duration": 9315.964,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

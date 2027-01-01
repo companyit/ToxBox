@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { nextTick } from 'vue'
-import { test as additionalTest } from 'vitest'
+import { test as additionalTest, vi } from 'vitest'
 import Component from '../../src/views/JsonFormatterView.vue'
 import { mountDomTool } from '../helpers/domTool'
 import { migrationTest } from '../helpers/migration'
@@ -107,4 +107,26 @@ additionalTest('JMP 已知数值阻断可切换模式并保留草稿，旧复制
   assert.match(tool.status(), /默认原生模式/)
   assert.doesNotMatch(tool.status(), /已复制|负零/)
   assert.equal(tool.output(), json.J9)
+})
+
+additionalTest('CP23 JSON 下载链接按结果版本复用，编辑与离页撤销', async () => {
+  const create = vi.fn(() => 'blob:json-qa')
+  const revoke = vi.fn()
+  vi.stubGlobal('URL',class extends URL { static createObjectURL=create; static revokeObjectURL=revoke })
+  const anchor = vi.spyOn(HTMLAnchorElement.prototype,'click').mockImplementation(()=>{})
+  const tool=mountTool()
+  try {
+    await tool.input('{"id":1}')
+    await tool.click('压缩')
+    await tool.click('下载 JSON');await tool.click('下载 JSON')
+    assert.equal(create.mock.calls.length,1)
+    assert.equal(anchor.mock.calls.length,2)
+    assert.equal(document.querySelector('a[download]'),null)
+    await tool.input('{"id":2}')
+    assert.equal(revoke.mock.calls.length,1)
+    await tool.click('格式化');await tool.click('下载 JSON')
+    window.dispatchEvent(new Event('pagehide'));await nextTick()
+    assert.equal(revoke.mock.calls.length,2)
+    assert.equal(tool.output(),'')
+  } finally { tool.app.unmount();vi.unstubAllGlobals() }
 })

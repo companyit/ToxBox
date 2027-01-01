@@ -40,3 +40,34 @@ export function safeDocxPreview(html: string, images: readonly DocxImage[]) {
   if (!hasContent) throw Error('没有可转换正文。')
   return { model, images: [...byId.values()] }
 }
+
+/** Extract only the content represented by the sanitized preview. */
+export function extractDocxText(model: readonly PreviewNode[]): string {
+  const parts: string[] = []
+  let length = 0
+  function append(value: string) {
+    length += value.length
+    if (length > DOCX_LIMITS.text + DOCX_LIMITS.nodes * 2) throw Error('正文超过提取限额。')
+    parts.push(value)
+  }
+  function visit(node: PreviewNode) {
+    if (node.text !== undefined) { append(node.text); return }
+    if (node.tag === 'img') return
+    if (node.tag === 'br') { append('\n'); return }
+    if (node.tag === 'tr') {
+      const cells = node.children ?? []
+      cells.forEach((cell, index) => {
+        if (index) append('\t')
+        const start = parts.length
+        for (const child of cell.children ?? []) visit(child)
+        if (parts.length > start && parts.at(-1) === '\n') { parts.pop(); length-- }
+      })
+      append('\n')
+      return
+    }
+    for (const child of node.children ?? []) visit(child)
+    if (/^(p|h[1-6]|li|blockquote)$/.test(node.tag ?? '') && parts.at(-1) !== '\n') append('\n')
+  }
+  for (const node of model) visit(node)
+  return parts.join('').replace(/\n+$/, '')
+}

@@ -1,11 +1,18 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-const props = defineProps<{ label: string; rules: string; example: string; limit: number; transform: (input: string) => string | { output: string; message: string }; revisionKey?: string; actionLabel?: string; initialInput?: string; quantity?: boolean; inputContext?: string; workspace?: boolean; inputHint?: string; resultContext?: string; rows?: number; resultRows?: number }>()
-const emit = defineEmits<{ reset: []; invalidate: []; run: [] }>()
+import { useResultContinuation } from '@/composables/useResultContinuation'
+const props = defineProps<{ label: string; rules: string; example: string; limit: number; transform: (input: string) => string | { output: string; message: string }; revisionKey?: string; actionLabel?: string; initialInput?: string; quantity?: boolean; inputContext?: string; workspace?: boolean; inputHint?: string; resultContext?: string; rows?: number; resultRows?: number; reverseDirection?: 'encode' | 'decode' }>()
+const emit = defineEmits<{ reset: []; invalidate: []; run: []; 'update:reverseDirection': [direction: 'encode' | 'decode'] }>()
 const input = ref(props.initialInput ?? ''), output = ref(''), error = ref(''), message = ref('')
 const editor = ref<HTMLTextAreaElement | HTMLInputElement>(), resultEditor = ref<HTMLTextAreaElement>()
 const copying = ref(false), composing = ref(false), hasOutput = ref(false)
 let version = 0, disposed = false
+const continuation = useResultContinuation(() => ({ input: input.value, direction: props.reverseDirection }), state => {
+  if (state.direction) emit('update:reverseDirection', state.direction)
+  input.value = state.input
+  invalidate()
+})
+const { canUndo, applying } = continuation
 function clearResult() {
   version++
   hasOutput.value = false
@@ -17,7 +24,7 @@ function invalidate() {
   emit('invalidate')
   clearResult()
 }
-watch([input, () => props.revisionKey], invalidate, { flush: 'sync' })
+watch([input, () => props.revisionKey], () => { continuation.edited(); invalidate() }, { flush: 'sync' })
 function run() {
   emit('run')
   clearResult()
@@ -41,7 +48,18 @@ function runAndFocus() {
   if (hasOutput.value) resultEditor.value?.focus()
   else editor.value?.focus()
 }
-function clear() { emit('reset'); input.value = ''; invalidate(); editor.value?.focus() }
+function clear() { continuation.clear(); emit('reset'); input.value = ''; invalidate(); editor.value?.focus() }
+async function reverseResult() {
+  if (!props.reverseDirection || !hasOutput.value || composing.value || copying.value || applying.value) return
+  if (output.value.length > props.limit) { message.value = '结果超过输入上限，原文和结果已保留。'; return }
+  if (await continuation.continueWith({ input: output.value, direction: props.reverseDirection === 'encode' ? 'decode' : 'encode' })) {
+    message.value = '已切换反向输入，请执行转换。'; editor.value?.focus()
+  }
+}
+async function undoContinuation() {
+  if (composing.value || copying.value || applying.value) return
+  if (await continuation.undo()) { message.value = '已恢复接力前输入，请重新执行。'; editor.value?.focus() }
+}
 async function copy() {
   if (!hasOutput.value || copying.value) return
   const snapshot = output.value, current = version
@@ -58,8 +76,21 @@ function setInput(value: string) {
   if (value === input.value) invalidate()
   else input.value = value
 }
-function fillExample() { emit('reset'); input.value = props.example; invalidate(); editor.value?.focus() }
-function releaseContent() { emit('reset'); input.value = ''; composing.value = false; invalidate() }
+function fillExample() {
+  if (composing.value) return
+  if (input.value && input.value !== props.example && input.value !== props.initialInput) {
+    message.value = '请先清空现有输入，再填入示例。'
+    editor.value?.focus()
+    return
+  }
+  continuation.clear()
+  emit('reset')
+  input.value = props.example
+  invalidate()
+  message.value = '已填入示例，请选择操作。'
+  editor.value?.focus()
+}
+function releaseContent() { continuation.clear(); emit('reset'); input.value = ''; composing.value = false; invalidate() }
 watch(() => props.inputContext, releaseContent, { flush: 'sync' })
 onMounted(() => window.addEventListener('pagehide', releaseContent))
 onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', releaseContent); releaseContent() })
@@ -73,7 +104,7 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
         <div class="editor-field">
           <label for="local-input">{{ label }}</label>
           <input v-if="quantity" id="local-input" ref="editor" v-model="input" type="text" inputmode="numeric" autocomplete="off" :aria-invalid="!!error" :aria-describedby="inputHint ? 'local-input-hint local-rules local-status' : 'local-rules local-status'" />
-          <textarea v-else id="local-input" ref="editor" v-model="input" :rows="rows ?? 7" autocomplete="off" autocapitalize="off" :spellcheck="false" :aria-invalid="!!error" :aria-describedby="inputHint ? 'local-input-hint local-rules local-status' : 'local-rules local-status'" @compositionstart="composing = true; invalidate()" @compositionend="composing = false" />
+          <textarea v-else id="local-input" ref="editor" v-model="input" :rows="rows ?? 7" autocomplete="off" autocapitalize="off" :spellcheck="false" :aria-invalid="!!error" :aria-describedby="inputHint ? 'local-input-hint local-rules local-status' : 'local-rules local-status'" @compositionstart="composing = true; continuation.edited(); invalidate()" @compositionend="composing = false" />
           <p v-if="inputHint" id="local-input-hint" class="field-hint">{{ inputHint }}</p>
         </div>
         <slot name="after-input" :input="input" :set-input="setInput" />
@@ -82,8 +113,9 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
         <button class="primary-action" type="button" :disabled="composing || !!error" @click="run">{{ actionLabel || '转换' }}</button>
         <button type="button" :disabled="composing" @click="fillExample">填入示例</button>
         <button type="button" :disabled="composing" @click="clear">清空</button>
+        <button v-if="canUndo" type="button" :disabled="composing || copying || applying" @click="undoContinuation">撤销结果接力</button>
       </div>
-      <p id="local-status" role="status" aria-live="polite">{{ error || message }}</p>
+      <p id="local-status" role="status" aria-live="polite">{{ [error, message].filter(Boolean).join(' ') }}</p>
     </div>
     <div class="result-panel">
       <div class="result-heading">
@@ -91,9 +123,15 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
         <span v-if="resultContext" id="local-result-context">{{ resultContext }}</span>
       </div>
       <textarea id="local-result" ref="resultEditor" :value="output" readonly :rows="resultRows ?? rows ?? 7" :spellcheck="false"
-        :placeholder="workspace && !hasOutput ? `点击「${actionLabel || '转换'}」后在此显示结果` : undefined"
+        :placeholder="!hasOutput ? `点击「${actionLabel || '转换'}」后在此显示结果` : undefined"
         :aria-describedby="resultContext ? 'local-result-context local-status' : 'local-status'" />
-      <button type="button" :disabled="!hasOutput || copying || composing" @click="copy">复制结果</button>
+      <template v-if="reverseDirection">
+        <div class="actions">
+          <button type="button" :disabled="!hasOutput || copying || composing" @click="copy">{{ copying ? '复制中…' : '复制结果' }}</button>
+          <button type="button" :disabled="!hasOutput || copying || composing || applying" @click="reverseResult">将结果作为反向输入</button>
+        </div>
+      </template>
+      <button v-else type="button" :disabled="!hasOutput || copying || composing" @click="copy">{{ copying ? '复制中…' : '复制结果' }}</button>
       <slot name="result-actions" :output="output" :has-output="hasOutput && !composing" :run="runAndFocus" />
     </div>
   </div>

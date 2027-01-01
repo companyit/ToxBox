@@ -1,0 +1,227 @@
+{
+  "id": "C3",
+  "key": "C3-0",
+  "url": "https://tableconvert.com/csv-to-json",
+  "date": "2026-12-24T12:14:26.299Z",
+  "browser": "159.0.8154.113",
+  "os": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+  "viewport": [
+    1440,
+    900
+  ],
+  "results": [
+    {
+      "sid": "C01",
+      "source": "id,note\n00123,blue",
+      "sourceSha256": "ed94de3cacca47304b4d5fe301dbbfac12f0abfa9002e314d3c20b1f1a01cc17",
+      "mode": "default",
+      "date": "2026-12-24T12:14:23.468Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "",
+            "label": "Paste your CSV data or drag CSV files here",
+            "value": "id,note\n00123,blue"
+          },
+          {
+            "id": "",
+            "label": null,
+            "value": "[\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  }\n]"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": null,
+      "screenshot": "C3-0-C01.png",
+      "download": {
+        "status": "NOT VERIFIED",
+        "sha256": "26f546ff504ee5c6dd938ac8d831f6b910f455761b6a88b84a0ab6c088072ddb",
+        "bytes": 182,
+        "bom": false,
+        "terminalNewline": false,
+        "crlf": false,
+        "content": "[\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  },\n  {\n    \"\": \"\"\n  }\n]",
+        "compare": "decoded UTF-8 vs result editor"
+      }
+    },
+    {
+      "sid": "C02",
+      "source": "id,value\n9007199254740993,1.2300\n00123,1e3\n000,-0",
+      "sourceSha256": "98d7b1594c951708c31536c223a7ace87f1631a3dbd83e23df3eb429bcfba3dd",
+      "mode": "default",
+      "date": "2026-12-24T12:14:23.955Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "",
+            "label": "Paste your CSV data or drag CSV files here",
+            "value": "id,value\n9007199254740993,1.2300\n00123,1e3\n000,-0"
+          },
+          {
+            "id": "",
+            "label": null,
+            "value": "[\n  {\n    \"id\": \"00123\",\n    \"note\": \"blue\"\n  }\n]"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": null
+    },
+    {
+      "sid": "C03",
+      "source": "id,note\n00123,\n002,null",
+      "sourceSha256": "cd0c225360ae9c422c8d681a2be837fae2e85362b49b6d0834dc4f3245211931",
+      "mode": "default",
+      "date": "2026-12-24T12:14:24.313Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "",
+            "label": "Paste your CSV data or drag CSV files here",
+            "value": "id,note\n00123,\n002,null"
+          },
+          {
+            "id": "",
+            "label": null,
+            "value": ""
+          },
+          {
+            "id": "",
+            "label": null,
+            "value": "[\n  {\n    \"id\": \"9007199254740993\",\n    \"value\": \"1.2300\"\n  },\n  {\n    \"id\": \"00123\",\n    \"value\": \"1e3\"\n  },\n  {\n    \"id\": \"000\",\n    \"value\": \"-0\"\n  }\n]"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": null
+    },
+    {
+      "sid": "C05",
+      "source": "id,note\n00123,\"blue, \"\"large\"\"\"\n002,\"line1\nline2\"",
+      "sourceSha256": "71196ad3d0deadc79329d7fcd39b075cc69414e27a5b796b4c39572777a03551",
+      "mode": "default",
+      "date": "2026-12-24T12:14:24.671Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "",
+            "label": "Paste your CSV data or drag CSV files here",
+            "value": "id,note\n00123,\"blue, \"\"large\"\"\"\n002,\"line1\nline2\""
+          },
+          {
+            "id": "",
+            "label": null,
+            "value": ""
+          },
+          {
+            "id": "",
+            "label": null,
+            "value": "[\n  {\n    \"id\": \"00123\",\n    \"note\": \"\"\n  },\n  {\n    \"id\": \"002\",\n    \"note\": \"null\"\n  }\n]"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": null
+    },
+    {
+      "sid": "C07a",
+      "source": "id,id\n1,2",
+      "sourceSha256": "9ddce3294d31bde02c356fb7c27f495017e98b1a7b004bf9c634d948c03a357d",
+      "mode": "default",
+      "date": "2026-12-24T12:14:25.031Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "",
+            "label": "Paste your CSV data or drag CSV files here",
+            "value": "id,id\n1,2"
+          },
+          {
+            "id": "",
+            "label": null,
+            "value": ""
+          },
+          {
+            "id": "",
+            "label": null,
+            "value": "[\n  {\n    \"id\": \"00123\",\n    \"note\": \"blue, \\\"large\\\"\"\n  },\n  {\n    \"id\": \"002\",\n    \"note\": \"line1\\nline2\"\n  }\n]"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": null
+    },
+    {
+      "sid": "C07b",
+      "source": "id,note\n1,\"abc",
+      "sourceSha256": "efe65c207cd9f96acb4fc038df01a8cdff111ffd4233b1e69a78e65e9c5d90ed",
+      "mode": "default",
+      "date": "2026-12-24T12:14:25.399Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "",
+            "label": "Paste your CSV data or drag CSV files here",
+            "value": "id,note\n1,\"abc"
+          },
+          {
+            "id": "",
+            "label": null,
+            "value": ""
+          },
+          {
+            "id": "",
+            "label": null,
+            "value": "[\n  {\n    \"id\": \"2\"\n  }\n]"
+          }
+        ],
+        "ace": [],
+        "alerts": [
+          "Unclosed quoted field."
+        ],
+        "status": []
+      },
+      "output": null
+    },
+    {
+      "sid": "C07c",
+      "source": "id,note\n1,2,3",
+      "sourceSha256": "a5e0be56021b3dd64e04be0090d360599a55e5affa386eb6423bcf39fecfa917",
+      "mode": "default",
+      "date": "2026-12-24T12:14:25.757Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "",
+            "label": "Paste your CSV data or drag CSV files here",
+            "value": "id,note\n1,2,3"
+          },
+          {
+            "id": "",
+            "label": null,
+            "value": ""
+          },
+          {
+            "id": "",
+            "label": null,
+            "value": "[\n  {\n    \"id\": \"2\"\n  }\n]"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": null
+    }
+  ]
+}

@@ -2,15 +2,17 @@
 import { test, expect } from 'vitest'
 import fs from 'node:fs/promises'
 import { pages, notFoundPage } from '../../src/data/pages'
+import { isEnglishPage } from '../../src/data/englishPages'
 import { site } from '../../src/data/site'
 import { createPageHead } from '../../src/utils/seo'
 test('22份静态页面品牌、语义与favicon一致，无旧品牌残留',async()=>{
  for(const page of [...pages,notFoundPage]){
   const html=await fs.readFile('dist-ssg/'+(page===notFoundPage?'404.html':page.path.slice(1)+'index.html'),'utf8')
   const doc=new DOMParser().parseFromString(html,'text/html')
-  expect(doc.title).toContain(site.displayName);expect(doc.querySelector('.brand')?.getAttribute('aria-label')).toBe(`${site.displayName}，返回首页`)
+  const english = isEnglishPage(page.routeName)
+  expect(doc.title).toContain(english ? site.englishName : site.displayName);expect(doc.querySelector('.brand')?.getAttribute('aria-label')).toBe(english ? 'ToolHug, home' : `${site.displayName}，返回首页`)
   expect(doc.querySelector('.brand-mark svg')?.getAttribute('aria-hidden')).toBe('true')
-  expect(doc.querySelector('.footer-brand')?.textContent).toContain(site.name)
+  expect(doc.querySelector('.footer-brand')?.textContent).toContain(english ? site.englishName : site.name)
   expect(doc.querySelector('link[rel="icon"]')?.getAttribute('href')).toBe('/favicon.svg')
   expect(doc.querySelector('link[rel="alternate icon"]')?.getAttribute('href')).toBe('/favicon.ico')
   expect(html).not.toMatch(/WorkDev Tools|ToxBox|Vemlito/)

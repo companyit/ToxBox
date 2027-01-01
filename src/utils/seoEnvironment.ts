@@ -43,7 +43,7 @@ export function resolveSeoEnvironment(raw: unknown, approvedConfig: unknown): Re
     || names.some(name => typeof name !== 'string') || new Set(names).size !== names.length
     || approvedIndexablePages.some(page => !names.includes(page.routeName))
     || approvedIndexablePages.some(page => !pages.some(actual => actual.routeName === page.routeName && actual.path === page.path && actual.indexable))) {
-    throw new Error('批准SEO索引清单必须与035批准的24个规范页面完全一致。')
+    throw new Error('批准SEO索引清单必须与当前批准的规范页面完全一致。')
   }
   const input = record(raw === undefined ? {} : raw, ['mode', 'origin'], 'SEO环境')
   const mode = Object.hasOwn(input, 'mode') ? input.mode : 'preview'

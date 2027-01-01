@@ -1,0 +1,44 @@
+{
+  "http": true,
+  "resourceHashes": true,
+  "results": [
+    {
+      "engine": "chromium",
+      "productionBytes": true,
+      "viewport": 320,
+      "result": "本 地 文字 识别\nHELLO WORLD\n",
+      "resources": [
+        "/ocr-assets/worker-local.js",
+        "/ocr-assets/worker.min.js",
+        "/ocr-assets/tesseract-core-lstm.js",
+        "/ocr-assets/tesseract-core-lstm.wasm",
+        "/ocr-assets/lang/eng.traineddata.gz",
+        "/ocr-assets/lang/chi_sim.traineddata.gz"
+      ],
+      "externalRequests": 0,
+      "storageUnchanged": true,
+      "fileNameAbsent": true,
+      "downloadEqual": true,
+      "pagehideClear": true
+    },
+    {
+      "engine": "webkit",
+      "productionBytes": true,
+      "viewport": 320,
+      "result": "本 地 文字 识别\nHELLO WORLD\n",
+      "resources": [
+        "/ocr-assets/worker-local.js",
+        "/ocr-assets/worker.min.js",
+        "/ocr-assets/tesseract-core-lstm.js",
+        "/ocr-assets/tesseract-core-lstm.wasm",
+        "/ocr-assets/lang/eng.traineddata.gz",
+        "/ocr-assets/lang/chi_sim.traineddata.gz"
+      ],
+      "externalRequests": 0,
+      "storageUnchanged": true,
+      "fileNameAbsent": true,
+      "downloadEqual": true,
+      "pagehideClear": true
+    }
+  ]
+}

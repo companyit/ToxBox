@@ -1,0 +1,20 @@
+[
+  {
+    "engine": "chromium",
+    "productionBytes": true,
+    "viewport": 320,
+    "downloadBytes": 1829,
+    "noExternalRequests": true,
+    "storageUnchanged": true,
+    "clear": true
+  },
+  {
+    "engine": "webkit",
+    "productionBytes": true,
+    "viewport": 320,
+    "downloadBytes": 1829,
+    "noExternalRequests": true,
+    "storageUnchanged": true,
+    "clear": true
+  }
+]

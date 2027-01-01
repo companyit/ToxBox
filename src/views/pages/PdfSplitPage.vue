@@ -1,13 +1,20 @@
 <script setup lang="ts">
-import { computed, ref, shallowRef, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import TransferActions from "@/components/tools/TransferActions.vue"
+import { consumeToolTransfer } from "@/utils/toolTransfer"
+
+import { defineAsyncComponent, computed, ref, shallowRef, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
+
 import ToolPageLayout from '@/components/layout/ToolPageLayout.vue'
 import { parsePdfSelection, validateSplitFile, type PdfSplitMode } from '@/utils/pdfSelection'
 import type { PdfSplitRequest, PdfSplitResponse } from '@/workers/pdfSplit.worker'
+const PdfResultCompress = defineAsyncComponent(() => import('@/components/tools/PdfResultCompress.vue'))
 const file = shallowRef<File>()
 const expression = ref(''), mode = ref<PdfSplitMode>('single'), pageCount = ref(0)
 const phase = ref<'idle' | 'inspect' | 'export'>('idle'), composing = ref(false)
 const status = ref('请选择本地 PDF 文件。'), picker = ref<HTMLInputElement>()
-const downloads = ref<{ name: string; page?: number; url: string }[]>([])
+const downloads = ref<{ name: string; page?: number; url: string; bytes: number; file: File }[]>([])
+const totalDownloadBytes = computed(() => downloads.value.reduce((sum,item)=>sum+item.bytes,0))
+const pdfResult = shallowRef<File>()
 let worker: Worker | undefined, timer: ReturnType<typeof setTimeout> | undefined, version = 0
 const selection = computed(() => {
   if (!pageCount.value) return { pages: [] as number[], error: '' }
@@ -15,6 +22,7 @@ const selection = computed(() => {
   catch (error) { return { pages: [] as number[], error: (error as Error).message } }
 })
 function invalidate() {
+  pdfResult.value = undefined;
   version++; worker?.terminate(); worker = undefined; clearTimeout(timer); phase.value = 'idle'
   for (const item of downloads.value) URL.revokeObjectURL(item.url)
   downloads.value = []
@@ -30,7 +38,9 @@ function cancel() { invalidate(); status.value = '已取消，可调整后重试
 function startComposition() { composing.value = true; invalidate(); status.value = '正在编辑页码，完成输入后可导出。' }
 function select(event: Event) {
   const selected = (event.target as HTMLInputElement).files?.[0]
-  if (!selected) return
+  if (selected) acceptFile(selected)
+}
+function acceptFile(selected: File) {
   invalidate(); pageCount.value = 0; expression.value = ''; file.value = selected
   run('inspect')
 }
@@ -56,8 +66,8 @@ function run(kind: 'inspect' | 'export') {
       if (result.kind === 'inspect') { pageCount.value = result.pageCount; status.value = '文件检查通过，请输入页码。'; return }
       const next: typeof downloads.value = []
       try {
-        for (const output of result.outputs) next.push({ name: output.name, page: output.page, url: URL.createObjectURL(new Blob([output.bytes], { type: 'application/pdf' })) })
-        downloads.value = next; status.value = '导出完成，请逐项点击下载。是否保存由浏览器或系统处理。'
+        for (const output of result.outputs) { const file = new File([output.bytes], output.name, { type: 'application/pdf' }); next.push({ name: output.name, page: output.page, bytes: output.bytes.byteLength, file, url: URL.createObjectURL(file) }) }
+        downloads.value = next; if (mode.value === 'single' && result.outputs.length === 1) pdfResult.value = next[0]!.file; status.value = '导出完成，请逐项点击下载。是否保存由浏览器或系统处理。'
       } catch {
         for (const item of next) URL.revokeObjectURL(item.url)
         status.value = '无法创建下载链接，未提供部分结果，请重新导出。'
@@ -68,7 +78,7 @@ function run(kind: 'inspect' | 'export') {
   } catch { if (revision === version) { invalidate(); status.value = '无法启动 PDF 处理，请重试或使用支持 Worker 的浏览器。' } }
 }
 const release = () => clear()
-onMounted(() => window.addEventListener('pagehide', release))
+onMounted(() => { window.addEventListener('pagehide', release); const data = consumeToolTransfer('pdf-split'); if (data?.kind === 'file' && !file.value) acceptFile(data.file) })
 onBeforeUnmount(() => { clear(); window.removeEventListener('pagehide', release) })
 </script>
 <template><ToolPageLayout page-name="pdf-split"><section class="split-controls">
@@ -82,8 +92,12 @@ onBeforeUnmount(() => { clear(); window.removeEventListener('pagehide', release)
 <p id="split-selection" aria-live="polite"><template v-if="selection.pages.length">已选择 {{ selection.pages.length }} 页；实际页序：{{ selection.pages.join(', ') }}</template><template v-else>{{ pageCount ? selection.error : '文件检查通过后可选择页码。' }}</template></p>
 <div class="actions"><button :disabled="!pageCount || composing" @click="selectAll">选择全部页面</button><button class="primary-action" :disabled="!selection.pages.length || phase !== 'idle' || composing" @click="run('export')">导出所选页面</button><button v-if="phase !== 'idle'" @click="cancel">取消处理</button><button :disabled="composing" @click="clear(true)">清空</button></div>
 <p role="status" aria-live="polite">{{ status }}</p>
-<ul v-if="downloads.length" class="split-downloads" aria-label="导出文件"><li v-for="item in downloads" :key="item.name"><a :href="item.url" :download="item.name">{{ item.page ? `下载第 ${item.page} 页：${item.name}` : `下载 ${item.name}` }}</a></li></ul>
+<p v-if="downloads.length" id="split-download-summary">共 {{ downloads.length }} 个文件 · 合计 {{ (totalDownloadBytes / 1024).toFixed(1) }} KiB</p>
+<ul v-if="downloads.length" class="split-downloads" aria-label="导出文件"><li v-for="item in downloads" :key="item.name"><a :href="item.url" :download="item.name">{{ item.page ? `下载第 ${item.page} 页：${item.name}` : `下载 ${item.name}` }}</a> · {{ (item.bytes / 1024).toFixed(1) }} KiB<TransferActions v-if="mode === 'pages'" source="pdf-split" :data="{kind:'file',file:item.file}" /></li></ul>
 <p>输出是新文档，不承诺书签、签名、附件或标签保真；选页不是安全清洗或隐私脱敏保证。任务超过 30 秒或结果总量超过 100 MiB 时不提供部分下载。</p>
+<PdfResultCompress v-if="pdfResult" :file="pdfResult" :pages="selection.pages.length" />
+<TransferActions v-if="mode === 'pages' && downloads.length > 1" source="pdf-split" :data="{kind:'files',files:downloads.map(item=>item.file)}" />
+<TransferActions v-if="pdfResult" source="pdf-split" :data="{kind:'file',file:pdfResult}" />
 </section></ToolPageLayout></template>
 <style scoped>
 .split-controls { display: grid; gap: 16px; min-width: 0; overflow-wrap: anywhere; }

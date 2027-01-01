@@ -158,3 +158,26 @@ P0 两批均完成定向验收，已实施模式选择、数值阻断后的切�
 ## TASK-PRODUCT-013 · 视觉统一
 
 [076 复核记录](../verification/076-global-design-system.md) 覆盖目录等高、工具工作区、帮助和政策阅读。待验收项为真实 Safari 的菜单、软键盘、读屏与深浅色切换，低端设备首屏开销及负责人视觉评审。未授权新增页面、第三方测量或发布。
+
+## TASK-PRODUCT-014 · 验收待决
+
+[077 问题清单](../verification/077-defect-backlog.md) 将 JSON 离页恢复与共享设备内容保留分别提交评审。优先补 Safari 实体键盘、VoiceOver 和 Android TalkBack。URL 编解码窄屏首操作位置待批，404 短页留白待人工确认。未启动修复。
+
+## TASK-PRODUCT-016 · 待验证投资
+
+|顺序|事项|推进条件|
+|---|---|---|
+|1|JSON Formatter、CSV/JSON 英文内容样稿|五国搜索量或站点曝光、样例任务完成和语言成本证据|
+|2|批量图片转换、文本整理现有指南|验证无上传批量交付及去重长尾，再决定内容投入|
+|3|本地 CSV 查看与筛选|重复任务访谈、替代产品阻力及文件和无障碍成本证据|
+|门禁|广告和 GA 证据|负责人提供脱敏账号、同意、字段、页面和收入报告|
+
+[30 工具排名和立项条件](tool-investment-ranking.md) · [商业合规证据](ad-commercial-readiness.md)
+
+## TASK-PRODUCT-018 · 市场取证
+
+待运行十竞品矩阵、两组真实参与者试做和五国搜索数据采集。优先获取各国 Keyword Planner 与 GSC 脱敏导出及当地 SERP 环境。批量图片、文本整理维持轻量研究，CSV Viewer、校验值与其他功能保持积压。[竞品矩阵](english-competitor-test-matrix.md) · [用户计划](english-user-testing-plan.md) · [数据规范](english-market-data-collection.md)
+
+## TASK-PRODUCT-019B · 用户试做待安排
+
+负责人安排目标参与者及知情同意、本地会话环境，执行 [JSON](json-formatter-user-test.md) 和 [CSV](csv-json-user-test.md) 的真实任务卡。无反馈前不新增功能建议；Formatter 下载能力差距继续作为019A待验证需求。严重错误立即暂停相关测试并保留记录。海外报表仍缺失。 [招募材料](real-user-recruitment-plan.md)

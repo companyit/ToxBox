@@ -1,0 +1,2047 @@
+{
+  "config": {
+    "argv": [
+      "/Users/user/.local/share/fnm/node-versions/v24.21.0/installation/bin/node",
+      "/Users/user/development/ToxBox/ToolHug-013/node_modules/.bin/playwright",
+      "test",
+      "e2e/batch-c5-presets.spec.ts",
+      "e2e/batch-c4-reference.spec.ts",
+      "e2e/json-guide.spec.ts",
+      "e2e/batch-b-workflow.spec.ts",
+      "--project=chromium",
+      "--project=webkit"
+    ],
+    "configFile": "/Users/user/development/ToxBox/ToolHug-013/playwright.config.ts",
+    "rootDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 900000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/107/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/107/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/107/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/107/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/107/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/107/browser/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/107/browser/html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview:local -- --host 127.0.0.1 --port 4177 --strictPort",
+      "url": "http://127.0.0.1:4177/",
+      "reuseExistingServer": false,
+      "timeout": 60000,
+      "gracefulShutdown": {
+        "signal": "SIGTERM",
+        "timeout": 5000
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "batch-b-workflow.spec.ts",
+      "file": "batch-b-workflow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "B1 filtered CSV handoff preserves text and is cleared on reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 520,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:36.795Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-20c77ce8604f86e54958",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "B1 merged PDF passes to split without selecting another file",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 456,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:37.552Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-79a819dee9e4115bd1ec",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "B2 scene, keyboard search, dialog focus and navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 311,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:38.012Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-bedddfe104f176379f80",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "B3 mobile entry coordinates across all tools",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3263,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:38.327Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mobile-positions",
+                      "contentType": "application/json",
+                      "body": "W3sicGF0aCI6Ii9vZmZpY2UvZmlsZS10cmFuc2xhdGlvbi8iLCJ5IjoyMTIuNTYyNX0seyJwYXRoIjoiL29mZmljZS9pbWFnZS1vY3IvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9wZGYtY29tcHJlc3MvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9leGNlbC1jc3YvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9jc3Ytdmlld2VyLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2UvaW1hZ2UtY3JvcC8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3BkZi1vcmdhbml6ZXIvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS90ZXh0LXdvcmtiZW5jaC8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3RleHQtZGlmZi8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3JlY29yZC1kaWZmLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2UvZmlsZS1kaWZmLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvanNvbi15YW1sLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvbmRqc29uLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvY3Jvbi1wcmV2aWV3LyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvcmVnZXgtdGVzdGVyLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvdXJsLXF1ZXJ5LyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvaXB2NC1zdWJuZXQvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL2RldmVsb3Blci9qc29uLXJlZGFjdC8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvZGV2ZWxvcGVyL2pzb24tZGlmZi8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL2ltYWdlLWNvbnZlcnQvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9pbWFnZXMtdG8tcGRmLyIsInkiOjE3OC43ODEyNX0seyJwYXRoIjoiL29mZmljZS9kYXRlLWNhbGN1bGF0b3IvIiwieSI6MTc4Ljc4MTI1fSx7InBhdGgiOiIvb2ZmaWNlL3BkZi1tZXJnZS8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3dvcmQtdG8tcGRmLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2UvcGRmLXNwbGl0LyIsInkiOjE3OC43ODEyNX0seyJwYXRoIjoiL29mZmljZS90ZXh0LWNsZWFudXAvIiwieSI6MTc4Ljc4MTI1fSx7InBhdGgiOiIvb2ZmaWNlL21hcmtkb3duLXRhYmxlLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2UvY3N2LWpzb24vIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS90ZXh0LXN0YXRpc3RpY3MvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL2RldmVsb3Blci9qc29uLWZvcm1hdHRlci8iLCJ5IjoyMTIuNTYyNX0seyJwYXRoIjoiL2RldmVsb3Blci91cmwtZW5jb2Rlci8iLCJ5IjoxNzguNzgxMjV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvMmZhLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvYmFzZTY0LyIsInkiOjE3OC43ODEyNX0seyJwYXRoIjoiL2RldmVsb3Blci90aW1lc3RhbXAvIiwieSI6MTc4Ljc4MTI1fSx7InBhdGgiOiIvZGV2ZWxvcGVyL3V1aWQvIiwieSI6MTc4Ljc4MTI1fV0="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-7126c0f7030a921d69aa",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "B1 translation transfers text to all three destinations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 623,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:41.594Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-7d3394a86bc42cff2078",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "B3 four new examples preserve existing user content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 842,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:42.222Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-6762db93e0247da4db38",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "B1 Excel CSV output can continue to viewer, then filtered Excel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 517,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:43.069Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-472a5262632450ad419f",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "B1 actual local OCR hands recognized text to cleanup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 550,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:43.589Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-e96c67062b65e99d0ff3",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "B1 split multiple PDFs, merge, compress, reorganize and split again",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1221,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:44.143Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-386abda8d476cbc45930",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 126,
+          "column": 1
+        },
+        {
+          "title": "B1 filtered CSV handoff preserves text and is cleared on reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 768,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:52.429Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-74130fb1b51d6cf32266",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "B1 merged PDF passes to split without selecting another file",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 529,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:53.389Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-6dc68de942a7f0a75301",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "B2 scene, keyboard search, dialog focus and navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5393,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:53.922Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-4975575977930d701461",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "B3 mobile entry coordinates across all tools",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2516,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:59.323Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mobile-positions",
+                      "contentType": "application/json",
+                      "body": "W3sicGF0aCI6Ii9vZmZpY2UvZmlsZS10cmFuc2xhdGlvbi8iLCJ5IjoyMTIuNTYyNX0seyJwYXRoIjoiL29mZmljZS9pbWFnZS1vY3IvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9wZGYtY29tcHJlc3MvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9leGNlbC1jc3YvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9jc3Ytdmlld2VyLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2UvaW1hZ2UtY3JvcC8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3BkZi1vcmdhbml6ZXIvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS90ZXh0LXdvcmtiZW5jaC8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3RleHQtZGlmZi8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3JlY29yZC1kaWZmLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2UvZmlsZS1kaWZmLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvanNvbi15YW1sLyIsInkiOjE3OC43ODEyNX0seyJwYXRoIjoiL2RldmVsb3Blci9uZGpzb24vIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL2RldmVsb3Blci9jcm9uLXByZXZpZXcvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL2RldmVsb3Blci9yZWdleC10ZXN0ZXIvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL2RldmVsb3Blci91cmwtcXVlcnkvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL2RldmVsb3Blci9pcHY0LXN1Ym5ldC8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvZGV2ZWxvcGVyL2pzb24tcmVkYWN0LyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvanNvbi1kaWZmLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2UvaW1hZ2UtY29udmVydC8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL2ltYWdlcy10by1wZGYvIiwieSI6MTc4Ljc4MTI1fSx7InBhdGgiOiIvb2ZmaWNlL2RhdGUtY2FsY3VsYXRvci8iLCJ5IjoxNzguNzgxMjV9LHsicGF0aCI6Ii9vZmZpY2UvcGRmLW1lcmdlLyIsInkiOjE5NS42NzE4NzV9LHsicGF0aCI6Ii9vZmZpY2Uvd29yZC10by1wZGYvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9wZGYtc3BsaXQvIiwieSI6MTc4Ljc4MTI1fSx7InBhdGgiOiIvb2ZmaWNlL3RleHQtY2xlYW51cC8iLCJ5IjoxNzguNzgxMjV9LHsicGF0aCI6Ii9vZmZpY2UvbWFya2Rvd24tdGFibGUvIiwieSI6MTk1LjY3MTg3NX0seyJwYXRoIjoiL29mZmljZS9jc3YtanNvbi8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvb2ZmaWNlL3RleHQtc3RhdGlzdGljcy8iLCJ5IjoxNzguNzgxMjV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvanNvbi1mb3JtYXR0ZXIvIiwieSI6MjEyLjU2MjV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvdXJsLWVuY29kZXIvIiwieSI6MTc4Ljc4MTI1fSx7InBhdGgiOiIvZGV2ZWxvcGVyLzJmYS8iLCJ5IjoxOTUuNjcxODc1fSx7InBhdGgiOiIvZGV2ZWxvcGVyL2Jhc2U2NC8iLCJ5IjoxNzguNzgxMjV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvdGltZXN0YW1wLyIsInkiOjE3OC43ODEyNX0seyJwYXRoIjoiL2RldmVsb3Blci91dWlkLyIsInkiOjE3OC43ODEyNX1d"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-16fd094bc350bd6100ae",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "B1 translation transfers text to all three destinations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 736,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:07:01.847Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-4de807b24b185b129550",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "B3 four new examples preserve existing user content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 723,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:07:02.586Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-90fd7a3b28b1bce20f80",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "B1 Excel CSV output can continue to viewer, then filtered Excel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 615,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:07:03.313Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-0507d9a94e0407e16dcc",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "B1 actual local OCR hands recognized text to cleanup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 570,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:07:03.932Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-48badde01df11d1bd536",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "B1 split multiple PDFs, merge, compress, reorganize and split again",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1128,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:07:04.506Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-40917f9a848e15bdccec",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 126,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "batch-c4-reference.spec.ts",
+      "file": "batch-c4-reference.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "全部35工具链接角色及10参考区在320px可阅读",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3045,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "/office/file-translation/",
+                      "duration": 70
+                    },
+                    {
+                      "title": "/office/image-ocr/",
+                      "duration": 48
+                    },
+                    {
+                      "title": "/office/pdf-compress/",
+                      "duration": 95
+                    },
+                    {
+                      "title": "/office/excel-csv/",
+                      "duration": 78
+                    },
+                    {
+                      "title": "/office/csv-viewer/",
+                      "duration": 97
+                    },
+                    {
+                      "title": "/office/image-crop/",
+                      "duration": 151
+                    },
+                    {
+                      "title": "/office/pdf-organizer/",
+                      "duration": 153
+                    },
+                    {
+                      "title": "/office/text-workbench/",
+                      "duration": 55
+                    },
+                    {
+                      "title": "/office/text-diff/",
+                      "duration": 48
+                    },
+                    {
+                      "title": "/office/record-diff/",
+                      "duration": 154
+                    },
+                    {
+                      "title": "/office/file-diff/",
+                      "duration": 50
+                    },
+                    {
+                      "title": "/developer/json-yaml/",
+                      "duration": 151
+                    },
+                    {
+                      "title": "/developer/ndjson/",
+                      "duration": 48
+                    },
+                    {
+                      "title": "/developer/cron-preview/",
+                      "duration": 94
+                    },
+                    {
+                      "title": "/developer/regex-tester/",
+                      "duration": 42
+                    },
+                    {
+                      "title": "/developer/url-query/",
+                      "duration": 45
+                    },
+                    {
+                      "title": "/developer/ipv4-subnet/",
+                      "duration": 178
+                    },
+                    {
+                      "title": "/developer/json-redact/",
+                      "duration": 47
+                    },
+                    {
+                      "title": "/developer/json-diff/",
+                      "duration": 54
+                    },
+                    {
+                      "title": "/office/image-convert/",
+                      "duration": 80
+                    },
+                    {
+                      "title": "/office/images-to-pdf/",
+                      "duration": 44
+                    },
+                    {
+                      "title": "/office/date-calculator/",
+                      "duration": 43
+                    },
+                    {
+                      "title": "/office/pdf-merge/",
+                      "duration": 178
+                    },
+                    {
+                      "title": "/office/word-to-pdf/",
+                      "duration": 45
+                    },
+                    {
+                      "title": "/office/pdf-split/",
+                      "duration": 148
+                    },
+                    {
+                      "title": "/office/text-cleanup/",
+                      "duration": 53
+                    },
+                    {
+                      "title": "/office/markdown-table/",
+                      "duration": 44
+                    },
+                    {
+                      "title": "/office/csv-json/",
+                      "duration": 96
+                    },
+                    {
+                      "title": "/office/text-statistics/",
+                      "duration": 48
+                    },
+                    {
+                      "title": "/developer/json-formatter/",
+                      "duration": 94
+                    },
+                    {
+                      "title": "/developer/url-encoder/",
+                      "duration": 178
+                    },
+                    {
+                      "title": "/developer/2fa/",
+                      "duration": 43
+                    },
+                    {
+                      "title": "/developer/base64/",
+                      "duration": 44
+                    },
+                    {
+                      "title": "/developer/timestamp/",
+                      "duration": 47
+                    },
+                    {
+                      "title": "/developer/uuid/",
+                      "duration": 150
+                    }
+                  ],
+                  "startTime": "2026-12-28T13:06:45.372Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59acb8954e0cdcb8a0fb-994c88d91c0bf366ef07",
+          "file": "batch-c4-reference.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "路由按需加载参考正文且打印隐藏",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1089,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:48.421Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59acb8954e0cdcb8a0fb-8ff26667d788a71cb58d",
+          "file": "batch-c4-reference.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "全部35工具链接角色及10参考区在320px可阅读",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2547,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "/office/file-translation/",
+                      "duration": 98
+                    },
+                    {
+                      "title": "/office/image-ocr/",
+                      "duration": 58
+                    },
+                    {
+                      "title": "/office/pdf-compress/",
+                      "duration": 93
+                    },
+                    {
+                      "title": "/office/excel-csv/",
+                      "duration": 90
+                    },
+                    {
+                      "title": "/office/csv-viewer/",
+                      "duration": 94
+                    },
+                    {
+                      "title": "/office/image-crop/",
+                      "duration": 56
+                    },
+                    {
+                      "title": "/office/pdf-organizer/",
+                      "duration": 49
+                    },
+                    {
+                      "title": "/office/text-workbench/",
+                      "duration": 58
+                    },
+                    {
+                      "title": "/office/text-diff/",
+                      "duration": 56
+                    },
+                    {
+                      "title": "/office/record-diff/",
+                      "duration": 67
+                    },
+                    {
+                      "title": "/office/file-diff/",
+                      "duration": 66
+                    },
+                    {
+                      "title": "/developer/json-yaml/",
+                      "duration": 48
+                    },
+                    {
+                      "title": "/developer/ndjson/",
+                      "duration": 52
+                    },
+                    {
+                      "title": "/developer/cron-preview/",
+                      "duration": 96
+                    },
+                    {
+                      "title": "/developer/regex-tester/",
+                      "duration": 62
+                    },
+                    {
+                      "title": "/developer/url-query/",
+                      "duration": 56
+                    },
+                    {
+                      "title": "/developer/ipv4-subnet/",
+                      "duration": 101
+                    },
+                    {
+                      "title": "/developer/json-redact/",
+                      "duration": 55
+                    },
+                    {
+                      "title": "/developer/json-diff/",
+                      "duration": 54
+                    },
+                    {
+                      "title": "/office/image-convert/",
+                      "duration": 90
+                    },
+                    {
+                      "title": "/office/images-to-pdf/",
+                      "duration": 60
+                    },
+                    {
+                      "title": "/office/date-calculator/",
+                      "duration": 52
+                    },
+                    {
+                      "title": "/office/pdf-merge/",
+                      "duration": 93
+                    },
+                    {
+                      "title": "/office/word-to-pdf/",
+                      "duration": 51
+                    },
+                    {
+                      "title": "/office/pdf-split/",
+                      "duration": 86
+                    },
+                    {
+                      "title": "/office/text-cleanup/",
+                      "duration": 53
+                    },
+                    {
+                      "title": "/office/markdown-table/",
+                      "duration": 57
+                    },
+                    {
+                      "title": "/office/csv-json/",
+                      "duration": 98
+                    },
+                    {
+                      "title": "/office/text-statistics/",
+                      "duration": 70
+                    },
+                    {
+                      "title": "/developer/json-formatter/",
+                      "duration": 77
+                    },
+                    {
+                      "title": "/developer/url-encoder/",
+                      "duration": 101
+                    },
+                    {
+                      "title": "/developer/2fa/",
+                      "duration": 69
+                    },
+                    {
+                      "title": "/developer/base64/",
+                      "duration": 50
+                    },
+                    {
+                      "title": "/developer/timestamp/",
+                      "duration": 48
+                    },
+                    {
+                      "title": "/developer/uuid/",
+                      "duration": 47
+                    }
+                  ],
+                  "startTime": "2026-12-28T13:07:05.642Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59acb8954e0cdcb8a0fb-cc518737633a6ba0b705",
+          "file": "batch-c4-reference.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "路由按需加载参考正文且打印隐藏",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1044,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:07:08.193Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59acb8954e0cdcb8a0fb-fcd4416fc90745d2f83c",
+          "file": "batch-c4-reference.spec.ts",
+          "line": 29,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "batch-c5-presets.spec.ts",
+      "file": "batch-c5-presets.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "csv-to-json-leading-zeros · 默认值、示例、实际转换、清空与返回",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 361,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:49.516Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "251b0fa9af440108cf8d-5da71411e5727eb63056",
+          "file": "batch-c5-presets.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "nested-json-to-csv · 默认值、示例、实际转换、清空与返回",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 393,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:49.881Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "251b0fa9af440108cf8d-7fdefddb318d391cb970",
+          "file": "batch-c5-presets.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "json-bigint-formatter · 默认值、示例、实际转换、清空与返回",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 480,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:50.278Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "251b0fa9af440108cf8d-6df09b00f50ee7e732a4",
+          "file": "batch-c5-presets.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "csv-to-json-leading-zeros · 默认值、示例、实际转换、清空与返回",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 536,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:07:09.243Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "251b0fa9af440108cf8d-b02f7e5a75eafeee6338",
+          "file": "batch-c5-presets.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "nested-json-to-csv · 默认值、示例、实际转换、清空与返回",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 489,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:07:09.782Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "251b0fa9af440108cf8d-ce94ee167bb7a60bf32b",
+          "file": "batch-c5-presets.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "json-bigint-formatter · 默认值、示例、实际转换、清空与返回",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 686,
+                  "error": {
+                    "message": "Error: page.evaluate: Execution context was destroyed, most likely because of a navigation",
+                    "stack": "Error: page.evaluate: Execution context was destroyed, most likely because of a navigation\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts:51:32\n    at hydrated (/Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts:51:3)\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/batch-c5-presets.spec.ts:46:5",
+                    "location": {
+                      "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts",
+                      "column": 32,
+                      "line": 51
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mhelpers.ts:51\n\n  49 |\n  50 | export async function hydrated(page: Page) {\n> 51 |   await expect.poll(() => page.evaluate(() => Boolean((document.querySelector('#app') as HTMLElement & { __vue_app__?: unknown })?.__vue_app__))).toBe(true)\n     |                                ^\n  52 | }\n  53 | export async function metadata(page: Page, definition: typeof pages[number]) {\n  54 |   await expect(page).toHaveTitle(definition.title)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts",
+                        "column": 32,
+                        "line": 51
+                      },
+                      "message": "Error: page.evaluate: Execution context was destroyed, most likely because of a navigation\n\n   at helpers.ts:51\n\n  49 |\n  50 | export async function hydrated(page: Page) {\n> 51 |   await expect.poll(() => page.evaluate(() => Boolean((document.querySelector('#app') as HTMLElement & { __vue_app__?: unknown })?.__vue_app__))).toBe(true)\n     |                                ^\n  52 | }\n  53 | export async function metadata(page: Page, definition: typeof pages[number]) {\n  54 |   await expect(page).toHaveTitle(definition.title)\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts:51:32\n    at hydrated (/Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts:51:3)\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/batch-c5-presets.spec.ts:46:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:07:10.275Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/107/browser/artifacts/batch-c5-presets-json-bigint-formatter-·-默认值、示例、实际转换、清空与返回-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/107/browser/artifacts/batch-c5-presets-json-bigint-formatter-·-默认值、示例、实际转换、清空与返回-webkit/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/107/browser/artifacts/batch-c5-presets-json-bigint-formatter-·-默认值、示例、实际转换、清空与返回-webkit/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts",
+                    "column": 32,
+                    "line": 51
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "251b0fa9af440108cf8d-a387af76f258b39ad2f2",
+          "file": "batch-c5-presets.spec.ts",
+          "line": 6,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "json-guide.spec.ts",
+      "file": "json-guide.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "JSON 页内指南、选区与双向键盘 375",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 361,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:50.765Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "默认 Tab",
+                      "contentType": "application/json",
+                      "body": "eyJvcmRpbmFyeSI6dHJ1ZX0="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-7d588bc5f7f9f092baa5",
+          "file": "json-guide.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "JSON 页内指南、选区与双向键盘 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 340,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:51.130Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "默认 Tab",
+                      "contentType": "application/json",
+                      "body": "eyJvcmRpbmFyeSI6dHJ1ZX0="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-ed4b1864f49a377ad2f7",
+          "file": "json-guide.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "JSON 页内指南、选区与双向键盘 1024",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 481,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:51.473Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "默认 Tab",
+                      "contentType": "application/json",
+                      "body": "eyJvcmRpbmFyeSI6dHJ1ZX0="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-e6dfc736f724e1b49883",
+          "file": "json-guide.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "JSON 指南显式书签和历史往返",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 251,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:06:51.957Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-09461c3f94324fc582e3",
+          "file": "json-guide.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "JSON 页内指南、选区与双向键盘 375",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 676,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:07:11.165Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "默认 Shift+Tab",
+                      "contentType": "application/json",
+                      "body": "eyJyZXZlcnNlIjpmYWxzZX0="
+                    },
+                    {
+                      "name": "默认 Tab",
+                      "contentType": "application/json",
+                      "body": "eyJvcmRpbmFyeSI6ZmFsc2V9"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-f28794d883397322016d",
+          "file": "json-guide.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "JSON 页内指南、选区与双向键盘 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 555,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:07:11.997Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "默认 Shift+Tab",
+                      "contentType": "application/json",
+                      "body": "eyJyZXZlcnNlIjpmYWxzZX0="
+                    },
+                    {
+                      "name": "默认 Tab",
+                      "contentType": "application/json",
+                      "body": "eyJvcmRpbmFyeSI6ZmFsc2V9"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-93e9d34e42c319b6f803",
+          "file": "json-guide.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "JSON 页内指南、选区与双向键盘 1024",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 542,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:07:12.555Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "默认 Shift+Tab",
+                      "contentType": "application/json",
+                      "body": "eyJyZXZlcnNlIjpmYWxzZX0="
+                    },
+                    {
+                      "name": "默认 Tab",
+                      "contentType": "application/json",
+                      "body": "eyJvcmRpbmFyeSI6ZmFsc2V9"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-7f4fc4e345fa888e7c8c",
+          "file": "json-guide.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "JSON 指南显式书签和历史往返",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 283,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T13:07:13.101Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79e1b8e923beb94d01fe-a06385f7387f9157ad6b",
+          "file": "json-guide.spec.ts",
+          "line": 92,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T13:06:36.122Z",
+    "duration": 37290.388,
+    "expected": 35,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

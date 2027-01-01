@@ -1,0 +1,14 @@
+{
+  "stats": {
+    "startTime": "2026-12-28T11:48:54.915Z",
+    "duration": 21321.192,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "diagnosticCount": 20,
+  "externalRequests": 0,
+  "errors": [],
+  "hydrationMismatches": []
+}

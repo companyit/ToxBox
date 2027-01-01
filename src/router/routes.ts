@@ -1,6 +1,18 @@
 import type { RouteRecordRaw, LocationQueryRaw } from 'vue-router'
+import { getToolPreset } from '../data/toolPresets.ts'
 import { canonicalPath, pages } from '../data/pages.ts'
 const components = {
+  'en-home': () => import('../views/pages/EnglishHomePage.vue'),
+  'en-json-formatter': () => import('../views/pages/EnglishToolPage.vue'),
+  'en-csv-json': () => import('../views/pages/EnglishToolPage.vue'),
+  'csv-to-json-leading-zeros': () => import('../views/pages/CsvJsonPage.vue'),
+  'nested-json-to-csv': () => import('../views/pages/CsvJsonPage.vue'),
+  'json-bigint-formatter': () => import('../views/pages/JsonFormatterPage.vue'),
+  'file-translation': () => import('../views/pages/FileTranslationPage.vue'),
+  'image-ocr': () => import('../views/pages/ImageOcrPage.vue'),
+  'pdf-compress': () => import('../views/pages/PdfCompressPage.vue'),
+  'excel-csv': () => import('../views/pages/ExcelCsvPage.vue'),
+  'csv-viewer': () => import('../views/pages/CsvViewerPage.vue'),
   'ndjson': () => import('../views/pages/NdjsonPage.vue'),
   'cron-preview': () => import('../views/pages/CronPreviewPage.vue'),
   'ipv4-subnet': () => import('../views/pages/Ipv4SubnetPage.vue'),
@@ -40,7 +52,7 @@ const components = {
   privacy: () => import('../views/pages/PrivacyPage.vue'),
 }
 export const routes: RouteRecordRaw[] = [
-  ...pages.map(p => ({ path: p.path, name: p.routeName, component: components[p.routeName as keyof typeof components], props: p.routeName === 'office' || p.routeName === 'developer' ? { category: p.routeName } : false })),
+  ...pages.map(p => ({ path: p.path, name: p.routeName, component: components[p.routeName as keyof typeof components], props: p.routeName === 'en-json-formatter' || p.routeName === 'en-csv-json' ? { pageName: p.routeName } : p.routeName === 'office' || p.routeName === 'developer' ? { category: p.routeName } : getToolPreset(p.routeName) ? { presetName: p.routeName } : false })),
   { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('../views/pages/NotFoundPage.vue') },
 ]
 export function normalizeKnownPath(to: { path: string; query: LocationQueryRaw; hash: string }) {

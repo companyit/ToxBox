@@ -103,7 +103,7 @@ export async function inputSnapshot() {
   const inputs = {}
   for (const name of [...files].sort(order)) inputs[name] = hash(await readSafeFile(path.join(repositoryRoot, name)))
   const versions = {}
-  for (const name of ['vite', 'vue', 'vue-router', '@playwright/test']) {
+  for (const name of ['vite', 'vue', 'vue-router', '@playwright/test','tesseract.js','tesseract.js-core','@tesseract.js-data/eng','@tesseract.js-data/chi_sim']) {
     const json = JSON.parse(await fs.readFile(path.join(repositoryRoot, 'node_modules', name, 'package.json'), 'utf8'))
     versions[name] = json.version
   }

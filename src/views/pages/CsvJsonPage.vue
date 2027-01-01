@@ -1,21 +1,33 @@
 <script setup lang="ts">
+import { getToolPreset, type PresetPageName } from '@/data/toolPresets'
+import TransferActions from '@/components/tools/TransferActions.vue'
+import { reference } from '@/data/toolReferences/csvJson'
+import { consumeToolTransfer } from "@/utils/toolTransfer"
+
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useResultContinuation } from '@/composables/useResultContinuation'
 import ToolPageLayout from '@/components/layout/ToolPageLayout.vue'
-import { convertTable, tableErrors, type CsvOutput, type TableDirection, type TableError } from '@/utils/csvJson'
+import { TABLE_INPUT_LIMIT, convertTable, tableErrors, type CsvOutput, type TableDirection, type TableError, type TablePreview } from '@/utils/csvJson'
 import { jsonTableNotices, type JsonTableNotice } from '@/utils/jsonTable'
 import { describeLocation, inputLocation, type DetectionKind, type InputLocation } from '@/utils/inputDiagnostic'
 import { focusInputLocation } from '@/utils/focusInputLocation'
 
-const direction = ref<TableDirection>('csv-to-json'), input = ref(''), output = ref('')
+const props = defineProps<{ presetName?: PresetPageName }>()
+const preset = getToolPreset(props.presetName)
+const nested = props.presetName === 'nested-json-to-csv'
+const leading = props.presetName === 'csv-to-json-leading-zeros'
+const direction = ref<TableDirection>(nested ? 'json-to-csv' : 'csv-to-json'), input = ref(''), output = ref('')
 const hasResult = ref(false)
+const preview = ref<TablePreview>()
 const downloadName = computed(() => direction.value === 'csv-to-json' ? 'converted.json' : 'converted.csv')
 let downloadUrl = ''
 function releaseDownload() { if (downloadUrl) URL.revokeObjectURL(downloadUrl); downloadUrl = '' }
 const message = ref(''), error = ref(''), dimensions = ref(''), composing = ref(false), copying = ref(false)
-const jsonMode = ref<'compatible' | 'strict'>('compatible'), recordPath = ref(''), notices = ref<JsonTableNotice[]>([]), format = ref(''), errorCode = ref<TableError | ''>('')
-const csvOutput = ref<CsvOutput>('matrix')
-const recordScope = ref<'root' | 'each'>('root'), flattenObjects = ref(false)
+const jsonMode = ref<'compatible' | 'strict'>(nested ? 'strict' : 'compatible'), recordPath = ref(''), notices = ref<JsonTableNotice[]>([]), format = ref(''), errorCode = ref<TableError | ''>('')
+const csvOutput = ref<CsvOutput>(leading ? 'objects' : 'matrix')
+const recordScope = ref<'root' | 'each'>('root'), flattenObjects = ref(nested)
 const jsonExamples = {
+  nested: { label: '嵌套对象：展开部门与城市', input: getToolPreset('nested-json-to-csv')!.sample, path: '' },
   objects: { label: '对象数组：自动表头与不同字段', input: JSON.stringify([{ id: '001', name: '甲', active: true, tags: ['A', 'B'], profile: { city: '上海' }, note: null }, { id: '002', name: '乙', score: 98.5 }], null, 2), path: '' },
   object: { label: '单个对象：嵌套信息保留', input: JSON.stringify({ name: '甲', active: true, address: { city: '上海' }, tags: ['A', 'B'], note: null }, null, 2), path: '' },
   matrix: { label: '二维数组：混合类型与大整数', input: '[[9007199254740993, true, null], ["001", {"city":"上海"}]]', path: '' },
@@ -23,7 +35,7 @@ const jsonExamples = {
   wrapped: { label: '接口对象数组：逐条提取 data 并展开', input: JSON.stringify(Array.from({ length: 2 }, () => ({ code: 200, message: '操作成功', data: { id: 1001, name: '示例名称', isActive: true, score: 95.5, tags: ['标签一', '标签二', '标签三'], profile: { email: 'example@domain.com', phone: '13800138000' }, createdAt: '2026-11-14T08:00:00Z' } })), null, 2), path: '/data' },
   response: { label: '接口返回：选择 /data/items', input: JSON.stringify({ code: 0, data: { items: [{ id: '001', name: '甲' }, { id: '002', name: '乙', active: false }] } }, null, 2), path: '/data/items' },
 }
-const exampleKind = ref<keyof typeof jsonExamples>('objects')
+const exampleKind = ref<keyof typeof jsonExamples>(nested ? 'nested' : 'objects')
 const editor = ref<HTMLTextAreaElement>(), resultEditor = ref<HTMLTextAreaElement>()
 const rules = computed(() => direction.value === 'csv-to-json'
   ? '字段按字符串读取，不推断类型。英文逗号分隔，引号内可含逗号或换行，双引号用两个双引号表示。闭引号后仅允许逗号、换行或结束，不自动去除字段空白或修复非法 CSV。' + (csvOutput.value === 'objects' ? '首行作字段名，不能空白或重复，字段顺序不作保证。' : '首行是普通数据。')
@@ -37,13 +49,24 @@ const detectionMessages: Record<DetectionKind, string> = {
   'csv-in-field-quote': 'CSV 引号格式无效，未用引号包围的字段中出现引号。请检查字段边界和双引号转义。',
 }
 let version = 0, disposed = false
-function invalidate() { releaseDownload(); hasResult.value = false; version++; output.value = ''; dimensions.value = ''; message.value = ''; error.value = ''; errorCode.value = ''; notices.value = []; format.value = ''; location.value = undefined }
-watch([input, direction, jsonMode, recordPath, recordScope, flattenObjects, csvOutput], invalidate, { flush: 'sync' })
+const continuation = useResultContinuation(
+  () => ({ input: input.value, direction: direction.value, jsonMode: jsonMode.value, recordPath: recordPath.value,
+    recordScope: recordScope.value, flattenObjects: flattenObjects.value, csvOutput: csvOutput.value, exampleKind: exampleKind.value }),
+  state => {
+    input.value = state.input; direction.value = state.direction; jsonMode.value = state.jsonMode
+    recordPath.value = state.recordPath; recordScope.value = state.recordScope; flattenObjects.value = state.flattenObjects
+    csvOutput.value = state.csvOutput; exampleKind.value = state.exampleKind; invalidate()
+  },
+)
+const { canUndo, applying } = continuation
+function invalidate() { releaseDownload(); hasResult.value = false; preview.value = undefined; version++; output.value = ''; dimensions.value = ''; message.value = ''; error.value = ''; errorCode.value = ''; notices.value = []; format.value = ''; location.value = undefined }
+watch([input, direction, jsonMode, recordPath, recordScope, flattenObjects, csvOutput], () => { continuation.edited(); invalidate() }, { flush: 'sync' })
+watch(exampleKind, continuation.edited, { flush: 'sync' })
 function run() {
   if (composing.value) return
   invalidate()
   const snapshot = input.value
-  const result = convertTable(snapshot, direction.value, { csvOutput: csvOutput.value, jsonMode: jsonMode.value, recordPath: recordPath.value, recordScope: recordScope.value, flattenObjects: flattenObjects.value, diagnostics: true })
+  const result = convertTable(snapshot, direction.value, { csvOutput: csvOutput.value, jsonMode: jsonMode.value, recordPath: recordPath.value, recordScope: recordScope.value, flattenObjects: flattenObjects.value, diagnostics: true, preview: true })
   if (result.status === 'empty') message.value = '暂无内容。'
   else if (result.status === 'error') {
     errorCode.value = result.code
@@ -54,6 +77,7 @@ function run() {
   else {
     hasResult.value = true
     output.value = result.output
+    preview.value = result.preview
     dimensions.value = `${result.rows} 条记录，${result.columns} 列。`
     message.value = result.output ? '转换完成。' : '结果为空。'
     notices.value = result.notices ?? []
@@ -67,15 +91,16 @@ function locateError() {
   const current = version, snapshot = input.value
   focusInputLocation(target, point, () => !disposed && !composing.value && current === version && target.value === snapshot)
 }
-function releaseContent() { composing.value = false; csvOutput.value = 'matrix'; input.value = ''; direction.value = 'csv-to-json'; jsonMode.value = 'compatible'; recordPath.value = ''; recordScope.value = 'root'; flattenObjects.value = false; exampleKind.value = 'objects'; invalidate() }
+function releaseContent() { continuation.clear(); composing.value = false; csvOutput.value = leading ? 'objects' : 'matrix'; input.value = ''; direction.value = nested ? 'json-to-csv' : 'csv-to-json'; jsonMode.value = nested ? 'strict' : 'compatible'; recordPath.value = ''; recordScope.value = 'root'; flattenObjects.value = nested; exampleKind.value = nested ? 'nested' : 'objects'; invalidate() }
 function clear() { if (composing.value) return; releaseContent(); editor.value?.focus() }
 function example() {
   if (composing.value) return
   if (input.value) { error.value = ''; errorCode.value = ''; location.value = undefined; message.value = '请先清空现有输入，再填入示例。'; return }
-  if (direction.value === 'csv-to-json') input.value = (csvOutput.value === 'objects' ? 'id,name\n' : '') + '001,"甲,乙"\n002,"他说""好"""'
+  if (direction.value === 'csv-to-json' && leading && csvOutput.value === 'objects') input.value = preset!.sample
+  else if (direction.value === 'csv-to-json') input.value = (csvOutput.value === 'objects' ? 'id,name\n' : '') + '001,"甲,乙"\n002,"他说""好"""'
   else {
     const sample = jsonExamples[exampleKind.value]
-    recordPath.value = sample.path; recordScope.value = exampleKind.value === 'wrapped' ? 'each' : 'root'; flattenObjects.value = exampleKind.value === 'wrapped'; input.value = sample.input
+    recordPath.value = sample.path; recordScope.value = exampleKind.value === 'wrapped' ? 'each' : 'root'; flattenObjects.value = exampleKind.value === 'wrapped' || exampleKind.value === 'nested'; input.value = sample.input
   }
   editor.value?.focus()
 }
@@ -108,16 +133,36 @@ function downloadResult() {
     message.value = '无法启动下载，请重试或复制结果后保存。'
   } finally { link?.remove() }
 }
-function compositionStart() { composing.value = true; invalidate() }
-onMounted(() => window.addEventListener('pagehide', releaseContent))
+function convertAndDownload() {
+  if (composing.value || applying.value) return
+  run()
+  if (hasResult.value) downloadResult()
+}
+async function reverseResult() {
+  if (!output.value || copying.value || composing.value || applying.value) return
+  if (output.value.length > TABLE_INPUT_LIMIT) { message.value = '结果超过输入上限，原文和结果已保留。'; return }
+  const nextDirection = direction.value === 'csv-to-json' ? 'json-to-csv' : 'csv-to-json'
+  if (await continuation.continueWith({
+    input: output.value, direction: nextDirection, jsonMode: 'strict', recordPath: '',
+    recordScope: 'root', flattenObjects: false, csvOutput: preview.value?.headers ? 'objects' : 'matrix', exampleKind: 'objects',
+  })) {
+    message.value = '已切换反向输入，请核对格式后转换。往返可能丢失原类型或结构。'; editor.value?.focus()
+  }
+}
+async function undoContinuation() {
+  if (copying.value || composing.value || applying.value) return
+  if (await continuation.undo()) { message.value = '已恢复接力前输入和配置，请重新转换。'; editor.value?.focus() }
+}
+function compositionStart() { composing.value = true; continuation.edited(); invalidate() }
+onMounted(() => { window.addEventListener('pagehide', releaseContent); const data = props.presetName ? undefined : consumeToolTransfer('csv-json'); if (data?.kind === 'text' && !input.value) { csvOutput.value=data.hasHeader === true ? 'objects' : 'matrix'; input.value=data.text; message.value='已接力 CSV，请核对后转换。' } })
 onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', releaseContent); releaseContent() })
 </script>
 
 <template>
-  <ToolPageLayout page-name="csv-json">
+  <ToolPageLayout page-name="csv-json" :preset-name="presetName" :reference="preset ? undefined : reference">
     <div class="table-tool">
       <p id="table-rules">{{ rules }}</p>
-      <p id="table-limits">输入最多 100,000、结果最多 1,000,000 个 UTF-16 码元，最多 1,000 条数据记录、100 列，不截断。JSON 嵌套最多 30 层、50,000 个节点。实际 CSV 字段中的 CRLF、CR 统一为 LF；嵌套 JSON 文本保留内部转义。CSV 只移除开头一个 BOM，空行保留，末尾单个换行不增加记录。不接受空字符或孤立代理项。内容仅在当前页面内存中处理，不上传或自动保存。</p>
+      <details class="operation-limits"><summary>处理限制 · 10万码元 / 1,000条记录 / 100列</summary><p id="table-limits">输入最多 100,000、结果最多 1,000,000 个 UTF-16 码元，最多 1,000 条数据记录、100 列，不截断。JSON 嵌套最多 30 层、50,000 个节点。实际 CSV 字段中的 CRLF、CR 统一为 LF；嵌套 JSON 文本保留内部转义。CSV 只移除开头一个 BOM，空行保留，末尾单个换行不增加记录。不接受空字符或孤立代理项。内容仅在当前页面内存中处理，不上传或自动保存。</p></details>
       <label for="table-direction">转换方向</label>
       <select id="table-direction" v-model="direction" :disabled="composing" aria-describedby="table-rules">
         <option value="csv-to-json">CSV → JSON</option>
@@ -166,6 +211,7 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
           <textarea id="table-input" ref="editor" v-model="input" rows="9" autocomplete="off" autocapitalize="off" :spellcheck="false" :aria-invalid="!!error && errorCode !== 'record-path'" aria-describedby="table-rules table-limits table-status" @compositionstart="compositionStart" @compositionend="composing = false" />
           <div class="actions">
             <button class="primary-action" type="button" :disabled="composing" @click="run">转换表格</button>
+            <button type="button" :disabled="composing || applying" @click="convertAndDownload">转换并下载</button>
             <button type="button" :disabled="composing" @click="example">填入示例</button>
             <button type="button" :disabled="composing" @click="clear">清空</button>
           </div>
@@ -191,8 +237,19 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
           <div class="actions">
             <button type="button" :disabled="!output || copying || composing" :aria-describedby="showFidelity ? 'table-fidelity-summary' : undefined" @click="copy">复制结果</button>
             <button type="button" :disabled="!hasResult || composing" :aria-describedby="showFidelity ? 'table-download-note table-fidelity-summary' : 'table-download-note'" @click="downloadResult">{{ direction === 'csv-to-json' ? '下载 JSON' : '下载 CSV' }}</button>
+            <button v-if="output" type="button" :disabled="composing || copying || applying" @click="reverseResult">将结果作为反向输入</button>
+            <button v-if="canUndo" type="button" :disabled="composing || copying || applying" @click="undoContinuation">撤销结果接力</button>
           </div>
+          <TransferActions v-if="output && direction === 'json-to-csv' && (!presetName || presetName === 'nested-json-to-csv')" :source="presetName === 'nested-json-to-csv' ? presetName : 'csv-json'" :data="{kind:'text',text:output,hasHeader:Boolean(preview?.headers)}" />
           <p id="table-download-note">下载为 UTF-8 文件，不额外添加 BOM 或换行，内容与结果框一致；空 CSV 结果保存为零字节文件。文件仅在本地生成，是否保存由浏览器和系统处理。</p>
+          <details v-if="preview" id="table-preview">
+            <summary>查看结果表格预览</summary>
+            <p>展示 {{ preview.rows.length }} / {{ preview.totalRows }} 条记录，前 {{ Math.min(12, preview.totalColumns) }} / {{ preview.totalColumns }} 列。<template v-if="preview.clippedCells">有 {{ preview.clippedCells }} 个单元格仅显示前 120 个码元，完整内容请查看结果框或下载。</template> 表头与数据按原表格列序展示，空字段以「空」标记。</p>
+            <div v-if="preview.headers || preview.rows.length" class="preview-scroll" role="region" aria-label="结果表格预览" tabindex="0">
+              <table><thead><tr><th scope="col">记录</th><th v-for="(header, i) in preview.headers ?? Array.from({ length: Math.min(12, preview.totalColumns) }, (_, i) => `第 ${i + 1} 列`)" :key="i" scope="col">{{ header || '（空）' }}</th></tr></thead>
+              <tbody><tr v-for="(row, i) in preview.rows" :key="i"><th scope="row">{{ i + 1 }}</th><td v-for="(cell, j) in row" :key="j">{{ cell || '（空）' }}</td></tr></tbody></table>
+            </div><p v-else>无可预览的记录。</p>
+          </details>
         </div>
       </div>
     </div>
@@ -216,4 +273,10 @@ button:disabled, select:disabled { opacity: .6; cursor: default; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 textarea:focus-visible, input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 [role=status] { min-height: 1.7em; }
+#table-preview summary { cursor: pointer; min-height: 44px; align-content: center; color: var(--color-accent); }
+.preview-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--color-border); }
+.preview-scroll table { width: max-content; min-width: 100%; border-collapse: collapse; }
+.preview-scroll :is(th, td) { padding: 8px 12px; border: 1px solid var(--color-border); max-width: 16rem; white-space: pre-wrap; overflow-wrap: anywhere; text-align: start; vertical-align: top; }
+.preview-scroll th { background: var(--color-accent-soft); }
+.preview-scroll:focus-visible, #table-preview summary:focus-visible { outline: 3px solid var(--color-focus); }
 </style>

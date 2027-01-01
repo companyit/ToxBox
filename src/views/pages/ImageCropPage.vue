@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import { defineAsyncComponent, shallowRef, computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
+
 import ToolPageLayout from '@/components/layout/ToolPageLayout.vue'
 import { validateConvertFiles, type ImageFormat } from '@/utils/imageConvert'
 import { cropErrors, validateCropRect, validateCropOptions, fitCropRatio, quantizeCrop, imagePoint, dragCrop, type CropRect, type CropRatio, type CropCode, type Corner, type Size } from '@/utils/imageCrop'
+const ImageResultPdf = defineAsyncComponent(() => import('@/components/tools/ImageResultPdf.vue'))
 const picker = ref<HTMLInputElement>(), previewElement = ref<HTMLImageElement>(), file = ref<File>(), image = ref<Size>(), previewUrl = ref(''), resultUrl = ref(''), result = ref<{ width: number; height: number; bytes: number }>()
+const pdfImages = shallowRef<File[]>([])
 const draft = ref({ x: '0', y: '0', width: '1', height: '1' }), rect = ref<CropRect>({ x: 0, y: 0, width: 1, height: 1 })
 const ratio = ref<CropRatio>('free'), axis = ref<'width' | 'height'>('width'), outputSize = ref('1'), format = ref<ImageFormat>('png'), quality = ref('90')
 const busy = ref<'' | 'inspect' | 'export'>(''), status = ref('请选择一张本地图片。'), composing = ref(false)
@@ -23,7 +26,7 @@ const formError = computed(() => {
 })
 function options() { return { rect: readRect(), ratio: ratio.value, axis: axis.value, size: numeric(outputSize.value), format: format.value, quality: numeric(quality.value) } }
 function stop() { version++; worker?.terminate(); worker = undefined; clearTimeout(timer); timer = undefined; busy.value = '' }
-function invalidate() { stop(); if (resultUrl.value) URL.revokeObjectURL(resultUrl.value); resultUrl.value = ''; result.value = undefined }
+function invalidate() { stop(); if (resultUrl.value) URL.revokeObjectURL(resultUrl.value); resultUrl.value = ''; result.value = undefined; pdfImages.value = [] }
 function setRect(value: CropRect) { rect.value = { ...value }; draft.value = { x: String(value.x), y: String(value.y), width: String(value.width), height: String(value.height) }; outputSize.value = String(value[axis.value]) }
 function cancelDrag(restore: boolean) {
   const current = dragging; dragging = undefined
@@ -59,7 +62,7 @@ function start(task: 'inspect' | 'export') {
           if (previewUrl.value) URL.revokeObjectURL(previewUrl.value)
           image.value = data.image; previewUrl.value = url; ratio.value = 'free'; axis.value = 'width'
           setRect({ x: 0, y: 0, ...data.image }); status.value = '图片已就绪，可拖动裁剪框或填写坐标。'
-        } else { result.value = { ...data.output, bytes: data.blob.size }; resultUrl.value = url; status.value = '生成完成，请核对预览后下载。' }
+        } else { result.value = { ...data.output, bytes: data.blob.size }; resultUrl.value = url; pdfImages.value = [new File([data.blob], `cropped-image.${format.value === 'jpeg' ? 'jpg' : format.value}`, { type: data.blob.type })]; status.value = '生成完成，请核对预览后下载。' }
       } catch { if (url) URL.revokeObjectURL(url); status.value = cropErrors.failed }
     }
     worker.postMessage({ task, file: file.value, ...(task === 'export' ? { options: options() } : {}) })
@@ -139,6 +142,7 @@ onBeforeUnmount(() => { window.removeEventListener('pagehide', release); release
     </template>
     <p role="status" aria-live="polite">{{ status }}</p>
     <section v-if="result && resultUrl" aria-label="裁剪结果"><h2>裁剪结果</h2><p>{{ result.width }} × {{ result.height }} 像素 · {{ format.toUpperCase() }} · {{ (result.bytes / 1024).toFixed(1) }} KiB</p><img class="result-preview" :src="resultUrl" alt="裁剪结果预览"></section>
+    <ImageResultPdf v-if="pdfImages.length" :files="pdfImages" />
     <p>检查和生成各最多等待 30 秒，可取消；输出最多 100 MiB。PNG 不使用质量参数，WebP 编码取决于浏览器。改动文件或参数会撤销旧结果；下载由浏览器处理，请自行确认已保存。重绘不复制原始 EXIF/GPS，不保证全面隐私脱敏或色彩保真。</p>
   </section></ToolPageLayout>
 </template>

@@ -1,0 +1,20 @@
+[
+  {
+    "engine": "chromium",
+    "sha256": "9083a061abf7aa956c1aa35df95d46c13d072e37d8fcbc2e0154c77b818892ca",
+    "zip_crc": true,
+    "xml_parse": true,
+    "cells": 6,
+    "texts_preserved": true,
+    "formulas": 0
+  },
+  {
+    "engine": "webkit",
+    "sha256": "9083a061abf7aa956c1aa35df95d46c13d072e37d8fcbc2e0154c77b818892ca",
+    "zip_crc": true,
+    "xml_parse": true,
+    "cells": 6,
+    "texts_preserved": true,
+    "formulas": 0
+  }
+]

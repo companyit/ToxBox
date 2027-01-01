@@ -29,7 +29,7 @@ test('标准生产dist与预览目录一致，并可执行新增Worker功能',as
  await verifyPackage(handoff.packageId,handoff.manifestSha256)
  assert.deepEqual(await digestDirectory('dist'),await digestDirectory(handoff.site))
  const htmlFiles=Object.keys(await digestDirectory('dist')).filter(f=>f.endsWith('.html'));await checkProduction(htmlFiles)
- const dom=new JSDOM(await fs.readFile('dist/index.html','utf8'));assert.equal(dom.window.document.querySelectorAll('.tool-card a').length,30);assert.equal(dom.window.document.querySelector('meta[name=robots]').content,'index,follow');dom.window.close()
+ const dom=new JSDOM(await fs.readFile('dist/index.html','utf8'));assert.equal(dom.window.document.querySelectorAll('.tool-card a').length,35);assert.equal(dom.window.document.querySelector('meta[name=robots]').content,'index,follow');dom.window.close()
  const evidence=path.join('docs/verification/evidence/build-entry',handoff.packageId);await fs.mkdir(evidence,{recursive:true})
  const results=[]
  await command('preview',async()=>{

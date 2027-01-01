@@ -9,7 +9,7 @@ test('全角、无空格与缩写可搜索，只有唯一结果支持 Enter 直�
   const status = page.locator('#search-status')
 
   await input.fill('PDF')
-  await expect(cards).toHaveCount(5)
+  await expect(cards).toHaveCount(6)
   await input.press('Enter')
   await expect(page).toHaveURL(origin + '/')
   await expect(input).toBeFocused()

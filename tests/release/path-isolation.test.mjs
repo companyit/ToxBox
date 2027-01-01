@@ -8,13 +8,17 @@ import { pages } from '../../src/data/pages.ts'
 import { isSensitivePath, isSensitiveRoute } from '../../src/utils/sensitivePages.ts'
 import { verifyBoundary } from './privacy-boundary.mjs'
 import { verifyCandidate } from '../../scripts/release-candidate.mjs'
-import { adPages, checkHttp, directories, exactPaths, tools } from './approved-pages.mjs'
+import { adPages, checkHttp, directories, exactPaths, tools, indexedPresets, indexedEnglish } from './approved-pages.mjs'
 
 const origin = config.productionOrigin
 const query = '?x=PRIVATE%2B1&x=two+words&empty='
 const ads = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + config.publisherId
 const analytics = 'https://www.googletagmanager.com/gtag/js?id=G-FT0EKJ0B5K'
 const isolated = config.excludedPaths
+const toolPaths = [...tools, ...indexedPresets, ...indexedEnglish.filter(path => path !== '/en/')]
+const engines = [chromium, firefox, webkit]
+const requestedEngines = process.env.WORKDEV_RELEASE_ENGINES?.split(',') ?? engines.map(engine => engine.name())
+assert(requestedEngines.length && requestedEngines.every(name => engines.some(engine => engine.name() === name)), 'Invalid release test engines')
 const aliases = path => [path + 'index.html', ...(path === '/' ? [] : [path.slice(0, -1)])]
 const definition = path => pages.find(p => p.path === path)
 const heading = path => path === '/' ? '让日常工作，轻松一点。' : definition(path)?.heading ?? '页面不存在'
@@ -90,22 +94,26 @@ async function scriptNavigation(browser, candidate) {
     await page.waitForURL(origin + path + suffix, { waitUntil: 'load' })
     await loaded(page)
     const known = definition(path)
-    const hasAds = adPages.includes(path) && !suffix
-    const hasAnalytics = Boolean(known && !isolated.includes(path) && !suffix)
+    const hasAds = config.adScriptEnabled && adPages.includes(path) && !suffix
+    const hasAnalytics = Boolean(config.analyticsEnabled && known && !isolated.includes(path) && !suffix)
     if (hasAds) await page.waitForFunction(() => window.adLoadedAt !== undefined)
     if (hasAnalytics) await page.waitForFunction(() => window.gaLoadedAt !== undefined)
     const state = await page.evaluate(() => ({
       ad: window.adLoadedAt ?? null, ga: window.gaLoadedAt ?? null,
       queue: JSON.stringify(window.dataLayer ?? []),
+      initialized: Boolean(window.dataLayer || window.gtag),
       loaders: document.querySelectorAll('script#workdev-google-tag, script#workdev-adsense[src]').length,
     }))
     assert.equal(state.ad, hasAds ? path : null, path)
     assert.equal(state.ga, hasAnalytics ? path : null, path)
     assert.equal(state.loaders, Number(hasAds) + Number(hasAnalytics), path)
     assert.doesNotMatch(state.queue, /PRIVATE|#tool-guide/)
-    if (!hasAnalytics) assert.equal(state.queue, '[]')
+    if (!hasAnalytics) {
+      assert.equal(state.queue, '[]')
+      assert.equal(state.initialized, false)
+    }
     assert.equal(await page.locator('h1').textContent(), heading(path))
-    if (tools.includes(path)) assert.equal(await page.locator('#tool-operation').isEnabled(), true)
+    if (toolPaths.includes(path)) assert.equal(await page.locator('#tool-operation').isEnabled(), true)
     assert.deepEqual(external.splice(0).sort(), [...(hasAds ? [ads] : []), ...(hasAnalytics ? [analytics] : [])].sort(), path)
     assert.deepEqual(errors, [], path)
   }
@@ -114,7 +122,7 @@ async function scriptNavigation(browser, candidate) {
     const page = await openPage()
     await page.goto(origin + path)
     await check(page, path)
-    const suffix = query + (tools.includes(path) ? '#tool-guide' : '#main-content')
+    const suffix = query + (toolPaths.includes(path) ? '#tool-guide' : '#main-content')
     await page.goto(origin + path + 'index.html' + suffix, { waitUntil: 'commit' })
     await check(page, path, suffix)
     // 不带查询再验一次，避免查询限制掩盖隔离判断。
@@ -149,6 +157,17 @@ async function scriptNavigation(browser, candidate) {
   assert.equal(await page.inputValue('#json-input'), '{"sample":1}')
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })))
   assert.equal(await page.inputValue('#json-input'), '')
+  await page.evaluate(() => { window.releaseBoundaryProbe = true })
+  await page.getByRole('link', { name: 'English', exact: true }).click()
+  await check(page, '/en/developer/json-formatter/')
+  assert.equal(await page.evaluate(() => window.releaseBoundaryProbe), undefined)
+  assert.equal(await page.inputValue('#en-input'), '')
+  await page.fill('#en-input', '{"synthetic":9007199254740993}')
+  await page.evaluate(() => { window.releaseBoundaryProbe = true })
+  await page.getByRole('link', { name: '中文', exact: true }).click()
+  await check(page, '/developer/json-formatter/')
+  assert.equal(await page.evaluate(() => window.releaseBoundaryProbe), undefined)
+  assert.equal(await page.inputValue('#json-input'), '')
   await page.goto(origin + '/office/csv-json/')
   await check(page, '/office/csv-json/')
   await page.evaluate(() => {
@@ -171,7 +190,7 @@ test('070 发布候选全路径、无脚本、裸文件接管及第三方隔离'
   const id = (await readdir('.ci/handoff')).filter(name => /^toolhug-\d{17}-[a-f0-9]+$/.test(name)).sort().at(-1)
   const handoff = JSON.parse(await readFile('.ci/handoff/' + id + '/handoff.json', 'utf8'))
   const candidate = await verifyCandidate(handoff.receipt, handoff.receiptSha256)
-  assert.equal(isolated.length, 21)
+  assert.equal(isolated.length, 33)
   exactPaths(pages.filter(p => isSensitiveRoute(p.routeName)).map(p => p.path), isolated)
   for (const path of directories) {
     for (const source of [path, ...aliases(path)]) assert.equal(isSensitivePath(source), isolated.includes(path))
@@ -185,7 +204,7 @@ test('070 发布候选全路径、无脚本、裸文件接管及第三方隔离'
   try {
     const base = 'http://127.0.0.1:' + server.httpServer.address().port
     await checkHttp(base)
-    for (const engine of [chromium, firefox, webkit]) {
+    for (const engine of engines.filter(engine => requestedEngines.includes(engine.name()))) {
       await t.test(engine.name(), async () => {
         const browser = await engine.launch()
         try {

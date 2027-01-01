@@ -1,0 +1,372 @@
+[
+  {
+    "engine": "chromium",
+    "measurements": [
+      {
+        "tool": "csv-viewer",
+        "width": 320,
+        "font": 100,
+        "actual": 320
+      },
+      {
+        "tool": "csv-viewer",
+        "width": 375,
+        "font": 100,
+        "actual": 375
+      },
+      {
+        "tool": "csv-viewer",
+        "width": 768,
+        "font": 100,
+        "actual": 768
+      },
+      {
+        "tool": "csv-viewer",
+        "width": 1440,
+        "font": 100,
+        "actual": 1440
+      },
+      {
+        "tool": "csv-viewer",
+        "width": 320,
+        "font": 200,
+        "actual": 320
+      },
+      {
+        "tool": "base64",
+        "width": 320,
+        "font": 100,
+        "actual": 320
+      },
+      {
+        "tool": "base64",
+        "width": 375,
+        "font": 100,
+        "actual": 375
+      },
+      {
+        "tool": "base64",
+        "width": 768,
+        "font": 100,
+        "actual": 768
+      },
+      {
+        "tool": "base64",
+        "width": 1440,
+        "font": 100,
+        "actual": 1440
+      },
+      {
+        "tool": "base64",
+        "width": 320,
+        "font": 200,
+        "actual": 320
+      },
+      {
+        "tool": "json-yaml",
+        "width": 320,
+        "font": 100,
+        "actual": 320
+      },
+      {
+        "tool": "json-yaml",
+        "width": 375,
+        "font": 100,
+        "actual": 375
+      },
+      {
+        "tool": "json-yaml",
+        "width": 768,
+        "font": 100,
+        "actual": 768
+      },
+      {
+        "tool": "json-yaml",
+        "width": 1440,
+        "font": 100,
+        "actual": 1440
+      },
+      {
+        "tool": "json-yaml",
+        "width": 320,
+        "font": 200,
+        "actual": 320
+      },
+      {
+        "tool": "url-encoder",
+        "width": 320,
+        "font": 100,
+        "actual": 320
+      },
+      {
+        "tool": "url-encoder",
+        "width": 375,
+        "font": 100,
+        "actual": 375
+      },
+      {
+        "tool": "url-encoder",
+        "width": 768,
+        "font": 100,
+        "actual": 768
+      },
+      {
+        "tool": "url-encoder",
+        "width": 1440,
+        "font": 100,
+        "actual": 1440
+      },
+      {
+        "tool": "url-encoder",
+        "width": 320,
+        "font": 200,
+        "actual": 320
+      },
+      {
+        "tool": "text-cleanup",
+        "width": 320,
+        "font": 100,
+        "actual": 320
+      },
+      {
+        "tool": "text-cleanup",
+        "width": 375,
+        "font": 100,
+        "actual": 375
+      },
+      {
+        "tool": "text-cleanup",
+        "width": 768,
+        "font": 100,
+        "actual": 768
+      },
+      {
+        "tool": "text-cleanup",
+        "width": 1440,
+        "font": 100,
+        "actual": 1440
+      },
+      {
+        "tool": "text-cleanup",
+        "width": 320,
+        "font": 200,
+        "actual": 320
+      },
+      {
+        "tool": "text-workbench",
+        "width": 320,
+        "font": 100,
+        "actual": 320
+      },
+      {
+        "tool": "text-workbench",
+        "width": 375,
+        "font": 100,
+        "actual": 375
+      },
+      {
+        "tool": "text-workbench",
+        "width": 768,
+        "font": 100,
+        "actual": 768
+      },
+      {
+        "tool": "text-workbench",
+        "width": 1440,
+        "font": 100,
+        "actual": 1440
+      },
+      {
+        "tool": "text-workbench",
+        "width": 320,
+        "font": 200,
+        "actual": 320
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "measurements": [
+      {
+        "tool": "csv-viewer",
+        "width": 320,
+        "font": 100,
+        "actual": 320
+      },
+      {
+        "tool": "csv-viewer",
+        "width": 375,
+        "font": 100,
+        "actual": 375
+      },
+      {
+        "tool": "csv-viewer",
+        "width": 768,
+        "font": 100,
+        "actual": 768
+      },
+      {
+        "tool": "csv-viewer",
+        "width": 1440,
+        "font": 100,
+        "actual": 1440
+      },
+      {
+        "tool": "csv-viewer",
+        "width": 320,
+        "font": 200,
+        "actual": 320
+      },
+      {
+        "tool": "base64",
+        "width": 320,
+        "font": 100,
+        "actual": 320
+      },
+      {
+        "tool": "base64",
+        "width": 375,
+        "font": 100,
+        "actual": 375
+      },
+      {
+        "tool": "base64",
+        "width": 768,
+        "font": 100,
+        "actual": 768
+      },
+      {
+        "tool": "base64",
+        "width": 1440,
+        "font": 100,
+        "actual": 1440
+      },
+      {
+        "tool": "base64",
+        "width": 320,
+        "font": 200,
+        "actual": 320
+      },
+      {
+        "tool": "json-yaml",
+        "width": 320,
+        "font": 100,
+        "actual": 320
+      },
+      {
+        "tool": "json-yaml",
+        "width": 375,
+        "font": 100,
+        "actual": 375
+      },
+      {
+        "tool": "json-yaml",
+        "width": 768,
+        "font": 100,
+        "actual": 768
+      },
+      {
+        "tool": "json-yaml",
+        "width": 1440,
+        "font": 100,
+        "actual": 1440
+      },
+      {
+        "tool": "json-yaml",
+        "width": 320,
+        "font": 200,
+        "actual": 320
+      },
+      {
+        "tool": "url-encoder",
+        "width": 320,
+        "font": 100,
+        "actual": 320
+      },
+      {
+        "tool": "url-encoder",
+        "width": 375,
+        "font": 100,
+        "actual": 375
+      },
+      {
+        "tool": "url-encoder",
+        "width": 768,
+        "font": 100,
+        "actual": 768
+      },
+      {
+        "tool": "url-encoder",
+        "width": 1440,
+        "font": 100,
+        "actual": 1440
+      },
+      {
+        "tool": "url-encoder",
+        "width": 320,
+        "font": 200,
+        "actual": 320
+      },
+      {
+        "tool": "text-cleanup",
+        "width": 320,
+        "font": 100,
+        "actual": 320
+      },
+      {
+        "tool": "text-cleanup",
+        "width": 375,
+        "font": 100,
+        "actual": 375
+      },
+      {
+        "tool": "text-cleanup",
+        "width": 768,
+        "font": 100,
+        "actual": 768
+      },
+      {
+        "tool": "text-cleanup",
+        "width": 1440,
+        "font": 100,
+        "actual": 1440
+      },
+      {
+        "tool": "text-cleanup",
+        "width": 320,
+        "font": 200,
+        "actual": 320
+      },
+      {
+        "tool": "text-workbench",
+        "width": 320,
+        "font": 100,
+        "actual": 320
+      },
+      {
+        "tool": "text-workbench",
+        "width": 375,
+        "font": 100,
+        "actual": 375
+      },
+      {
+        "tool": "text-workbench",
+        "width": 768,
+        "font": 100,
+        "actual": 768
+      },
+      {
+        "tool": "text-workbench",
+        "width": 1440,
+        "font": 100,
+        "actual": 1440
+      },
+      {
+        "tool": "text-workbench",
+        "width": 320,
+        "font": 200,
+        "actual": 320
+      }
+    ]
+  }
+]

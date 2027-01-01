@@ -1,0 +1,23 @@
+{
+  "id": "C5",
+  "url": "https://jsonformatter.org/csv-to-json",
+  "source": "id,note\n00123,blue",
+  "date": "2026-12-24T12:18:06.726Z",
+  "browser": "159.0.8154.113",
+  "output": "{\n  \"Employees\": {\n    \"Employee\": [\n      {\n        \"id\": \"00123\",\n        \"note\": \"blue\"\n      }\n    ]\n  }\n}",
+  "copy": {
+    "matches": false,
+    "output": "[非结果页面文本，保留摘要]",
+    "nonResultSha256": "6707c6ce8f4d4d3fc409339859eac72d08e56d0c3ba8810dc5704196ed088c27",
+    "nonResultLength": 3890
+  },
+  "download": {
+    "content": "{\n  \"Employees\": {\n    \"Employee\": [\n      {\n        \"id\": \"00123\",\n        \"note\": \"blue\"\n      }\n    ]\n  }\n}",
+    "sha256": "7fdc00f0b7bfad4a238604eb7a95428166b57b19b62a03068a2e1224e4fad8ec",
+    "bytes": 110,
+    "bom": false,
+    "terminalNewline": false,
+    "crlf": false,
+    "matches": true
+  }
+}

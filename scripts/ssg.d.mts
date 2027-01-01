@@ -21,3 +21,6 @@ export function validateHtml(html: string, directory: string): Promise<void>
 export function contentTypeFor(filename: string): string
 export function validateCandidateOutput(directory: string, envelope: SeoEnvelope, manifestPath: string): Promise<CandidateValidation>
 export function generateCandidate(options: GenerateCandidateOptions): Promise<GeneratedCandidate>
+
+export function createSitemap(environment: import('../src/types/seo').SeoEnvironment): string
+export function validateSitemap(xml: string, environment: import('../src/types/seo').SeoEnvironment): Promise<void>

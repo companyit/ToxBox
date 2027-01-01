@@ -25,6 +25,26 @@
     "base64",
     "json-yaml",
     "url-encoder",
-    "uuid"
+    "uuid",
+    "image-ocr",
+    "pdf-compress",
+    "excel-csv",
+    "csv-viewer",
+    "record-diff",
+    "file-diff",
+    "markdown-table",
+    "ipv4-subnet",
+    "ndjson",
+    "cron-preview",
+    "regex-tester",
+    "url-query",
+    "json-redact",
+    "json-diff",
+    "csv-to-json-leading-zeros",
+    "nested-json-to-csv",
+    "json-bigint-formatter",
+    "en-home",
+    "en-json-formatter",
+    "en-csv-json"
   ]
 }

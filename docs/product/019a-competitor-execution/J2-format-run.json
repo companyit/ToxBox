@@ -1,0 +1,66 @@
+{
+  "url": "https://jsonformatter.org/",
+  "browser": "159.0.8154.113",
+  "records": [
+    {
+      "sid": "J01",
+      "source": "{\"b\":2,\"a\":[true,\"x\"]}",
+      "sourceSha256": "00999e867fce39ad63271bce3cdc726c8ee54e719501afd13cf796d11c5664af",
+      "date": "2026-12-24T12:14:41.603Z",
+      "mode": "format",
+      "visibleStatus": [
+        "Copied to Clipboard"
+      ],
+      "editor": {
+        "text": [],
+        "ace": [
+          "{\"b\":2,\"a\":[true,\"x\"]}",
+          "{\n  \"b\": 2,\n  \"a\": [\n    true,\n    \"x\"\n  ]\n}"
+        ]
+      },
+      "screenshot": "J2-format-J01.png",
+      "download": {
+        "sha256": "b3e66dfb2b02449b3f9b255d5809a0725fa8d5193f5fa378e037b168ffdf8c4d",
+        "bytes": 44,
+        "bom": false,
+        "terminalNewline": false,
+        "content": "{\n  \"b\": 2,\n  \"a\": [\n    true,\n    \"x\"\n  ]\n}",
+        "matchesEditor": true
+      }
+    },
+    {
+      "sid": "J02",
+      "source": "{\"id\":9007199254740993,\"p\":1.2300,\"e\":1e3,\"z\":-0}",
+      "sourceSha256": "deeb5f2ae8b81763f9cc514f052dfbc2ec884107189543e69cdd5588253c6735",
+      "date": "2026-12-24T12:14:42.272Z",
+      "mode": "format",
+      "visibleStatus": [
+        "Copied to Clipboard"
+      ],
+      "editor": {
+        "text": [],
+        "ace": [
+          "{\"id\":9007199254740993,\"p\":1.2300,\"e\":1e3,\"z\":-0}",
+          "{\n  \"id\": 9007199254740992,\n  \"p\": 1.23,\n  \"e\": 1000,\n  \"z\": 0\n}"
+        ]
+      }
+    },
+    {
+      "sid": "J05",
+      "source": "{\"x\":1,\"x\":2}",
+      "sourceSha256": "d38245cfdb5d2239d67fe2a719312768b668a6928d8d97d04fbce83215e50b44",
+      "date": "2026-12-24T12:14:42.744Z",
+      "mode": "format",
+      "visibleStatus": [
+        "Copied to Clipboard"
+      ],
+      "editor": {
+        "text": [],
+        "ace": [
+          "{\"x\":1,\"x\":2}",
+          "{\n  \"x\": 2\n}"
+        ]
+      }
+    }
+  ]
+}

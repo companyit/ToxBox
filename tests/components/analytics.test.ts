@@ -1,6 +1,12 @@
-import { beforeEach, expect, test } from 'vitest'
+import { beforeEach, expect, test, vi } from 'vitest'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import { startAnalytics } from '../../src/utils/analytics'
+
+// Retain the original approved enabled-policy behavior in an isolated mock.
+vi.mock('../../config/adsense-readiness.json', async (importOriginal) => {
+  const actual = await importOriginal<{ default: Record<string, unknown> }>()
+  return { default: { ...actual.default, analyticsEnabled: true } }
+})
 
 beforeEach(() => {
   document.getElementById('workdev-google-tag')?.remove()

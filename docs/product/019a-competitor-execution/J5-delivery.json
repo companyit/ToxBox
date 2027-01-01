@@ -1,0 +1,21 @@
+{
+  "id": "J5",
+  "url": "https://codebeautify.org/jsonviewer",
+  "source": "{\"b\":2,\"a\":[true,\"x\"]}",
+  "date": "2026-12-24T12:18:02.223Z",
+  "browser": "159.0.8154.113",
+  "output": "{\n  \"b\": 2,\n  \"a\": [\n    true,\n    \"x\"\n  ]\n}",
+  "copy": {
+    "matches": true,
+    "output": "{\n  \"b\": 2,\n  \"a\": [\n    true,\n    \"x\"\n  ]\n}"
+  },
+  "download": {
+    "content": "{\n  \"b\": 2,\n  \"a\": [\n    true,\n    \"x\"\n  ]\n}",
+    "sha256": "b3e66dfb2b02449b3f9b255d5809a0725fa8d5193f5fa378e037b168ffdf8c4d",
+    "bytes": 44,
+    "bom": false,
+    "terminalNewline": false,
+    "crlf": false,
+    "matches": true
+  }
+}

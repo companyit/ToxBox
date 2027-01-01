@@ -128,7 +128,7 @@ onBeforeUnmount(()=>{disposed=true;window.removeEventListener('pagehide',release
 <template>
  <ToolPageLayout page-name="json-diff"><section class="json-diff-tool" aria-label="JSON结构对比操作">
   <p id="json-diff-rules">忽略排版和对象字段顺序，数组按索引比较，不识别移动或主键。缺失字段与 null、字符串与数字均不同；数值按任意精度十进制比较，1、1.0、1e0 相同，-0 与 0 相同。展示值保留原数值写法。只接受严格 JSON，不接受 BOM、注释、末尾逗号或重复字段。</p>
-  <p id="json-diff-limits">每侧最多 100,000 个 UTF-16 码元、30 层容器、50,000 个节点（含键）；最多 2,000 项差异，路径和值内容最多 1,000,000 码元，超限不截断。10 秒保护，可取消。仅本地处理，不上传或保存；本页无统计或广告脚本。</p>
+  <details class="operation-limits"><summary>处理限制 · 每侧10万码元 / 2,000项差异</summary><p id="json-diff-limits">每侧最多 100,000 个 UTF-16 码元、30 层容器、50,000 个节点（含键）；最多 2,000 项差异，路径和值内容最多 1,000,000 码元，超限不截断。10 秒保护，可取消。仅本地处理，不上传或保存；本页无统计或广告脚本。</p></details>
   <p id="json-file-help">读取成功才替换对应输入，之后可编辑并手动对比。按原文保留换行、数字和 BOM，BOM 或非法 JSON 在对比时提示错误。</p>
   <div class="editors">
    <div v-for="side in (['before','after'] as const)" :key="side" class="json-side">

@@ -1,0 +1,192 @@
+[
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Document",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1508.125405
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.googletagmanager.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1508.535668
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1508.535941
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1508.535992
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1508.536054
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1508.536128
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1508.536179
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Stylesheet",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1508.536268
+  },
+  {
+    "phase": "load",
+    "origin": "https://static.cloudflareinsights.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1508.536327
+  },
+  {
+    "phase": "load",
+    "origin": "https://fonts.googleapis.com",
+    "method": "GET",
+    "type": "Stylesheet",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1508.538991
+  },
+  {
+    "phase": "load",
+    "origin": "https://fonts.gstatic.com",
+    "method": "GET",
+    "type": "Font",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1508.915083
+  },
+  {
+    "phase": "load",
+    "origin": "https://fonts.gstatic.com",
+    "method": "GET",
+    "type": "Font",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1508.915593
+  },
+  {
+    "phase": "load",
+    "origin": "https://analytics.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1508.979551
+  },
+  {
+    "phase": "load",
+    "origin": "https://stats.g.doubleclick.net",
+    "method": "POST",
+    "type": "Ping",
+    "redirect": false,
+    "marker": false,
+    "payload": "UNKNOWN",
+    "time": 1508.979813
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.google.com.sg",
+    "method": "GET",
+    "type": "Image",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1508.980132
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "POST",
+    "type": "XHR",
+    "redirect": false,
+    "marker": false,
+    "payload": "visible",
+    "time": 1509.248274
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Other",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1509.249933
+  },
+  {
+    "phase": "J06-execute",
+    "origin": "https://fonts.gstatic.com",
+    "method": "GET",
+    "type": "Font",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1512.044927
+  },
+  {
+    "phase": "J02d-execute",
+    "origin": "https://analytics.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1515.038567
+  }
+]

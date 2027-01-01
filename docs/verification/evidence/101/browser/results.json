@@ -1,0 +1,688 @@
+{
+  "config": {
+    "argv": [
+      "/Users/user/.local/share/fnm/node-versions/v24.21.0/installation/bin/node",
+      "/Users/user/development/ToxBox/ToolHug-013/node_modules/.bin/playwright",
+      "test",
+      "e2e/batch-b-workflow.spec.ts",
+      "--project=chromium",
+      "--project=webkit"
+    ],
+    "configFile": "/Users/user/development/ToxBox/ToolHug-013/playwright.config.ts",
+    "rootDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 900000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview:local -- --host 127.0.0.1 --port 4177 --strictPort",
+      "url": "http://127.0.0.1:4177/",
+      "reuseExistingServer": false,
+      "timeout": 60000,
+      "gracefulShutdown": {
+        "signal": "SIGTERM",
+        "timeout": 5000
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "batch-b-workflow.spec.ts",
+      "file": "batch-b-workflow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "B1 filtered CSV handoff preserves text and is cleared on reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 465,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:22:46.702Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-20c77ce8604f86e54958",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "B1 merged PDF passes to split without selecting another file",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 466,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:22:47.385Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-79a819dee9e4115bd1ec",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "B2 scene, keyboard search, dialog focus and navigation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5275,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.tool-card')\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m5\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('.tool-card') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.tool-card')\u001b[22m\n\u001b[2m    14 × locator resolved to 5 elements\u001b[22m\n\u001b[2m       - unexpected value \"5\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.tool-card')\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m5\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('.tool-card') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.tool-card')\u001b[22m\n\u001b[2m    14 × locator resolved to 5 elements\u001b[22m\n\u001b[2m       - unexpected value \"5\"\u001b[22m\n\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts:34:44",
+                    "location": {
+                      "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts",
+                      "column": 44,
+                      "line": 34
+                    },
+                    "snippet": "  32 |   await expect(page.locator('.tool-card')).toHaveCount(5)\n  33 |   await page.locator('#tool-search').fill('CSV')\n> 34 |   await expect(page.locator('.tool-card')).toHaveCount(4)\n     |                                            ^\n  35 |   const trigger=page.getByRole('button',{name:'快捷搜索工具'})\n  36 |   await trigger.focus()\n  37 |   await page.keyboard.press('Control+k')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts",
+                        "column": 44,
+                        "line": 34
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.tool-card')\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m5\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('.tool-card') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.tool-card')\u001b[22m\n\u001b[2m    14 × locator resolved to 5 elements\u001b[22m\n\u001b[2m       - unexpected value \"5\"\u001b[22m\n\n\n  32 |   await expect(page.locator('.tool-card')).toHaveCount(5)\n  33 |   await page.locator('#tool-search').fill('CSV')\n> 34 |   await expect(page.locator('.tool-card')).toHaveCount(4)\n     |                                            ^\n  35 |   const trigger=page.getByRole('button',{name:'快捷搜索工具'})\n  36 |   await trigger.focus()\n  37 |   await page.keyboard.press('Control+k')\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts:34:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:22:47.855Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts/batch-b-workflow-B2-scene--533be-dialog-focus-and-navigation-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts/batch-b-workflow-B2-scene--533be-dialog-focus-and-navigation-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts/batch-b-workflow-B2-scene--533be-dialog-focus-and-navigation-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts",
+                    "column": 44,
+                    "line": 34
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-bedddfe104f176379f80",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "B3 mobile entry coordinates across all tools",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3242,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 66\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/file-translation/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/image-ocr/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/excel-csv/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/csv-viewer/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/record-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/file-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/ndjson/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/cron-preview/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/regex-tester/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/url-query/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/json-redact/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/json-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/word-to-pdf/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/markdown-table/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/csv-json/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/json-formatter/\",\u001b[39m\n\u001b[31m+     \"y\": 251.1875,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 66\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/file-translation/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/image-ocr/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/excel-csv/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/csv-viewer/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/record-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/file-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/ndjson/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/cron-preview/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/regex-tester/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/url-query/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/json-redact/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/json-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/word-to-pdf/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/markdown-table/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/csv-json/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/json-formatter/\",\u001b[39m\n\u001b[31m+     \"y\": 251.1875,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts:57:55",
+                    "location": {
+                      "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts",
+                      "column": 55,
+                      "line": 57
+                    },
+                    "snippet": "  55 |   await info.attach('mobile-positions',{body:JSON.stringify(results),contentType:'application/json'})\n  56 |   expect(results).toHaveLength(35)\n> 57 |   expect(results.filter(item=>!item.y || item.y>220)).toEqual([])\n     |                                                       ^\n  58 | })\n  59 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts",
+                        "column": 55,
+                        "line": 57
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 66\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/file-translation/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/image-ocr/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/excel-csv/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/csv-viewer/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/record-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/file-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/ndjson/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/cron-preview/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/regex-tester/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/url-query/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/json-redact/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/json-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/word-to-pdf/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/markdown-table/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/csv-json/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/json-formatter/\",\u001b[39m\n\u001b[31m+     \"y\": 251.1875,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  55 |   await info.attach('mobile-positions',{body:JSON.stringify(results),contentType:'application/json'})\n  56 |   expect(results).toHaveLength(35)\n> 57 |   expect(results.filter(item=>!item.y || item.y>220)).toEqual([])\n     |                                                       ^\n  58 | })\n  59 |\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts:57:55"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:22:53.368Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mobile-positions",
+                      "contentType": "application/json",
+                      "body": "W3sicGF0aCI6Ii9vZmZpY2UvZmlsZS10cmFuc2xhdGlvbi8iLCJ5IjoyMzMuNjQwNjI1fSx7InBhdGgiOiIvb2ZmaWNlL2ltYWdlLW9jci8iLCJ5IjoyMzMuNjQwNjI1fSx7InBhdGgiOiIvb2ZmaWNlL3BkZi1jb21wcmVzcy8iLCJ5IjoyMTYuMDkzNzV9LHsicGF0aCI6Ii9vZmZpY2UvZXhjZWwtY3N2LyIsInkiOjIzMy42NDA2MjV9LHsicGF0aCI6Ii9vZmZpY2UvY3N2LXZpZXdlci8iLCJ5IjoyMzMuNjQwNjI1fSx7InBhdGgiOiIvb2ZmaWNlL2ltYWdlLWNyb3AvIiwieSI6MjE2LjA5Mzc1fSx7InBhdGgiOiIvb2ZmaWNlL3BkZi1vcmdhbml6ZXIvIiwieSI6MjE2LjA5Mzc1fSx7InBhdGgiOiIvb2ZmaWNlL3RleHQtd29ya2JlbmNoLyIsInkiOjIxNi4wOTM3NX0seyJwYXRoIjoiL29mZmljZS90ZXh0LWRpZmYvIiwieSI6MjE2LjA5Mzc1fSx7InBhdGgiOiIvb2ZmaWNlL3JlY29yZC1kaWZmLyIsInkiOjIzMy42NDA2MjV9LHsicGF0aCI6Ii9vZmZpY2UvZmlsZS1kaWZmLyIsInkiOjIzMy42NDA2MjV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvanNvbi15YW1sLyIsInkiOjIxNi4wOTM3NX0seyJwYXRoIjoiL2RldmVsb3Blci9uZGpzb24vIiwieSI6MjMzLjY0MDYyNX0seyJwYXRoIjoiL2RldmVsb3Blci9jcm9uLXByZXZpZXcvIiwieSI6MjMzLjY0MDYyNX0seyJwYXRoIjoiL2RldmVsb3Blci9yZWdleC10ZXN0ZXIvIiwieSI6MjMzLjY0MDYyNX0seyJwYXRoIjoiL2RldmVsb3Blci91cmwtcXVlcnkvIiwieSI6MjMzLjY0MDYyNX0seyJwYXRoIjoiL2RldmVsb3Blci9pcHY0LXN1Ym5ldC8iLCJ5IjoyMTYuMDkzNzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvanNvbi1yZWRhY3QvIiwieSI6MjMzLjY0MDYyNX0seyJwYXRoIjoiL2RldmVsb3Blci9qc29uLWRpZmYvIiwieSI6MjMzLjY0MDYyNX0seyJwYXRoIjoiL29mZmljZS9pbWFnZS1jb252ZXJ0LyIsInkiOjIxNi4wOTM3NX0seyJwYXRoIjoiL29mZmljZS9pbWFnZXMtdG8tcGRmLyIsInkiOjIxNi4wOTM3NX0seyJwYXRoIjoiL29mZmljZS9kYXRlLWNhbGN1bGF0b3IvIiwieSI6MjE2LjA5Mzc1fSx7InBhdGgiOiIvb2ZmaWNlL3BkZi1tZXJnZS8iLCJ5IjoyMTYuMDkzNzV9LHsicGF0aCI6Ii9vZmZpY2Uvd29yZC10by1wZGYvIiwieSI6MjMzLjY0MDYyNX0seyJwYXRoIjoiL29mZmljZS9wZGYtc3BsaXQvIiwieSI6MjE2LjA5Mzc1fSx7InBhdGgiOiIvb2ZmaWNlL3RleHQtY2xlYW51cC8iLCJ5IjoyMTYuMDkzNzV9LHsicGF0aCI6Ii9vZmZpY2UvbWFya2Rvd24tdGFibGUvIiwieSI6MjMzLjY0MDYyNX0seyJwYXRoIjoiL29mZmljZS9jc3YtanNvbi8iLCJ5IjoyMzMuNjQwNjI1fSx7InBhdGgiOiIvb2ZmaWNlL3RleHQtc3RhdGlzdGljcy8iLCJ5IjoyMTYuMDkzNzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvanNvbi1mb3JtYXR0ZXIvIiwieSI6MjUxLjE4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvdXJsLWVuY29kZXIvIiwieSI6MjE2LjA5Mzc1fSx7InBhdGgiOiIvZGV2ZWxvcGVyLzJmYS8iLCJ5IjoyMTYuMDkzNzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvYmFzZTY0LyIsInkiOjE5OC41NDY4NzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvdGltZXN0YW1wLyIsInkiOjIxNi4wOTM3NX0seyJwYXRoIjoiL2RldmVsb3Blci91dWlkLyIsInkiOjIxNi4wOTM3NX1d"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts/batch-b-workflow-B3-mobile-907b4-oordinates-across-all-tools-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts/batch-b-workflow-B3-mobile-907b4-oordinates-across-all-tools-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts/batch-b-workflow-B3-mobile-907b4-oordinates-across-all-tools-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts",
+                    "column": 55,
+                    "line": 57
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-7126c0f7030a921d69aa",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "B1 filtered CSV handoff preserves text and is cleared on reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 726,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:22:56.964Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-74130fb1b51d6cf32266",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "B1 merged PDF passes to split without selecting another file",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 565,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:22:57.873Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-6dc68de942a7f0a75301",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "B2 scene, keyboard search, dialog focus and navigation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5381,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.tool-card')\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m5\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('.tool-card') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.tool-card')\u001b[22m\n\u001b[2m    14 × locator resolved to 5 elements\u001b[22m\n\u001b[2m       - unexpected value \"5\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.tool-card')\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m5\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('.tool-card') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.tool-card')\u001b[22m\n\u001b[2m    14 × locator resolved to 5 elements\u001b[22m\n\u001b[2m       - unexpected value \"5\"\u001b[22m\n\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts:34:44",
+                    "location": {
+                      "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts",
+                      "column": 44,
+                      "line": 34
+                    },
+                    "snippet": "  32 |   await expect(page.locator('.tool-card')).toHaveCount(5)\n  33 |   await page.locator('#tool-search').fill('CSV')\n> 34 |   await expect(page.locator('.tool-card')).toHaveCount(4)\n     |                                            ^\n  35 |   const trigger=page.getByRole('button',{name:'快捷搜索工具'})\n  36 |   await trigger.focus()\n  37 |   await page.keyboard.press('Control+k')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts",
+                        "column": 44,
+                        "line": 34
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.tool-card')\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m5\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('.tool-card') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.tool-card')\u001b[22m\n\u001b[2m    14 × locator resolved to 5 elements\u001b[22m\n\u001b[2m       - unexpected value \"5\"\u001b[22m\n\n\n  32 |   await expect(page.locator('.tool-card')).toHaveCount(5)\n  33 |   await page.locator('#tool-search').fill('CSV')\n> 34 |   await expect(page.locator('.tool-card')).toHaveCount(4)\n     |                                            ^\n  35 |   const trigger=page.getByRole('button',{name:'快捷搜索工具'})\n  36 |   await trigger.focus()\n  37 |   await page.keyboard.press('Control+k')\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts:34:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:22:58.444Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts/batch-b-workflow-B2-scene--533be-dialog-focus-and-navigation-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts/batch-b-workflow-B2-scene--533be-dialog-focus-and-navigation-webkit/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts/batch-b-workflow-B2-scene--533be-dialog-focus-and-navigation-webkit/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts",
+                    "column": 44,
+                    "line": 34
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-4975575977930d701461",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "B3 mobile entry coordinates across all tools",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2497,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 54\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/file-translation/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/image-ocr/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/excel-csv/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/csv-viewer/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/record-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/file-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/cron-preview/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/regex-tester/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/json-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/word-to-pdf/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/markdown-table/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/csv-json/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/json-formatter/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 54\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/file-translation/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/image-ocr/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/excel-csv/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/csv-viewer/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/record-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/file-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/cron-preview/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/regex-tester/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/json-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/word-to-pdf/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/markdown-table/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/csv-json/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/json-formatter/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts:57:55",
+                    "location": {
+                      "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts",
+                      "column": 55,
+                      "line": 57
+                    },
+                    "snippet": "  55 |   await info.attach('mobile-positions',{body:JSON.stringify(results),contentType:'application/json'})\n  56 |   expect(results).toHaveLength(35)\n> 57 |   expect(results.filter(item=>!item.y || item.y>220)).toEqual([])\n     |                                                       ^\n  58 | })\n  59 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts",
+                        "column": 55,
+                        "line": 57
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 54\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/file-translation/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/image-ocr/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/excel-csv/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/csv-viewer/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/record-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/file-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/cron-preview/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/regex-tester/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/json-diff/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/word-to-pdf/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/markdown-table/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/office/csv-json/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"path\": \"/developer/json-formatter/\",\u001b[39m\n\u001b[31m+     \"y\": 233.640625,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  55 |   await info.attach('mobile-positions',{body:JSON.stringify(results),contentType:'application/json'})\n  56 |   expect(results).toHaveLength(35)\n> 57 |   expect(results.filter(item=>!item.y || item.y>220)).toEqual([])\n     |                                                       ^\n  58 | })\n  59 |\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts:57:55"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:23:04.069Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mobile-positions",
+                      "contentType": "application/json",
+                      "body": "W3sicGF0aCI6Ii9vZmZpY2UvZmlsZS10cmFuc2xhdGlvbi8iLCJ5IjoyMzMuNjQwNjI1fSx7InBhdGgiOiIvb2ZmaWNlL2ltYWdlLW9jci8iLCJ5IjoyMzMuNjQwNjI1fSx7InBhdGgiOiIvb2ZmaWNlL3BkZi1jb21wcmVzcy8iLCJ5IjoyMTYuMDkzNzV9LHsicGF0aCI6Ii9vZmZpY2UvZXhjZWwtY3N2LyIsInkiOjIzMy42NDA2MjV9LHsicGF0aCI6Ii9vZmZpY2UvY3N2LXZpZXdlci8iLCJ5IjoyMzMuNjQwNjI1fSx7InBhdGgiOiIvb2ZmaWNlL2ltYWdlLWNyb3AvIiwieSI6MjE2LjA5Mzc1fSx7InBhdGgiOiIvb2ZmaWNlL3BkZi1vcmdhbml6ZXIvIiwieSI6MjE2LjA5Mzc1fSx7InBhdGgiOiIvb2ZmaWNlL3RleHQtd29ya2JlbmNoLyIsInkiOjIxNi4wOTM3NX0seyJwYXRoIjoiL29mZmljZS90ZXh0LWRpZmYvIiwieSI6MjE2LjA5Mzc1fSx7InBhdGgiOiIvb2ZmaWNlL3JlY29yZC1kaWZmLyIsInkiOjIzMy42NDA2MjV9LHsicGF0aCI6Ii9vZmZpY2UvZmlsZS1kaWZmLyIsInkiOjIzMy42NDA2MjV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvanNvbi15YW1sLyIsInkiOjIxNi4wOTM3NX0seyJwYXRoIjoiL2RldmVsb3Blci9uZGpzb24vIiwieSI6MjE2LjA5Mzc1fSx7InBhdGgiOiIvZGV2ZWxvcGVyL2Nyb24tcHJldmlldy8iLCJ5IjoyMzMuNjQwNjI1fSx7InBhdGgiOiIvZGV2ZWxvcGVyL3JlZ2V4LXRlc3Rlci8iLCJ5IjoyMzMuNjQwNjI1fSx7InBhdGgiOiIvZGV2ZWxvcGVyL3VybC1xdWVyeS8iLCJ5IjoyMTYuMDkzNzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvaXB2NC1zdWJuZXQvIiwieSI6MjE2LjA5Mzc1fSx7InBhdGgiOiIvZGV2ZWxvcGVyL2pzb24tcmVkYWN0LyIsInkiOjIxNi4wOTM3NX0seyJwYXRoIjoiL2RldmVsb3Blci9qc29uLWRpZmYvIiwieSI6MjMzLjY0MDYyNX0seyJwYXRoIjoiL29mZmljZS9pbWFnZS1jb252ZXJ0LyIsInkiOjIxNi4wOTM3NX0seyJwYXRoIjoiL29mZmljZS9pbWFnZXMtdG8tcGRmLyIsInkiOjIxNi4wOTM3NX0seyJwYXRoIjoiL29mZmljZS9kYXRlLWNhbGN1bGF0b3IvIiwieSI6MjE2LjA5Mzc1fSx7InBhdGgiOiIvb2ZmaWNlL3BkZi1tZXJnZS8iLCJ5IjoyMTYuMDkzNzV9LHsicGF0aCI6Ii9vZmZpY2Uvd29yZC10by1wZGYvIiwieSI6MjMzLjY0MDYyNX0seyJwYXRoIjoiL29mZmljZS9wZGYtc3BsaXQvIiwieSI6MjE2LjA5Mzc1fSx7InBhdGgiOiIvb2ZmaWNlL3RleHQtY2xlYW51cC8iLCJ5IjoyMTYuMDkzNzV9LHsicGF0aCI6Ii9vZmZpY2UvbWFya2Rvd24tdGFibGUvIiwieSI6MjMzLjY0MDYyNX0seyJwYXRoIjoiL29mZmljZS9jc3YtanNvbi8iLCJ5IjoyMzMuNjQwNjI1fSx7InBhdGgiOiIvb2ZmaWNlL3RleHQtc3RhdGlzdGljcy8iLCJ5IjoyMTYuMDkzNzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvanNvbi1mb3JtYXR0ZXIvIiwieSI6MjMzLjY0MDYyNX0seyJwYXRoIjoiL2RldmVsb3Blci91cmwtZW5jb2Rlci8iLCJ5IjoyMTYuMDkzNzV9LHsicGF0aCI6Ii9kZXZlbG9wZXIvMmZhLyIsInkiOjIxNi4wOTM3NX0seyJwYXRoIjoiL2RldmVsb3Blci9iYXNlNjQvIiwieSI6MTk4LjU0Njg3NX0seyJwYXRoIjoiL2RldmVsb3Blci90aW1lc3RhbXAvIiwieSI6MjE2LjA5Mzc1fSx7InBhdGgiOiIvZGV2ZWxvcGVyL3V1aWQvIiwieSI6MjE2LjA5Mzc1fV0="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts/batch-b-workflow-B3-mobile-907b4-oordinates-across-all-tools-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts/batch-b-workflow-B3-mobile-907b4-oordinates-across-all-tools-webkit/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/101/browser/artifacts/batch-b-workflow-B3-mobile-907b4-oordinates-across-all-tools-webkit/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/batch-b-workflow.spec.ts",
+                    "column": 55,
+                    "line": 57
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6b02bc9055b60ea42acb-16fd094bc350bd6100ae",
+          "file": "batch-b-workflow.spec.ts",
+          "line": 46,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T12:22:46.069Z",
+    "duration": 20739.635000000002,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

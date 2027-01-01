@@ -1,0 +1,134 @@
+[
+  {
+    "version": "baseline",
+    "engine": "chromium",
+    "entry": {
+      "path": "/assets/ExcelCsvPage-uP11kZnL.js",
+      "bytes": 109990,
+      "gzipBytes": 34330
+    },
+    "initialJsBytes": 342891,
+    "initialJsGzipBytes": 127344,
+    "initialRequests": [
+      "/assets/index-BRhHelBw.js",
+      "/assets/site-iaprMCuJ.js",
+      "/assets/pages-CJO3Glg3.js",
+      "/assets/vue-router-B3M5C8iI.js",
+      "/assets/interactionReady-BDUQU_4m.js",
+      "/assets/_plugin-vue_export-helper-BDNMzG2s.js",
+      "/assets/tools-fmzJF7nR.js",
+      "/assets/preload-helper-BLdHbfdN.js",
+      "/assets/ExcelCsvPage-uP11kZnL.js",
+      "/assets/ToolPageLayout-BNBQPc4m.js",
+      "/assets/ToolIcon-BIUg6hKK.js",
+      "/assets/jsonReader-7alxi4k7.js",
+      "/assets/csvViewer-Bd65H2cF.js",
+      "/assets/csvJson-3-dtTnV1.js",
+      "/assets/inputDiagnostic-CorJ1s_Z.js",
+      "/assets/crc32-BJ18p4gb.js",
+      "/assets/docxLimits-D4Y9uKfo.js"
+    ],
+    "additionalAfterConversion": [],
+    "externalRequests": 0
+  },
+  {
+    "version": "baseline",
+    "engine": "webkit",
+    "entry": {
+      "path": "/assets/ExcelCsvPage-uP11kZnL.js",
+      "bytes": 109990,
+      "gzipBytes": 34330
+    },
+    "initialJsBytes": 342891,
+    "initialJsGzipBytes": 127344,
+    "initialRequests": [
+      "/assets/index-BRhHelBw.js",
+      "/assets/site-iaprMCuJ.js",
+      "/assets/pages-CJO3Glg3.js",
+      "/assets/vue-router-B3M5C8iI.js",
+      "/assets/interactionReady-BDUQU_4m.js",
+      "/assets/_plugin-vue_export-helper-BDNMzG2s.js",
+      "/assets/tools-fmzJF7nR.js",
+      "/assets/preload-helper-BLdHbfdN.js",
+      "/assets/ExcelCsvPage-uP11kZnL.js",
+      "/assets/ToolPageLayout-BNBQPc4m.js",
+      "/assets/ToolIcon-BIUg6hKK.js",
+      "/assets/jsonReader-7alxi4k7.js",
+      "/assets/csvViewer-Bd65H2cF.js",
+      "/assets/csvJson-3-dtTnV1.js",
+      "/assets/inputDiagnostic-CorJ1s_Z.js",
+      "/assets/crc32-BJ18p4gb.js",
+      "/assets/docxLimits-D4Y9uKfo.js"
+    ],
+    "additionalAfterConversion": [],
+    "externalRequests": 0
+  },
+  {
+    "version": "current",
+    "engine": "chromium",
+    "entry": {
+      "path": "/assets/ExcelCsvPage-B7nByZ1w.js",
+      "bytes": 6168,
+      "gzipBytes": 3010
+    },
+    "initialJsBytes": 223857,
+    "initialJsGzipBytes": 88750,
+    "initialRequests": [
+      "/assets/index-DDJKLOFC.js",
+      "/assets/site-iaprMCuJ.js",
+      "/assets/pages-CJO3Glg3.js",
+      "/assets/vue-router-B3M5C8iI.js",
+      "/assets/_plugin-vue_export-helper-Dzi9ppan.js",
+      "/assets/tools-fmzJF7nR.js",
+      "/assets/preload-helper-BLdHbfdN.js",
+      "/assets/ExcelCsvPage-B7nByZ1w.js",
+      "/assets/excelCsvLimits-DKZeOEft.js",
+      "/assets/ToolPageLayout-DYYndQPL.js",
+      "/assets/ToolIcon-dWopuTdq.js"
+    ],
+    "additionalAfterConversion": [
+      "/assets/excelCsv-CX0sPwwh.js",
+      "/assets/crc32-BJ18p4gb.js",
+      "/assets/docxLimits-D4Y9uKfo.js",
+      "/assets/jsonReader-7alxi4k7.js",
+      "/assets/csvViewer-Bd65H2cF.js",
+      "/assets/csvJson-3-dtTnV1.js",
+      "/assets/inputDiagnostic-CorJ1s_Z.js"
+    ],
+    "externalRequests": 0
+  },
+  {
+    "version": "current",
+    "engine": "webkit",
+    "entry": {
+      "path": "/assets/ExcelCsvPage-B7nByZ1w.js",
+      "bytes": 6168,
+      "gzipBytes": 3010
+    },
+    "initialJsBytes": 223857,
+    "initialJsGzipBytes": 88750,
+    "initialRequests": [
+      "/assets/index-DDJKLOFC.js",
+      "/assets/site-iaprMCuJ.js",
+      "/assets/pages-CJO3Glg3.js",
+      "/assets/vue-router-B3M5C8iI.js",
+      "/assets/_plugin-vue_export-helper-Dzi9ppan.js",
+      "/assets/tools-fmzJF7nR.js",
+      "/assets/preload-helper-BLdHbfdN.js",
+      "/assets/ExcelCsvPage-B7nByZ1w.js",
+      "/assets/excelCsvLimits-DKZeOEft.js",
+      "/assets/ToolPageLayout-DYYndQPL.js",
+      "/assets/ToolIcon-dWopuTdq.js"
+    ],
+    "additionalAfterConversion": [
+      "/assets/excelCsv-CX0sPwwh.js",
+      "/assets/crc32-BJ18p4gb.js",
+      "/assets/docxLimits-D4Y9uKfo.js",
+      "/assets/jsonReader-7alxi4k7.js",
+      "/assets/csvViewer-Bd65H2cF.js",
+      "/assets/csvJson-3-dtTnV1.js",
+      "/assets/inputDiagnostic-CorJ1s_Z.js"
+    ],
+    "externalRequests": 0
+  }
+]

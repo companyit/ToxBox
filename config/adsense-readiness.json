@@ -3,11 +3,12 @@
   "stage": "integration",
   "productionOrigin": "https://www.v7luck.com",
   "contactEmail": "huangjemdev@gmail.com",
-  "adScriptEnabled": true,
+  "adScriptEnabled": false,
+  "analyticsEnabled": false,
   "allowedPaths": ["/", "/office/", "/developer/", "/about/"],
   "publisherId": "ca-pub-2420716265318225",
   "verificationMethod": "meta-home",
   "adsTxtConfigured": false,
-  "excludedPaths": ["/developer/ipv4-subnet/", "/office/record-diff/", "/office/markdown-table/", "/developer/ndjson/", "/developer/cron-preview/", "/developer/regex-tester/", "/developer/url-query/", "/developer/json-redact/", "/developer/json-diff/", "/office/file-diff/", "/developer/2fa/", "/office/pdf-merge/", "/office/word-to-pdf/", "/office/pdf-split/", "/office/images-to-pdf/", "/office/image-convert/", "/developer/json-yaml/", "/office/text-diff/", "/office/text-workbench/", "/office/pdf-organizer/", "/office/image-crop/"],
+  "excludedPaths": ["/office/file-translation/", "/office/image-ocr/", "/office/pdf-compress/", "/office/excel-csv/", "/office/csv-viewer/", "/developer/ipv4-subnet/", "/office/record-diff/", "/office/markdown-table/", "/developer/ndjson/", "/developer/cron-preview/", "/developer/regex-tester/", "/developer/url-query/", "/developer/json-redact/", "/developer/json-diff/", "/office/file-diff/", "/developer/2fa/", "/office/pdf-merge/", "/office/word-to-pdf/", "/office/pdf-split/", "/office/images-to-pdf/", "/office/image-convert/", "/developer/json-yaml/", "/office/text-diff/", "/office/text-workbench/", "/office/pdf-organizer/", "/office/image-crop/", "/office/csv-json/", "/office/text-cleanup/", "/office/csv-to-json-leading-zeros/", "/office/nested-json-to-csv/", "/developer/json-bigint-formatter/", "/en/developer/json-formatter/", "/en/office/csv-json/"],
   "trustPaths": ["/about/", "/contact/", "/privacy/", "/terms/"]
 }

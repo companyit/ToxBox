@@ -10,16 +10,18 @@ const developer = names => names.map(name => '/developer/' + name + '/')
 export const indexedTools = [
   ...office(['image-crop', 'pdf-organizer', 'text-workbench', 'text-diff', 'image-convert',
     'images-to-pdf', 'date-calculator', 'pdf-merge', 'word-to-pdf', 'pdf-split', 'csv-json',
-    'text-cleanup', 'text-statistics']),
-  ...developer(['json-yaml', 'json-formatter', 'url-encoder', 'base64', 'timestamp', 'uuid']),
+    'text-cleanup', 'text-statistics', 'image-ocr', 'pdf-compress', 'excel-csv', 'csv-viewer', 'file-diff', 'markdown-table', 'record-diff']),
+  ...developer(['json-yaml', 'json-formatter', 'url-encoder', 'base64', 'timestamp', 'uuid', 'cron-preview', 'ipv4-subnet', 'json-diff', 'json-redact', 'ndjson', 'regex-tester', 'url-query']),
 ]
+export const indexedPresets = [...office(['csv-to-json-leading-zeros', 'nested-json-to-csv']), ...developer(['json-bigint-formatter'])]
 export const excludedTools = [
-  ...office(['file-diff', 'markdown-table', 'record-diff']),
-  ...developer(['2fa', 'cron-preview', 'ipv4-subnet', 'json-diff', 'json-redact', 'ndjson', 'regex-tester', 'url-query']),
+  ...office(['file-translation']),
+  ...developer(['2fa']),
 ]
 export const tools = [...indexedTools, ...excludedTools]
 export const adPages = ['/', '/office/', '/developer/', '/about/']
-const indexed = [...adPages, '/privacy/', ...indexedTools]
+export const indexedEnglish = ['/en/', '/en/developer/json-formatter/', '/en/office/csv-json/']
+const indexed = [...adPages, '/privacy/', ...indexedTools, ...indexedPresets, ...indexedEnglish]
 export const directories = [...indexed, '/contact/', '/terms/', ...excludedTools]
 const origin = 'https://www.v7luck.com'
 
@@ -40,7 +42,7 @@ export function checkRedirect(status, location, target) {
 }
 
 export async function checkProduction(htmlFiles) {
-  assert.deepEqual([indexedTools.length, excludedTools.length, indexed.length, htmlFiles.length], [19, 11, 24, 38])
+  assert.deepEqual([indexedTools.length, excludedTools.length, indexed.length, htmlFiles.length], [33, 2, 44, 49])
   exactPaths(pages.map(p => p.path), directories)
   exactPaths(routes.filter(r => r.name !== 'not-found').map(r => r.path), directories)
   exactPaths(pages.filter(p => p.indexable).map(p => p.path), indexed)
@@ -48,6 +50,11 @@ export async function checkProduction(htmlFiles) {
   const sitemap = new JSDOM(await readFile('dist/sitemap.xml', 'utf8'), { contentType: 'application/xml' })
   exactPaths([...sitemap.window.document.querySelectorAll('urlset > url > loc')].map(n => n.textContent),
     indexed.map(p => origin + p))
+  for (const node of sitemap.window.document.querySelectorAll('urlset > url')) {
+    const page = pages.find(page => origin + page.path === node.querySelector('loc')?.textContent)
+    assert.equal(node.querySelector('lastmod')?.textContent, page.lastModified)
+    assert.equal(node.children.length, 2)
+  }
   sitemap.window.close()
   for (const path of [...directories, '/404.html']) {
     const dom = new JSDOM(await readFile('dist' + path + (path.endsWith('/') ? 'index.html' : ''), 'utf8'))
@@ -57,7 +64,8 @@ export async function checkProduction(htmlFiles) {
     if (path === '/') exactPaths(attrs('.tool-card a', 'href'), tools)
     if (['/about/', '/terms/', '/privacy/'].includes(path)) {
       const content = doc.querySelector('main').textContent
-      assert.match(content, /脚本加载不保证广告展示，也不证明账户或网站审核已通过/)
+      assert.match(content, /当前版本暂停 Google AdSense 广告脚本|当前版本暂停 Google Analytics 页面访问统计及 Google AdSense 广告脚本/)
+      assert.match(content, /账户与网站审核状态仍待核验/)
       assert.doesNotMatch(content, /尚未加载 AdSense|未知页面使用统一路径/)
       if (path === '/privacy/') {
         for (const topic of ['按字段对比记录', '表格转 Markdown', 'JSON 字段脱敏', 'NDJSON', 'IPv4', '往返缓存', '临时下载链接']) {
@@ -65,7 +73,12 @@ export async function checkProduction(htmlFiles) {
         }
       }
     }
-    if (tools.includes(path)) {
+    const languagePairs = [['/', '/en/'], ['/developer/json-formatter/', '/en/developer/json-formatter/'], ['/office/csv-json/', '/en/office/csv-json/']]
+    const pair = languagePairs.find(paths => paths.includes(path))
+    assert.equal(doc.documentElement.lang, indexedEnglish.includes(path) ? 'en' : 'zh-CN')
+    const alternate = [...doc.head.querySelectorAll('link[rel=alternate][hreflang]')].map(node => [node.getAttribute('hreflang'), node.getAttribute('href')])
+    assert.deepEqual(alternate, pair ? [['en', origin + pair[1]], ['zh-CN', origin + pair[0]], ['x-default', origin + pair[0]]] : [], path)
+    if (tools.includes(path) || indexedPresets.includes(path) || (indexedEnglish.includes(path) && path !== '/en/')) {
       assert.equal(doc.querySelectorAll('#tool-operation').length, 1, path)
       assert.equal(doc.querySelector('h1')?.textContent, pages.find(p => p.path === path).heading, path)
     }

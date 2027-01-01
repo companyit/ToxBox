@@ -1,0 +1,2 @@
+# 设计
+沿用pdf-lib及现有loadPdf、PDF页面限额、图片解析限额。保持同一文档对象图，原位替换符合条件的间接PDFRawStream；无过滤流通过pdf-lib flateStream压缩，保留字典并增加FlateDecode；对象流保存选项启用。默认保持所有图像原字节（无损封装可能重新压缩原始流）。可选图片模式仅标准DCTDecode/DeviceRGB无特殊属性的JPEG，复用JPEG结构检查、createImageBitmap、OffscreenCanvas，像素数最多2000万/图、总6000万、最长边10000；等比缩小最大1600、质量80%，仅字节减少才原位替换，更新宽高及长度；能力不足或不符合子集跳过。禁止整页栅格化。保存后再次loadPdf比对页框与旋转，候选未减小返回原文。Worker30秒保护和取消，主线程只保存文件、统计和可撤销Blob链接。新工具敏感路由、noindex、双停。复用现有依赖，无新增。

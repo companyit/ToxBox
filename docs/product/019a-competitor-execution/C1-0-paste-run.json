@@ -1,0 +1,61 @@
+{
+  "url": "https://www.convertcsv.com/csv-to-json.htm",
+  "browser": "159.0.8154.113",
+  "records": [
+    {
+      "sid": "C01",
+      "source": "id,note\n00123,blue",
+      "sourceSha256": "ed94de3cacca47304b4d5fe301dbbfac12f0abfa9002e314d3c20b1f1a01cc17",
+      "date": "2026-12-24T12:15:30.356Z",
+      "mode": "default, actual clipboard paste",
+      "options": [],
+      "editors": {
+        "text": [
+          {
+            "id": "txt1",
+            "value": "id,note\n00123,blue",
+            "label": "Enter or paste CSV here  New - duplicate column names are converted into an Array"
+          },
+          {
+            "id": "txta",
+            "value": "[\n {\n   \"id\": 123,\n   \"note\": \"blue\"\n }\n]",
+            "label": "Output Results"
+          }
+        ],
+        "ace": [],
+        "alerts": []
+      },
+      "output": "[\n {\n   \"id\": 123,\n   \"note\": \"blue\"\n }\n]",
+      "copy": {
+        "output": "[\n {\n   \"id\": 123,\n   \"note\": \"blue\"\n }\n]",
+        "matches": true
+      },
+      "screenshot": "C1-0-paste-C01.png"
+    },
+    {
+      "sid": "C02",
+      "source": "id,value\n9007199254740993,1.2300\n00123,1e3\n000,-0",
+      "sourceSha256": "98d7b1594c951708c31536c223a7ace87f1631a3dbd83e23df3eb429bcfba3dd",
+      "date": "2026-12-24T12:15:34.749Z",
+      "mode": "default, actual clipboard paste",
+      "options": [],
+      "editors": {
+        "text": [
+          {
+            "id": "txt1",
+            "value": "id,value\n9007199254740993,1.2300\n00123,1e3\n000,-0",
+            "label": "Enter or paste CSV here  New - duplicate column names are converted into an Array"
+          },
+          {
+            "id": "txta",
+            "value": "[\n {\n   \"id\": \"9007199254740993\",\n   \"value\": 1.23\n },\n {\n   \"id\": \"00123\",\n   \"value\": 1000\n },\n {\n   \"id\": \"000\",\n   \"value\": 0\n }\n]",
+            "label": "Output Results"
+          }
+        ],
+        "ace": [],
+        "alerts": []
+      },
+      "output": "[\n {\n   \"id\": \"9007199254740993\",\n   \"value\": 1.23\n },\n {\n   \"id\": \"00123\",\n   \"value\": 1000\n },\n {\n   \"id\": \"000\",\n   \"value\": 0\n }\n]"
+    }
+  ]
+}

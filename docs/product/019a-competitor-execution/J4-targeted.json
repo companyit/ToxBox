@@ -1,0 +1,34 @@
+{
+  "id": "J4",
+  "url": "https://www.jsonfyi.com/",
+  "date": "2026-12-24T12:16:05.707Z",
+  "browser": "159.0.8154.113",
+  "results": [
+    {
+      "sid": "J01",
+      "source": "{\"b\":2,\"a\":[true,\"x\"]}",
+      "output": "{\"b\":2,\"a\":[true,\"x\"]}",
+      "messages": [
+        "Valid JSONType: objectNodes: 5Depth: 3Size: 22 B"
+      ]
+    },
+    {
+      "sid": "J02",
+      "source": "{\"id\":9007199254740993,\"p\":1.2300,\"e\":1e3,\"z\":-0}",
+      "output": "{\"id\":9007199254740993,\"p\":1.2300,\"e\":1e3,\"z\":-0}",
+      "messages": [
+        "Lint warningsL1:7·precision-loss—Integer 9007199254740993 exceeds JavaScript's safe range (±2^53). Many parsers will lose precision — consider using a string for IDs.",
+        "Valid JSONType: objectNodes: 5Depth: 2Size: 49 B⚠ 1 warning · 1 info"
+      ]
+    },
+    {
+      "sid": "J05",
+      "source": "{\"x\":1,\"x\":2}",
+      "output": "{\"x\":1,\"x\":2}",
+      "messages": [
+        "Lint warningsL1:8·duplicate-key—Duplicate key \"x\" — first defined at line 1, column 2.",
+        "Valid JSONType: objectNodes: 2Depth: 2Size: 13 B⚠ 1 warning"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "config": {
+    "argv": [
+      "/Users/user/.local/share/fnm/node-versions/v24.21.0/installation/bin/node",
+      "/Users/user/development/ToxBox/ToolHug-013/node_modules/.bin/playwright",
+      "test",
+      "e2e/ad-slot.spec.ts",
+      "--grep",
+      "locally enabled",
+      "--project=chromium",
+      "--project=webkit"
+    ],
+    "configFile": "/Users/user/development/ToxBox/ToolHug-013/playwright.config.ts",
+    "rootDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 900000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/103/browser-fixture-final/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/103/browser-fixture-final/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/103/browser-fixture-final/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/103/browser-fixture-final/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/103/browser-fixture-final/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/103/browser-fixture-final/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/103/browser-fixture-final/html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview:local -- --host 127.0.0.1 --port 4177 --strictPort",
+      "url": "http://127.0.0.1:4177/",
+      "reuseExistingServer": false,
+      "timeout": 60000,
+      "gracefulShutdown": {
+        "signal": "SIGTERM",
+        "timeout": 5000
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "ad-slot.spec.ts",
+      "file": "ad-slot.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E103 locally enabled synthetic slot reserves stable geometry before and after content",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5255,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-ad-slot=\"inline\"]')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-ad-slot=\"inline\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-ad-slot=\"inline\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-ad-slot=\"inline\"]')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-ad-slot=\"inline\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-ad-slot=\"inline\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/ad-slot.spec.ts:88:26",
+                    "location": {
+                      "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/ad-slot.spec.ts",
+                      "column": 26,
+                      "line": 88
+                    },
+                    "snippet": "  86 |     await page.addScriptTag({content:fixture.js})\n  87 |     const region=page.locator('[data-ad-slot=\"inline\"]')\n> 88 |     await expect(region).toHaveCount(1)\n     |                          ^\n  89 |     const before=(await region.boundingBox())!\n  90 |     const afterBefore=(await page.locator('#after').boundingBox())!\n  91 |     expect(before.height).toBe(width<768?100:120)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/ad-slot.spec.ts",
+                        "column": 26,
+                        "line": 88
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-ad-slot=\"inline\"]')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-ad-slot=\"inline\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-ad-slot=\"inline\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n\n\n  86 |     await page.addScriptTag({content:fixture.js})\n  87 |     const region=page.locator('[data-ad-slot=\"inline\"]')\n> 88 |     await expect(region).toHaveCount(1)\n     |                          ^\n  89 |     const before=(await region.boundingBox())!\n  90 |     const afterBefore=(await page.locator('#after').boundingBox())!\n  91 |     expect(before.height).toBe(width<768?100:120)\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/ad-slot.spec.ts:88:26"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts",
+                        "column": 41,
+                        "line": 43
+                      },
+                      "message": "Error: 运行时异常\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"pageerror\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at helpers.ts:43\n\n  41 |     await info.attach('运行摘要', { body: JSON.stringify({ browser: browser.version(), project: info.project.name, ...diagnostics }), contentType: 'application/json' })\n  42 |     expect(diagnostics.external, '外部请求监测').toBe(expectExternalBlock ? 1 : 0)\n> 43 |     expect(diagnostics.errors, '运行时异常').toEqual([])\n     |                                         ^\n  44 |     expect(diagnostics.resources, '静态资源加载失败').toEqual([])\n  45 |     if (expectHydrationMismatch) expect(diagnostics.mismatch.length, '负向夹具必须被公共检测器发现').toBeGreaterThan(0)\n  46 |     else expect(diagnostics.mismatch, 'Hydration mismatch').toEqual([])\n    at Object.base.extend.diagnostics.auto (/Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts:43:41)"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:46:20.141Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/103/browser-fixture-final/artifacts/ad-slot-E103-locally-enabl-81807-ry-before-and-after-content-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOlsicGFnZWVycm9yIl0sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/103/browser-fixture-final/artifacts/ad-slot-E103-locally-enabl-81807-ry-before-and-after-content-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/103/browser-fixture-final/artifacts/ad-slot-E103-locally-enabl-81807-ry-before-and-after-content-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/ad-slot.spec.ts",
+                    "column": 26,
+                    "line": 88
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "72a9d5587a086d79131f-ebe22722512282415eea",
+          "file": "ad-slot.spec.ts",
+          "line": 80,
+          "column": 1
+        },
+        {
+          "title": "E103 locally enabled synthetic slot reserves stable geometry before and after content",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5431,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-ad-slot=\"inline\"]')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-ad-slot=\"inline\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-ad-slot=\"inline\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-ad-slot=\"inline\"]')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-ad-slot=\"inline\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-ad-slot=\"inline\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/ad-slot.spec.ts:88:26",
+                    "location": {
+                      "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/ad-slot.spec.ts",
+                      "column": 26,
+                      "line": 88
+                    },
+                    "snippet": "  86 |     await page.addScriptTag({content:fixture.js})\n  87 |     const region=page.locator('[data-ad-slot=\"inline\"]')\n> 88 |     await expect(region).toHaveCount(1)\n     |                          ^\n  89 |     const before=(await region.boundingBox())!\n  90 |     const afterBefore=(await page.locator('#after').boundingBox())!\n  91 |     expect(before.height).toBe(width<768?100:120)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/ad-slot.spec.ts",
+                        "column": 26,
+                        "line": 88
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-ad-slot=\"inline\"]')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-ad-slot=\"inline\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-ad-slot=\"inline\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n\n\n  86 |     await page.addScriptTag({content:fixture.js})\n  87 |     const region=page.locator('[data-ad-slot=\"inline\"]')\n> 88 |     await expect(region).toHaveCount(1)\n     |                          ^\n  89 |     const before=(await region.boundingBox())!\n  90 |     const afterBefore=(await page.locator('#after').boundingBox())!\n  91 |     expect(before.height).toBe(width<768?100:120)\n    at /Users/user/development/ToxBox/ToolHug-013/e2e/ad-slot.spec.ts:88:26"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts",
+                        "column": 41,
+                        "line": 43
+                      },
+                      "message": "Error: 运行时异常\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"pageerror\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at helpers.ts:43\n\n  41 |     await info.attach('运行摘要', { body: JSON.stringify({ browser: browser.version(), project: info.project.name, ...diagnostics }), contentType: 'application/json' })\n  42 |     expect(diagnostics.external, '外部请求监测').toBe(expectExternalBlock ? 1 : 0)\n> 43 |     expect(diagnostics.errors, '运行时异常').toEqual([])\n     |                                         ^\n  44 |     expect(diagnostics.resources, '静态资源加载失败').toEqual([])\n  45 |     if (expectHydrationMismatch) expect(diagnostics.mismatch.length, '负向夹具必须被公共检测器发现').toBeGreaterThan(0)\n  46 |     else expect(diagnostics.mismatch, 'Hydration mismatch').toEqual([])\n    at Object.base.extend.diagnostics.auto (/Users/user/development/ToxBox/ToolHug-013/e2e/helpers.ts:43:41)"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T12:46:25.705Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/103/browser-fixture-final/artifacts/ad-slot-E103-locally-enabl-81807-ry-before-and-after-content-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6WyJwYWdlZXJyb3IiXSwiZXh0ZXJuYWwiOjAsInJlc291cmNlcyI6W10sImV4cGVjdGVkQmxvY2tFcnJvcnMiOjB9"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/103/browser-fixture-final/artifacts/ad-slot-E103-locally-enabl-81807-ry-before-and-after-content-webkit/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/103/browser-fixture-final/artifacts/ad-slot-E103-locally-enabl-81807-ry-before-and-after-content-webkit/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/user/development/ToxBox/ToolHug-013/e2e/ad-slot.spec.ts",
+                    "column": 26,
+                    "line": 88
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "72a9d5587a086d79131f-1623b422998bd0867493",
+          "file": "ad-slot.spec.ts",
+          "line": 80,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T12:46:19.468Z",
+    "duration": 11848.417,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

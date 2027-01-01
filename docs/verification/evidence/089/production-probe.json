@@ -1,0 +1,24 @@
+[
+  {
+    "engine": "chromium",
+    "productionBytes": true,
+    "viewport": 320,
+    "xlsxBytes": 2015,
+    "xlsxSha256": "9083a061abf7aa956c1aa35df95d46c13d072e37d8fcbc2e0154c77b818892ca",
+    "csvBytes": 70,
+    "noExternalRequests": true,
+    "storageUnchanged": true,
+    "clear": true
+  },
+  {
+    "engine": "webkit",
+    "productionBytes": true,
+    "viewport": 320,
+    "xlsxBytes": 2015,
+    "xlsxSha256": "9083a061abf7aa956c1aa35df95d46c13d072e37d8fcbc2e0154c77b818892ca",
+    "csvBytes": 70,
+    "noExternalRequests": true,
+    "storageUnchanged": true,
+    "clear": true
+  }
+]

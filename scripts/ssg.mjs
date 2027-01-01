@@ -1,6 +1,7 @@
 import { validateAdSenseDocument } from './adsense-ownership.mjs'
 import { build } from 'vite'
 import { pdfResourceFiles } from './pdf-resources.mjs'
+import { ocrResourceFiles } from './ocr-resources.mjs'
 import { collectImageResourceSizes, validateImageResourceBudgets } from './image-resource-budget.mjs'
 import fs from 'node:fs/promises'
 import path from 'node:path'
@@ -20,7 +21,7 @@ export function validatePages(pages) {
     if (!p.title || !p.description) throw Error('页面元数据缺失')
     names.add(p.routeName); paths.add(p.path)
   }
-  if (pages.length !== 37) throw Error('正式页面数量不符合已批准清单')
+  if (pages.length !== 48) throw Error('正式页面数量不符合已批准清单')
 }
 export async function validateHtml(html, directory) {
   if ((html.match(/<h1(?:\s|>)/g) ?? []).length !== 1 || (html.match(/<main(?:\s|>)/g) ?? []).length !== 1 || !html.includes('data-render-mode="ssg"')) throw Error('静态正文结构缺失')
@@ -65,7 +66,7 @@ async function generateLegacyPreview() {
       const result = await Promise.race([render(page.path), new Promise((_, reject) => { pageTimer = setTimeout(() => reject(Error('页面渲染超时')), 30000) })]).finally(() => clearTimeout(pageTimer))
       const { head, body, modules } = result
       const styles = [...new Set(modules.flatMap(id => manifest[id] ?? []).filter(file => file.endsWith('.css')))]
-      let html = template.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escape(head.title)}</title>`)
+      let html = template.replace(/<html lang="[^"]+">/, () => `<html lang="${head.lang}">`).replace('页面内容可阅读；工具交互需要 JavaScript。', head.lang === 'en' ? 'Page content is readable; tool interaction requires JavaScript.' : '页面内容可阅读；工具交互需要 JavaScript。').replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escape(head.title)}</title>`)
         .replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${escape(head.description)}">`)
         .replace('<div id="app"></div>', () => `<div id="app" data-render-mode="ssg">${body}</div>`)
         .replace('</head>', () => styles.filter(file => !template.includes(`href="${file}"`)).map(file => `<link rel="stylesheet" href="${file}">`).join('') + '</head>')
@@ -77,7 +78,7 @@ async function generateLegacyPreview() {
       await fs.writeFile(destination, html)
       generated.push(filename)
     }
-    if (new Set(generated).size !== 38) throw Error('页面遗漏或输出重复')
+    if (new Set(generated).size !== 49) throw Error('页面遗漏或输出重复')
     validateImageResourceBudgets(await collectImageResourceSizes(candidate, path.join(client, '.vite/ssr-manifest.json')))
     await fs.rename(candidate, output)
     console.log('SSG成功：' + generated.join(', '))
@@ -85,7 +86,7 @@ async function generateLegacyPreview() {
 }
 
 export function contentTypeFor(filename) {
-  const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff': 'font/woff', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.bcmap': 'application/octet-stream', '.pfb': 'application/octet-stream', '.ttf': 'font/ttf', '.wasm': 'application/wasm', '.icc': 'application/vnd.iccprofile' }
+  const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff': 'font/woff', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.bcmap': 'application/octet-stream', '.pfb': 'application/octet-stream', '.ttf': 'font/ttf', '.wasm': 'application/wasm', '.icc': 'application/vnd.iccprofile', '.gz': 'application/gzip' }
   const result = types[path.extname(filename)]
   if (!result) throw Error('不允许的资源扩展名/MIME')
   return result
@@ -94,6 +95,51 @@ export function contentTypeFor(filename) {
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const xmlEscape = value => escape(value)
+
+const sitemapNamespace = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+
+function sitemapEntries(environment) {
+  if (environment.mode !== 'production') throw Error('仅正式SEO环境生成sitemap')
+  const entries = approvedPages.flatMap(page => {
+    const loc = createPageHead(page, environment).canonical
+    if (!loc) return []
+    const lastmod = page.lastModified
+    if (typeof lastmod !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) throw Error('sitemap页面维护日期缺失或非法')
+    const date = new Date(lastmod + 'T00:00:00Z')
+    if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== lastmod) throw Error('sitemap页面维护日期非法')
+    return [{ loc, lastmod }]
+  })
+  if (entries.length !== indexablePages.length || new Set(entries.map(entry => entry.loc)).size !== indexablePages.length) throw Error('生产索引清单不完整')
+  return entries
+}
+
+export function createSitemap(environment) {
+  const entries = sitemapEntries(environment)
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="' + sitemapNamespace + '">\n'
+    + entries.map(({ loc, lastmod }) => '  <url><loc>' + xmlEscape(loc) + '</loc><lastmod>' + lastmod + '</lastmod></url>').join('\n')
+    + '\n</urlset>\n'
+}
+
+export async function validateSitemap(xml, environment) {
+  if (/<!DOCTYPE|<!ENTITY/i.test(xml)) throw Error('站点地图禁止DTD/实体声明')
+  const expected = new Map(sitemapEntries(environment).map(({ loc, lastmod }) => [loc, lastmod]))
+  const { JSDOM } = await import('jsdom')
+  const dom = new JSDOM(xml, { contentType: 'text/xml' })
+  try {
+    const root = dom.window.document.documentElement
+    if (root.localName !== 'urlset' || root.namespaceURI !== sitemapNamespace) throw Error('sitemap命名空间不符')
+    const urls = [...root.children]
+    const isElement = (node, name) => node?.localName === name && node.namespaceURI === sitemapNamespace && !node.attributes.length
+    if (urls.length !== expected.size) throw Error('sitemap条目数不符')
+    for (const url of urls) {
+      const [loc, lastmod] = url.children
+      if (!isElement(url, 'url') || url.children.length !== 2 || !isElement(loc, 'loc') || !isElement(lastmod, 'lastmod') || loc.children.length || lastmod.children.length) throw Error('sitemap结构或条目不符')
+      if (!expected.has(loc.textContent) || expected.get(loc.textContent) !== lastmod.textContent) throw Error('sitemap URL重复、未批准或维护日期不符')
+      expected.delete(loc.textContent)
+    }
+    if (expected.size) throw Error('sitemap不等于批准canonical集合')
+  } finally { dom.window.close() }
+}
 
 function environmentFor(envelope) {
   if (!envelope || typeof envelope !== 'object' || Object.keys(envelope).sort().join(',') !== 'approvedConfig,raw') throw Error('SEO信封无效')
@@ -130,9 +176,9 @@ export async function validateCandidateOutput(directory, envelope, manifestPath)
   const notices = await readSafeFile(path.join(repositoryRoot, 'public', noticesName))
   if (!files[noticesName] || files[noticesName].size !== notices.length || files[noticesName].sha256 !== sha256(notices)) throw Error('第三方许可通知缺失或字节不符')
   const referenced = new Set()
-  const pdfResources = await pdfResourceFiles()
-  for (const [name, expected] of pdfResources) {
-    if (!files[name] || files[name].size !== expected.size || files[name].sha256 !== expected.sha256) throw Error('PDF资源缺失或摘要不符')
+  const staticResources = new Map([...(await pdfResourceFiles()), ...(await ocrResourceFiles())])
+  for (const [name, expected] of staticResources) {
+    if (!files[name] || files[name].size !== expected.size || files[name].sha256 !== expected.sha256) throw Error('PDF或OCR资源缺失或摘要不符')
     referenced.add(name)
   }
   const { JSDOM } = await import('jsdom')
@@ -154,16 +200,18 @@ export async function validateCandidateOutput(directory, envelope, manifestPath)
       single('meta[name="description"]', 'content', head.description)
       single('meta[name="robots"]', 'content', head.robots)
       single('link[rel="canonical"]', 'href', head.canonical)
+      const alternates = [...doc.head.querySelectorAll('link[rel="alternate"][hreflang]')]
+      if (!equal(alternates.map(node => [node.getAttribute('hreflang'), node.getAttribute('href')]), Object.entries(head.alternate ?? {}))) throw Error('hreflang缺失、重复或值不符')
       for (const property of ['og:title', 'og:description', 'og:url', 'og:type', 'og:site_name', 'og:locale']) single(`meta[property="${property}"]`, 'content', head.openGraph?.[property])
       const structured = [...doc.querySelectorAll('script[type="application/ld+json"]')]
       if (head.structuredData) {
         if (structured.length !== 1 || !structured[0].hasAttribute('data-workdev-structured-data') || !equal(JSON.parse(structured[0].textContent), head.structuredData)) throw Error('结构化数据缺失、重复或内容不符')
       } else if (structured.length) throw Error('出现未批准的结构化数据')
       if (doc.head.querySelector('meta[property="og:image"]')) throw Error('分享图不在批准范围')
-      if (doc.querySelectorAll('main').length !== 1 || doc.querySelectorAll('h1').length !== 1 || doc.documentElement.lang !== 'zh-CN') throw Error('静态正文结构无效')
+      if (doc.querySelectorAll('main').length !== 1 || doc.querySelectorAll('h1').length !== 1 || doc.documentElement.lang !== head.lang) throw Error('静态正文结构无效')
       for (const node of doc.querySelectorAll('[src], link[href]')) {
         const resource = node.getAttribute('src') ?? node.getAttribute('href')
-        if (node.matches('link[rel="canonical"]')) continue
+        if (node.matches('link[rel="canonical"],link[rel="alternate"][hreflang]')) continue
         if (!resource || resource.startsWith('#')) continue
         if (!['/favicon.ico', '/favicon.svg'].includes(resource) && !/^\/assets\/[A-Za-z0-9_.-]+\.(?:js|css|svg|png|jpg|webp|woff2?)$/.test(resource)) throw Error('静态资源URL未批准')
         const name = resource.slice(1)
@@ -187,16 +235,7 @@ export async function validateCandidateOutput(directory, envelope, manifestPath)
     const robots = (await readSafeFile(path.join(directory, 'robots.txt'))).toString('utf8')
     if (robots !== `User-agent: *\nAllow: /\nSitemap: ${environment.approvedOrigin}/sitemap.xml\n`) throw Error('robots合同不符')
     const xml = (await readSafeFile(path.join(directory, 'sitemap.xml'))).toString('utf8')
-    if (/<!DOCTYPE|<!ENTITY/i.test(xml)) throw Error('站点地图禁止DTD/实体声明')
-    const dom = new JSDOM(xml, { contentType: 'text/xml' })
-    try {
-      const doc = dom.window.document
-      if (doc.documentElement.localName !== 'urlset' || doc.documentElement.namespaceURI !== 'http://www.sitemaps.org/schemas/sitemap/0.9') throw Error('sitemap命名空间不符')
-      const children = [...doc.documentElement.children]
-      if (children.length !== indexablePages.length || children.some(node => node.localName !== 'url' || node.children.length !== 1 || node.firstElementChild?.localName !== 'loc')) throw Error('sitemap结构或条目不符')
-      const actual = children.map(node => node.firstElementChild.textContent)
-      if (!equal([...actual].sort(), [...canonicalUrls].sort()) || new Set(actual).size !== indexablePages.length) throw Error('sitemap不等于批准canonical集合')
-    } finally { dom.window.close() }
+    await validateSitemap(xml, environment)
   } else if (files['robots.txt'] || files['sitemap.xml']) throw Error('preview禁止生产SEO产物')
   return { htmlFiles: expectedHtml, mode: environment.mode, canonicalUrls, publicFiles: Object.keys(files), manifestSha256: sha256(manifestBytes) }
 }
@@ -231,10 +270,10 @@ export async function generateCandidate({ candidateRoot, envelope }) {
   for (const resource of resources) await readSafeFile(path.join(client, resource.slice(1)))
   const template = (await readSafeFile(path.join(client, 'index.html'))).toString('utf8')
   // Copy only the client bundle. Metadata/server/maps are never copied into public output.
-  const pdfResources = await pdfResourceFiles()
+  const staticResources = new Map([...(await pdfResourceFiles()), ...(await ocrResourceFiles())])
   for (const entry of Object.keys(await digestDirectory(client))) {
     if (entry === 'index.html' || entry.startsWith('.vite/')) continue
-    if (!pdfResources.has(entry) && !['favicon.ico', 'favicon.svg', 'third-party-notices.txt'].includes(entry) && !/^assets\/[A-Za-z0-9_.-]+\.(?:js|css|svg|png|jpg|webp|woff2?)$/.test(entry)) throw Error('客户端输出含未批准文件')
+    if (!staticResources.has(entry) && !['favicon.ico', 'favicon.svg', 'third-party-notices.txt'].includes(entry) && !/^assets\/[A-Za-z0-9_.-]+\.(?:js|css|svg|png|jpg|webp|woff2?)$/.test(entry)) throw Error('客户端输出含未批准文件')
     const target = path.join(staging, entry)
     await fs.mkdir(path.dirname(target), { recursive: true })
     await fs.writeFile(target, await readSafeFile(path.join(client, entry)), { flag: 'wx' })
@@ -251,9 +290,10 @@ export async function generateCandidate({ candidateRoot, envelope }) {
     const seo = (expectedHead.adsenseScript ? `<script id="workdev-adsense" type="application/json" async data-src="${escape(expectedHead.adsenseScript)}" crossorigin="anonymous"></script>` : '')
       + (expectedHead.adsenseAccount ? `<meta name="google-adsense-account" content="${escape(expectedHead.adsenseAccount)}">` : '')
       + (expectedHead.canonical ? `<link rel="canonical" href="${escape(expectedHead.canonical)}">` : '')
+      + Object.entries(expectedHead.alternate ?? {}).map(([language, href]) => `<link rel="alternate" hreflang="${escape(language)}" href="${escape(href)}">`).join('')
       + (expectedHead.structuredData ? `<script type="application/ld+json" data-workdev-structured-data>${serializeStructuredData(expectedHead.structuredData)}</script>` : '')
       + Object.entries(expectedHead.openGraph ?? {}).map(([property, value]) => `<meta property="${escape(property)}" content="${escape(value)}">`).join('')
-    const html = template.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escape(expectedHead.title)}</title>`)
+    const html = template.replace(/<html lang="[^"]+">/, () => `<html lang="${expectedHead.lang}">`).replace('页面内容可阅读；工具交互需要 JavaScript。', expectedHead.lang === 'en' ? 'Page content is readable; tool interaction requires JavaScript.' : '页面内容可阅读；工具交互需要 JavaScript。').replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escape(expectedHead.title)}</title>`)
       .replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${escape(expectedHead.description)}">`)
       .replace(/<meta name="robots" content="[^"]*">/, () => `<meta name="robots" content="${escape(expectedHead.robots)}">`)
       .replace('<div id="app"></div>', () => `<div id="app" data-render-mode="ssg">${result.body}</div>`)
@@ -264,10 +304,8 @@ export async function generateCandidate({ candidateRoot, envelope }) {
     await fs.writeFile(target, html, { flag: 'wx' })
   }
   if (environment.mode === 'production') {
-    const urls = pages.filter(p => p.indexable).map(p => createPageHead(p, environment).canonical)
-    if (urls.some(url => !url) || new Set(urls).size !== indexablePages.length) throw Error('生产索引清单不完整')
     await fs.writeFile(path.join(staging, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${environment.approvedOrigin}/sitemap.xml\n`, { flag: 'wx' })
-    await fs.writeFile(path.join(staging, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(url => `  <url><loc>${xmlEscape(url)}</loc></url>`).join('\n') + '\n</urlset>\n', { flag: 'wx' })
+    await fs.writeFile(path.join(staging, 'sitemap.xml'), createSitemap(environment), { flag: 'wx' })
   }
   return { staging, manifestPath, validation: await validateCandidateOutput(staging, envelope, manifestPath) }
 }

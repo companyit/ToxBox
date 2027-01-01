@@ -5,12 +5,13 @@ import type { JsonAction, JsonErrorCode, JsonIndent, JsonResult } from '@/types/
 import { describeLocation, inputLocation } from '@/utils/inputDiagnostic'
 import { focusInputLocation } from '@/utils/focusInputLocation'
 
+const props = defineProps<{ exactPreset?: boolean; exampleText?: string }>()
 const editor = ref<HTMLTextAreaElement | null>(null)
 const outputEditor = ref<HTMLTextAreaElement | null>(null)
 const exactModeRadio = ref<HTMLInputElement | null>(null)
 const input = ref('')
 const indent = ref<JsonIndent>(2)
-const preserveNumbers = ref(false)
+const preserveNumbers = ref(Boolean(props.exactPreset))
 const result = ref<JsonResult | null>(null)
 const composing = ref(false)
 const pendingCopy = ref<number | null>(null)
@@ -18,6 +19,8 @@ const processing = ref(false)
 const message = ref('')
 const revision = ref(0)
 let disposed = false
+let downloadUrl = ''
+function releaseDownload() { if (downloadUrl) URL.revokeObjectURL(downloadUrl); downloadUrl = '' }
 const messages: Record<JsonErrorCode, string> = {
   empty: '请输入 JSON。',
   'input-too-large': '输入超过 100,000 个 UTF-16 码元，原文已保留，请缩短后重试。',
@@ -32,6 +35,7 @@ const messages: Record<JsonErrorCode, string> = {
 }
 const tooLong = computed(() => input.value.length > JSON_INPUT_LIMIT)
 const output = computed(() => result.value?.status === 'converted' ? result.value.output : '')
+const outputLines = computed(() => output.value ? output.value.split('\n').length : 0)
 const error = computed(() => tooLong.value ? messages['input-too-large'] : result.value?.status === 'error' ? messages[result.value.code] : '')
 const location = computed(() => result.value?.status === 'error' ? inputLocation(input.value, result.value.detection) : undefined)
 const errorStatus = computed(() => location.value ? `${describeLocation(location.value)}：${error.value}` : error.value)
@@ -40,8 +44,9 @@ const risk = computed(() => result.value?.status === 'converted' && result.value
 const status = computed(() => [errorStatus.value, risk.value, composing.value ? '输入中，完成后可手动处理。' : message.value].filter(Boolean).join(' '))
 const offerExactMode = computed(() => result.value?.status === 'error' &&
   (result.value.code === 'unsafe-integer' || result.value.code === 'non-finite-number') && !preserveNumbers.value && !composing.value)
-const initial = computed(() => input.value === '' && result.value === null && message.value === '' && indent.value === 2 && !preserveNumbers.value)
+const initial = computed(() => input.value === '' && result.value === null && message.value === '' && indent.value === 2 && preserveNumbers.value === Boolean(props.exactPreset))
 function invalidate() {
+  releaseDownload()
   revision.value++
   result.value = null
   message.value = ''
@@ -90,7 +95,7 @@ function execute(action: JsonAction) {
 function fillExample() {
   if (input.value !== '' || composing.value) return
   invalidate()
-  input.value = '{"name":"ToolHug","enabled":true,"items":[1,"你好",null]}'
+  input.value = props.exampleText ?? '{"name":"ToolHug","enabled":true,"items":[1,"你好",null]}'
   message.value = '已填入示例，请选择操作。'
   editor.value?.focus()
 }
@@ -99,7 +104,7 @@ function releaseContent() {
   invalidate()
   input.value = ''
   indent.value = 2
-  preserveNumbers.value = false
+  preserveNumbers.value = Boolean(props.exactPreset)
 }
 function clear() {
   if (composing.value) return
@@ -124,6 +129,19 @@ async function copyResult() {
     }
   } finally { if (!disposed) pendingCopy.value = null }
 }
+function downloadResult() {
+  if (!output.value || composing.value) return
+  const link = document.createElement('a')
+  try {
+    downloadUrl ||= URL.createObjectURL(new Blob([output.value], { type: 'application/json;charset=utf-8' }))
+    link.href = downloadUrl; link.download = 'formatted.json'; link.hidden = true
+    document.body.append(link); link.click()
+    message.value = '已请求浏览器下载，请确认实际保存。'
+  } catch {
+    releaseDownload()
+    message.value = '无法启动下载，请重试或复制结果后保存。'
+  } finally { link.remove() }
+}
 function onPageShow(event: PageTransitionEvent) {
   if (event.persisted) releaseContent()
 }
@@ -135,6 +153,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('pagehide', invalidate)
   window.removeEventListener('pageshow', onPageShow)
   disposed = true
+  releaseDownload()
   revision.value++
 })
 </script>
@@ -178,9 +197,9 @@ onBeforeUnmount(() => {
     <button v-if="offerExactMode" type="button" aria-describedby="json-status" @click="switchToExactMode">切换至精确原文模式</button>
     </div>
     <div class="output-pane">
-    <div class="editor-heading"><label for="json-output">处理结果（只读）</label></div>
+    <div class="editor-heading"><label for="json-output">处理结果（只读）</label><span v-if="output" id="json-result-size">{{ output.length.toLocaleString('zh-CN') }} 个 UTF-16 码元 · {{ outputLines.toLocaleString('zh-CN') }} 行</span></div>
     <textarea id="json-output" ref="outputEditor" :value="output" rows="12" readonly aria-describedby="json-rules json-status" :spellcheck="false" autocomplete="off" />
-    <div class="actions"><button type="button" :disabled="!output || pendingCopy !== null || composing" :aria-describedby="risk ? 'json-status' : undefined" @click="copyResult">{{ pendingCopy === revision ? '复制中…' : '复制结果' }}</button></div>
+    <div class="actions"><button type="button" :disabled="!output || pendingCopy !== null || composing" :aria-describedby="risk ? 'json-status' : undefined" @click="copyResult">{{ pendingCopy === revision ? '复制中…' : '复制结果' }}</button><button v-if="output" type="button" :disabled="composing" @click="downloadResult">下载 JSON</button></div>
     </div>
     </div>
   </div>

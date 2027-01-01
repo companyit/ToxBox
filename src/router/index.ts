@@ -1,3 +1,4 @@
+import { checkTransferNavigation, clearToolTransfer } from '../utils/toolTransfer'
 import { legacyToolPath } from '../utils/legacyToolLinks'
 import { isSensitivePath, isSensitiveRoute } from '../utils/sensitivePages'
 import { nextTick } from 'vue'
@@ -25,7 +26,12 @@ const router = createRouter({
 const documentPath = browser ? window.location.pathname : ''
 const documentIsSensitive = browser && isSensitivePath(documentPath)
 router.beforeEach(normalizeKnownPath)
-if (browser) router.beforeEach(to => {
+if (browser) {
+window.addEventListener('pagehide', () => clearToolTransfer())
+router.afterEach((_to, _from, failure) => { if (failure) clearToolTransfer() })
+router.onError(() => clearToolTransfer())
+router.beforeEach((to, from) => {
+  checkTransferNavigation(from.name, to.name, to.fullPath === to.path)
   const legacyPath = legacyToolPath(to.path, to.hash)
   if (legacyPath) {
     window.location.replace(legacyPath)
@@ -40,6 +46,7 @@ if (browser) router.beforeEach(to => {
     return false
   }
 })
+}
 
 return router
 }

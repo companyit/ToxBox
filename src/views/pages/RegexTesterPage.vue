@@ -35,6 +35,12 @@ function reset() {
 
 watch([pattern, sample, flags], reset, { flush: 'sync' })
 
+function fillExample() {
+  if (pattern.value || sample.value || flags.value.length) { message.value = '当前输入已保留，请清空后试用示例。'; return }
+  pattern.value = '[A-Z]+-\\d+'
+  sample.value = 'TASK-001\nTASK-002'
+  patternEditor.value?.focus()
+}
 function run() {
   if (composing.value) return
   reset()
@@ -138,7 +144,7 @@ onBeforeUnmount(() => {
           {{ busy ? '重新测试' : '测试匹配' }}
         </button>
         <button type="button" :aria-disabled="!busy" @click="busy && cancel()">取消</button>
-        <button type="button" @click="clear">清空</button>
+        <button type="button" :disabled="composing || busy" @click="fillExample">填入示例</button><button type="button" @click="clear">清空</button>
       </div>
       <p id="regex-status" role="status">
         <template v-if="error">{{ error }}</template>

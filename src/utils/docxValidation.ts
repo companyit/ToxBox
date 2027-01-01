@@ -5,7 +5,7 @@ export { imageDimensions, DOCX_LIMITS } from './docxLimits'
 export type { DocxImage } from './docxLimits'
 function reject(): never { throw Error('DOCX 格式不受支持、内容损坏或超过安全限额。') }
 // 先检查原始中央目录，避免 JSZip 规范化路径或覆盖重复项后丢失证据。
-export function validateZipDirectory(buffer: ArrayBuffer) {
+export function validateZipDirectory(buffer: ArrayBuffer, required = ['[Content_Types].xml', 'word/document.xml']) {
   const view = new DataView(buffer), bytes = new Uint8Array(buffer)
   let end = -1
   for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
@@ -33,7 +33,7 @@ export function validateZipDirectory(buffer: ArrayBuffer) {
     if (localName !== name || local + 30 + localLength + localExtra + view.getUint32(offset + 20, true) > start) reject()
     offset = next
   }
-  if (offset !== end || !names.has('[Content_Types].xml') || !names.has('word/document.xml')) reject()
+  if (offset !== end || required.some(name => !names.has(name))) reject()
   return checksums
 }
 export async function inspectDocx(buffer: ArrayBuffer) {

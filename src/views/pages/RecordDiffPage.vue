@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { consumeToolTransfer } from "@/utils/toolTransfer"
+
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowReactive, shallowRef, watch } from 'vue'
 import ToolPageLayout from '@/components/layout/ToolPageLayout.vue'
 import { TABLE_INPUT_LIMIT } from '@/utils/csvJson'
@@ -264,7 +266,13 @@ async function copy() {
     copying.value = false
   }
 }
-onMounted(() => window.addEventListener('pagehide', release))
+function fillExample() {
+  if (drafts.before || drafts.after || field.value) { feedback.value='当前输入已保留，请清空后试用示例。'; return }
+  drafts.before = format.value === 'csv' ? 'id,name\n001,小明' : '[{"id":"001","name":"小明"}]'
+  drafts.after = format.value === 'csv' ? 'id,name\n001,小华' : '[{"id":"001","name":"小华"}]'
+  field.value='id'
+}
+onMounted(() => { window.addEventListener('pagehide', release); const data = consumeToolTransfer('record-diff'); if (data?.kind === 'text' && !drafts.before) { drafts.before=data.text; feedback.value='已接力旧记录，请确认首行为表头，输入新记录并核对主键。' } })
 onBeforeUnmount(() => {
   window.removeEventListener('pagehide', release)
   release()
@@ -327,7 +335,7 @@ onBeforeUnmount(() => {
         <div class="record-actions">
           <button ref="runButton" class="primary" type="submit" :disabled="!!activeTask || reading || composing">开始对比</button>
           <button v-if="activeTask" type="button" @click="cancel">{{ activeTask === 'fields' ? '取消字段识别' : '取消对比' }}</button>
-          <button type="button" :disabled="composing" @click="clear">清空</button>
+          <button type="button" :disabled="composing || reading || !!activeTask" @click="fillExample">填入示例</button><button type="button" :disabled="composing" @click="clear">清空</button>
         </div>
         <p id="record-error" role="alert">{{ feedbackError }}</p>
       </form>

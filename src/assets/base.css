@@ -1,7 +1,11 @@
 :root {
   color-scheme: light dark;
-  --color-background: #f5f8fd;
-  --color-surface: #ffffff;
+  --color-background: #f4f6fa;
+  --color-canvas: var(--color-background);
+  --color-elevated: #ffffff;
+  --surface-highlight: inset 0 1px 0 rgb(255 255 255 / .8);
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  --color-surface: #fcfdff;
   --color-text: #102347;
   --color-muted: #51637f;
   --color-border: #dce4f0;
@@ -14,15 +18,16 @@
   --color-success: #037450;
   --color-warning: #a65005;
   --color-error: #b8273b;
-  --color-field: #f8faff;
+  --color-field: #eef2f8;
   --color-hover: #103eb2;
   --color-violet: #6744c9;
   --color-coral: #c24732;
-  --hero-surface: #edf4ff;
-  --hero-glow: #ccedff;
-  --grid-line: rgb(47 106 223 / .09);
-  --header-surface: #fff;
-  --card-shadow: 0 2px 5px rgb(22 52 108 / .035);
+  --hero-surface: #f0f5fc;
+  --hero-glow: #d9edf5;
+  --grid-line: rgb(47 106 223 / .055);
+  --header-surface: #fcfdff;
+  --header-translucent: rgb(252 253 255 / .86);
+  --card-shadow: var(--surface-highlight), 0 2px 6px rgb(22 52 108 / .045);
   --card-hover-shadow: 0 9px 24px rgb(26 65 144 / .10);
   --brand-blue: #1957e1;
   --brand-cyan: #78f5f2;
@@ -43,16 +48,18 @@
   --space-8: 3rem;
   --radius-small: 0.5rem;
   --radius-card: 14px;
-  --content-width: 1280px;
+  --content-width: 1440px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background: #091225;
-    --color-surface: #111f37;
+    --color-background: #0b111d;
+    --color-elevated: #1b273a;
+    --surface-highlight: inset 0 1px 0 rgb(255 255 255 / .06);
+    --color-surface: #141e2d;
     --color-text: #e9f1ff;
     --color-muted: #b2c1da;
-    --color-border: #2b405f;
+    --color-border: #2d3a50;
     --color-control-border: #7188ab;
     --color-accent: #91bcff;
     --color-accent-soft: #19335e;
@@ -62,15 +69,16 @@
     --color-success: #5de8ab;
     --color-warning: #ffc478;
     --color-error: #ff98a6;
-    --color-field: #0d192f;
+    --color-field: #0e1725;
     --color-hover: #b6d4ff;
     --color-violet: #c3acff;
     --color-coral: #ffaa91;
-    --hero-surface: #122955;
-    --hero-glow: #113c59;
-    --grid-line: rgb(139 193 255 / .10);
-    --header-surface: #0e1a31;
-    --card-shadow: 0 2px 6px rgb(0 0 0 / .1);
+    --hero-surface: #142237;
+    --hero-glow: #12334a;
+    --grid-line: rgb(139 193 255 / .055);
+    --header-surface: #141e2d;
+    --header-translucent: rgb(20 30 45 / .86);
+    --card-shadow: var(--surface-highlight), 0 2px 6px rgb(0 0 0 / .16);
     --card-hover-shadow: 0 9px 24px rgb(0 0 0 / .22);
   }
 }
@@ -80,9 +88,9 @@ body { margin: 0; min-width: 0; background: var(--color-background); color: var(
 h1, h2, h3, p, ul { margin: 0; }
 h1, h2, h3 { font-weight: 750; }
 a { color: var(--color-accent); text-decoration: none; }
-:where(a, button, [tabindex]):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 
 /* 目录、工具及长文共享外边距。 */
-:root { --layout-home-width: 1280px; --layout-workspace-width: 1440px; --layout-prose-width: 52rem; --ui-control-radius: 9px; --ui-panel-radius: 14px; --ui-gutter: 16px; }
+:root { --layout-prose-width: 52rem; --ui-control-radius: 9px; --ui-panel-radius: 14px; --ui-gutter: 16px; }
 @media (min-width: 640px) { :root { --ui-gutter: 24px; } }
 @media (min-width: 960px) { :root { --ui-gutter: 32px; } }

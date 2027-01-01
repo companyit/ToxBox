@@ -1,0 +1,161 @@
+{
+  "head": "e6539a7c509950233058afce7aa63adf573e7dd5",
+  "paths": {
+    "docs/product/final-launch-checklist.md": {
+      "status": " M",
+      "sha256": "4b2e9e27d87e2e11e2dc45ec2f9be9a715afeebcc878b8ddcaf0a8204c41fb15"
+    },
+    "docs/product/next-product-investment-proposal.md": {
+      "status": " M",
+      "sha256": "a8621d7e9021bd84b001f2ae3f73158b626f39a81260641f5b4b806b3545e001"
+    },
+    "docs/product/product-opportunity-backlog.md": {
+      "status": " M",
+      "sha256": "9b6cb0bf8c272cc2a797f8fc9339a010de4e1e0d5523613b1c3bda4ff8924b4c"
+    },
+    "docs/product/roadmap.md": {
+      "status": " M",
+      "sha256": "48ebf2401d214f4bcbed1d7ef89dda6068ad285d76aca6c9b87e6135a1769f71"
+    },
+    "docs/product/ad-commercial-readiness.md": {
+      "status": "??",
+      "sha256": "ad378d53ed810a4f7b82fe5c678bf676ae4988e9e02cca5cbbf59abe0bcb94f2"
+    },
+    "docs/product/csv-json-english-draft.md": {
+      "status": "??",
+      "sha256": "d0bdfe60a6d2226ef29e8be2b611fe67f5132e10ee23e8303e1ef583897e562e"
+    },
+    "docs/product/english-commercial-measurement.md": {
+      "status": "??",
+      "sha256": "dfb0b0cf23a56aa1e31d8e6b4a479fe07453fb123e806a099802ee0d8198d7b6"
+    },
+    "docs/product/english-competitor-review.md": {
+      "status": "??",
+      "sha256": "3214c7c952a27f7006feef89c2909314d9d64d3513165caf49d0c6293ce1b42d"
+    },
+    "docs/product/english-competitor-test-matrix.md": {
+      "status": "??",
+      "sha256": "3881c30380e46cd5dc49e46f19997aad89b55f1cf30f4df84daf5cc590318d32"
+    },
+    "docs/product/english-investment-decision.md": {
+      "status": "??",
+      "sha256": "47074332110e035dd1a3c300ff3794c763dc55e000c7621a4af38651a793e1b8"
+    },
+    "docs/product/english-keyword-matrix.md": {
+      "status": "??",
+      "sha256": "e39db5df3004ef41aa41ced6f0852c2f26dfc72a71b31bc98d639a3cced4a40d"
+    },
+    "docs/product/english-market-data-collection.md": {
+      "status": "??",
+      "sha256": "8130908bf44a2ba66c46f53f46cc570fb29f62b4f16006cd5fe41a10fb73216e"
+    },
+    "docs/product/english-seo-opportunity-risk.md": {
+      "status": "??",
+      "sha256": "c27594c229869fd6c1feb6b12fdc6c09fce8355feff0c07052340ff12a8ea75f"
+    },
+    "docs/product/english-user-testing-plan.md": {
+      "status": "??",
+      "sha256": "60c3dfc6169d406d59ab7291ae3a14f298000cbfa2cff3b49ff9b9f85402c07b"
+    },
+    "docs/product/growth-opportunity-review.md": {
+      "status": "??",
+      "sha256": "68dd77727818052e69df164c32fdc5ee45511edcd545ddfff0ff70ccc0f7bc71"
+    },
+    "docs/product/json-formatter-english-draft.md": {
+      "status": "??",
+      "sha256": "25296661172425b115d9ca7c6c0819ed1e17c9e5ecf235a97601b4901c4fff3b"
+    },
+    "docs/product/revenue-model-v2.md": {
+      "status": "??",
+      "sha256": "e72ac888227bf7231e14d8ce1b2513ce9e5eead36b0b233b783cfa2aaa9a8626"
+    },
+    "docs/product/seo-commercial-analysis.md": {
+      "status": "??",
+      "sha256": "9160221e058a8b4edf563f262fb270dc3f6710a48b00077e68b477c7bb45f04b"
+    },
+    "docs/product/tool-investment-ranking.md": {
+      "status": "??",
+      "sha256": "bb165be41b48783e199e9685bc8786beb35a0c38517552f49434b22159d13cf0"
+    },
+    "docs/specs/077-real-device-quality/design.md": {
+      "status": "??",
+      "sha256": "d570f28f2a7b4954870d711485dcb0cdca6f172e34ec4361539f6eb91f085925"
+    },
+    "docs/specs/077-real-device-quality/spec.md": {
+      "status": "??",
+      "sha256": "5ae03eb7adf28ba7e7a215674a3c4336c8e4b0adb45d056800180ce3b78ac853"
+    },
+    "docs/specs/077-real-device-quality/tasks.md": {
+      "status": "??",
+      "sha256": "71a17fd5fe3895d33547f427010bcc6c26a4c992de9a2cac9554347696c13a4c"
+    },
+    "docs/specs/079-growth-commercialization/design.md": {
+      "status": "??",
+      "sha256": "b90b961e348ee5b657b7012869b5b01e19fb51290fb81b34984f88740bb2a352"
+    },
+    "docs/specs/079-growth-commercialization/spec.md": {
+      "status": "??",
+      "sha256": "a2d507fe874e0e196b573d8c5ddd0eee2f35e76ace0a9fabedbc5a720820b742"
+    },
+    "docs/specs/079-growth-commercialization/tasks.md": {
+      "status": "??",
+      "sha256": "c0f24656519f275903db6eb4b2e9498c29641fad491a3bb99aa31ad5d88d4afb"
+    },
+    "docs/specs/080-english-market-validation/design.md": {
+      "status": "??",
+      "sha256": "194a1dc04fd2b78b02cbc894354e9891ffda8d76c42a03756f8a9d4341c9c091"
+    },
+    "docs/specs/080-english-market-validation/spec.md": {
+      "status": "??",
+      "sha256": "16385d6740b06da861450a04a7a7301a60a06ba0eb4ad623bcc07c6d517b3079"
+    },
+    "docs/specs/080-english-market-validation/tasks.md": {
+      "status": "??",
+      "sha256": "b9c6983ae6ecf0c9dacdc45dbbec774670648144600ce328e677ac3172aaa195"
+    },
+    "docs/specs/081-english-validation/design.md": {
+      "status": "??",
+      "sha256": "b7bcc0a238421048e484f89a393523ee4ad8e24ad7cba0e19310f34f607771a5"
+    },
+    "docs/specs/081-english-validation/spec.md": {
+      "status": "??",
+      "sha256": "0aed47b7407733b1f5e04b896cd021bca6345514f1bfe8561cc0303e266f7006"
+    },
+    "docs/specs/081-english-validation/tasks.md": {
+      "status": "??",
+      "sha256": "af3e995598008a8e9058fbdb0b31879e1ed9228f587177b35e70604be05a349d"
+    },
+    "docs/verification/077-defect-backlog.md": {
+      "status": "??",
+      "sha256": "02be417edeca05266aa6bd0935973701c737bfe95e0e1c1baf6b7111f0cc440a"
+    },
+    "docs/verification/077-device-matrix.md": {
+      "status": "??",
+      "sha256": "66476032e0ebffc3cb56bdb85b9a890b83aa63be2fb51d2cfe4e83fda65f2858"
+    },
+    "docs/verification/077-real-device-quality.md": {
+      "status": "??",
+      "sha256": "82a4bf590da56f23c6e90bd1fd676dee8150f742d67eb7237b3a7f5522657b02"
+    },
+    "docs/verification/077-tool-acceptance-matrix.md": {
+      "status": "??",
+      "sha256": "3cf867fd2b178852acba9f220bcbc466317e04eaa3dc8414510289f279d126ac"
+    },
+    "docs/verification/078-r1-independent-acceptance.md": {
+      "status": "??",
+      "sha256": "303333882c6767c2127b8e87ca8b1feefdfe7c75d8381afd6e2435ca295a911a"
+    },
+    "docs/verification/079-growth-commercialization.md": {
+      "status": "??",
+      "sha256": "249496d987ac89b34d292772a931b175e68a616f4d6f2e447ccdf9d055d03bb3"
+    },
+    "docs/verification/080-english-market-validation.md": {
+      "status": "??",
+      "sha256": "1c144b96d5cd2069068a571d531e1eccd51a7b0403530cae4ac843cca6252039"
+    },
+    "docs/verification/081-english-validation.md": {
+      "status": "??",
+      "sha256": "152da8e688c521ad8867aae1fe259bc3ede874c95325f8301b477c3fcf1cc64b"
+    }
+  }
+}

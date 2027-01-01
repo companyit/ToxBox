@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { consumeToolTransfer } from "@/utils/toolTransfer"
+
 import {computed,ref,watch,onMounted,onBeforeUnmount} from 'vue'
 import DiffTable from '@/components/tools/DiffTable.vue'
 import ToolPageLayout from '@/components/layout/ToolPageLayout.vue'
@@ -41,7 +43,7 @@ async function copy(){
  catch{if(!disposed&&revision===version){message.value='无法自动复制，请选中报告后手动复制。';reportEditor.value?.focus();reportEditor.value?.select()}}
  finally{if(!disposed)copying.value=false}
 }
-onMounted(()=>window.addEventListener('pagehide',release))
+onMounted(() => { window.addEventListener('pagehide', release); const data = consumeToolTransfer('text-diff'); if (data?.kind === 'text' && !before.value) { try { diffLines(data.text); before.value=data.text; message.value='已接力原文，请输入对比文本。' } catch (failure) { error.value=diffErrors[(failure as {code:DiffCode}).code]??diffErrors.failed } } })
 onBeforeUnmount(()=>{disposed=true;window.removeEventListener('pagehide',release);release()})
 </script>
 <template>

@@ -55,7 +55,7 @@ onBeforeUnmount(()=>{disposed=true;window.removeEventListener('pagehide',release
 <template>
  <ToolPageLayout page-name="json-redact"><section class="redact-tool" aria-label="JSON字段脱敏操作">
   <p id="redact-help">只替换明确指定的路径，不自动识别或保证移除全部敏感信息，请检查结果。选中的值或整个容器会变成替换字符串；未选字段保持原值，数字保留原始精度。严格 JSON，不支持 BOM、注释、尾逗号或重复字段。</p>
-  <p id="redact-limits">源 JSON 最多 100,000 个码元、30 层、50,000 节点；路径配置最多 10,000 码元、100 条路径，每条 1,000 码元；结果最多 1,000,000 码元。10 秒保护，可取消，仅本地处理，不上传或自动保存；本页无统计或广告。</p>
+  <details class="operation-limits"><summary>处理限制 · JSON 10万码元 / 最多100条路径</summary><p id="redact-limits">源 JSON 最多 100,000 个码元、30 层、50,000 节点；路径配置最多 10,000 码元、100 条路径，每条 1,000 码元；结果最多 1,000,000 码元。10 秒保护，可取消，仅本地处理，不上传或自动保存；本页无统计或广告。</p></details>
   <label for="redact-source">源 JSON</label><textarea id="redact-source" ref="sourceEditor" v-model="source" rows="10" autocomplete="off" autocapitalize="off" :spellcheck="false" :aria-invalid="errorField==='source'" aria-describedby="redact-help redact-limits redact-status" @compositionstart="compositionStart" @compositionend="composing=false" />
   <label for="redact-paths">目标路径（JSON 字符串数组）</label><textarea id="redact-paths" v-model="paths" rows="3" autocomplete="off" autocapitalize="off" :spellcheck="false" :aria-invalid="errorField==='paths'" aria-describedby="redact-path-help redact-status" @compositionstart="compositionStart" @compositionend="composing=false" />
   <p id="redact-path-help">例如 ["/data/email", "/users/0/phone"]。JSON Pointer 中 ~0 表示 ~，~1 表示 /；空字符串路径 "" 替换整个根值。数组下标不含前导零，不支持通配符。路径缺失、重复或祖先/后代重叠时整次失败。</p>

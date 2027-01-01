@@ -13,9 +13,9 @@ import { createPageHead } from '../../src/utils/seo.ts'
 const id='seo-'+Date.now()
 const origin='http://127.0.0.1:4177'
 function readHead(doc = document) {
- return {adScripts:[...doc.querySelectorAll('script#workdev-adsense')].map(n=>n.getAttribute('src') ?? n.getAttribute('data-src')),title:doc.title,description:doc.querySelector('meta[name=description]')?.content,adsense:[...doc.querySelectorAll('meta[name=google-adsense-account]')].map(n=>n.content),robots:doc.querySelector('meta[name=robots]')?.content,canonical:doc.querySelector('link[rel=canonical]')?.getAttribute('href'),schema:[...doc.querySelectorAll('script[type="application/ld+json"]')].map(n=>JSON.parse(n.textContent))}
+ return {lang:doc.documentElement.lang,alternates:[...doc.head.querySelectorAll('link[rel=alternate][hreflang]')].map(n=>[n.getAttribute('hreflang'),n.getAttribute('href')]),adScripts:[...doc.querySelectorAll('script#workdev-adsense')].map(n=>n.getAttribute('src') ?? n.getAttribute('data-src')),title:doc.title,description:doc.querySelector('meta[name=description]')?.content,adsense:[...doc.querySelectorAll('meta[name=google-adsense-account]')].map(n=>n.content),robots:doc.querySelector('meta[name=robots]')?.content,canonical:doc.querySelector('link[rel=canonical]')?.getAttribute('href'),schema:[...doc.querySelectorAll('script[type="application/ld+json"]')].map(n=>JSON.parse(n.textContent))}
 }
-test('SEO生产24页索引、结构化数据负向校验与双引擎SSR/hydration一致',async t=>{
+test('SEO生产44页索引、结构化数据负向校验与双引擎SSR/hydration一致',async t=>{
  const candidate=await buildCandidate({candidateId:id,mode:'production',origin:'https://www.v7luck.com'})
  const verified=await verifyCandidate(candidate.receipt,candidate.receiptSha256)
  const envelope=await createSeoEnvelope({mode:'production',origin:'https://www.v7luck.com'})
@@ -26,17 +26,27 @@ test('SEO生产24页索引、结构化数据负向校验与双引擎SSR/hydratio
  for(const p of [...pages,notFoundPage]){
   const file=p===notFoundPage?'404.html':p.path.slice(1)+'index.html',dom=new JSDOM(await fs.readFile(path.join(output,file),'utf8'))
   const actual=readHead(dom.window.document),expected=createPageHead(p,{mode:'production',approvedOrigin:'https://www.v7luck.com'})
-  assert.deepEqual(actual.adScripts,expected.adsenseScript?[expected.adsenseScript]:[]);assert.deepEqual(actual.adsense,expected.adsenseAccount?[expected.adsenseAccount]:[]);assert.equal(actual.title,expected.title);assert.equal(actual.robots,expected.robots);assert.equal(actual.canonical,expected.canonical);assert.deepEqual(actual.schema,expected.structuredData?[expected.structuredData]:[])
+  assert.equal(actual.lang,expected.lang);assert.deepEqual(actual.alternates,Object.entries(expected.alternate??{}));assert.deepEqual(actual.adScripts,expected.adsenseScript?[expected.adsenseScript]:[]);assert.deepEqual(actual.adsense,expected.adsenseAccount?[expected.adsenseAccount]:[]);assert.equal(actual.title,expected.title);assert.equal(actual.robots,expected.robots);assert.equal(actual.canonical,expected.canonical);assert.deepEqual(actual.schema,expected.structuredData?[expected.structuredData]:[])
   checked.push({path:p.path||'/__missing__/',...actual});dom.window.close()
  }
- assert.equal(checked.filter(p=>p.canonical).length,24);assert.equal(checked.filter(p=>!p.canonical).length,14)
- await t.test('拒绝重复schema、错误canonical和sitemap缺项',async()=>{
+ assert.equal(checked.filter(p=>p.canonical).length,44);assert.equal(checked.filter(p=>!p.canonical).length,5)
+ await t.test('拒绝重复schema、错误canonical、sitemap缺项和错误维护日期',async()=>{
   const copy=path.join(dir,'semantic-negative');await fs.cp(output,copy,{recursive:true,errorOnExist:true})
   const file=path.join(copy,'office/image-crop/index.html'),original=await fs.readFile(file,'utf8')
   const script=original.match(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/)[0]
   await fs.writeFile(file,original.replace('</head>',script+'</head>'));await assert.rejects(validateCandidateOutput(copy,envelope,manifest),/结构化数据/)
   await fs.writeFile(file,original.replace('href="https://www.v7luck.com/office/image-crop/"','href="https://www.v7luck.com/office/"'));await assert.rejects(validateCandidateOutput(copy,envelope,manifest),/SEO标签/)
-  await fs.writeFile(file,original);const sitemap=path.join(copy,'sitemap.xml'),xml=await fs.readFile(sitemap,'utf8');await fs.writeFile(sitemap,xml.replace(/\s*<url><loc>[^<]*<\/loc><\/url>/,''));await assert.rejects(validateCandidateOutput(copy,envelope,manifest),/sitemap/)
+  await fs.writeFile(file,original);const sitemap=path.join(copy,'sitemap.xml'),xml=await fs.readFile(sitemap,'utf8');await fs.writeFile(sitemap,xml.replace(/\s*<url><loc>[^<]*<\/loc><lastmod>[^<]*<\/lastmod><\/url>/,''));await assert.rejects(validateCandidateOutput(copy,envelope,manifest),/sitemap/)
+  await fs.writeFile(sitemap,xml.replace('<lastmod>2026-12-27</lastmod>','<lastmod>2026-02-30</lastmod>'));await assert.rejects(validateCandidateOutput(copy,envelope,manifest),/sitemap/)
+ })
+ await t.test('拒绝hreflang缺失、重复、错误目标和语言错配',async()=>{
+  const copy=path.join(dir,'language-negative');await fs.cp(output,copy,{recursive:true,errorOnExist:true})
+  const file=path.join(copy,'en/developer/json-formatter/index.html'),original=await fs.readFile(file,'utf8')
+  const tag=original.match(/<link rel="alternate" hreflang="en"[^>]*>/)[0]
+  for(const modified of [original.replace(tag,''),original.replace(tag,tag+tag),original.replace(tag,tag.replace('/en/developer/json-formatter/','/en/'))]){
+   await fs.writeFile(file,modified);await assert.rejects(validateCandidateOutput(copy,envelope,manifest),/hreflang/)
+  }
+  await fs.writeFile(file,original.replace('<html lang="en">','<html lang="zh-CN">'));await assert.rejects(validateCandidateOutput(copy,envelope,manifest),/静态正文结构/)
  })
  await t.test('拒绝所有权标记缺失、错误ID、重复及敏感页面标记',async()=>{
   const copy=path.join(dir,'ownership-negative');await fs.cp(output,copy,{recursive:true,errorOnExist:true})
@@ -50,12 +60,16 @@ test('SEO生产24页索引、结构化数据负向校验与双引擎SSR/hydratio
   const sensitive=path.join(copy,'office/file-diff/index.html'),text=await fs.readFile(sensitive,'utf8')
   await fs.writeFile(sensitive,text.replace('</head>',tag+'</head>'));await assert.rejects(validateCandidateOutput(copy,envelope,manifest),/AdSense/)
  })
- await t.test('拒绝广告脚本缺失、重复、错ID/属性及工具页注入',async()=>{
+ await t.test('拒绝暂停期间广告或统计脚本注入、重复、错误属性与工具页加载器',async()=>{
   const copy=path.join(dir,'ad-script-negative');await fs.cp(output,copy,{recursive:true,errorOnExist:true})
   const home=path.join(copy,'index.html'),original=await fs.readFile(home,'utf8')
-  const tag=original.match(/<script id="workdev-adsense"[^>]*><\/script>/)[0]
-  for(const modified of [original.replace(tag,''),original.replace(tag,tag+tag),original.replace(tag,tag.replace('2420716265318225','0000000000000000')),original.replace(tag,tag.replace('data-src=', 'src=')),original.replace(tag,tag.replace(' async','')),original.replace(tag,tag.replace('anonymous','use-credentials'))]){
-   await fs.writeFile(home,modified);await assert.rejects(validateCandidateOutput(copy,envelope,manifest),/广告脚本/)
+  const tag='<script id="workdev-adsense" type="application/json" async data-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2420716265318225" crossorigin="anonymous"></script>'
+  assert(!original.includes('id="workdev-adsense"'))
+  for(const injected of [tag,tag+tag,tag.replace('2420716265318225','0000000000000000'),tag.replace('data-src=', 'src='),tag.replace(' async',''),tag.replace('anonymous','use-credentials')]){
+   await fs.writeFile(home,original.replace('</head>',injected+'</head>'));await assert.rejects(validateCandidateOutput(copy,envelope,manifest),/广告脚本/)
+  }
+  for(const injected of ['<script id="workdev-google-tag"></script>', '<script>window.dataLayer.push(["event"])</script>']){
+   await fs.writeFile(home,original.replace('</head>',injected+'</head>'));await assert.rejects(validateCandidateOutput(copy,envelope,manifest),/统计脚本/)
   }
   await fs.writeFile(home,original)
   const file=path.join(copy,'developer/json-formatter/index.html'),text=await fs.readFile(file,'utf8')
@@ -85,20 +99,20 @@ test('SEO生产24页索引、结构化数据负向校验与双引擎SSR/hydratio
      }
      await page.goto(origin+'/');await page.waitForFunction(()=>Boolean(document.querySelector('#app')?.__vue_app__));assert.equal((await page.evaluate(readHead)).adsense.length,1);await page.locator('.site-header nav a[href="/office/"]').click();await page.waitForURL(origin+'/office/');assert.deepEqual((await page.evaluate(readHead)).adsense,[]);
      for(const [target,label] of [['/developer/ndjson/','NDJSON 与 JSON 数组互转'],['/developer/cron-preview/','Cron 执行时间预览'],['/developer/regex-tester/','正则表达式测试'],['/developer/url-query/','URL 参数解析'],['/developer/json-redact/','JSON 字段脱敏'],['/developer/json-formatter/','JSON 格式化与校验'],['/office/file-diff/','文件对比'],['/developer/json-diff/','JSON 结构对比']]){
-      await page.goto(origin+'/');await page.waitForFunction(()=>window.__adSenseTestExecutions===1 && Boolean(document.querySelector('#app')?.__vue_app__))
+      await page.goto(origin+'/');await page.waitForFunction(()=>Boolean(document.querySelector('#app')?.__vue_app__));assert.equal(await page.evaluate(()=>window.__adSenseTestExecutions),undefined)
       const requestsBefore=external.length
       await Promise.all([page.waitForURL(origin+target),page.getByRole('link',{name:'打开工具 ：'+label,exact:true}).click()])
       await page.waitForFunction(()=>Boolean(document.querySelector('#app')?.__vue_app__))
       assert.equal(await page.evaluate(()=>window.__adSenseTestExecutions),undefined);assert.equal(external.length,requestsBefore);assert.equal(await page.locator('script#workdev-adsense').count(),0)
       await Promise.all([page.waitForURL(origin+'/'),page.locator('.breadcrumbs a[href="/"]').click()])
-      await page.waitForFunction(()=>window.__adSenseTestExecutions===1)
-      assert.equal(external.length,requestsBefore+1)
+      await page.waitForFunction(()=>Boolean(document.querySelector('#app')?.__vue_app__));assert.equal(await page.evaluate(()=>window.__adSenseTestExecutions),undefined)
+      assert.equal(external.length,requestsBefore)
      }
      await page.goto(origin+'/developer/json-formatter/');await page.waitForFunction(()=>Boolean(document.querySelector('#app')?.__vue_app__))
      await page.locator('.breadcrumbs a[href="/developer/"]').click();await page.waitForURL(origin+'/developer/');assert.equal((await page.evaluate(readHead)).schema[0].itemListElement.length,2)
      await page.goto(origin+'/');await page.waitForFunction(()=>Boolean(document.querySelector('#app')?.__vue_app__));await page.screenshot({path:path.join(evidence,name+'-home.png'),fullPage:true})
      const noJS=await browser.newContext({javaScriptEnabled:false}),staticPage=await noJS.newPage();await staticPage.goto(origin+'/office/image-crop/');assert.equal(await staticPage.locator('h1').textContent(),'图片尺寸与裁剪');assert.equal(await staticPage.locator('script[type="application/ld+json"]').count(),1);await noJS.close()
-     assert.deepEqual(errors,[]);assert(external.length>0);assert(external.every(url=>url==='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2420716265318225'));browsers.push({name,version:browser.version(),pages:checked.length,errors,external});await context.close()
+     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);browsers.push({name,version:browser.version(),pages:checked.length,errors,external});await context.close()
     }finally{await browser.close()}
    })
   }

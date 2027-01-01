@@ -1,0 +1,67 @@
+{
+  "root": "dist-ssg",
+  "results": [
+    {
+      "name": "bundled-chromium",
+      "version": "156.0.8078.4",
+      "secureContext": true,
+      "translator": "function",
+      "availability": "当前设备、语言对或浏览器策略不允许本地翻译。",
+      "attempts": [
+        {
+          "direction": "en-zh",
+          "status": "unavailable",
+          "capability": "当前设备、语言对或浏览器策略不允许本地翻译。"
+        },
+        {
+          "direction": "zh-en",
+          "status": "unavailable",
+          "capability": "当前设备、语言对或浏览器策略不允许本地翻译。"
+        }
+      ],
+      "externalPageRequests": 0
+    },
+    {
+      "name": "installed-chrome",
+      "version": "159.0.8154.113",
+      "secureContext": true,
+      "translator": "function",
+      "availability": "可使用本地翻译，首次开始时浏览器可能下载语言模型。",
+      "attempts": [
+        {
+          "direction": "en-zh",
+          "status": "翻译完成，请核对原文与译文。",
+          "result": "你好，世界！",
+          "containsExpected": true
+        },
+        {
+          "direction": "zh-en",
+          "status": "翻译完成，请核对原文与译文。",
+          "result": "hello world!",
+          "containsExpected": true
+        }
+      ],
+      "externalPageRequests": 0
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "secureContext": true,
+      "translator": "undefined",
+      "availability": "当前浏览器或访问环境不支持原生本地翻译。请使用支持 Translator API 的 HTTPS 浏览器。",
+      "attempts": [
+        {
+          "direction": "en-zh",
+          "status": "unavailable",
+          "capability": "当前浏览器或访问环境不支持原生本地翻译。请使用支持 Translator API 的 HTTPS 浏览器。"
+        },
+        {
+          "direction": "zh-en",
+          "status": "unavailable",
+          "capability": "当前浏览器或访问环境不支持原生本地翻译。请使用支持 Translator API 的 HTTPS 浏览器。"
+        }
+      ],
+      "externalPageRequests": 0
+    }
+  ]
+}

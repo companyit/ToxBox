@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import ToolPageLayout from '@/components/layout/ToolPageLayout.vue'
+import { useResultContinuation } from '@/composables/useResultContinuation'
 import { jsonYamlErrors, type JsonYamlDirection, type JsonYamlResult } from '@/utils/jsonYaml'
 
 const direction = ref<JsonYamlDirection>('json-to-yaml'), input = ref(''), output = ref('')
@@ -12,8 +13,12 @@ const rules = computed(() => direction.value === 'json-to-yaml'
   : 'YAML 1.2 单文档转 JSON，2 空格缩进；支持常用映射、列表和多行字符串，不保留注释与排版。yes/no 为字符串，日期不自动转换。')
 let worker: Worker | undefined, timer: ReturnType<typeof setTimeout> | undefined
 let version = 0, disposed = false
+const continuation = useResultContinuation(() => ({ input: input.value, direction: direction.value }), state => {
+  direction.value = state.direction; input.value = state.input; invalidate()
+})
+const { canUndo, applying } = continuation
 function invalidate() { version++; worker?.terminate(); worker = undefined; clearTimeout(timer); busy.value = false; output.value = ''; dimensions.value = ''; message.value = ''; error.value = '' }
-watch([input, direction], invalidate, { flush: 'sync' })
+watch([input, direction], () => { continuation.edited(); invalidate() }, { flush: 'sync' })
 function cancel() { invalidate(); message.value = '已取消，请调整内容后重试。' }
 function run() {
   if (composing.value) return
@@ -37,13 +42,24 @@ function run() {
     worker.postMessage({ input: input.value, direction: direction.value })
   } catch { invalidate(); error.value = '当前浏览器无法启动本地转换，请更新浏览器后重试。' }
 }
-function releaseContent() { composing.value = false; input.value = ''; direction.value = 'json-to-yaml'; invalidate() }
+function releaseContent() { continuation.clear(); composing.value = false; input.value = ''; direction.value = 'json-to-yaml'; invalidate() }
 function clear() { if (composing.value) return; releaseContent(); editor.value?.focus() }
 function example() {
   if (composing.value) return
   if (input.value) { message.value = '请先清空现有输入，再填入示例。'; return }
   input.value = direction.value === 'json-to-yaml' ? '{"name":"ToolHug","enabled":true,"items":["001","中文"],"note":"第一行\\n第二行"}' : 'name: ToolHug\nenabled: true\nitems:\n  - "001"\n  - 中文\nnote: |-\n  第一行\n  第二行\n' 
   editor.value?.focus()
+}
+async function reverseResult() {
+  if (!output.value || busy.value || composing.value || copying.value || applying.value) return
+  if (output.value.length > 100000) { message.value = '结果超过输入上限，原文和结果已保留。'; return }
+  if (await continuation.continueWith({ input: output.value, direction: direction.value === 'json-to-yaml' ? 'yaml-to-json' : 'json-to-yaml' })) {
+    message.value = '已切换反向输入，请执行转换。'; editor.value?.focus()
+  }
+}
+async function undoContinuation() {
+  if (busy.value || composing.value || copying.value || applying.value) return
+  if (await continuation.undo()) { message.value = '已恢复接力前输入，请重新执行。'; editor.value?.focus() }
 }
 async function copy() {
   if (!output.value || copying.value || composing.value) return
@@ -57,7 +73,7 @@ async function copy() {
     if (!disposed && revision === version) { message.value = '无法自动复制，请选中结果后手动复制。'; resultEditor.value?.focus(); resultEditor.value?.select() }
   } finally { if (!disposed) copying.value = false }
 }
-function compositionStart() { composing.value = true; invalidate() }
+function compositionStart() { composing.value = true; continuation.edited(); invalidate() }
 onMounted(() => window.addEventListener('pagehide', releaseContent))
 onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', releaseContent); releaseContent() })
 </script>
@@ -80,6 +96,7 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
             <button class="primary-action" type="button" :disabled="composing || busy" @click="run">转换格式</button>
             <button type="button" :disabled="composing" @click="example">填入示例</button>
             <button type="button" :disabled="composing" @click="clear">清空</button>
+            <button v-if="canUndo" type="button" :disabled="busy || composing || copying || applying" @click="undoContinuation">撤销结果接力</button>
           </div>
           <button v-if="busy" type="button" @click="cancel">取消转换</button>
           <p id="table-status" role="status" aria-live="polite">{{ error || message }} {{ dimensions }}</p>
@@ -87,7 +104,10 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
         <div class="conversion-pane">
           <label for="table-result">转换结果（只读）</label>
           <textarea id="table-result" ref="resultEditor" :value="output" readonly rows="9" :spellcheck="false" aria-describedby="table-status" />
-          <button type="button" :disabled="!output || copying || composing" @click="copy">复制结果</button>
+          <div class="actions">
+            <button type="button" :disabled="!output || copying || composing" @click="copy">复制结果</button>
+            <button type="button" :disabled="!output || busy || copying || composing || applying" @click="reverseResult">将结果作为反向输入</button>
+          </div>
         </div>
       </div>
     </div>

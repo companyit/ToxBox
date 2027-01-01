@@ -1,0 +1,118 @@
+{
+  "id": "C5",
+  "key": "C5-0",
+  "url": "https://jsonformatter.org/csv-to-json",
+  "date": "2026-12-24T12:11:13.763Z",
+  "browser": "159.0.8154.113",
+  "os": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+  "viewport": [
+    1440,
+    900
+  ],
+  "http": 200,
+  "finalOrigin": "https://jsonformatter.org",
+  "title": "CSV to JSON Converter Online",
+  "controls": [
+    {
+      "tag": "INPUT",
+      "id": "default_file",
+      "cls": "",
+      "type": "file",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "",
+      "cls": "ace_text-input",
+      "type": null,
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn btn-xs btn-outline btn-block",
+      "type": "button",
+      "label": "Load Data",
+      "title": "CSV URL or Browse File",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "rootname",
+      "cls": "form-control",
+      "type": "text",
+      "label": "Root",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "rowname",
+      "cls": "form-control",
+      "type": "text",
+      "label": "Row",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "defaultaction",
+      "cls": "btn btn-xs btn-outline btn-block",
+      "type": "button",
+      "label": "CSV to JSON",
+      "title": "CSV to JSON",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn btn-xs btn-outline btn-block",
+      "type": "button",
+      "label": "Download",
+      "title": "Download",
+      "readonly": false
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "",
+      "cls": "ace_text-input",
+      "type": null,
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "pmLink",
+      "cls": "",
+      "type": null,
+      "label": "Privacy Manager",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "fs-close-button fs-close-button-sticky",
+      "type": null,
+      "label": "Close Ad",
+      "title": "",
+      "readonly": false
+    }
+  ],
+  "editors": {
+    "ace": true,
+    "cm": false,
+    "monaco": false,
+    "aceNodes": [
+      "inputeditor",
+      "outputeditor"
+    ],
+    "cmNodes": 0,
+    "monacoNodes": 0
+  }
+}

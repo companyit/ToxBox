@@ -38,14 +38,17 @@ export class JsonReader {
   private readonly source: string
   private readonly maxNodes: number
   private readonly maxDepth: number
+  private readonly nativeSyntax: boolean
   constructor(
     source: string,
     maxNodes = JSON_TABLE_NODES,
     maxDepth = JSON_TABLE_DEPTH,
+    nativeSyntax = false,
   ) {
     this.source = source
     this.maxNodes = maxNodes
     this.maxDepth = maxDepth
+    this.nativeSyntax = nativeSyntax
   }
   get nodesRead() { return this.nodes }
   private fail(code: JsonReadCode = 'invalid-json'): never { throw new JsonFailure(code, this.index) }
@@ -60,7 +63,7 @@ export class JsonReader {
         let value: string
         try { value = JSON.parse(this.source.slice(start, this.index)) as string }
         catch { throw new JsonFailure('invalid-json', start) }
-        if (!validJsonUnicode(value)) throw new JsonFailure('unicode', start)
+        if (!this.nativeSyntax && !validJsonUnicode(value)) throw new JsonFailure('unicode', start)
         return value
       }
     }
@@ -89,7 +92,7 @@ export class JsonReader {
         this.space(); this.node()
         if (this.source[this.index] !== '"') this.fail()
         const offset = this.index, key = this.string()
-        if (values.has(key)) throw new JsonFailure('duplicate-key', offset, this.index)
+        if (!this.nativeSyntax && values.has(key)) throw new JsonFailure('duplicate-key', offset, this.index)
         this.space()
         if (this.source[this.index] !== ':') this.fail()
         this.index++

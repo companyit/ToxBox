@@ -1,0 +1,250 @@
+{
+  "id": "C4",
+  "key": "C4-0",
+  "url": "https://www.browserling.com/tools/csv-to-json",
+  "date": "2026-12-24T12:11:09.486Z",
+  "browser": "159.0.8154.113",
+  "os": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+  "viewport": [
+    1440,
+    900
+  ],
+  "http": 200,
+  "finalOrigin": "https://www.browserling.com",
+  "title": "CSV to JSON Converter - Transform CSV to JSON - Online - Browserling Web Developer Tools",
+  "controls": [
+    {
+      "tag": "TEXTAREA",
+      "id": "csv-to-json-text",
+      "cls": "",
+      "type": null,
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "csv-to-json-submit",
+      "cls": "",
+      "type": "submit",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "copy-to-clipboard",
+      "cls": "",
+      "type": "button",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "",
+      "type": "text",
+      "label": "Your email",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "",
+      "type": null,
+      "label": "Subscribe",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "br-sso-email",
+      "cls": "form-input",
+      "type": "email",
+      "label": "Enter your company email",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn-secondary btn-close",
+      "type": "button",
+      "label": "Close",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn-primary",
+      "type": "submit",
+      "label": "Continue",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "br-login-email",
+      "cls": "form-input",
+      "type": "email",
+      "label": "Enter your email",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "br-login-password",
+      "cls": "form-input",
+      "type": "password",
+      "label": "Enter your password",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn-secondary btn-left",
+      "type": "button",
+      "label": "Don't have an account?",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn-secondary btn-close",
+      "type": "button",
+      "label": "Close",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn-primary",
+      "type": "submit",
+      "label": "Continue",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "br-register-email",
+      "cls": "form-input",
+      "type": "email",
+      "label": "Enter your email",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "br-register-password",
+      "cls": "form-input",
+      "type": "password",
+      "label": "Enter your password",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "br-register-tos",
+      "cls": "",
+      "type": "checkbox",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn-secondary btn-left",
+      "type": "button",
+      "label": "Already have an account?",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn-secondary btn-close",
+      "type": "button",
+      "label": "Close",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn-primary",
+      "type": "submit",
+      "label": "Continue",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "br-forgot-email",
+      "cls": "form-input",
+      "type": "email",
+      "label": "Enter your email",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn-secondary btn-close",
+      "type": "button",
+      "label": "Cancel",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn-primary",
+      "type": "submit",
+      "label": "Reset password",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn-primary",
+      "type": "button",
+      "label": "Close",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bfClose",
+      "cls": "bf-close",
+      "type": null,
+      "label": "✕",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bfDetailsBtn",
+      "cls": "bf-button",
+      "type": null,
+      "label": "View Details➜",
+      "title": "",
+      "readonly": false
+    }
+  ],
+  "editors": {
+    "ace": false,
+    "cm": false,
+    "monaco": false,
+    "aceNodes": [],
+    "cmNodes": 0,
+    "monacoNodes": 0
+  }
+}

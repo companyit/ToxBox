@@ -5,6 +5,7 @@ import { parseUrlQuery, type QueryInput } from '@/utils/urlQuery'
 
 const input = ref<QueryInput>('url')
 const source = ref('')
+const exampleMessage = ref('')
 const formMode = ref(false)
 const composing = ref(false)
 const result = ref<ReturnType<typeof parseUrlQuery>>()
@@ -17,12 +18,17 @@ const start = computed(() => (page.value - 1) * pageSize)
 const rows = computed(() => parameters.value.slice(start.value, start.value + pageSize))
 
 function resetResult() {
+  exampleMessage.value = ''
   result.value = undefined
   page.value = 1
 }
 
 watch([source, input, formMode], resetResult)
 
+function fillExample() {
+  if (source.value) { exampleMessage.value = '当前输入已保留，请清空后试用示例。'; return }
+  source.value = (input.value === 'url' ? 'https://example.com/' : '') + '?id=001&id=002&note='
+}
 function parse() {
   if (composing.value) return
   page.value = 1
@@ -71,7 +77,8 @@ onUnmounted(() => window.removeEventListener('pagehide', clear))
       </p>
       <div class="actions">
         <button type="button" class="primary" :disabled="composing" @click="parse">解析参数</button>
-        <button type="button" @click="clear">清空</button>
+        <button type="button" :disabled="composing" @click="fillExample">填入示例</button><button type="button" @click="clear">清空</button>
+        <span aria-live="polite">{{ exampleMessage }}</span>
       </div>
       <p id="query-status" role="status">
         <template v-if="error">{{ error }}</template>

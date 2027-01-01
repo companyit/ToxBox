@@ -1,0 +1,1050 @@
+{
+  "config": {
+    "argv": [
+      "/Users/user/.local/share/fnm/node-versions/v24.21.0/installation/bin/node",
+      "/Users/user/development/ToxBox/ToolHug-013/node_modules/.bin/playwright",
+      "test",
+      "e2e/commercial-preparation.spec.ts",
+      "e2e/ad-slot.spec.ts",
+      "e2e/trust-pages.spec.ts",
+      "--project=chromium",
+      "--project=webkit"
+    ],
+    "configFile": "/Users/user/development/ToxBox/ToolHug-013/playwright.config.ts",
+    "rootDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 900000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/104/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/104/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/104/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/104/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/104/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/104/browser/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/104/browser/html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview:local -- --host 127.0.0.1 --port 4177 --strictPort",
+      "url": "http://127.0.0.1:4177/",
+      "reuseExistingServer": false,
+      "timeout": 60000,
+      "gracefulShutdown": {
+        "signal": "SIGTERM",
+        "timeout": 5000
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "ad-slot.spec.ts",
+      "file": "ad-slot.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E103 all static and hydrated routes have zero ad elements or space",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3299,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:48:55.613Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "slot-gap-measurements",
+                      "contentType": "application/json",
+                      "body": "W3sicm91dGUiOiJmaWxlLXRyYW5zbGF0aW9uIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiZmlsZS10cmFuc2xhdGlvbiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJpbWFnZS1vY3IiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJpbWFnZS1vY3IiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoicGRmLWNvbXByZXNzIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoicGRmLWNvbXByZXNzIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImV4Y2VsLWNzdiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImV4Y2VsLWNzdiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJjc3Ytdmlld2VyIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiY3N2LXZpZXdlciIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJpbWFnZS1jcm9wIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaW1hZ2UtY3JvcCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJwZGYtb3JnYW5pemVyIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoicGRmLW9yZ2FuaXplciIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ0ZXh0LXdvcmtiZW5jaCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtd29ya2JlbmNoIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtZGlmZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtZGlmZiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJyZWNvcmQtZGlmZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InJlY29yZC1kaWZmIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImZpbGUtZGlmZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImZpbGUtZGlmZiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLXlhbWwiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLXlhbWwiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoibmRqc29uIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoibmRqc29uIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImNyb24tcHJldmlldyIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImNyb24tcHJldmlldyIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJyZWdleC10ZXN0ZXIiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJyZWdleC10ZXN0ZXIiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXJsLXF1ZXJ5Iiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXJsLXF1ZXJ5Iiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImlwdjQtc3VibmV0Iiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaXB2NC1zdWJuZXQiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoianNvbi1yZWRhY3QiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLXJlZGFjdCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLWRpZmYiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLWRpZmYiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaW1hZ2UtY29udmVydCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImltYWdlLWNvbnZlcnQiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaW1hZ2VzLXRvLXBkZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImltYWdlcy10by1wZGYiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiZGF0ZS1jYWxjdWxhdG9yIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiZGF0ZS1jYWxjdWxhdG9yIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1tZXJnZSIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1tZXJnZSIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ3b3JkLXRvLXBkZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6IndvcmQtdG8tcGRmIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1zcGxpdCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1zcGxpdCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ0ZXh0LWNsZWFudXAiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ0ZXh0LWNsZWFudXAiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoibWFya2Rvd24tdGFibGUiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJtYXJrZG93bi10YWJsZSIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJjc3YtanNvbiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImNzdi1qc29uIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtc3RhdGlzdGljcyIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtc3RhdGlzdGljcyIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLWZvcm1hdHRlciIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6Impzb24tZm9ybWF0dGVyIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InVybC1lbmNvZGVyIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXJsLWVuY29kZXIiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidG90cCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRvdHAiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiYmFzZTY0Iiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiYmFzZTY0Iiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRpbWVzdGFtcCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRpbWVzdGFtcCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ1dWlkIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXVpZCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9XQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72a9d5587a086d79131f-69fcaea43c27fada66bb",
+          "file": "ad-slot.spec.ts",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "E103 navigation, sensitive tool and hash changes never insert an ad slot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 449,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:48:59.333Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72a9d5587a086d79131f-8f574dbd3961e5987c89",
+          "file": "ad-slot.spec.ts",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "E103 locally enabled synthetic slot reserves stable geometry before and after content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 483,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:48:59.785Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "enabled-fixture-geometry",
+                      "contentType": "application/json",
+                      "body": "W3sid2lkdGgiOjMyMCwiaGVpZ2h0IjoxMDAsImRvd25zdHJlYW1CZWZvcmUiOjIyNCwiZG93bnN0cmVhbUFmdGVyIjoyMjQsIm1lYXN1cmVkQ0xTIjowfSx7IndpZHRoIjozNzUsImhlaWdodCI6MTAwLCJkb3duc3RyZWFtQmVmb3JlIjoyMjQsImRvd25zdHJlYW1BZnRlciI6MjI0LCJtZWFzdXJlZENMUyI6MH0seyJ3aWR0aCI6NzY4LCJoZWlnaHQiOjEyMCwiZG93bnN0cmVhbUJlZm9yZSI6MjQ0LCJkb3duc3RyZWFtQWZ0ZXIiOjI0NCwibWVhc3VyZWRDTFMiOjB9LHsid2lkdGgiOjE0NDAsImhlaWdodCI6MTIwLCJkb3duc3RyZWFtQmVmb3JlIjoyNDQsImRvd25zdHJlYW1BZnRlciI6MjQ0LCJtZWFzdXJlZENMUyI6MH1d"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72a9d5587a086d79131f-ebe22722512282415eea",
+          "file": "ad-slot.spec.ts",
+          "line": 81,
+          "column": 1
+        },
+        {
+          "title": "E103 all static and hydrated routes have zero ad elements or space",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4517,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:04.884Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "slot-gap-measurements",
+                      "contentType": "application/json",
+                      "body": "W3sicm91dGUiOiJmaWxlLXRyYW5zbGF0aW9uIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiZmlsZS10cmFuc2xhdGlvbiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJpbWFnZS1vY3IiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJpbWFnZS1vY3IiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoicGRmLWNvbXByZXNzIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoicGRmLWNvbXByZXNzIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImV4Y2VsLWNzdiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImV4Y2VsLWNzdiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJjc3Ytdmlld2VyIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiY3N2LXZpZXdlciIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJpbWFnZS1jcm9wIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaW1hZ2UtY3JvcCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJwZGYtb3JnYW5pemVyIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoicGRmLW9yZ2FuaXplciIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ0ZXh0LXdvcmtiZW5jaCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtd29ya2JlbmNoIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtZGlmZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtZGlmZiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJyZWNvcmQtZGlmZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InJlY29yZC1kaWZmIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImZpbGUtZGlmZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImZpbGUtZGlmZiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLXlhbWwiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLXlhbWwiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoibmRqc29uIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoibmRqc29uIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImNyb24tcHJldmlldyIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImNyb24tcHJldmlldyIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJyZWdleC10ZXN0ZXIiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJyZWdleC10ZXN0ZXIiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXJsLXF1ZXJ5Iiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXJsLXF1ZXJ5Iiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImlwdjQtc3VibmV0Iiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaXB2NC1zdWJuZXQiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoianNvbi1yZWRhY3QiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLXJlZGFjdCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLWRpZmYiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLWRpZmYiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaW1hZ2UtY29udmVydCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImltYWdlLWNvbnZlcnQiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaW1hZ2VzLXRvLXBkZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImltYWdlcy10by1wZGYiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiZGF0ZS1jYWxjdWxhdG9yIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiZGF0ZS1jYWxjdWxhdG9yIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1tZXJnZSIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1tZXJnZSIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ3b3JkLXRvLXBkZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6IndvcmQtdG8tcGRmIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1zcGxpdCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1zcGxpdCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ0ZXh0LWNsZWFudXAiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ0ZXh0LWNsZWFudXAiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoibWFya2Rvd24tdGFibGUiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJtYXJrZG93bi10YWJsZSIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJjc3YtanNvbiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImNzdi1qc29uIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtc3RhdGlzdGljcyIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtc3RhdGlzdGljcyIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLWZvcm1hdHRlciIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6Impzb24tZm9ybWF0dGVyIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InVybC1lbmNvZGVyIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXJsLWVuY29kZXIiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidG90cCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRvdHAiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiYmFzZTY0Iiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiYmFzZTY0Iiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRpbWVzdGFtcCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRpbWVzdGFtcCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ1dWlkIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXVpZCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9XQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72a9d5587a086d79131f-9d0fcbe1e9ddfd980c03",
+          "file": "ad-slot.spec.ts",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "E103 navigation, sensitive tool and hash changes never insert an ad slot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 472,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:09.888Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72a9d5587a086d79131f-091f465b1d4a25e0bde3",
+          "file": "ad-slot.spec.ts",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "E103 locally enabled synthetic slot reserves stable geometry before and after content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 604,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:10.364Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "enabled-fixture-geometry",
+                      "contentType": "application/json",
+                      "body": "W3sid2lkdGgiOjMyMCwiaGVpZ2h0IjoxMDAsImRvd25zdHJlYW1CZWZvcmUiOjIyNCwiZG93bnN0cmVhbUFmdGVyIjoyMjQsIm1lYXN1cmVkQ0xTIjpudWxsfSx7IndpZHRoIjozNzUsImhlaWdodCI6MTAwLCJkb3duc3RyZWFtQmVmb3JlIjoyMjQsImRvd25zdHJlYW1BZnRlciI6MjI0LCJtZWFzdXJlZENMUyI6bnVsbH0seyJ3aWR0aCI6NzY4LCJoZWlnaHQiOjEyMCwiZG93bnN0cmVhbUJlZm9yZSI6MjQ0LCJkb3duc3RyZWFtQWZ0ZXIiOjI0NCwibWVhc3VyZWRDTFMiOm51bGx9LHsid2lkdGgiOjE0NDAsImhlaWdodCI6MTIwLCJkb3duc3RyZWFtQmVmb3JlIjoyNDQsImRvd25zdHJlYW1BZnRlciI6MjQ0LCJtZWFzdXJlZENMUyI6bnVsbH1d"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72a9d5587a086d79131f-1623b422998bd0867493",
+          "file": "ad-slot.spec.ts",
+          "line": 81,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "commercial-preparation.spec.ts",
+      "file": "commercial-preparation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E104 disabled commercial configuration across every preview route",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2139,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:00.275Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "checked-routes",
+                      "contentType": "application/json",
+                      "body": "WyJob21lIiwiZmlsZS10cmFuc2xhdGlvbiIsImltYWdlLW9jciIsInBkZi1jb21wcmVzcyIsImV4Y2VsLWNzdiIsImNzdi12aWV3ZXIiLCJpbWFnZS1jcm9wIiwicGRmLW9yZ2FuaXplciIsInRleHQtd29ya2JlbmNoIiwidGV4dC1kaWZmIiwicmVjb3JkLWRpZmYiLCJmaWxlLWRpZmYiLCJqc29uLXlhbWwiLCJuZGpzb24iLCJjcm9uLXByZXZpZXciLCJyZWdleC10ZXN0ZXIiLCJ1cmwtcXVlcnkiLCJpcHY0LXN1Ym5ldCIsImpzb24tcmVkYWN0IiwianNvbi1kaWZmIiwiaW1hZ2UtY29udmVydCIsImltYWdlcy10by1wZGYiLCJkYXRlLWNhbGN1bGF0b3IiLCJwZGYtbWVyZ2UiLCJ3b3JkLXRvLXBkZiIsInBkZi1zcGxpdCIsInRleHQtY2xlYW51cCIsIm1hcmtkb3duLXRhYmxlIiwiY3N2LWpzb24iLCJvZmZpY2UiLCJ0ZXh0LXN0YXRpc3RpY3MiLCJkZXZlbG9wZXIiLCJqc29uLWZvcm1hdHRlciIsInVybC1lbmNvZGVyIiwidG90cCIsImJhc2U2NCIsInRpbWVzdGFtcCIsInV1aWQiLCJhYm91dCIsImNvbnRhY3QiLCJ0ZXJtcyIsInByaXZhY3kiLCJub3QtZm91bmQiXQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6e1c834254aad8516e57-f8338fa743d485d0c2bf",
+          "file": "commercial-preparation.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "E104 about page has no commercial placeholder and unpublished ads.txt is absent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 365,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:02.417Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6e1c834254aad8516e57-b9bcff63770e98d97614",
+          "file": "commercial-preparation.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "E104 disabled commercial configuration across every preview route",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2750,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:10.975Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "checked-routes",
+                      "contentType": "application/json",
+                      "body": "WyJob21lIiwiZmlsZS10cmFuc2xhdGlvbiIsImltYWdlLW9jciIsInBkZi1jb21wcmVzcyIsImV4Y2VsLWNzdiIsImNzdi12aWV3ZXIiLCJpbWFnZS1jcm9wIiwicGRmLW9yZ2FuaXplciIsInRleHQtd29ya2JlbmNoIiwidGV4dC1kaWZmIiwicmVjb3JkLWRpZmYiLCJmaWxlLWRpZmYiLCJqc29uLXlhbWwiLCJuZGpzb24iLCJjcm9uLXByZXZpZXciLCJyZWdleC10ZXN0ZXIiLCJ1cmwtcXVlcnkiLCJpcHY0LXN1Ym5ldCIsImpzb24tcmVkYWN0IiwianNvbi1kaWZmIiwiaW1hZ2UtY29udmVydCIsImltYWdlcy10by1wZGYiLCJkYXRlLWNhbGN1bGF0b3IiLCJwZGYtbWVyZ2UiLCJ3b3JkLXRvLXBkZiIsInBkZi1zcGxpdCIsInRleHQtY2xlYW51cCIsIm1hcmtkb3duLXRhYmxlIiwiY3N2LWpzb24iLCJvZmZpY2UiLCJ0ZXh0LXN0YXRpc3RpY3MiLCJkZXZlbG9wZXIiLCJqc29uLWZvcm1hdHRlciIsInVybC1lbmNvZGVyIiwidG90cCIsImJhc2U2NCIsInRpbWVzdGFtcCIsInV1aWQiLCJhYm91dCIsImNvbnRhY3QiLCJ0ZXJtcyIsInByaXZhY3kiLCJub3QtZm91bmQiXQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6e1c834254aad8516e57-2073d40e240bfab254bb",
+          "file": "commercial-preparation.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "E104 about page has no commercial placeholder and unpublished ads.txt is absent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 361,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:13.728Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6e1c834254aad8516e57-dde33b51ea7636eaa696",
+          "file": "commercial-preparation.spec.ts",
+          "line": 19,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "trust-pages.spec.ts",
+      "file": "trust-pages.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "信任页面、页脚与指南 375",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 525,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:02.789Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b55657461de8bc05953d-155bc2713db917bebc38",
+          "file": "trust-pages.spec.ts",
+          "line": 3,
+          "column": 2
+        },
+        {
+          "title": "信任页面、页脚与指南 768",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 430,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:03.317Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b55657461de8bc05953d-e69ee6841691aa4f6d4e",
+          "file": "trust-pages.spec.ts",
+          "line": 3,
+          "column": 2
+        },
+        {
+          "title": "信任页面、页脚与指南 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 536,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:03.750Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b55657461de8bc05953d-72a01159bf10c08e2caf",
+          "file": "trust-pages.spec.ts",
+          "line": 3,
+          "column": 2
+        },
+        {
+          "title": "四页页脚入口可键盘聚焦并打开",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 168,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:04.290Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b55657461de8bc05953d-f30fa8e352af38797592",
+          "file": "trust-pages.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "首页隐私摘要说明正式广告范围，并可打开完整政策",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 181,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:04.462Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b55657461de8bc05953d-a2f28c8fc08c94bba942",
+          "file": "trust-pages.spec.ts",
+          "line": 31,
+          "column": 1
+        },
+        {
+          "title": "信任页面、页脚与指南 375",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 499,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:14.096Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b55657461de8bc05953d-0830c5b30c137621bfac",
+          "file": "trust-pages.spec.ts",
+          "line": 3,
+          "column": 2
+        },
+        {
+          "title": "信任页面、页脚与指南 768",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 504,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:14.599Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b55657461de8bc05953d-f308cde219fa785f23f3",
+          "file": "trust-pages.spec.ts",
+          "line": 3,
+          "column": 2
+        },
+        {
+          "title": "信任页面、页脚与指南 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 534,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:15.107Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b55657461de8bc05953d-4a388e6523d9795255fe",
+          "file": "trust-pages.spec.ts",
+          "line": 3,
+          "column": 2
+        },
+        {
+          "title": "四页页脚入口可键盘聚焦并打开",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 273,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:15.645Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b55657461de8bc05953d-4d9b28693f026e317a46",
+          "file": "trust-pages.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "首页隐私摘要说明正式广告范围，并可打开完整政策",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 271,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T11:49:15.924Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b55657461de8bc05953d-ca18cd952653c8c804e2",
+          "file": "trust-pages.spec.ts",
+          "line": 31,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T11:48:54.915Z",
+    "duration": 21321.192,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "url": "https://www.browserling.com/tools/csv-to-json",
+    "results": [
+      {
+        "sid": "C01",
+        "source": "id,note\n00123,blue",
+        "date": "2026-12-24T12:17:11.755Z",
+        "output": "[\n  {\n    \"id\": 123,\n    \"note\": \"blue\"\n  }\n]",
+        "outputSha256": "dce98d78ab8f51950e667d5e3a466077a7bee5fa4fff2f76a31e277564ea68ce",
+        "copy": {
+          "matches": true
+        },
+        "screenshot": "C4-close-C01.png"
+      },
+      {
+        "sid": "C02",
+        "source": "id,value\n9007199254740993,1.2300\n00123,1e3\n000,-0",
+        "date": "2026-12-24T12:17:12.292Z",
+        "output": "[\n  {\n    \"id\": 9007199254740992,\n    \"value\": 1.23\n  },\n  {\n    \"id\": 123,\n    \"value\": \"1e3\"\n  },\n  {\n    \"id\": 0,\n    \"value\": 0\n  }\n]",
+        "outputSha256": "7824019fd00da835163d9e5bf120bf0113aaa1df69507e388c12d2277599c4d2"
+      },
+      {
+        "sid": "C03",
+        "source": "id,note\n00123,\n002,null",
+        "date": "2026-12-24T12:17:12.721Z",
+        "output": "[\n  {\n    \"id\": 123,\n    \"note\": \"\"\n  },\n  {\n    \"id\": 2,\n    \"note\": \"null\"\n  }\n]",
+        "outputSha256": "4f8091123ec26ee707cd490b1b9ddf6e3670e0b303b7abd873e5ec7b9a48e231"
+      },
+      {
+        "sid": "C05",
+        "source": "id,note\n00123,\"blue, \"\"large\"\"\"\n002,\"line1\nline2\"",
+        "date": "2026-12-24T12:17:13.158Z",
+        "output": "[\n  {\n    \"id\": 123,\n    \"note\": \"blue, \\\"large\\\"\"\n  },\n  {\n    \"id\": 2,\n    \"note\": \"line1\\nline2\"\n  }\n]",
+        "outputSha256": "7e450836699fb8fc4d35801c96ccee6393e4710df32d410717dc353ac67d5125"
+      },
+      {
+        "sid": "C07a",
+        "source": "id,id\n1,2",
+        "date": "2026-12-24T12:17:13.609Z",
+        "output": "[\n  {\n    \"id\": 2\n  }\n]",
+        "outputSha256": "0c6c35bc455aef2536a9f5d231c48a12b45f0750f042ad2398a9abfebfe8ba5c"
+      },
+      {
+        "sid": "C07b",
+        "source": "id,note\n1,\"abc",
+        "date": "2026-12-24T12:17:14.040Z",
+        "output": "id,note\n1,\"abc",
+        "outputSha256": "efe65c207cd9f96acb4fc038df01a8cdff111ffd4233b1e69a78e65e9c5d90ed"
+      },
+      {
+        "sid": "C07c",
+        "source": "id,note\n1,2,3",
+        "date": "2026-12-24T12:17:14.493Z",
+        "output": "[\n  {\n    \"id\": 1,\n    \"note\": 2,\n    \"field3\": 3\n  }\n]",
+        "outputSha256": "94230f26aa4055338c825b59ed45e16c20a9bd01a5a34dd3fd4a2790d46ca729"
+      }
+    ]
+  },
+  {
+    "url": "https://www.browserling.com/tools/json-to-csv",
+    "results": [
+      {
+        "sid": "C04",
+        "source": "[{\"id\":9007199254740993,\"note\":null},{\"id\":2,\"note\":\"\"},{\"id\":3}]",
+        "date": "2026-12-24T12:17:16.238Z",
+        "output": "\"id\",\"note\"\n9007199254740992,\n2,\"\"\n3,",
+        "outputSha256": "6d5aff066393e6ec72323c82c7ab4152290e7ee43acfa046dee10d4597b2a65d"
+      },
+      {
+        "sid": "C06",
+        "source": "[{\"id\":9007199254740993,\"user\":{\"code\":\"001\"},\"note\":null},{\"id\":2,\"note\":\"\"}]",
+        "date": "2026-12-24T12:17:16.677Z",
+        "output": "\"id\",\"user\",\"note\"\n9007199254740992,\"{\"\"code\"\":\"\"001\"\"}\",\n2,,\"\"",
+        "outputSha256": "5f49d27c57159c8b0a5a403d7360c32d3c4a60f7667c509528e5187c56715587",
+        "copy": {
+          "matches": true
+        },
+        "screenshot": "C4-close-C06.png"
+      },
+      {
+        "sid": "C08",
+        "source": "[{\"id\":1,\"id\":2}]",
+        "date": "2026-12-24T12:17:17.210Z",
+        "output": "\"id\"\n2",
+        "outputSha256": "fce36a2ba9fd07f77b2272ffc3ac809ec3e478657e519924575a58a90942cb13"
+      }
+    ]
+  }
+]

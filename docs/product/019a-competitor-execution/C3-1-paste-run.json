@@ -1,0 +1,106 @@
+{
+  "url": "https://tableconvert.com/json-to-csv",
+  "browser": "159.0.8154.113",
+  "records": [
+    {
+      "sid": "C04",
+      "source": "[{\"id\":9007199254740993,\"note\":null},{\"id\":2,\"note\":\"\"},{\"id\":3}]",
+      "sourceSha256": "c5ed5e93beab67ffc2b8ce8736837a4e5a2e15a0cf49209a4388ba28c8dbdcbd",
+      "date": "2026-12-24T12:16:13.706Z",
+      "mode": "default, actual clipboard paste",
+      "editors": {
+        "text": [
+          {
+            "id": "",
+            "value": "[{\"id\":9007199254740993,\"note\":null},{\"id\":2,\"note\":\"\"},{\"id\":3}]",
+            "label": "Paste your JSON Array data or drag JSON files here"
+          },
+          {
+            "id": "",
+            "value": "",
+            "label": "DataGrid Clipboard"
+          },
+          {
+            "id": "",
+            "value": "\"id\",\"note\"\n\"9007199254740992\",\"null\"\n\"2\",\"\"\n\"3\",\"\"",
+            "label": "Generator Result"
+          }
+        ],
+        "ace": [],
+        "alerts": []
+      },
+      "output": "\"id\",\"note\"\n\"9007199254740992\",\"null\"\n\"2\",\"\"\n\"3\",\"\"",
+      "copy": {
+        "output": "\"id\",\"note\"\r\n\"9007199254740992\",\"null\"\r\n\"2\",\"\"\r\n\"3\",\"\"",
+        "matches": false
+      }
+    },
+    {
+      "sid": "C06",
+      "source": "[{\"id\":9007199254740993,\"user\":{\"code\":\"001\"},\"note\":null},{\"id\":2,\"note\":\"\"}]",
+      "sourceSha256": "3c0b911cecc9e85ce346f2e03adde919b96721a1167c741a63a6f93a7668705c",
+      "date": "2026-12-24T12:16:15.287Z",
+      "mode": "default, actual clipboard paste",
+      "editors": {
+        "text": [
+          {
+            "id": "",
+            "value": "[{\"id\":9007199254740993,\"user\":{\"code\":\"001\"},\"note\":null},{\"id\":2,\"note\":\"\"}]",
+            "label": "Paste your JSON Array data or drag JSON files here"
+          },
+          {
+            "id": "",
+            "value": "",
+            "label": "DataGrid Clipboard"
+          },
+          {
+            "id": "",
+            "value": "\"id\",\"user\",\"note\"\n\"9007199254740992\",\"[object Object]\",\"null\"\n\"2\",\"\",\"\"",
+            "label": "Generator Result"
+          }
+        ],
+        "ace": [],
+        "alerts": []
+      },
+      "output": "\"id\",\"user\",\"note\"\n\"9007199254740992\",\"[object Object]\",\"null\"\n\"2\",\"\",\"\"",
+      "copy": {
+        "output": "\"id\",\"user\",\"note\"\r\n\"9007199254740992\",\"[object Object]\",\"null\"\r\n\"2\",\"\",\"\"",
+        "matches": false
+      },
+      "screenshot": "C3-1-paste-C06.png"
+    },
+    {
+      "sid": "C08",
+      "source": "[{\"id\":1,\"id\":2}]",
+      "sourceSha256": "36d1ae1c78066a81cd13c4cac6a29023c4b35e9e532b6cc03cdf3675d35e6356",
+      "date": "2026-12-24T12:16:16.789Z",
+      "mode": "default, actual clipboard paste",
+      "editors": {
+        "text": [
+          {
+            "id": "",
+            "value": "[{\"id\":1,\"id\":2}]",
+            "label": "Paste your JSON Array data or drag JSON files here"
+          },
+          {
+            "id": "",
+            "value": "",
+            "label": "DataGrid Clipboard"
+          },
+          {
+            "id": "",
+            "value": "\"id\"\n\"2\"",
+            "label": "Generator Result"
+          }
+        ],
+        "ace": [],
+        "alerts": []
+      },
+      "output": "\"id\"\n\"2\"",
+      "copy": {
+        "output": "\"id\"\r\n\"2\"",
+        "matches": false
+      }
+    }
+  ]
+}

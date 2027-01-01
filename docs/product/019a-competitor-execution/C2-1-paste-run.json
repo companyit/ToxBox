@@ -1,0 +1,64 @@
+{
+  "url": "https://csvjson.com/json2csv",
+  "browser": "159.0.8154.113",
+  "records": [
+    {
+      "sid": "C04",
+      "source": "[{\"id\":9007199254740993,\"note\":null},{\"id\":2,\"note\":\"\"},{\"id\":3}]",
+      "sourceSha256": "c5ed5e93beab67ffc2b8ce8736837a4e5a2e15a0cf49209a4388ba28c8dbdcbd",
+      "date": "2026-12-24T12:15:55.614Z",
+      "mode": "default, actual clipboard paste",
+      "editors": {
+        "text": [],
+        "ace": [],
+        "alerts": [
+          "3 rows"
+        ]
+      },
+      "copy": {
+        "output": "\"id\",\"note\"\n9007199254740992,null\n2,\"\"\n3,",
+        "matches": null
+      },
+      "output": "\"id\",\"note\"\n9007199254740992,null\n2,\"\"\n3,"
+    },
+    {
+      "sid": "C06",
+      "source": "[{\"id\":9007199254740993,\"user\":{\"code\":\"001\"},\"note\":null},{\"id\":2,\"note\":\"\"}]",
+      "sourceSha256": "3c0b911cecc9e85ce346f2e03adde919b96721a1167c741a63a6f93a7668705c",
+      "date": "2026-12-24T12:15:58.521Z",
+      "mode": "default, actual clipboard paste",
+      "editors": {
+        "text": [],
+        "ace": [],
+        "alerts": [
+          "2 rows"
+        ]
+      },
+      "copy": {
+        "output": "\"id\",\"user\",\"note\"\n9007199254740992,\"{\"\"code\"\":\"\"001\"\"}\",null\n2,,\"\"",
+        "matches": null
+      },
+      "output": "\"id\",\"user\",\"note\"\n9007199254740992,\"{\"\"code\"\":\"\"001\"\"}\",null\n2,,\"\"",
+      "screenshot": "C2-1-paste-C06.png"
+    },
+    {
+      "sid": "C08",
+      "source": "[{\"id\":1,\"id\":2}]",
+      "sourceSha256": "36d1ae1c78066a81cd13c4cac6a29023c4b35e9e532b6cc03cdf3675d35e6356",
+      "date": "2026-12-24T12:16:00.700Z",
+      "mode": "default, actual clipboard paste",
+      "editors": {
+        "text": [],
+        "ace": [],
+        "alerts": [
+          "1 rows"
+        ]
+      },
+      "copy": {
+        "output": "\"id\"\n2",
+        "matches": null
+      },
+      "output": "\"id\"\n2"
+    }
+  ]
+}

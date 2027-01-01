@@ -1,0 +1,164 @@
+[
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Document",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.googletagmanager.com",
+    "method": "GET",
+    "type": "Script",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Script",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Script",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Script",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Script",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Script",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Stylesheet",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://fonts.googleapis.com",
+    "method": "GET",
+    "type": "Stylesheet",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://static.cloudflareinsights.com",
+    "method": "GET",
+    "type": "Script",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://fonts.gstatic.com",
+    "method": "GET",
+    "type": "Font",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://fonts.gstatic.com",
+    "method": "GET",
+    "type": "Font",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://analytics.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://stats.g.doubleclick.net",
+    "method": "POST",
+    "type": "Ping",
+    "marker": false,
+    "payload": "UNKNOWN",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.google.com.sg",
+    "method": "GET",
+    "type": "Image",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "POST",
+    "type": "XHR",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.jsonfyi.com",
+    "method": "GET",
+    "type": "Other",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "J02-format",
+    "origin": "https://analytics.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  }
+]

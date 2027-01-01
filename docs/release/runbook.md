@@ -62,3 +62,6 @@ PDF页面整理新增`pdf-assets/`同源资源：当前批准包共188项，必�
 ## 037 构建入口验证
 
 先执行`npm run build`，再执行`node --test --test-concurrency=1 tests/release/build-entry.test.mjs`，实际验证dist与正式包摘要、默认npm preview的新增Worker流程、独立preview:local和自定义outDir的404/308。该测试会启动本地4177端口，两浏览器须已安装；不操作服务器。原noindex完整回归仍使用现有e2e runner，内部已改为build:preview/preview:local。
+
+## PRODUCT-028 OCR 同源资源上传
+上传完整dist（含`ocr-assets/`），不单独从CDN加载。核心JS、Worker JS为JavaScript MIME，`.wasm`应为`application/wasm`，`.traineddata.gz`为gzip资源；保留其压缩字节。使用同源路径，不把缺失模型改写为首页HTML。资源文件名固定，部署后应确保旧缓存重新验证。正式环境若有CSP，需允许同源Worker/同源资源及WebAssembly执行，保持外部脚本和图片数据上传禁用。部署后用合成英文和简体中文图片实际识别，检查同源模型、WASM状态及输出；本地包验证不代表真实托管自动通过。

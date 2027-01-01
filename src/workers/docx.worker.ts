@@ -22,6 +22,6 @@ self.onmessage = async (event: MessageEvent<File>) => {
       }),
     })
     if (result.value.length > 10 * 1024 ** 2 || result.messages.some(m => m.type === 'error')) throw Error('转换失败。')
-    self.postMessage({ ok: true, html: result.value, images, warning: result.messages.length > 0 })
+    self.postMessage({ ok: true, html: result.value, images, warning: result.messages.length > 0 }, { transfer: images.map(image => image.bytes) })
   } catch { self.postMessage({ ok: false, message: '无法转换 DOCX：文件可能损坏、加密、格式不支持或超过安全限额。请使用普通 DOCX 后重试。' }) }
 }

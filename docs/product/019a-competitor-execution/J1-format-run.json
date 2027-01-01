@@ -1,0 +1,200 @@
+{
+  "url": "https://jsonlint.com/json-formatter",
+  "browser": "159.0.8154.113",
+  "records": [
+    {
+      "sid": "J01",
+      "source": "{\"b\":2,\"a\":[true,\"x\"]}",
+      "sourceSha256": "00999e867fce39ad63271bce3cdc726c8ee54e719501afd13cf796d11c5664af",
+      "date": "2026-12-24T12:14:31.981Z",
+      "mode": "format",
+      "visibleStatus": [],
+      "editor": {
+        "text": [],
+        "ace": []
+      },
+      "copy": {
+        "observed": true,
+        "matchesEditor": null,
+        "output": "{\n  \"b\": 2,\n  \"a\": [\n    true,\n    \"x\"\n  ]\n}"
+      },
+      "screenshot": "J1-format-J01.png"
+    },
+    {
+      "sid": "J02",
+      "source": "{\"id\":9007199254740993,\"p\":1.2300,\"e\":1e3,\"z\":-0}",
+      "sourceSha256": "deeb5f2ae8b81763f9cc514f052dfbc2ec884107189543e69cdd5588253c6735",
+      "date": "2026-12-24T12:14:32.720Z",
+      "mode": "format",
+      "visibleStatus": [
+        "",
+        ""
+      ],
+      "editor": {
+        "text": [
+          ""
+        ],
+        "ace": []
+      },
+      "copy": {
+        "observed": true,
+        "matchesEditor": false,
+        "output": "{\n  \"id\": 9007199254740992,\n  \"p\": 1.23,\n  \"e\": 1000,\n  \"z\": 0\n}"
+      }
+    },
+    {
+      "sid": "J03",
+      "source": "{\"id\":\"00123\",\"long\":\"9007199254740993\"}",
+      "sourceSha256": "5993ab6089c73d407ccb2789dbce3b14431946f56e4c2217f928e6dc8272d76e",
+      "date": "2026-12-24T12:14:33.603Z",
+      "mode": "format",
+      "visibleStatus": [
+        "",
+        ""
+      ],
+      "editor": {
+        "text": [
+          ""
+        ],
+        "ace": []
+      },
+      "copy": {
+        "observed": true,
+        "matchesEditor": false,
+        "output": "{\n  \"id\": \"00123\",\n  \"long\": \"9007199254740993\"\n}"
+      }
+    },
+    {
+      "sid": "J04",
+      "source": "[{\"x\":null},{\"x\":\"\"},{}]",
+      "sourceSha256": "5969b53fa1d8204d63719dfaa1c2cee9d49bbe78ebb6b9da63aea714822a75b2",
+      "date": "2026-12-24T12:14:34.470Z",
+      "mode": "format",
+      "visibleStatus": [
+        "",
+        ""
+      ],
+      "editor": {
+        "text": [
+          ""
+        ],
+        "ace": []
+      },
+      "copy": {
+        "observed": true,
+        "matchesEditor": false,
+        "output": "[\n  {\n    \"x\": null\n  },\n  {\n    \"x\": \"\"\n  },\n  {}\n]"
+      }
+    },
+    {
+      "sid": "J05",
+      "source": "{\"x\":1,\"x\":2}",
+      "sourceSha256": "d38245cfdb5d2239d67fe2a719312768b668a6928d8d97d04fbce83215e50b44",
+      "date": "2026-12-24T12:14:35.338Z",
+      "mode": "format",
+      "visibleStatus": [
+        "",
+        ""
+      ],
+      "editor": {
+        "text": [
+          ""
+        ],
+        "ace": []
+      },
+      "copy": {
+        "observed": true,
+        "matchesEditor": false,
+        "output": "{\n  \"x\": 2\n}"
+      }
+    },
+    {
+      "sid": "J06",
+      "source": "{\"user\":{\"code\":\"001\",\"labels\":[\"星\",\"😀\",\"e\\u0301\"]},\"escaped\":\"\\u0041\"}",
+      "sourceSha256": "d3bdacd52ab794c2311dc0d3dcb8d66a6fde3f2f7a41aaef7412b8c641a813d2",
+      "date": "2026-12-24T12:14:36.288Z",
+      "mode": "format",
+      "visibleStatus": [
+        "",
+        ""
+      ],
+      "editor": {
+        "text": [
+          ""
+        ],
+        "ace": []
+      },
+      "copy": {
+        "observed": true,
+        "matchesEditor": false,
+        "output": "{\n  \"user\": {\n    \"code\": \"001\",\n    \"labels\": [\n      \"星\",\n      \"😀\",\n      \"é\"\n    ]\n  },\n  \"escaped\": \"A\"\n}"
+      }
+    },
+    {
+      "sid": "J07a",
+      "source": "{\"x\":}",
+      "sourceSha256": "dde93f1100e4f08c4ded6dfc33ab6ce1ac1c0c3a353f8195ae02b683f4746586",
+      "date": "2026-12-24T12:14:37.190Z",
+      "mode": "format",
+      "visibleStatus": [
+        "",
+        ""
+      ],
+      "editor": {
+        "text": [
+          ""
+        ],
+        "ace": []
+      },
+      "copy": {
+        "observed": true,
+        "matchesEditor": false,
+        "output": "{\"x\":}"
+      }
+    },
+    {
+      "sid": "J07b",
+      "source": "{\n  \"x\": 1,\n  \"y\": }",
+      "sourceSha256": "d17ab7374c16dec8596dd4609de595167e0b81180b0e472357395b9fe45cc830",
+      "date": "2026-12-24T12:14:38.122Z",
+      "mode": "format",
+      "visibleStatus": [
+        "",
+        ""
+      ],
+      "editor": {
+        "text": [
+          ""
+        ],
+        "ace": []
+      },
+      "copy": {
+        "observed": true,
+        "matchesEditor": false,
+        "output": "{\n  \"x\": 1,\n  \"y\": }"
+      }
+    },
+    {
+      "sid": "J07c",
+      "source": "{\"x\":01}",
+      "sourceSha256": "43022ca90e71c62ee14e400472572343518c62a5a475c8a0ae24e23cbe2d80af",
+      "date": "2026-12-24T12:14:39.021Z",
+      "mode": "format",
+      "visibleStatus": [
+        "",
+        ""
+      ],
+      "editor": {
+        "text": [
+          ""
+        ],
+        "ace": []
+      },
+      "copy": {
+        "observed": true,
+        "matchesEditor": false,
+        "output": "{\"x\":01}"
+      }
+    }
+  ]
+}

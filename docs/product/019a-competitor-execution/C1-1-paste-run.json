@@ -1,0 +1,36 @@
+{
+  "url": "https://www.convertcsv.com/json-to-csv.htm",
+  "browser": "159.0.8154.113",
+  "records": [
+    {
+      "sid": "C06",
+      "source": "[{\"id\":9007199254740993,\"user\":{\"code\":\"001\"},\"note\":null},{\"id\":2,\"note\":\"\"}]",
+      "sourceSha256": "3c0b911cecc9e85ce346f2e03adde919b96721a1167c741a63a6f93a7668705c",
+      "date": "2026-12-24T12:15:36.276Z",
+      "mode": "default, actual clipboard paste",
+      "options": [],
+      "editors": {
+        "text": [
+          {
+            "id": "txt1",
+            "value": "[{\"id\":9007199254740993,\"user\":{\"code\":\"001\"},\"note\":null},{\"id\":2,\"note\":\"\"}]",
+            "label": "Enter or paste here"
+          },
+          {
+            "id": "txta",
+            "value": "id,user/code,note\n9007199254740992,001,\n2,,\n",
+            "label": "Output Results"
+          }
+        ],
+        "ace": [],
+        "alerts": []
+      },
+      "output": "id,user/code,note\n9007199254740992,001,\n2,,\n",
+      "copy": {
+        "output": "id,user/code,note\n9007199254740992,001,\n2,,\n",
+        "matches": true
+      },
+      "screenshot": "C1-1-paste-C06.png"
+    }
+  ]
+}

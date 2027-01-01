@@ -11,7 +11,8 @@ function group(url: URL, environment: SeoEnvironment) {
   if (url.href !== url.origin + url.pathname) return 'restricted'
   const page = pages.find(p => p.path === url.pathname)
   if (!page) return 'restricted'
-  if (adSenseScriptFor(page.path, environment)) return 'advertising'
+  // Preserve the approved document groups while third-party loading is paused.
+  if (adSenseScriptFor(page.path, environment, true)) return 'advertising'
   return analyticsPage(page.routeName) ? 'analytics' : 'restricted'
 }
 

@@ -1,0 +1,3521 @@
+[
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Other",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Font",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://static.cloudflareinsights.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "XHR",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Other",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://cdn4.buysellads.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://m.servedby-buysellads.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://cdn4.buysellads.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://srv.buysellads.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "null",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://cm.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://srv.buysellads.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://id5-sync.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://cdn.id5-sync.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Other",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://srv.buysellads.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-paste",
+    "origin": "https://www.googletagmanager.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-paste",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-paste",
+    "origin": "https://www.google.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-paste",
+    "origin": "https://www.google.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://ep1.adtrafficquality.google",
+    "type": "XHR",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://fonts.googleapis.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://fonts.googleapis.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://fonts.gstatic.com",
+    "type": "Font",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://fonts.gstatic.com",
+    "type": "Font",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://912992b6b8c5794a2f84f24bdb3d06db.safeframe.googlesyndication.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://ep2.adtrafficquality.google",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://fundingchoicesmessages.google.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://ep2.adtrafficquality.google",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://www.google.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://fundingchoicesmessages.google.com",
+    "type": "XHR",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://fundingchoicesmessages.google.com",
+    "type": "XHR",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://fundingchoicesmessages.google.com",
+    "type": "XHR",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://fundingchoicesmessages.google.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://fundingchoicesmessages.google.com",
+    "type": "XHR",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://fundingchoicesmessages.google.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C04-execute",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Other",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Font",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://static.cloudflareinsights.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://www.googletagmanager.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://cdn4.buysellads.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://www.google.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://www.google.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://cdn4.buysellads.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://cm.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://srv.buysellads.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://id5-sync.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://cdn.id5-sync.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Other",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://m.servedby-buysellads.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://srv.buysellads.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://srv.buysellads.com",
+    "type": "Other",
+    "method": "OPTIONS",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://fonts.googleapis.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://fonts.googleapis.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://fonts.gstatic.com",
+    "type": "Font",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://fonts.gstatic.com",
+    "type": "Font",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://srv.buysellads.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-execute",
+    "origin": "https://bc0c2ec2a81bc1abe0b7fa35e0abad67.safeframe.googlesyndication.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-execute",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-execute",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C06-execute",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-execute",
+    "origin": "https://ep1.adtrafficquality.google",
+    "type": "XHR",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-execute",
+    "origin": "null",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-execute",
+    "origin": "https://tableconvert.com",
+    "type": "XHR",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C06-execute",
+    "origin": "https://tableconvert.com",
+    "type": "Other",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-execute",
+    "origin": "https://ep2.adtrafficquality.google",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-execute",
+    "origin": "https://ep2.adtrafficquality.google",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-execute",
+    "origin": "https://www.google.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Other",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Font",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://static.cloudflareinsights.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://www.googletagmanager.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://cdn4.buysellads.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://www.google.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://www.google.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://cdn4.buysellads.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://cm.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://srv.buysellads.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://id5-sync.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://cdn.id5-sync.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Other",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://m.servedby-buysellads.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://srv.buysellads.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://fonts.googleapis.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://fonts.googleapis.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://fonts.gstatic.com",
+    "type": "Font",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://fonts.gstatic.com",
+    "type": "Font",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://srv.buysellads.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-copy",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C08-paste",
+    "origin": "https://fundingchoicesmessages.google.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C08-paste",
+    "origin": "https://googleads.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://fundingchoicesmessages.google.com",
+    "type": "XHR",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://fundingchoicesmessages.google.com",
+    "type": "XHR",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://fundingchoicesmessages.google.com",
+    "type": "XHR",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://fundingchoicesmessages.google.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://183ddc29de6202d46620642a39d738cb.safeframe.googlesyndication.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://fundingchoicesmessages.google.com",
+    "type": "XHR",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://fundingchoicesmessages.google.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://tableconvert.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://ep1.adtrafficquality.google",
+    "type": "XHR",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "null",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://tableconvert.com",
+    "type": "XHR",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://tableconvert.com",
+    "type": "Other",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://ep2.adtrafficquality.google",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://ep2.adtrafficquality.google",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C08-execute",
+    "origin": "https://www.google.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  }
+]

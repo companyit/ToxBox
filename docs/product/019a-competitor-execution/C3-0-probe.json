@@ -1,0 +1,403 @@
+{
+  "id": "C3",
+  "key": "C3-0",
+  "url": "https://tableconvert.com/csv-to-json",
+  "date": "2026-12-24T12:11:06.011Z",
+  "browser": "159.0.8154.113",
+  "os": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+  "viewport": [
+    1440,
+    900
+  ],
+  "http": 200,
+  "finalOrigin": "https://tableconvert.com",
+  "title": "CSV to JSON Converter Online - Free CSV JSON Tool",
+  "controls": [
+    {
+      "tag": "INPUT",
+      "id": "base-ui-_R_2qi6aq_",
+      "cls": "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 fi",
+      "type": "text",
+      "label": "Search tools…",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "base-ui-_R_2qi6aq_-hidden-input",
+      "cls": "",
+      "type": null,
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_R_3cqi6aq_",
+      "cls": "tc-header-nav-trigger",
+      "type": "button",
+      "label": "Tools",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_R_3sqi6aq_",
+      "cls": "tc-header-nav-trigger",
+      "type": "button",
+      "label": "Resources",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transit",
+      "type": "button",
+      "label": "Dark Mode",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_R_75ai6aq_",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transit",
+      "type": "button",
+      "label": "Language",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_r_6_",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transit",
+      "type": "button",
+      "label": "Data source format",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transit",
+      "type": "button",
+      "label": "Example",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-non",
+      "type": "button",
+      "label": "Upload File",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_r_a_",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-non",
+      "type": "button",
+      "label": "Extract from Web Page",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "",
+      "cls": "flex field-sizing-content min-h-16 w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base transition-colors outline-none placeholder:text-mu",
+      "type": null,
+      "label": "Paste your CSV data or drag CSV files here",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_r_d_",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transit",
+      "type": "button",
+      "label": "Table size",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transit",
+      "type": "button",
+      "label": "Expand or Collapse",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transit",
+      "type": "button",
+      "label": "Fullscreen",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-non",
+      "type": "button",
+      "label": "Undo",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-non",
+      "type": "button",
+      "label": "Redo",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_r_f_",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-non",
+      "type": "button",
+      "label": "Transpose",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_r_h_",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-non",
+      "type": "button",
+      "label": "Clear",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_r_j_",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-non",
+      "type": "button",
+      "label": "Delete Empty",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_r_l_",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-non",
+      "type": "button",
+      "label": "Deduplicate",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-non",
+      "type": "button",
+      "label": "UPPERCASE",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-non",
+      "type": "button",
+      "label": "lowercase",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-non",
+      "type": "button",
+      "label": "Capitalize",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "base-ui-_r_m_",
+      "cls": "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 fi",
+      "type": null,
+      "label": "Find & Replace (Regex supported)",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "base-ui-_r_n_",
+      "cls": "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 fi",
+      "type": null,
+      "label": "Replace with...",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-non",
+      "type": "button",
+      "label": "Replace All",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-non",
+      "type": "button",
+      "label": "Copy to Clipboard",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-non",
+      "type": "button",
+      "label": "Download File",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "tc-option-parsingJSON",
+      "cls": "peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input transition-colors outline-none group-has-disabled/field:opacity",
+      "type": "button",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "",
+      "type": "checkbox",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_r_s_",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all out",
+      "type": "button",
+      "label": "Parse JSON help",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "tc-option-minify",
+      "cls": "peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input transition-colors outline-none group-has-disabled/field:opacity",
+      "type": "button",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "",
+      "type": "checkbox",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_r_11_",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all out",
+      "type": "button",
+      "label": "Minify Output help",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "tc-option-format",
+      "cls": "flex w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outli",
+      "type": "button",
+      "label": "Array of Object▼",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "base-ui-_r_12_-hidden-input",
+      "cls": "",
+      "type": null,
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "tc-option-rootName",
+      "cls": "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 fi",
+      "type": null,
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "tc-option-indentSize",
+      "cls": "flex w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outli",
+      "type": "button",
+      "label": "2 spaces▼",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "base-ui-_r_16_-hidden-input",
+      "cls": "",
+      "type": null,
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "",
+      "cls": "flex field-sizing-content min-h-16 w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base transition-colors outline-none placeholder:text-mu",
+      "type": null,
+      "label": "Generator Result",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_R_dv26aq_",
+      "cls": "tc-saas-footer-control",
+      "type": "button",
+      "label": "Language",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transit",
+      "type": "button",
+      "label": "Change color theme",
+      "title": "",
+      "readonly": false
+    }
+  ],
+  "editors": {
+    "ace": false,
+    "cm": false,
+    "monaco": false,
+    "aceNodes": [],
+    "cmNodes": 0,
+    "monacoNodes": 0
+  }
+}

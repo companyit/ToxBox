@@ -1,0 +1,132 @@
+[
+  {
+    "engine": "chromium",
+    "name": "取消终止worker",
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "name": "取消恢复焦点",
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "name": "迟到结果被忽略",
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "name": "失败保留原PDF",
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "name": "压缩不增大",
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "name": "无收益逐字节相同",
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "name": "pagehide回收原与派生URL",
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "name": "超过100页禁止无损压缩",
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "name": "复制正文传入正确文本",
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "name": "剪贴板失败手动选中",
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "name": "清空移除正文",
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "name": "仅同源GET与Blob网络请求",
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "name": "没有页面异常",
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "name": "取消终止worker",
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "name": "取消恢复焦点",
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "name": "迟到结果被忽略",
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "name": "失败保留原PDF",
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "name": "压缩不增大",
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "name": "无收益逐字节相同",
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "name": "pagehide回收原与派生URL",
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "name": "超过100页禁止无损压缩",
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "name": "复制正文传入正确文本",
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "name": "剪贴板失败手动选中",
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "name": "清空移除正文",
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "name": "仅同源GET与Blob网络请求",
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "name": "没有页面异常",
+    "pass": true
+  }
+]

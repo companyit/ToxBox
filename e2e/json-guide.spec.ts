@@ -31,7 +31,12 @@ for (const [width, height] of [[375, 812], [390, 320], [1024, 768]] as const) {
     const before = await snapshot()
     const requests:string[]=[]
     page.on('request',r=>requests.push(r.resourceType()))
-    await trigger.click()
+    // A locator click may scroll the page before dispatching the pointer event.
+    // Click the already visible control at its actual viewport position.
+    const triggerBox = (await trigger.boundingBox())!
+    const point = { x: triggerBox.x + triggerBox.width / 2, y: triggerBox.y + triggerBox.height / 2 }
+    expect(await trigger.evaluate((element, position) => element.contains(document.elementFromPoint(position.x, position.y)), point)).toBe(true)
+    await page.mouse.click(point.x, point.y)
     await expect(guide).toBeFocused()
     await expect(trigger).toHaveAttribute('aria-expanded','true')
     await expect(guide.locator('h3').first()).toBeInViewport()
@@ -58,8 +63,18 @@ for (const [width, height] of [[375, 812], [390, 320], [1024, 768]] as const) {
     await expect(close).toBeFocused()
     await expect(close).toHaveCSS('outline-style','solid')
     const tab = ordinary ? 'Tab' : 'Alt+Tab'
+    // FAQ summaries are native keyboard controls, including on Chromium.
+    const summaries = guide.locator('.guide-faq summary')
+    for (let index = 0; index < await summaries.count(); index++) {
+      await page.keyboard.press(tab)
+      await expect(summaries.nth(index)).toBeFocused()
+    }
     await page.keyboard.press(tab)
     await expect(last).toBeFocused()
+    for (let index = await summaries.count() - 1; index >= 0; index--) {
+      await page.keyboard.press('Shift+'+tab)
+      await expect(summaries.nth(index)).toBeFocused()
+    }
     await page.keyboard.press('Shift+'+tab)
     await expect(close).toBeFocused()
     await page.keyboard.press('Enter')

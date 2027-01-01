@@ -73,7 +73,17 @@ export function processJson({ input, action, indent, preserveNumbers = false, di
     try {
       value = JSON.parse(input)
     } catch (error) {
-      return { status: 'error', code: error instanceof SyntaxError ? 'invalid-json' : 'unexpected' }
+      if (!(error instanceof SyntaxError)) return { status: 'error', code: 'unexpected' }
+      // JSON.parse decides validity. A compatible reader supplies only a stable detection point.
+      if (diagnostics) {
+        try { new JsonReader(input, JSON_INPUT_LIMIT, JSON_DEPTH_LIMIT, true).read() }
+        catch (diagnostic) {
+          if (diagnostic instanceof JsonFailure && diagnostic.code === 'invalid-json' && diagnostic.offset !== undefined) {
+            return { status: 'error', code: 'invalid-json', detection: { offset: diagnostic.offset } }
+          }
+        }
+      }
+      return { status: 'error', code: 'invalid-json' }
     }
     if (action === 'validate') return { status: 'validated' }
     // Inspect final values only; native parsing has already rounded finite decimals.

@@ -36,7 +36,11 @@ for(const width of [375,768,1440]) {
   await page.goto('/office/pdf-merge/');await hydrated(page)
   await page.getByLabel('选择或追加 PDF 文件').setInputFiles([{name:'A.pdf',mimeType:'application/pdf',buffer:await pdf(200,2)},{name:'B.pdf',mimeType:'application/pdf',buffer:await pdf(300)}])
   await expect(page.getByRole('status')).toContainText('检查通过')
+  await expect(page.locator('#merge-summary')).toContainText('合计 3 页')
+  await expect(page.locator('.pdf-controls li').first()).toContainText('合并后第 1–2 页')
   await page.getByRole('button',{name:'上移第 2 份文件',exact:true}).focus();await page.keyboard.press('Enter')
+  await expect(page.locator('.pdf-controls li').first()).toContainText('合并后第 1 页')
+  await expect(page.locator('.pdf-controls li').last()).toContainText('合并后第 2–3 页')
   await page.getByRole('button',{name:'合并 PDF',exact:true}).click();await expect(page.getByRole('status')).toContainText('合并完成')
   const downloadEvent=page.waitForEvent('download');await page.getByRole('link',{name:'下载 merged.pdf'}).click();const download=await downloadEvent
   expect(download.suggestedFilename()).toBe('merged.pdf')
@@ -107,7 +111,7 @@ for(const width of [375,768,1440]) {
 }
 test('DOC-LOCAL 敏感文档边界双向整页隔离及搜索入口',async({page})=>{
  await page.goto('/');await hydrated(page)
- await page.getByLabel('搜索工具',{exact:true}).fill('PDF');await expect(page.locator('.tool-grid li')).toHaveCount(5)
+ await page.getByLabel('搜索工具',{exact:true}).fill('PDF');await expect(page.locator('.tool-grid li')).toHaveCount(6)
  for(const name of ['PDF 合并','Word 转 PDF']) {
   await page.evaluate(()=>{(window as unknown as {sentinel?:boolean}).sentinel=true})
   const target = name === 'PDF 合并' ? '/office/pdf-merge/' : '/office/word-to-pdf/'

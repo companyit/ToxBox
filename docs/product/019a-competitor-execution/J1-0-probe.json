@@ -1,0 +1,160 @@
+{
+  "id": "J1",
+  "key": "J1-0",
+  "url": "https://jsonlint.com/json-formatter",
+  "date": "2026-12-24T12:10:43.878Z",
+  "browser": "159.0.8154.113",
+  "os": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+  "viewport": [
+    1440,
+    900
+  ],
+  "http": 200,
+  "finalOrigin": "https://jsonlint.com",
+  "title": "JSON Formatter & Beautifier Online | JSONLint",
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "nav-link flex items-center gap-1 cursor-pointer",
+      "type": "button",
+      "label": "Tools",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "nav-link flex items-center gap-1 cursor-pointer",
+      "type": "button",
+      "label": "Convert",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "hidden sm:flex p-2 rounded-md hover:bg-[var(--bg-tertiary)] transition-colors cursor-pointer",
+      "type": "button",
+      "label": "Expand to full width",
+      "title": "Expand to full width",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "p-2 rounded-md hover:bg-[var(--bg-tertiary)] transition-colors cursor-pointer",
+      "type": "button",
+      "label": "Toggle theme",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "",
+      "cls": "font-mono text-[13px] leading-relaxed p-4 w-full h-full resize-none focus:outline-none",
+      "type": null,
+      "label": "JSON editor",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn-secondary rounded-md cursor-pointer p-2 z-10 absolute top-1.5 right-1.5 opacity-60 hover:opacity-100",
+      "type": "button",
+      "label": "Copy to clipboard",
+      "title": "Copy to clipboard",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn btn-primary",
+      "type": "button",
+      "label": "Format JSON",
+      "title": "Ctrl/Cmd + Enter or Ctrl/Cmd + Shift + F",
+      "readonly": false
+    },
+    {
+      "tag": "SELECT",
+      "id": "",
+      "cls": "px-2 py-1.5 text-sm rounded-lg",
+      "type": null,
+      "label": "Indentation",
+      "title": "Indentation style",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn btn-secondary",
+      "type": "button",
+      "label": "Minify",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn btn-secondary",
+      "type": "button",
+      "label": "Validate",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn btn-secondary",
+      "type": "button",
+      "label": "Sort Keys",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn btn-secondary",
+      "type": "button",
+      "label": "Copy",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn btn-secondary",
+      "type": "button",
+      "label": "Clear",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn btn-ghost text-sm",
+      "type": "button",
+      "label": "Load Sample",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md font-mono text-xs transition-colors hover:bg-[var(--bg-secondary)] cursor-pointer",
+      "type": "button",
+      "label": "Copy: npm install @jsonlint/core",
+      "title": "Copy to clipboard",
+      "readonly": false
+    }
+  ],
+  "editors": {
+    "ace": false,
+    "cm": false,
+    "monaco": false,
+    "aceNodes": [],
+    "cmNodes": 0,
+    "monacoNodes": 0
+  }
+}

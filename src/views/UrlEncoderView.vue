@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useHistoryClear } from '@/composables/useHistoryClear'
+import { useResultContinuation } from '@/composables/useResultContinuation'
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { processUrl, URL_INPUT_LIMIT } from '@/utils/urlEncoder'
 import type { UrlAction, UrlErrorCode, UrlMode, UrlResult } from '@/types/urlEncoder'
@@ -16,6 +17,10 @@ const message = ref('')
 let revision = 0
 let copyGeneration = 0
 let disposed = false
+const continuation = useResultContinuation(() => ({ input: input.value, mode: mode.value }), state => {
+  invalidate(); input.value = state.input; mode.value = state.mode
+})
+const { canUndo, applying } = continuation
 const messages: Record<UrlErrorCode, string> = {
   'input-too-large': '输入超过 100,000 个 UTF-16 码元，原文已保留，请缩短后重试。',
   'invalid-unicode': '输入包含孤立的 UTF-16 代理项，无法编码；原文已保留。',
@@ -28,10 +33,10 @@ const error = computed(() => tooLong.value ? messages['input-too-large'] : resul
 const status = computed(() => [error.value, composing.value ? '输入中，完成后可手动处理。' : message.value].filter(Boolean).join(' '))
 const initial = computed(() => input.value === '' && !output.value && !error.value && message.value === '' && mode.value === 'component')
 function invalidate() { revision++; result.value = null; message.value = '' }
-function onInput(event: Event) { invalidate(); input.value = (event.target as HTMLTextAreaElement).value }
-function onCompositionStart() { invalidate(); composing.value = true }
+function onInput(event: Event) { continuation.edited(); invalidate(); input.value = (event.target as HTMLTextAreaElement).value }
+function onCompositionStart() { continuation.edited(); invalidate(); composing.value = true }
 function onCompositionEnd(event: CompositionEvent) { composing.value = false; onInput(event) }
-function changeMode(event: Event) { invalidate(); mode.value = (event.target as HTMLSelectElement).value === 'uri' ? 'uri' : 'component' }
+function changeMode(event: Event) { continuation.edited(); invalidate(); mode.value = (event.target as HTMLSelectElement).value === 'uri' ? 'uri' : 'component' }
 function execute(action: UrlAction) {
   if (composing.value || processing.value) return
   invalidate()
@@ -44,6 +49,7 @@ function execute(action: UrlAction) {
 }
 function fillExample() {
   if (input.value !== '' || composing.value) return
+  continuation.clear()
   invalidate()
   input.value = '你好 world 😀'
   message.value = '已填入示例，请选择操作。'
@@ -51,10 +57,22 @@ function fillExample() {
 }
 function clear() {
   if (composing.value) return
+  continuation.clear()
   invalidate()
   input.value = ''
   mode.value = 'component'
   editor.value?.focus()
+}
+async function continueResult() {
+  if (result.value?.status !== 'ok' || copying.value || composing.value || processing.value || applying.value) return
+  if (output.value.length > URL_INPUT_LIMIT) { message.value = '结果超过输入上限，原文和结果已保留。'; return }
+  if (await continuation.continueWith({ input: output.value, mode: mode.value })) {
+    message.value = '已将结果作为输入，请选择下一次操作。'; editor.value?.focus()
+  }
+}
+async function undoContinuation() {
+  if (copying.value || composing.value || processing.value || applying.value) return
+  if (await continuation.undo()) { message.value = '已恢复接力前输入，请重新执行。'; editor.value?.focus() }
 }
 async function copyResult() {
   if (!output.value || copying.value || composing.value) return
@@ -76,6 +94,7 @@ async function copyResult() {
   } finally { if (!disposed && generation === copyGeneration) copying.value = false }
 }
 useHistoryClear(() => {
+  continuation.clear()
   copyGeneration++
   copying.value = false
   composing.value = false
@@ -93,7 +112,7 @@ onBeforeUnmount(() => { disposed = true; revision++ })
     <div id="url-rules" class="rules">
       <p>URI 组件模式用于单个路径片段或参数值；完整 URI 模式保留 /、?、&、=、# 等结构分隔符，不会保护参数值中已有的分隔符。</p>
       <p>空格编码为 %20；解码时 + 始终保持加号，不使用表单查询参数的加号空格规则。完整 URI 解码保留 %2F 等结构转义。</p>
-      <p>每次只处理当前输入一轮，不自动重复编解码，不把结果写回输入，也不会访问结果地址。结果仅作纯文本显示，不代表可信链接或 HTML。</p>
+      <p>每次只处理当前输入一轮；可主动将结果作为下一次输入并撤销。工具不会访问结果地址。结果仅作纯文本显示，不代表可信链接或 HTML。</p>
       <p>最多 100,000 个 UTF-16 码元。仅在当前浏览器内存中处理，不上传或保存；刷新或收起工具后清空。</p>
     </div>
     <div class="workspace">
@@ -107,13 +126,14 @@ onBeforeUnmount(() => { disposed = true; revision++ })
       <button type="button" :disabled="composing || processing || tooLong" @click="execute('decode')">解码</button>
       <button type="button" :disabled="input !== '' || composing" class="action-quiet" @click="fillExample">填入示例</button>
       <button type="button" :disabled="initial || composing" class="action-quiet" @click="clear">清空</button>
+      <button v-if="canUndo" type="button" :disabled="composing || copying || processing || applying" class="action-quiet" @click="undoContinuation">撤销结果接力</button>
     </div>
     <p id="url-status" class="status" role="status" aria-live="polite" aria-atomic="true">{{ status }}</p>
     </div>
     <div class="output-pane">
     <div class="editor-heading"><label for="url-output">处理结果（只读）</label></div>
     <textarea id="url-output" ref="outputEditor" :value="output" rows="10" readonly aria-describedby="url-rules url-unicode url-status" autocomplete="off" :spellcheck="false" />
-    <div class="actions"><button type="button" :disabled="!output || copying || composing" @click="copyResult">{{ copying ? '复制中…' : '复制结果' }}</button></div>
+    <div class="actions"><button type="button" :disabled="!output || copying || composing" @click="copyResult">{{ copying ? '复制中…' : '复制结果' }}</button><button type="button" :disabled="result?.status !== 'ok' || copying || composing || processing || applying" @click="continueResult">将结果作为输入</button></div>
     </div>
     </div>
     <div id="url-unicode" class="rules">

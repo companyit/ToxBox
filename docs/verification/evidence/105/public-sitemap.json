@@ -1,0 +1,29 @@
+{
+  "publicSitemapLocCount": 24,
+  "paths": [
+    "/",
+    "/office/image-crop/",
+    "/office/pdf-organizer/",
+    "/office/text-workbench/",
+    "/office/text-diff/",
+    "/developer/json-yaml/",
+    "/office/image-convert/",
+    "/office/images-to-pdf/",
+    "/office/date-calculator/",
+    "/office/pdf-merge/",
+    "/office/word-to-pdf/",
+    "/office/pdf-split/",
+    "/office/text-cleanup/",
+    "/office/csv-json/",
+    "/office/",
+    "/office/text-statistics/",
+    "/developer/",
+    "/developer/json-formatter/",
+    "/developer/url-encoder/",
+    "/developer/base64/",
+    "/developer/timestamp/",
+    "/developer/uuid/",
+    "/about/",
+    "/privacy/"
+  ]
+}

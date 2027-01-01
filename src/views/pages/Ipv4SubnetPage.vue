@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { reference } from '@/data/toolReferences/ipv4Subnet'
 import { ref } from 'vue'
 import ToolPageLayout from '@/components/layout/ToolPageLayout.vue'
 import LocalToolEditor from '@/components/tools/LocalToolEditor.vue'
@@ -95,7 +96,7 @@ function convert(input: string) {
 </script>
 
 <template>
-  <ToolPageLayout page-name="ipv4-subnet">
+  <ToolPageLayout page-name="ipv4-subnet" :reference="reference">
     <LocalToolEditor
       workspace
       :label="modes[mode].label"

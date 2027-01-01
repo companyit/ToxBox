@@ -1,0 +1,14 @@
+{
+  "id": "toolhug-20261229123656881-e0fa11ba",
+  "files": 414,
+  "html": 49,
+  "distBytes": 17260963,
+  "archiveBytes": 9683744,
+  "archiveSha256": "d5779d7e2b28b0d67a81654b99475c5266040d75af7b5c04d85e883ad93dcdaf",
+  "packageVerified": 414,
+  "distMatchesPackage": true,
+  "previousDistFiles": 381,
+  "archive": "/Users/user/development/ToxBox/ToolHug-013/.ci/handoff/toolhug-20261229123656881-e0fa11ba/toolhug-20261229123656881-e0fa11ba-site.tar.gz",
+  "previousDist": "/Users/user/development/ToxBox/ToolHug-013/.ci/handoff/toolhug-20261229123656881-e0fa11ba/previous-dist",
+  "previousDistMatches108": true
+}

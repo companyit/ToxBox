@@ -1,0 +1,126 @@
+{
+  "kind": "synthetic",
+  "property": "https://www.v7luck.com",
+  "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-30",
+    "dataThrough": "2026-12-31",
+    "searchTimezone": "America/Los_Angeles",
+    "indexCheckedOn": "2026-12-31"
+  },
+  "scopeSnapshotDate": "2026-12-01",
+  "coverage": {
+    "scopePages": 6,
+    "indexedKnown": 5,
+    "indexedObserved": 4,
+    "indexedPages": null,
+    "impressionKnown": 5,
+    "exposedObserved": 4,
+    "exposedPageShare": null
+  },
+  "searchOpportunities": {
+    "ctrKnownPages": 4,
+    "lowCtrObserved": 2,
+    "positionKnownPages": 4,
+    "position8to20Observed": 3
+  },
+  "candidates": [
+    {
+      "path": "/office/text-cleanup/",
+      "action": "inspect-index-status",
+      "priority": "P0"
+    },
+    {
+      "path": "/office/csv-json/",
+      "action": "title-description-review",
+      "priority": "P1",
+      "ctr": 0.02,
+      "impressions": 500,
+      "clicks": 10
+    },
+    {
+      "path": "/office/csv-json/",
+      "action": "guide-faq-internal-links",
+      "priority": "P2",
+      "averagePosition": 8,
+      "impressions": 500
+    },
+    {
+      "path": "/developer/json-formatter/",
+      "action": "guide-faq-internal-links",
+      "priority": "P2",
+      "averagePosition": 20,
+      "impressions": 100
+    },
+    {
+      "path": "/office/pdf-merge/",
+      "action": "title-description-review",
+      "priority": "observe",
+      "ctr": 0,
+      "impressions": 10,
+      "clicks": 0
+    },
+    {
+      "path": "/office/pdf-merge/",
+      "action": "guide-faq-internal-links",
+      "priority": "observe",
+      "averagePosition": 12,
+      "impressions": 10
+    }
+  ],
+  "commercial": {
+    "status": "available",
+    "currency": "USD",
+    "breakdown": [
+      {
+        "country": "GB",
+        "path": "/",
+        "reportPageViews": 20,
+        "estimatedEarnings": 1,
+        "rpm": 50,
+        "priority": "observe"
+      },
+      {
+        "country": "US",
+        "path": "/",
+        "reportPageViews": 2000,
+        "estimatedEarnings": 12,
+        "rpm": 6,
+        "priority": "review"
+      },
+      {
+        "country": "CA",
+        "path": "/",
+        "reportPageViews": 0,
+        "estimatedEarnings": 0,
+        "rpm": null,
+        "priority": "unverified"
+      },
+      {
+        "country": "AU",
+        "path": "/",
+        "reportPageViews": null,
+        "estimatedEarnings": null,
+        "rpm": null,
+        "priority": "unverified"
+      }
+    ],
+    "investmentCandidates": [
+      {
+        "country": "US",
+        "path": "/",
+        "reportPageViews": 2000,
+        "estimatedEarnings": 12,
+        "rpm": 6,
+        "priority": "review"
+      }
+    ]
+  },
+  "thresholds": {
+    "ctrBelow": 0.03,
+    "positionFrom": 8,
+    "positionTo": 20,
+    "minImpressions": 100,
+    "minPageViews": 1000
+  }
+}

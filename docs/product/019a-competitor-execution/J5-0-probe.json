@@ -1,0 +1,351 @@
+{
+  "id": "J5",
+  "key": "J5-0",
+  "url": "https://codebeautify.org/jsonviewer",
+  "date": "2026-12-24T12:10:51.230Z",
+  "browser": "159.0.8154.113",
+  "os": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+  "viewport": [
+    1440,
+    900
+  ],
+  "http": 200,
+  "finalOrigin": "https://codebeautify.org",
+  "title": "Best JSON Viewer and JSON Beautifier Online",
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "button",
+      "type": null,
+      "label": "Add to Fav",
+      "title": "Add this tool to Favorites",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "new",
+      "cls": "button is-info",
+      "type": "button",
+      "label": "New",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "savenshare",
+      "cls": "button is-dark",
+      "type": "button",
+      "label": "Save & Share",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-format",
+      "type": "button",
+      "label": "",
+      "title": "使用适当的缩进和换行符格式化JSON数据 (Ctrl+I)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-compact",
+      "type": "button",
+      "label": "",
+      "title": "压缩JSON数据，删除所有空格 (Ctrl+Shift+I)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-sort",
+      "type": "button",
+      "label": "",
+      "title": "内容排序",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-transform",
+      "type": "button",
+      "label": "",
+      "title": "筛选，排序，或者转换内容",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-repair",
+      "type": "button",
+      "label": "",
+      "title": "修复JSON：修复引号和转义符，删除注释和JSONP表示法，将JavaScript对象转换为JSON。",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-undo jsoneditor-separator",
+      "type": "button",
+      "label": "",
+      "title": "撤销上次动作 (Ctrl+Z)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-redo",
+      "type": "button",
+      "label": "",
+      "title": "重做 (Ctrl+Shift+Z)",
+      "readonly": false
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "",
+      "cls": "ace_text-input",
+      "type": null,
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "button is-fullwidth",
+      "type": null,
+      "label": "File",
+      "title": "Upload File",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "fileInput",
+      "cls": "file-input",
+      "type": "file",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "button is-fullwidth",
+      "type": null,
+      "label": "URL",
+      "title": "Load URL",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "isAuto",
+      "cls": "mt-4",
+      "type": "checkbox",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "isBigNum",
+      "cls": "mt-4",
+      "type": "checkbox",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "button is-fullwidth is-primary is-medium",
+      "type": null,
+      "label": "Tree Viewer",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "SELECT",
+      "id": "indent",
+      "cls": "",
+      "type": null,
+      "label": "1 Tab Space 2 Tab Space 3 Tab Space 4 Tab Space 5 Tab Space 6 Tab Space 8 Tab Space 10 Tab Space",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "button is-fullwidth is-info",
+      "type": null,
+      "label": "Beautify",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "button is-fullwidth has-text-weight-bold",
+      "type": null,
+      "label": "Minify",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "button is-fullwidth has-text-weight-bold",
+      "type": null,
+      "label": "Validate",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "button is-fullwidth",
+      "type": null,
+      "label": "to XML",
+      "title": "Convert JSON to XML",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "button is-fullwidth",
+      "type": null,
+      "label": "to CSV",
+      "title": "Convert JSON to XML",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "button is-fullwidth",
+      "type": null,
+      "label": "Download",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-expand-all",
+      "type": "button",
+      "label": "",
+      "title": "展开所有字段",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-collapse-all",
+      "type": "button",
+      "label": "",
+      "title": "缩进所有字段",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-sort",
+      "type": "button",
+      "label": "",
+      "title": "内容排序",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-transform",
+      "type": "button",
+      "label": "",
+      "title": "筛选，排序，或者转换内容",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-modes jsoneditor-separator",
+      "type": "button",
+      "label": "视图 ▾",
+      "title": "Switch Editor Mode",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-refresh",
+      "type": "button",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "",
+      "type": "text",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-next",
+      "type": "button",
+      "label": "",
+      "title": "Next result (Enter)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-previous",
+      "type": "button",
+      "label": "",
+      "title": "Previous result (Shift + Enter)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "jsoneditor-button jsoneditor-expanded",
+      "type": "button",
+      "label": "",
+      "title": "点击 展开/收缩 该字段(Ctrl+E). \nCtrl+Click 展开/收缩 包含所有子节点.",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "pmLink",
+      "cls": "",
+      "type": null,
+      "label": "Privacy Manager",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "fs-close-button fs-close-button-sticky",
+      "type": null,
+      "label": "Close Ad",
+      "title": "",
+      "readonly": false
+    }
+  ],
+  "editors": {
+    "ace": true,
+    "cm": false,
+    "monaco": false,
+    "aceNodes": [
+      ""
+    ],
+    "cmNodes": 0,
+    "monacoNodes": 0
+  }
+}

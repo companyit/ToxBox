@@ -1,0 +1,8 @@
+{
+  "attempted": true,
+  "passed": false,
+  "requests": [],
+  "version": "159.0.8154.113",
+  "capability": "可使用本地翻译，首次开始时浏览器可能下载语言模型。",
+  "error": "locator.waitFor: Timeout 190000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '将译文作为反向原文' }) to be visible\u001b[22m\n"
+}

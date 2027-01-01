@@ -1,11 +1,19 @@
 <script setup lang="ts">
+import TransferActions from '@/components/tools/TransferActions.vue'
+import { consumeToolTransfer } from "@/utils/toolTransfer"
+
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import DiffTable from '@/components/tools/DiffTable.vue'
+import ResultTextStats from '@/components/tools/ResultTextStats.vue'
+import { useResultContinuation } from '@/composables/useResultContinuation'
 import { diffErrors, type DiffCode, type DiffResult } from '@/utils/textDiff'
 import ToolPageLayout from '@/components/layout/ToolPageLayout.vue'
-import { cleanupText, type CleanupOperation } from '@/utils/textCleanup'
+import { cleanupText, cleanupOfficeText, CLEANUP_INPUT_LIMIT, type CleanupOperation, type OfficeCleanupPreset } from '@/utils/textCleanup'
 
-const operations: { value: CleanupOperation; label: string; description: string; example: string }[] = [
+type Operation = CleanupOperation | OfficeCleanupPreset
+const operations: { value: Operation; label: string; description: string; example: string }[] = [
+  { value: 'office-whitespace', label: '一键清理空白', description: '清理每行首尾空白并删除空行，保留行内空格和原顺序。', example: '  甲  \n \n乙  ' },
+  { value: 'office-list', label: '一键整理名单', description: '清理行首尾空白、删除空行、精确去重，保留第一次出现的顺序。', example: '  乙  \n甲\n  乙\n ' },
   { value: 'trim', label: '清理每行首尾空白', description: '按 ECMAScript trim 规则清理每行两端空白，保留行内空格。', example: '  甲 乙  \n\t丙\t' },
   { value: 'remove-empty', label: '删除空白行', description: '只删除去掉空白后为空的行，其余行原样保留。', example: '  甲  \n \n乙\n' },
   { value: 'dedupe', label: '按行去重', description: '按整行精确比较，区分大小写和首尾空白，保留第一次出现及原顺序。', example: '甲\n乙\n甲' },
@@ -13,11 +21,13 @@ const operations: { value: CleanupOperation; label: string; description: string;
   { value: 'descending', label: '按行降序', description: '按固定 UTF-16 字符串顺序降序，空行参与；不是拼音或自然数字排序。', example: 'b\na\n10\n2' },
   { value: 'replace', label: '普通文本批量替换', description: '非重叠、区分大小写的普通文本匹配，不支持正则；$&、$1 均按字面文本处理。查找不能为空，替换可以为空。', example: 'aaaa' },
 ]
-const input = ref(''), find = ref(''), replacement = ref(''), operation = ref<CleanupOperation>('trim')
+const input = ref(''), find = ref(''), replacement = ref(''), operation = ref<Operation>('trim')
 const output = ref(''), message = ref(''), error = ref(''), copying = ref(false), composing = ref(false)
 const editor = ref<HTMLTextAreaElement>(), resultEditor = ref<HTMLTextAreaElement>()
 const currentOperation = computed(() => operations.find(item => item.value === operation.value)!)
-let version = 0, disposed = false
+let version = 0, disposed = false, downloadUrl = ''
+const continuation = useResultContinuation(() => ({ input: input.value }), state => { input.value = state.input; invalidate() })
+const { applying, canUndo } = continuation
 const hasResult = ref(false)
 const comparison = ref<DiffResult>()
 const comparing = ref(false)
@@ -80,6 +90,8 @@ function cancelComparison() {
 
 function invalidate() {
   version++
+  if (downloadUrl) URL.revokeObjectURL(downloadUrl)
+  downloadUrl = ''
   hasResult.value = false
   output.value = ''
   message.value = ''
@@ -88,18 +100,34 @@ function invalidate() {
   comparison.value = undefined
   comparisonMessage.value = ''
 }
-watch([input, find, replacement, operation], invalidate, { flush: 'sync' })
+watch([input, find, replacement, operation], () => { continuation.edited(); invalidate() }, { flush: 'sync' })
 function run() {
   if (composing.value) return
   invalidate()
-  const result = cleanupText(operation.value === 'replace'
+  const result = operation.value === 'office-list' || operation.value === 'office-whitespace'
+    ? cleanupOfficeText(input.value, operation.value)
+    : cleanupText(operation.value === 'replace'
     ? { input: input.value, operation: 'replace', find: find.value, replacement: replacement.value }
     : { input: input.value, operation: operation.value })
   if (result.status === 'error') error.value = result.message
   else if (result.status === 'empty') message.value = '暂无内容。'
   else { hasResult.value = true; output.value = result.output; message.value = result.output ? '处理完成。' : '结果为空。' }
 }
-function releaseContent() { composing.value = false; input.value = ''; find.value = ''; replacement.value = ''; operation.value = 'trim'; invalidate() }
+function runPreset(preset: OfficeCleanupPreset) {
+  if (composing.value || copying.value || applying.value) return
+  operation.value = preset
+  run()
+}
+function download() {
+  if (!hasResult.value || composing.value) return
+  try {
+    if (!downloadUrl) downloadUrl = URL.createObjectURL(new Blob([output.value], { type: 'text/plain;charset=utf-8' }))
+    const link = document.createElement('a')
+    link.href = downloadUrl; link.download = 'cleaned-text.txt'; link.click()
+    message.value = '已请求下载整理结果，请确认实际保存。'
+  } catch { message.value = '无法启动下载，请重试或复制结果。' }
+}
+function releaseContent() { continuation.clear(); composing.value = false; input.value = ''; find.value = ''; replacement.value = ''; operation.value = 'trim'; invalidate() }
 function clear() { if (composing.value) return; releaseContent(); editor.value?.focus() }
 function example() {
   if (composing.value) return
@@ -107,6 +135,17 @@ function example() {
   input.value = currentOperation.value.example
   if (operation.value === 'replace') { find.value = 'aa'; replacement.value = 'b' }
   editor.value?.focus()
+}
+async function continueResult() {
+  if (!hasResult.value || copying.value || composing.value || applying.value) return
+  if (output.value.length > CLEANUP_INPUT_LIMIT) { message.value = '结果超过输入上限，原文和结果已保留。'; return }
+  if (await continuation.continueWith({ input: output.value })) {
+    message.value = '已将结果作为输入，请选择下一次操作。'; editor.value?.focus()
+  }
+}
+async function undoContinuation() {
+  if (copying.value || composing.value || applying.value) return
+  if (await continuation.undo()) { message.value = '已恢复接力前输入，请重新执行。'; editor.value?.focus() }
 }
 async function copy() {
   if (!output.value || copying.value || composing.value) return
@@ -120,15 +159,15 @@ async function copy() {
     if (!disposed && revision === version) { message.value = '无法自动复制，请选中结果后手动复制。'; resultEditor.value?.focus(); resultEditor.value?.select() }
   } finally { if (!disposed) copying.value = false }
 }
-function compositionStart() { composing.value = true; invalidate() }
-onMounted(() => window.addEventListener('pagehide', releaseContent))
+function compositionStart() { composing.value = true; continuation.edited(); invalidate() }
+onMounted(() => { window.addEventListener('pagehide', releaseContent); const data = consumeToolTransfer('text-cleanup'); if (data?.kind === 'text' && !input.value) { input.value=data.text; message.value='已接力文本。' } })
 onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', releaseContent); releaseContent() })
 </script>
 
 <template>
   <ToolPageLayout page-name="text-cleanup">
     <div class="cleanup-tool">
-      <p id="cleanup-rules">每次仅执行一种操作，保留原输入。输入最多 100,000、查找与替换各 1,000、结果最多 1,000,000 个 UTF-16 码元，不截断。CRLF、CR 统一为 LF；结尾换行后的空串视为一行。内容仅在当前页面内存中处理，不上传或保存。</p>
+      <p id="cleanup-rules">支持一键组合整理或独立操作，保留原输入。输入最多 100,000、查找与替换各 1,000、结果最多 1,000,000 个 UTF-16 码元，不截断。CRLF、CR 统一为 LF；结尾换行后的空串视为一行。内容仅在当前页面内存中处理，不上传或保存。</p>
       <label for="cleanup-operation">整理操作</label>
       <select id="cleanup-operation" v-model="operation" :disabled="composing" aria-describedby="cleanup-operation-help">
         <option v-for="item in operations" :key="item.value" :value="item.value">{{ item.label }}</option>
@@ -148,18 +187,27 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('pagehide', 
             <button class="primary-action" type="button" :disabled="composing" @click="run">处理文本</button>
             <button type="button" :disabled="composing" @click="example">填入示例</button>
             <button type="button" :disabled="composing" @click="clear">清空</button>
+            <button v-if="canUndo" type="button" :disabled="composing || copying || applying" @click="undoContinuation">撤销结果接力</button>
+          </div>
+          <div class="actions" role="group" aria-label="常用一键整理">
+            <button type="button" :disabled="!input || composing || copying || applying" @click="runPreset('office-list')">一键整理名单</button>
+            <button type="button" :disabled="!input || composing || copying || applying" @click="runPreset('office-whitespace')">一键清理空白</button>
           </div>
           <p id="cleanup-status" role="status" aria-live="polite">{{ error || message }}</p>
         </div>
         <div class="conversion-pane">
           <label for="cleanup-result">整理结果（只读）</label>
           <textarea id="cleanup-result" ref="resultEditor" :value="output" readonly rows="8" :spellcheck="false" aria-describedby="cleanup-status" />
+          <ResultTextStats v-if="hasResult" :text="output" />
           <div class="actions">
             <button type="button" :disabled="!output || copying || composing" @click="copy">复制结果</button>
+            <button v-if="hasResult" type="button" :disabled="composing" @click="download">下载整理 TXT</button>
+            <button type="button" :disabled="!hasResult || copying || composing || applying" @click="continueResult">将结果作为输入</button>
             <button v-if="hasResult" ref="compareButton" type="button" :aria-disabled="comparing"
               @click="compareResult">查看原文与结果差异</button>
             <button v-if="comparing" type="button" @click="cancelComparison">取消对比</button>
           </div>
+          <TransferActions v-if="output && !composing" source="text-cleanup" :data="{kind:'text',text:output}" />
           <p v-if="hasResult" role="status">{{ comparisonMessage }}</p>
         </div>
       </div>

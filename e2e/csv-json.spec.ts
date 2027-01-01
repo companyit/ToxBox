@@ -71,8 +71,8 @@ test('TABLE 搜索、办公入口、文本绑定与内容不写 URL/存储/请�
   page.on('request', request => requests.push(request.url()))
   await page.goto('/'); await hydrated(page)
   await page.getByLabel('搜索工具', { exact: true }).fill('CSV')
-  await expect(page.locator('.tool-grid .tool-card h3')).toHaveText(['按字段对比记录', 'CSV 与 JSON 表格互转', '表格转 Markdown'])
-  await page.getByRole('link', { name: '打开工具 ：CSV 与 JSON 表格互转', exact: true }).click(); await hydrated(page)
+  await expect(page.locator('.tool-grid .tool-card h3')).toHaveText(['按字段对比记录', 'CSV 与 JSON 表格互转', 'CSV 查看与筛选', 'Excel 与 CSV 转换', '表格转 Markdown'])
+  await Promise.all([page.waitForURL('**/office/csv-json/', {waitUntil:'load'}), page.getByRole('link', { name: '打开工具 ：CSV 与 JSON 表格互转', exact: true }).click()]); await hydrated(page)
   const originalStorage = await page.evaluate(() => [JSON.stringify(localStorage), JSON.stringify(sessionStorage)])
   const marker = 'TABLE_PRIVATE_019'
   const input = page.getByLabel('待转换的表格文本', { exact: true }), result = page.getByLabel('表格结果（只读）', { exact: true })
@@ -84,8 +84,8 @@ test('TABLE 搜索、办公入口、文本绑定与内容不写 URL/存储/请�
   expect(page.url()).toBe('http://127.0.0.1:4177/office/csv-json/')
   expect(await page.evaluate(() => [JSON.stringify(localStorage), JSON.stringify(sessionStorage)])).toEqual(originalStorage)
   expect(requests.every(url => !url.includes(marker))).toBe(true)
-  await page.getByRole('link', { name: '办公工具', exact: true }).first().click(); await hydrated(page)
-  await page.getByRole('link', { name: '打开工具 ：CSV 与 JSON 表格互转', exact: true }).click(); await hydrated(page)
+  await Promise.all([page.waitForURL('**/office/', {waitUntil:'load'}), page.getByRole('link', { name: '办公工具', exact: true }).first().click()]); await hydrated(page)
+  await Promise.all([page.waitForURL('**/office/csv-json/', {waitUntil:'load'}), page.getByRole('link', { name: '打开工具 ：CSV 与 JSON 表格互转', exact: true }).click()]); await hydrated(page)
   await expect(input).toHaveValue(''); await expect(result).toHaveValue('')
 })
 

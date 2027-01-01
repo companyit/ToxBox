@@ -1,0 +1,35 @@
+{
+  "kind": "unverified",
+  "property": "https://www.v7luck.com",
+  "period": null,
+  "scopeSnapshotDate": "2026-12-28",
+  "coverage": {
+    "scopePages": 24,
+    "indexedKnown": 0,
+    "indexedObserved": 0,
+    "indexedPages": null,
+    "impressionKnown": 0,
+    "exposedObserved": 0,
+    "exposedPageShare": null
+  },
+  "searchOpportunities": {
+    "ctrKnownPages": 0,
+    "lowCtrObserved": null,
+    "positionKnownPages": 0,
+    "position8to20Observed": null
+  },
+  "candidates": [],
+  "commercial": {
+    "status": "unverified",
+    "currency": null,
+    "breakdown": [],
+    "investmentCandidates": []
+  },
+  "thresholds": {
+    "ctrBelow": 0.03,
+    "positionFrom": 8,
+    "positionTo": 20,
+    "minImpressions": 100,
+    "minPageViews": 1000
+  }
+}

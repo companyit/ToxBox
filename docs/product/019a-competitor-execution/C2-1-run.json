@@ -1,0 +1,51 @@
+{
+  "id": "C2",
+  "key": "C2-1",
+  "url": "https://csvjson.com/json2csv",
+  "date": "2026-12-24T12:14:20.867Z",
+  "browser": "159.0.8154.113",
+  "os": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+  "viewport": [
+    1440,
+    900
+  ],
+  "results": [
+    {
+      "sid": "C04",
+      "source": "[{\"id\":9007199254740993,\"note\":null},{\"id\":2,\"note\":\"\"},{\"id\":3}]",
+      "sourceSha256": "c5ed5e93beab67ffc2b8ce8736837a4e5a2e15a0cf49209a4388ba28c8dbdcbd",
+      "mode": "default",
+      "date": "2026-12-24T12:14:12.216Z",
+      "editors": {
+        "textareas": [],
+        "ace": [],
+        "alerts": [],
+        "status": [
+          "3 rows"
+        ]
+      },
+      "output": "\"id\",\"note\"\n9007199254740992,null\n2,\"\"\n3,",
+      "copy": {
+        "status": "NOT VERIFIED",
+        "reason": "copy observed, compare with independent result needed"
+      },
+      "outputSha256": "f76bee5bb819672c2453b78ffb543208f515818466ebc5f14fd2f01db6f942a0"
+    },
+    {
+      "sid": "C06",
+      "source": "[{\"id\":9007199254740993,\"user\":{\"code\":\"001\"},\"note\":null},{\"id\":2,\"note\":\"\"}]",
+      "sourceSha256": "3c0b911cecc9e85ce346f2e03adde919b96721a1167c741a63a6f93a7668705c",
+      "mode": "default",
+      "date": "2026-12-24T12:14:12.655Z",
+      "error": "TimeoutError: locator.fill: Timeout 4000ms exceeded."
+    },
+    {
+      "sid": "C08",
+      "source": "[{\"id\":1,\"id\":2}]",
+      "sourceSha256": "36d1ae1c78066a81cd13c4cac6a29023c4b35e9e532b6cc03cdf3675d35e6356",
+      "mode": "default",
+      "date": "2026-12-24T12:14:16.656Z",
+      "error": "TimeoutError: locator.fill: Timeout 4000ms exceeded."
+    }
+  ]
+}

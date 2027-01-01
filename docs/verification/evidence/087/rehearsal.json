@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-25T13:34:02.430Z",
+  "engine": "Chromium",
+  "candidate": "toolhug-20261225123143291-5dd6c197",
+  "mode": "isolated local bytes, clipboard stub",
+  "results": [
+    {
+      "id": "J01",
+      "status": "PASS",
+      "elapsedMs": 198
+    },
+    {
+      "id": "J02",
+      "status": "PASS",
+      "elapsedMs": 144
+    },
+    {
+      "id": "J03",
+      "status": "PASS",
+      "elapsedMs": 59
+    },
+    {
+      "id": "J04",
+      "status": "PASS",
+      "elapsedMs": 92
+    },
+    {
+      "id": "J05",
+      "status": "PASS",
+      "elapsedMs": 129
+    },
+    {
+      "id": "J06",
+      "status": "PASS",
+      "elapsedMs": 213
+    },
+    {
+      "id": "J07",
+      "status": "PASS",
+      "elapsedMs": 168
+    },
+    {
+      "id": "C01",
+      "status": "PASS",
+      "elapsedMs": 78
+    },
+    {
+      "id": "C02",
+      "status": "PASS",
+      "elapsedMs": 77
+    },
+    {
+      "id": "C03",
+      "status": "PASS",
+      "elapsedMs": 60
+    },
+    {
+      "id": "C04",
+      "status": "PASS",
+      "elapsedMs": 92
+    },
+    {
+      "id": "C05",
+      "status": "PASS",
+      "elapsedMs": 92
+    },
+    {
+      "id": "C06",
+      "status": "PASS",
+      "elapsedMs": 143
+    },
+    {
+      "id": "C07",
+      "status": "PASS",
+      "elapsedMs": 59
+    },
+    {
+      "id": "C08",
+      "status": "PASS",
+      "elapsedMs": 93
+    }
+  ],
+  "externalRequests": []
+}

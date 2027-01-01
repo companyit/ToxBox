@@ -307,3 +307,16 @@
 - 关联工具 `json-formatter`。
 - 页面与核心实现 [UuidPage.vue](../../src/views/pages/UuidPage.vue)、[uuid.ts](../../src/utils/uuid.ts)。
 - 测试及历史验证 [uuid.test.ts](../../tests/unit/uuid.test.ts)、[010-013-tools](../verification/010-013-tools.md)。
+
+## PRODUCT-025 CSV 查看与筛选
+
+2026-12-26 新增独立办公工具 `csv-viewer`，路径 `/office/csv-viewer/`，本地 UTF-8 文件或粘贴、可选表头、逐列普通文本筛选、分页及完整匹配下载。现有工具共31（办公17、开发14），39 HTML，正式索引名单仍24 URL（19工具），新工具不索引、不加载广告或统计。详见 [088规格](../specs/088-csv-viewer/spec.md)。
+
+## PRODUCT-026 Excel 与 CSV 转换
+新增办公工具 `excel-csv`、路径 `/office/excel-csv/`，本地 UTF-8 CSV 转纯文本 XLSX，或选择工作表转换 CSV。已有 JSZip 和 CSV 解析复用。总计32工具（办公18、开发14）、40 HTML、32指南，新增工具未列入正式索引白名单。详见 [089规格](../specs/089-excel-csv/spec.md)。
+
+## PRODUCT-027 PDF 压缩
+新增办公工具 `pdf-compress`、路径 `/office/pdf-compress/`。单份20MiB/100页以内PDF，本地独立Worker无损优化或普通RGB JPEG有损压缩、实际体积及页面完整性检查。现有33工具（办公19、开发14）、41 HTML、33指南；正式24索引URL维持，新工具不索引。详见 [090规范](../specs/090-pdf-compress/spec.md)。
+
+## PRODUCT-028 图片文字识别 OCR
+新增办公工具 `image-ocr`、路径 `/office/image-ocr/`，单张普通JPG/PNG本地英文、简中或混合OCR、复制及TXT下载。使用已批准Tesseract.js及同源WASM与模型资源，34工具（办公20、开发14）、42HTML、34指南，正式24索引URL不变。详见 [091规格](../specs/091-image-ocr/spec.md)。

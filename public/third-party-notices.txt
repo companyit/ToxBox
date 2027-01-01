@@ -2523,3 +2523,13 @@ Affirmer's express Statement of Purpose.
 
 For more information, please see
 http://creativecommons.org/publicdomain/zero/1.0/
+
+OCR resources (PRODUCT-028)
+Tesseract.js 7.0.0 and Tesseract.js-core 7.0.0 (Apache-2.0).
+English and Simplified Chinese @tesseract.js-data packages 1.0.0 (MIT package metadata); trained data derived from Tesseract language data (Apache-2.0).
+Upstream: https://github.com/naptha/tesseract.js and https://github.com/naptha/tessdata
+License texts: /ocr-assets/licenses/tesseract.txt and /ocr-assets/licenses/core.txt
+Bundled worker notices: /ocr-assets/worker.min.js.LICENSE.txt
+Additional bundled license texts: /ocr-assets/licenses/regenerator.txt and /ocr-assets/licenses/zlib.txt
+Tesseract OCR: https://github.com/tesseract-ocr/tesseract
+Leptonica: https://github.com/DanBloomberg/leptonica

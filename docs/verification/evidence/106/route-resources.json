@@ -1,0 +1,62 @@
+[
+  {
+    "reference": "cronPreview",
+    "asset": "CronPreviewPage-BLfoUKQX.js",
+    "rawBytes": 10200,
+    "gzipBytes": 4647
+  },
+  {
+    "reference": "csvJson",
+    "asset": "CsvJsonPage-BYe1H52k.js",
+    "rawBytes": 19027,
+    "gzipBytes": 7817
+  },
+  {
+    "reference": "csvViewer",
+    "asset": "CsvViewerPage-CtArbSUr.js",
+    "rawBytes": 11043,
+    "gzipBytes": 4897
+  },
+  {
+    "reference": "excelCsv",
+    "asset": "ExcelCsvPage-BDXp3pa3.js",
+    "rawBytes": 8558,
+    "gzipBytes": 4123
+  },
+  {
+    "reference": "imageConvert",
+    "asset": "ImageConvertPage-B3DmOUFz.js",
+    "rawBytes": 9234,
+    "gzipBytes": 4448
+  },
+  {
+    "reference": "ipv4Subnet",
+    "asset": "Ipv4SubnetPage-DDqomRlj.js",
+    "rawBytes": 9494,
+    "gzipBytes": 4325
+  },
+  {
+    "reference": "jsonFormatter",
+    "asset": "JsonFormatterPage-NdMQFJu4.js",
+    "rawBytes": 13872,
+    "gzipBytes": 5960
+  },
+  {
+    "reference": "pdfCompress",
+    "asset": "PdfCompressPage-CtLqtgqY.js",
+    "rawBytes": 7432,
+    "gzipBytes": 3631
+  },
+  {
+    "reference": "pdfMerge",
+    "asset": "PdfMergePage-CSbL_iew.js",
+    "rawBytes": 6909,
+    "gzipBytes": 3565
+  },
+  {
+    "reference": "urlEncoder",
+    "asset": "UrlEncoderPage-Bhfq8NxT.js",
+    "rawBytes": 9056,
+    "gzipBytes": 4101
+  }
+]

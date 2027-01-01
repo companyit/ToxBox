@@ -1,0 +1,1532 @@
+[
+  {
+    "phase": "load",
+    "origin": "https://jsonformatter.org",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://cdnjs.cloudflare.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://jsonformatter.org",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://a.pub.network",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://a.pub.network",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.googletagmanager.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://jsonformatter.org",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://ajax.googleapis.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://cdnjs.cloudflare.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://cdnjs.cloudflare.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://jsonformatter.org",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://cdnjs.cloudflare.com",
+    "type": "Font",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://a.pub.network",
+    "type": "Fetch",
+    "method": "HEAD",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://edge.cdn-vitals.com",
+    "type": "Fetch",
+    "method": "HEAD",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://d.pub.network",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://jsonformatter.org",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Fetch",
+    "method": "HEAD",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://jsonformatter.org",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": true
+  },
+  {
+    "phase": "load",
+    "origin": "https://jsonformatter.org",
+    "type": "XHR",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://analytics.google.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://stats.g.doubleclick.net",
+    "type": "Ping",
+    "method": "POST",
+    "marker": false,
+    "payload": "UNKNOWN",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.google.com.sg",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://c.pub.network",
+    "type": "Other",
+    "method": "OPTIONS",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://c.pub.network",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://a.pub.network",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://a.pub.network",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://jsonformatter.org",
+    "type": "Other",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://optimise.net",
+    "type": "Other",
+    "method": "OPTIONS",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://optimise.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-paste",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-paste",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Other",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-paste",
+    "origin": "https://jsonformatter.org",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://www.googletagservices.com",
+    "type": "Fetch",
+    "method": "HEAD",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://a.pub.network",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://cdnjs.cloudflare.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "null",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://a.pub.network",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://jsonformatter.org",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "null",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://cm.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://btloader.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://cdn.hadronid.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://metrics.rapidedge.io",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://a.pub.network",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://api.rlcdn.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://id.hadron.ad.gt",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://id5-sync.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://id.a-mx.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://match.adsrvr.org",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://static.fsrv.io",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://c.pub.network",
+    "type": "Other",
+    "method": "OPTIONS",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://c.pub.network",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://cdn.btloader.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://btloader.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://ad-delivery.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://ad.doubleclick.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://ad-delivery.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://ab.dns-finder.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://cdn.api.btloader.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://btloader.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://c3.a-mo.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": true
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://api.btloader.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://ad-delivery.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://jsonformatter.org",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://cdnjs.cloudflare.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://jsonformatter.org",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://a.pub.network",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://a.pub.network",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://www.googletagmanager.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://jsonformatter.org",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://ajax.googleapis.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://cdnjs.cloudflare.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://cdnjs.cloudflare.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://jsonformatter.org",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://jsonformatter.org",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://cdnjs.cloudflare.com",
+    "type": "Font",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://jsonformatter.org",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://pagead2.googlesyndication.com",
+    "type": "Fetch",
+    "method": "HEAD",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://jsonformatter.org",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": true
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://www.googletagmanager.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://www.googletagmanager.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://www.googletagmanager.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://www.googletagmanager.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://www.googletagmanager.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://a.pub.network",
+    "type": "Fetch",
+    "method": "HEAD",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://jsonformatter.org",
+    "type": "XHR",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://c.pub.network",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://a.pub.network",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://a.pub.network",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://securepubads.g.doubleclick.net",
+    "type": "Other",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://www.googletagservices.com",
+    "type": "Fetch",
+    "method": "HEAD",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://a.pub.network",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://a.pub.network",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://jsonformatter.org",
+    "type": "Other",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://cm.g.doubleclick.net",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://btloader.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://cdn.hadronid.net",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://metrics.rapidedge.io",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://a.pub.network",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://id.hadron.ad.gt",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://id5-sync.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://id.a-mx.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://cdn.btloader.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://btloader.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://ad-delivery.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://ad.doubleclick.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://ad-delivery.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://ab.dns-finder.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://cdn.api.btloader.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://static.fsrv.io",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://btloader.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://api.btloader.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://c3.a-mo.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": true
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://id.a-mx.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": true
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-paste",
+    "origin": "https://ad-delivery.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-paste",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-paste",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-paste",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-paste",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-paste",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://cdnjs.cloudflare.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "null",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://jsonformatter.org",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://live.primis.tech",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "null",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://c.pub.network",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://ad-delivery.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://ad.doubleclick.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://live.primis.tech",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://c.amazon-adsystem.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://live.primis.tech",
+    "type": "XHR",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://live.primis.tech",
+    "type": "XHR",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://ups.analytics.yahoo.com",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://id5-sync.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://id.crwdcntrl.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://match.adsrvr.org",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://c.amazon-adsystem.com",
+    "type": "XHR",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://c.amazon-adsystem.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://fonts.googleapis.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://live.primis.tech",
+    "type": "XHR",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://live.primis.tech",
+    "type": "XHR",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://live.primis.tech",
+    "type": "XHR",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://live.primis.tech",
+    "type": "XHR",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://video.primis.tech",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://id5-sync.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "visible",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://id.crwdcntrl.net",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://match.adsrvr.org",
+    "type": "Fetch",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://live.primis.tech",
+    "type": "XHR",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://c.amazon-adsystem.com",
+    "type": "XHR",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C02-execute",
+    "origin": "https://video.primis.tech",
+    "type": "Media",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  }
+]

@@ -6,7 +6,7 @@ const toolRoutes = pages.filter(page => tools.some(tool => tool.status === 'prev
 for (const width of [375, 768, 1440]) {
   test(`全部工具页的操作区和指南可用 · ${width}`, async ({ context }) => {
     test.setTimeout(120_000)
-    expect(toolRoutes).toHaveLength(30)
+    expect(toolRoutes).toHaveLength(35)
 
     for (const definition of toolRoutes) {
       await test.step(definition.path, async () => {
@@ -28,7 +28,7 @@ for (const width of [375, 768, 1440]) {
           }
           await expect(operation).toBeEnabled()
           await expect(guide.getByRole('heading', { level: 3 })).toHaveCount(4)
-          await expect(guide.getByRole('heading', { level: 4 })).toHaveCount(2)
+          await expect(guide.locator('.guide-faq summary')).toHaveCount(2)
           const grid = guide.locator('.guide-grid')
           expect(await grid.evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(width === 1440 ? 2 : 1)
           await expect(guide.locator('dl dt')).toHaveText(['输入或选择', '结果'])

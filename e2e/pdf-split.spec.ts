@@ -28,6 +28,7 @@ for (const width of [375,768,1440]) {
     await input.fill('1-21');await expect(page.locator('#split-selection')).toContainText('最多 20 页');await expect(action).toBeDisabled();await expect(input).toHaveValue('1-21')
     await input.fill('3,1');await action.click();await expect(page.getByRole('status')).toContainText('导出完成')
     await expect(page.locator('.split-downloads a')).toHaveCount(2)
+    await expect(page.locator('#split-download-summary')).toContainText('共 2 个文件')
     for(const [number,width] of [[3,230],[1,210]]) {
       const name=`page-${String(number).padStart(4,'0')}.pdf`
       const downloadEvent=page.waitForEvent('download');await page.getByRole('link',{name:`下载第 ${number} 页：${name}`,exact:true}).click();const download=await downloadEvent

@@ -1,0 +1,23 @@
+[
+  {
+    "path": "/robots.txt",
+    "exitCode": 0,
+    "response": "200 text/plain https://www.v7luck.com/robots.txt",
+    "error": "",
+    "robots": "User-agent: *\nAllow: /\nSitemap: https://www.v7luck.com/sitemap.xml\n"
+  },
+  {
+    "path": "/sitemap.xml",
+    "exitCode": 0,
+    "response": "200 text/xml https://www.v7luck.com/sitemap.xml",
+    "error": "",
+    "urls": 24,
+    "lastmods": 0
+  },
+  {
+    "path": "/seo-health-check-nonexistent-20261227/",
+    "exitCode": 0,
+    "response": "404 text/html https://www.v7luck.com/seo-health-check-nonexistent-20261227/",
+    "error": ""
+  }
+]

@@ -1,0 +1,2447 @@
+{
+  "candidate": {
+    "candidateId": "seo-1798373165265",
+    "receipt": ".ci/release-01/candidates/seo-1798373165265/receipt.json",
+    "receiptSha256": "331f9d2bae53ebd497c0a8a021e2a92513ec7c72388de2f7cda678c863fdeedf"
+  },
+  "heads": [
+    {
+      "path": "/",
+      "adScripts": [],
+      "title": "免费在线工具箱：PDF、图片、文本与开发工具｜顺手集 ToolHug",
+      "description": "免费免登录的在线工具箱，提供PDF合并拆分、图片压缩裁剪、文本整理、JSON格式化、Base64及时间戳转换，工具内容在浏览器本地处理。",
+      "adsense": [
+        "ca-pub-2420716265318225"
+      ],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "顺手集",
+          "alternateName": "ToolHug",
+          "url": "https://www.v7luck.com/",
+          "description": "免费免登录的在线工具箱，提供PDF合并拆分、图片压缩裁剪、文本整理、JSON格式化、Base64及时间戳转换，工具内容在浏览器本地处理。"
+        }
+      ]
+    },
+    {
+      "path": "/office/file-translation/",
+      "adScripts": [],
+      "title": "本地文件翻译：英文与简体中文互译、TXT 下载｜顺手集 ToolHug",
+      "description": "支持原生 Translator API 的浏览器可本地翻译 TXT、Markdown、CSV、JSON 纯文本，中英文双向互译。首次可能下载语言模型，正文不上传，可复制或下载 TXT。",
+      "adsense": [],
+      "robots": "noindex,follow",
+      "schema": []
+    },
+    {
+      "path": "/office/image-ocr/",
+      "adScripts": [],
+      "title": "在线图片文字识别 OCR：中英文图片转文字｜顺手集 ToolHug",
+      "description": "免费免登录，在本地识别 JPG、PNG 图片中的简体中文和英文，支持原图核对、汉字空格整理、复制和 TXT 下载，图片不上传。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/image-ocr/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "图片文字识别 OCR",
+                  "item": "https://www.v7luck.com/office/image-ocr/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "图片文字识别 OCR",
+              "url": "https://www.v7luck.com/office/image-ocr/",
+              "description": "免费免登录，在本地识别 JPG、PNG 图片中的简体中文和英文，支持原图核对、汉字空格整理、复制和 TXT 下载，图片不上传。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "图片会上传吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会。识别引擎和语言模型来自本站，图片在本地Worker中识别。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "支持哪些语言？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "英文、简体中文及二者混合。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/pdf-compress/",
+      "adScripts": [],
+      "title": "在线 PDF 压缩：无损优化、可选图片压缩｜顺手集 ToolHug",
+      "description": "免费在浏览器本地压缩 PDF，默认无损，可选择 JPEG 图片压缩，核对页数及实际体积变化后下载，文档不上传。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/pdf-compress/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "PDF 压缩",
+                  "item": "https://www.v7luck.com/office/pdf-compress/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "PDF 压缩",
+              "url": "https://www.v7luck.com/office/pdf-compress/",
+              "description": "免费在浏览器本地压缩 PDF，默认无损，可选择 JPEG 图片压缩，核对页数及实际体积变化后下载，文档不上传。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "压缩会改变文字吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "默认不栅格化页面，仅优化存储；图片模式可能改变图片视觉细节。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "PDF需要上传吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "文件及结果在浏览器本地处理，离页清除。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/excel-csv/",
+      "adScripts": [],
+      "title": "Excel 与 CSV 在线互转：保留前导零与长编号｜顺手集 ToolHug",
+      "description": "本地 CSV 转 XLSX 将字段写为文本，保留前导零和长编号；可选择 Excel 工作表导出 CSV，转换并下载，文件不上传。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/excel-csv/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Excel 与 CSV 转换",
+                  "item": "https://www.v7luck.com/office/excel-csv/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "Excel 与 CSV 转换",
+              "url": "https://www.v7luck.com/office/excel-csv/",
+              "description": "本地 CSV 转 XLSX 将字段写为文本，保留前导零和长编号；可选择 Excel 工作表导出 CSV，转换并下载，文件不上传。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "可以转换旧版.xls吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "仅支持.xlsx文件，请先另存为该格式。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "我的数据会上传吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "全部在当前浏览器本地处理，离页清除。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/csv-viewer/",
+      "adScripts": [],
+      "title": "在线 CSV 查看器：按列筛选、复制及 Excel 导出｜顺手集 ToolHug",
+      "description": "免费在浏览器本地查看 UTF-8 CSV，按列筛选及分页，复制全部匹配记录或下载 CSV、文本 Excel，保留字段文本，不上传数据。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/csv-viewer/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "CSV 查看与筛选",
+                  "item": "https://www.v7luck.com/office/csv-viewer/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "CSV 查看与筛选",
+              "url": "https://www.v7luck.com/office/csv-viewer/",
+              "description": "免费在浏览器本地查看 UTF-8 CSV，按列筛选及分页，复制全部匹配记录或下载 CSV、文本 Excel，保留字段文本，不上传数据。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "下载只包含当前页吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "复制和下载均包含所有匹配记录；公式样式、引号及特殊分隔字符请下载 Excel。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "文件或编号会上传吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会。文件在浏览器内读取，列值按文本保留，离开页面后清除。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/image-crop/",
+      "adScripts": [],
+      "title": "图片裁剪与尺寸调整：自定义坐标、比例与像素｜顺手集 ToolHug",
+      "description": "本地矩形裁剪 JPG、PNG、WebP，支持固定比例、拖动与数值坐标及等比缩小，不上传图片。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/image-crop/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "图片尺寸与裁剪",
+                  "item": "https://www.v7luck.com/office/image-crop/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "图片尺寸与裁剪",
+              "url": "https://www.v7luck.com/office/image-crop/",
+              "description": "本地矩形裁剪 JPG、PNG、WebP，支持固定比例、拖动与数值坐标及等比缩小，不上传图片。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "只能用鼠标拖动吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不用。X/Y/宽高和输出主尺寸输入可用键盘完成；非法草稿会阻止生成并保留输入。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "会保存文件和裁剪参数吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会上传或持久化。修改设置撤销旧结果，清空、刷新或离页释放文件与URL；下载是否落盘请自行确认。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/pdf-organizer/",
+      "adScripts": [],
+      "title": "PDF页面整理：缩略图排序、旋转、选页导出｜顺手集 ToolHug",
+      "description": "在浏览器本地查看 PDF 缩略图，排序、旋转、删除页面，预览所选页的实际导出顺序，不上传文档。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/pdf-organizer/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "PDF 页面整理",
+                  "item": "https://www.v7luck.com/office/pdf-organizer/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "PDF 页面整理",
+              "url": "https://www.v7luck.com/office/pdf-organizer/",
+              "description": "在浏览器本地查看 PDF 缩略图，排序、旋转、删除页面，预览所选页的实际导出顺序，不上传文档。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "触屏或键盘不能拖动怎么办？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "每页提供前移、后移、顺逆时针旋转和删除按钮，可不使用拖动完成整理；只剩一页时删除禁用。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "会保存我的文件或排列吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会。修改排列会撤销旧下载；清空、刷新或离页会终止任务并释放文件和预览，不上传或写入存储。下载是否保存由浏览器或系统处理。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/text-workbench/",
+      "adScripts": [],
+      "title": "文本处理工作台：批量清理、去重、排序与替换｜顺手集 ToolHug",
+      "description": "本地串联清理、去重、排序及替换，一次查看每步统计、最终文本和原文差异，不上传内容。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/text-workbench/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "文本处理工作台",
+                  "item": "https://www.v7luck.com/office/text-workbench/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "文本处理工作台",
+              "url": "https://www.v7luck.com/office/text-workbench/",
+              "description": "本地串联清理、去重、排序及替换，一次查看每步统计、最终文本和原文差异，不上传内容。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "预设会直接改写我的原文吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会。预设只调整步骤，运行结果独立展示。改输入或配置会撤销旧结果，需重新运行；填入示例不会覆盖非空输入。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "流程会保存或上传吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会。配置与文本仅在本页内存中，清空、刷新或离页会释放内容并终止Worker，页面不加载统计或广告。已复制的最终文本或报告由你自行管理。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/text-diff/",
+      "adScripts": [],
+      "title": "文本差异对比：逐行比较、增删统计与变化报告｜顺手集 ToolHug",
+      "description": "在本地逐行对比两段文本，查看新增、删除和行号，支持仅看变化及复制报告，不上传内容。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/text-diff/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "文本差异对比",
+                  "item": "https://www.v7luck.com/office/text-diff/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "文本差异对比",
+              "url": "https://www.v7luck.com/office/text-diff/",
+              "description": "在本地逐行对比两段文本，查看新增、删除和行号，支持仅看变化及复制报告，不上传内容。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "为什么只是多了结尾换行也有变化？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "本工具保留分行后的末尾空行，因此结尾新增或删除换行会对应一条空行变化。仅 CRLF 与 LF 的区别会在规范化后忽略。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "对比结果会保存吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会。输入变化、交换、取消会撤销结果；清空、刷新或离页会清除内容并终止任务。不会上传或写入网址、日志和存储。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/record-diff/",
+      "adScripts": [],
+      "title": "CSV 与 JSON 记录对比：按编号核对名单和字段｜顺手集 ToolHug",
+      "description": "按编号或共同字段匹配两份 CSV 或 JSON 对象数组，查看新增、删除及字段变化，输入和报告均在浏览器本地处理，不上传数据。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/record-diff/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "按字段对比记录",
+                  "item": "https://www.v7luck.com/office/record-diff/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "按字段对比记录",
+              "url": "https://www.v7luck.com/office/record-diff/",
+              "description": "按编号或共同字段匹配两份 CSV 或 JSON 对象数组，查看新增、删除及字段变化，输入和报告均在浏览器本地处理，不上传数据。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "怎样看某条记录改了什么？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "选择「修改」，逐项查看顶层字段的原值和新值。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "数据会上传吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "两侧记录和对比结果均在当前浏览器内处理，离页后清除。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/file-diff/",
+      "adScripts": [],
+      "title": "在线文本文件对比：TXT、CSV、JSON 逐行差异｜顺手集 ToolHug",
+      "description": "本地比较两份 UTF-8 TXT、Markdown、CSV 或 JSON 文件，按行查看新增、删除及行号并复制差异报告，文件不上传。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/file-diff/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "文件对比",
+                  "item": "https://www.v7luck.com/office/file-diff/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "文件对比",
+              "url": "https://www.v7luck.com/office/file-diff/",
+              "description": "本地比较两份 UTF-8 TXT、Markdown、CSV 或 JSON 文件，按行查看新增、删除及行号并复制差异报告，文件不上传。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "文件会上传吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会。读取、解码和比较均在本地Worker中完成，文件名和正文不写入网址、日志或存储。清空、刷新和离页会释放内容与任务。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "CSV和JSON会按结构比较吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会。首版统一按文本行比较，CSV引号内换行同样计行，JSON不同缩进也可能产生差异。无法读取时可先另存为UTF-8纯文本再试。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/developer/json-yaml/",
+      "adScripts": [],
+      "title": "JSON与YAML在线互转：语法校验与格式转换｜顺手集 ToolHug",
+      "description": "本地双向转换 JSON 与 YAML 1.2，检查语法和重复键，支持复制结果，不上传配置内容。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/developer/json-yaml/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "开发者工具",
+                  "item": "https://www.v7luck.com/developer/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "JSON ↔ YAML 转换",
+                  "item": "https://www.v7luck.com/developer/json-yaml/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "JSON ↔ YAML 转换",
+              "url": "https://www.v7luck.com/developer/json-yaml/",
+              "description": "本地双向转换 JSON 与 YAML 1.2，检查语法和重复键，支持复制结果，不上传配置内容。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "DeveloperApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "为什么某些 YAML 不能转成 JSON？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "YAML 可表达的结构比 JSON 更多。本工具明确拒绝不支持的结构，避免静默覆盖键、展开别名或丢失数值；请先改为普通 JSON 兼容映射、列表和标量。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "会上传配置或保存密钥吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会。解析在本地 Worker 中，清空、离页或刷新后清除内容，不写入 URL、日志或存储。已复制到剪贴板的内容需自行管理。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/developer/ndjson/",
+      "adScripts": [],
+      "title": "NDJSON 与 JSON 数组在线互转：日志处理、精确数字｜顺手集 ToolHug",
+      "description": "在浏览器本地转换逐行 JSON 日志与 JSON 数组，保留数字写法及精度，定位无效记录，支持复制结果，不上传日志。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/developer/ndjson/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "开发者工具",
+                  "item": "https://www.v7luck.com/developer/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "NDJSON 与 JSON 数组互转",
+                  "item": "https://www.v7luck.com/developer/ndjson/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "NDJSON 与 JSON 数组互转",
+              "url": "https://www.v7luck.com/developer/ndjson/",
+              "description": "在浏览器本地转换逐行 JSON 日志与 JSON 数组，保留数字写法及精度，定位无效记录，支持复制结果，不上传日志。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "DeveloperApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "可以转换空数组吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "可以，结果为空文本，显示已转换 0 条记录。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "转换需要上传内容吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "输入在当前浏览器内处理，离页后清空。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/developer/cron-preview/",
+      "adScripts": [],
+      "title": "Cron 表达式在线校验与预览：五字段 UTC 触发时间｜顺手集 ToolHug",
+      "description": "配置五字段 Cron 表达式或使用可视化常用计划，浏览器本地计算最多十次 UTC 触发时间，不上传配置，不执行任务。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/developer/cron-preview/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "开发者工具",
+                  "item": "https://www.v7luck.com/developer/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Cron 执行时间预览",
+                  "item": "https://www.v7luck.com/developer/cron-preview/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "Cron 执行时间预览",
+              "url": "https://www.v7luck.com/developer/cron-preview/",
+              "description": "配置五字段 Cron 表达式或使用可视化常用计划，浏览器本地计算最多十次 UTC 触发时间，不上传配置，不执行任务。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "DeveloperApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "能执行定时任务吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "此工具只计算触发时间。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "如何表示周日？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "星期字段中 0 和 7 都表示周日。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/developer/regex-tester/",
+      "adScripts": [],
+      "title": "JavaScript 正则表达式测试器：匹配位置与捕获组｜顺手集 ToolHug",
+      "description": "免费在浏览器本地测试 JavaScript 正则表达式，查看匹配位置、编号与具名捕获组，耗时任务在 Worker 执行，不上传样本文本。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/developer/regex-tester/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "开发者工具",
+                  "item": "https://www.v7luck.com/developer/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "正则表达式测试",
+                  "item": "https://www.v7luck.com/developer/regex-tester/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "正则表达式测试",
+              "url": "https://www.v7luck.com/developer/regex-tester/",
+              "description": "免费在浏览器本地测试 JavaScript 正则表达式，查看匹配位置、编号与具名捕获组，耗时任务在 Worker 执行，不上传样本文本。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "DeveloperApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "模式需要斜杠包围吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "输入模式本身即可，标志单独选择。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "样本会上传吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "匹配在本地 Worker 中执行，样本和模式只保留在当前页面内存中。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/developer/url-query/",
+      "adScripts": [],
+      "title": "URL 查询参数解析器：重复参数、空值与顺序｜顺手集 ToolHug",
+      "description": "本地解析完整 URL 或查询字符串，保留参数顺序、重复键及空值，核对解码结果，不访问输入网址，也不上传参数。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/developer/url-query/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "开发者工具",
+                  "item": "https://www.v7luck.com/developer/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "URL 参数解析",
+                  "item": "https://www.v7luck.com/developer/url-query/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "URL 参数解析",
+              "url": "https://www.v7luck.com/developer/url-query/",
+              "description": "本地解析完整 URL 或查询字符串，保留参数顺序、重复键及空值，核对解码结果，不访问输入网址，也不上传参数。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "DeveloperApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "解析会访问输入的地址吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "解析只读取文本，所有处理均在当前浏览器中完成。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "为何同名参数会出现多行？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "结果保留查询字符串中的顺序和重复项，便于逐项核对。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/developer/ipv4-subnet/",
+      "adScripts": [],
+      "title": "IPv4 子网计算器：CIDR、子网掩码与网段合并｜顺手集 ToolHug",
+      "description": "本地互转 CIDR 与子网掩码，计算网络地址及主机范围，支持地址范围转 CIDR、网段重叠检查和合并，不上传配置。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/developer/ipv4-subnet/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "开发者工具",
+                  "item": "https://www.v7luck.com/developer/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "IPv4 子网掩码换算",
+                  "item": "https://www.v7luck.com/developer/ipv4-subnet/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "IPv4 子网掩码换算",
+              "url": "https://www.v7luck.com/developer/ipv4-subnet/",
+              "description": "本地互转 CIDR 与子网掩码，计算网络地址及主机范围，支持地址范围转 CIDR、网段重叠检查和合并，不上传配置。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "DeveloperApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "只知道子网掩码可以换算吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "可以。输入 255.255.255.0 即可得到 /24、通配符掩码和地址数量。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "/31 和 /32 怎么计算？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "/31 按点对点链路计算两个端点，/32 仅含该单一地址。两者均无子网定向广播地址。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/developer/json-redact/",
+      "adScripts": [],
+      "title": "JSON 字段脱敏在线工具：按 JSON Pointer 替换精确字段｜顺手集 ToolHug",
+      "description": "按指定 JSON Pointer 路径本地替换字段，保留未选结构和数字精度，支持复制下载，不上传原文；请核对未选字段。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/developer/json-redact/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "开发者工具",
+                  "item": "https://www.v7luck.com/developer/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "JSON 字段脱敏",
+                  "item": "https://www.v7luck.com/developer/json-redact/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "JSON 字段脱敏",
+              "url": "https://www.v7luck.com/developer/json-redact/",
+              "description": "按指定 JSON Pointer 路径本地替换字段，保留未选结构和数字精度，支持复制下载，不上传原文；请核对未选字段。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "DeveloperApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "会自动找到全部敏感信息吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会。请明确指定路径，并核对未选字段，不把本工具结果当作全面匿名化保证。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "原文和结果会上传或保存吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会上传或自动保存；处理在本地Worker中，页面无统计和广告。清空或离页释放任务与内容，主动下载和系统剪贴板由你管理。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/developer/json-diff/",
+      "adScripts": [],
+      "title": "JSON 在线结构对比：字段增删、长整数精度｜顺手集 ToolHug",
+      "description": "本地比较 JSON 字段路径及增删修改，忽略对象键顺序与排版，保留数字精度，可查看和复制差异报告，不上传 JSON。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/developer/json-diff/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "开发者工具",
+                  "item": "https://www.v7luck.com/developer/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "JSON 结构对比",
+                  "item": "https://www.v7luck.com/developer/json-diff/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "JSON 结构对比",
+              "url": "https://www.v7luck.com/developer/json-diff/",
+              "description": "本地比较 JSON 字段路径及增删修改，忽略对象键顺序与排版，保留数字精度，可查看和复制差异报告，不上传 JSON。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "DeveloperApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "数字精度和字段顺序会改变结果吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "对象字段顺序与排版忽略；数字按任意精度十进制值比较并保留原写法展示。9007199254740993与9007199254740994必须报告不同，不把数值转成JavaScript Number。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "会上传JSON或保存报告吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会。读取和对比都在本地Worker中，内容不写入网址、日志或存储。清空、刷新和离页终止任务并清除内容，复制失败可手动选择报告；系统剪贴板由你自行管理。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/image-convert/",
+      "adScripts": [],
+      "title": "图片压缩与格式转换：JPG、PNG、WebP批量处理｜顺手集 ToolHug",
+      "description": "本地批量转换 JPG、PNG、WebP，等比缩小，显示批次及单张体积，支持单张及 ZIP 下载，不上传图片。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/image-convert/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "图片压缩与格式转换",
+                  "item": "https://www.v7luck.com/office/image-convert/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "图片压缩与格式转换",
+              "url": "https://www.v7luck.com/office/image-convert/",
+              "description": "本地批量转换 JPG、PNG、WebP，等比缩小，显示批次及单张体积，支持单张及 ZIP 下载，不上传图片。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "为什么处理后变大了？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "编码格式、尺寸、质量和原始压缩程度都会影响体积。页面如实显示单张及批次图片合计的增加或减少，ZIP 体积单独显示；可改用 WebP、降低质量或缩小尺寸。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "图片信息会保存吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不上传、不自动保存，改设置、清空或离页会撤销结果链接。输出不复制原始 EXIF/GPS，但不代表全面隐私脱敏。下载使用编号文件名，请确认浏览器实际保存。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/images-to-pdf/",
+      "adScripts": [],
+      "title": "图片转PDF：JPG、PNG多图排序合成A4文档｜顺手集 ToolHug",
+      "description": "本地将 JPG/PNG 按顺序转为每图一页 A4 PDF，支持方向和边距，不上传图片。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/images-to-pdf/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "图片转 PDF",
+                  "item": "https://www.v7luck.com/office/images-to-pdf/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "图片转 PDF",
+              "url": "https://www.v7luck.com/office/images-to-pdf/",
+              "description": "本地将 JPG/PNG 按顺序转为每图一页 A4 PDF，支持方向和边距，不上传图片。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "会裁掉图片边缘吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会。图片保持比例并完整放入可用页面，居中且不裁剪；图片与页面比例不同会留白。JPEG 按 EXIF 方向处理，原 EXIF/GPS 不复制到输出，但不将此称为全面隐私脱敏。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "生成成功是否代表已经保存？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不代表。需要主动下载，并在浏览器和系统中确认实际文件；清空、修改参数或离页会撤销当前链接，本站不保存历史。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/date-calculator/",
+      "adScripts": [],
+      "title": "日期计算器：计算相差天数与日期加减｜顺手集 ToolHug",
+      "description": "本地计算有符号公历日期差或日期加减整数天，不依赖设备时区。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/date-calculator/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "日期差与日期加减",
+                  "item": "https://www.v7luck.com/office/date-calculator/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "日期差与日期加减",
+              "url": "https://www.v7luck.com/office/date-calculator/",
+              "description": "本地计算有符号公历日期差或日期加减整数天，不依赖设备时区。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "日期差为什么会是负数？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "结果为结束日期减开始日期；结束早于开始时为负，相同日期为 0。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "切换时区会改变结果吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会。这里不使用时间点或设备时区；需要秒、毫秒及固定时区换算时请使用时间戳工具。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/pdf-merge/",
+      "adScripts": [],
+      "title": "PDF合并：多文件排序、页码范围预览｜顺手集 ToolHug",
+      "description": "本地按文件顺序合并 PDF，显示合并后的页码范围，支持键盘排序、取消和下载，不上传文档。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/pdf-merge/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "PDF 合并",
+                  "item": "https://www.v7luck.com/office/pdf-merge/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "PDF 合并",
+              "url": "https://www.v7luck.com/office/pdf-merge/",
+              "description": "本地按文件顺序合并 PDF，显示合并后的页码范围，支持键盘排序、取消和下载，不上传文档。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "选择文件是否会上传？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会。文件由本地 Worker 处理，不保存历史，不加载第三方统计或广告脚本。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "点击下载是否已经保存？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "下载由浏览器和系统处理，请自行检查目标目录。清空或离页会撤销当前下载链接。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/word-to-pdf/",
+      "adScripts": [],
+      "title": "DOCX转PDF：Word简版预览与打印另存｜顺手集 ToolHug",
+      "description": "将DOCX在浏览器本地重排为简版预览，通过打印对话框另存PDF。不上传文件；不支持旧DOC，不保证还原Word原版式。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/word-to-pdf/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Word 转 PDF（DOCX 简版）",
+                  "item": "https://www.v7luck.com/office/word-to-pdf/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "Word 转 PDF（DOCX 简版）",
+              "url": "https://www.v7luck.com/office/word-to-pdf/",
+              "description": "将DOCX在浏览器本地重排为简版预览，通过打印对话框另存PDF。不上传文件；不支持旧DOC，不保证还原Word原版式。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "文件是否发送到服务器？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不会。转换由本地 Worker 执行，页面不加载统计或广告；清空和离页释放预览与内存引用。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "为什么与 Word 分页不同？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "简版使用浏览器排版与本机字体，不能复制 Word 的复杂布局。需要原版式时应使用原文档软件导出。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/pdf-split/",
+      "adScripts": [],
+      "title": "PDF拆分与提取页面：按页码选页及逐页导出｜顺手集 ToolHug",
+      "description": "本地按指定页码顺序导出 PDF 或逐页拆分，显示输出文件数及体积，不上传文件。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/pdf-split/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "PDF 拆分与选页导出",
+                  "item": "https://www.v7luck.com/office/pdf-split/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "PDF 拆分与选页导出",
+              "url": "https://www.v7luck.com/office/pdf-split/",
+              "description": "本地按指定页码顺序导出 PDF 或逐页拆分，显示输出文件数及体积，不上传文件。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "为什么没有按页码大小排序？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "工具保留你的输入顺序，范围内部递增。导出前请核对实际页序，避免章节顺序改变。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "点击下载是否表示已经保存？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不表示。请在浏览器和系统中确认文件是否落盘；清空或离页会撤销当前链接，本站不保存历史。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/text-cleanup/",
+      "adScripts": [],
+      "title": "文本整理：去空白、按行去重排序与批量替换｜顺手集 ToolHug",
+      "description": "本地清理行首尾空白、删除空白行、去重、排序及普通文本替换，保留原输入。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/text-cleanup/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "文本整理",
+                  "item": "https://www.v7luck.com/office/text-cleanup/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "文本整理",
+              "url": "https://www.v7luck.com/office/text-cleanup/",
+              "description": "本地清理行首尾空白、删除空白行、去重、排序及普通文本替换，保留原输入。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "怎样先去空白再去重？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "点击一键整理名单即可清理每行首尾空白、删除空行、精确去重并保留首次顺序。也可使用文本处理工作台配置更多步骤。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "结果为空是否失败？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不一定。删除所有空白行或把全部匹配替换为空都会成功得到空结果，页面会明确提示结果为空并禁用复制；原输入仍保留。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/markdown-table/",
+      "adScripts": [],
+      "title": "Excel 表格转 Markdown：CSV、TSV 在线转换｜顺手集 ToolHug",
+      "description": "粘贴 Excel、CSV 或 TSV 表格，在浏览器本地生成 Markdown 表格，支持表头设置、空单元格、预览和复制，免费免登录、不上传。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/markdown-table/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "表格转 Markdown",
+                  "item": "https://www.v7luck.com/office/markdown-table/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "表格转 Markdown",
+              "url": "https://www.v7luck.com/office/markdown-table/",
+              "description": "粘贴 Excel、CSV 或 TSV 表格，在浏览器本地生成 Markdown 表格，支持表头设置、空单元格、预览和复制，免费免登录、不上传。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "首行也是数据怎么办？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "取消勾选「首行作为表头」，工具会按列数生成列名。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "复制的是预览行吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "复制包含全部数据，保留行顺序和空单元格。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/csv-json/",
+      "adScripts": [],
+      "title": "CSV 转 JSON 与 JSON 转 CSV｜表格预览、长编号｜顺手集 ToolHug",
+      "description": "本地互转 CSV 和 JSON。CSV 字段按字符串读取，保留前导零。JSON 转 CSV 可展开嵌套对象，保留数字写法。可查看有界预览、复制或下载。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/csv-json/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "CSV 与 JSON 表格互转",
+                  "item": "https://www.v7luck.com/office/csv-json/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "CSV 与 JSON 表格互转",
+              "url": "https://www.v7luck.com/office/csv-json/",
+              "description": "本地互转 CSV 和 JSON。CSV 字段按字符串读取，保留前导零。JSON 转 CSV 可展开嵌套对象，保留数字写法。可查看有界预览、复制或下载。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "JSON 不符合二维数组格式怎么办？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "对象数组自动生成字段并集表头，单个对象作为一条记录；普通/混合数组和基本值按 value 列输出。嵌套对象/数组以 JSON 文本保留。接口包装不会自动丢弃，可用 /data 或 /data/items 选择要转换的记录；数组包装可选择逐条提取 /data，要求每项路径存在且为对象。展开字段中的点和反斜杠会转义，数组不拆行。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "空值、空表格和错误如何处理？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "null 输出 null 文本，缺失字段补空；[] 是空表格，[ [ \"\" ] ] 是一个空字段。没有任何字段的对象会提示无法生成列。CSV 每行列数不一致等错误有检测点时可点「定位到输入」。表头空白或重复时请手动检查首行。失败保留输入并清除旧结果。结果超出输入上限时不能直接反向转换。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/",
+      "adScripts": [],
+      "title": "在线办公工具：PDF合并拆分、图片处理与文本整理｜顺手集 ToolHug",
+      "description": "在线处理PDF合并、拆分和页面排序，转换或裁剪图片、图片转PDF、统计字数和整理文本。免费免登录，所选文档在浏览器本地处理，不上传内容。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首页",
+              "item": "https://www.v7luck.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "办公工具",
+              "item": "https://www.v7luck.com/office/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/office/text-statistics/",
+      "adScripts": [],
+      "title": "字数与字符统计：文本行数、去空白字符计数｜顺手集 ToolHug",
+      "description": "本地统计 Unicode 码点字符、去空白字符、词段、总行与非空行；词段不等于中文分词。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/office/text-statistics/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "办公工具",
+                  "item": "https://www.v7luck.com/office/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "文本统计",
+                  "item": "https://www.v7luck.com/office/text-statistics/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "文本统计",
+              "url": "https://www.v7luck.com/office/text-statistics/",
+              "description": "本地统计 Unicode 码点字符、去空白字符、词段、总行与非空行；词段不等于中文分词。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "BusinessApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "为什么与编辑软件的字数不一致？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "软件可能按字形、单词或 UTF-16 码元计数。请以目标平台明确规定的口径为准，本站展示的是页面说明的统计方式。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "刷新后能找回文本吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不能。本站不自动保存输入，重要内容请在自己的可信应用中保留副本。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/developer/",
+      "adScripts": [],
+      "title": "开发者在线工具：JSON、Base64、时间戳与URL｜顺手集 ToolHug",
+      "description": "免费使用JSON格式化与校验、JSON/YAML互转、Base64、URL编解码、时间戳和UUID工具。支持中文提示，配置和文本在浏览器本地处理。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/developer/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首页",
+              "item": "https://www.v7luck.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "开发者工具",
+              "item": "https://www.v7luck.com/developer/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/developer/json-formatter/",
+      "adScripts": [],
+      "title": "JSON 格式化与校验｜精确数字、错误定位｜顺手集 ToolHug",
+      "description": "在浏览器本地美化、压缩或校验 JSON。默认使用 JavaScript 数字，两种模式支持语法错误定位，精确原文模式保留长整数写法并检查重复键，支持本地 JSON 下载。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/developer/json-formatter/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "开发者工具",
+                  "item": "https://www.v7luck.com/developer/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "JSON 格式化与校验",
+                  "item": "https://www.v7luck.com/developer/json-formatter/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "JSON 格式化与校验",
+              "url": "https://www.v7luck.com/developer/json-formatter/",
+              "description": "在浏览器本地美化、压缩或校验 JSON。默认使用 JavaScript 数字，两种模式支持语法错误定位，精确原文模式保留长整数写法并检查重复键，支持本地 JSON 下载。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "DeveloperApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "重复键会被覆盖吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "压缩 {\"x\":1,\"x\":2} 时，默认原生模式输出 {\"x\":2}。精确原文模式拒绝转换，并指出第二个键的位置。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "怎样查找语法错误？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "两种模式校验 {\"x\":} 均可点「定位到输入」查看缺值检测点。行列从 1 开始，列按 UTF-16 码元计数；无法可靠定位时仅显示通用错误。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/developer/url-encoder/",
+      "adScripts": [],
+      "title": "URL在线编码解码：URI组件与完整链接转换｜顺手集 ToolHug",
+      "description": "使用 URI 组件或完整 URI 模式进行单轮编码与解码，保留加号的原生语义。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/developer/url-encoder/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "开发者工具",
+                  "item": "https://www.v7luck.com/developer/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "URL 编解码",
+                  "item": "https://www.v7luck.com/developer/url-encoder/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "URL 编解码",
+              "url": "https://www.v7luck.com/developer/url-encoder/",
+              "description": "使用 URI 组件或完整 URI 模式进行单轮编码与解码，保留加号的原生语义。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "DeveloperApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "为什么 %2F 在完整 URI 解码后仍被保留？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "斜杠是 URI 结构分隔符，完整 URI 解码保留部分结构转义。需要解码独立值时请明确选择组件模式。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "编码可以隐藏密码吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不可以。URL 编码可逆，放入网址的秘密仍可能被浏览记录、服务器或分享渠道接触。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/developer/2fa/",
+      "adScripts": [],
+      "title": "2FA 动态验证码生成器：本地 TOTP、otpauth 导入｜顺手集 ToolHug",
+      "description": "在当前浏览器本地导入密钥或 otpauth 链接，生成 6/8 位 TOTP 动态验证码，识别算法和周期，不上传或保存密钥。",
+      "adsense": [],
+      "robots": "noindex,follow",
+      "schema": []
+    },
+    {
+      "path": "/developer/base64/",
+      "adScripts": [],
+      "title": "Base64在线编码解码：UTF-8中文文本互转｜顺手集 ToolHug",
+      "description": "标准 Base64 与 UTF-8 文本在浏览器本地互转。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/developer/base64/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "开发者工具",
+                  "item": "https://www.v7luck.com/developer/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Base64 编解码",
+                  "item": "https://www.v7luck.com/developer/base64/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "Base64 编解码",
+              "url": "https://www.v7luck.com/developer/base64/",
+              "description": "标准 Base64 与 UTF-8 文本在浏览器本地互转。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "DeveloperApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Base64 能加密敏感信息吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不能。它是可逆编码，不提供保密性。请不要因内容看似乱码就把秘密公开。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "为什么看似正确的 Base64 解码失败？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "可能是 padding、尾部填充位或 UTF-8 不合法，也可能原内容是图片等二进制数据。本工具只接收符合规则的文本。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/developer/timestamp/",
+      "adScripts": [],
+      "title": "时间戳在线转换：秒、毫秒与UTC日期互转｜顺手集 ToolHug",
+      "description": "秒或毫秒 Unix 时间戳与 UTC、固定 UTC+08:00 日期互转。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/developer/timestamp/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "开发者工具",
+                  "item": "https://www.v7luck.com/developer/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "时间戳转换",
+                  "item": "https://www.v7luck.com/developer/timestamp/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "时间戳转换",
+              "url": "https://www.v7luck.com/developer/timestamp/",
+              "description": "秒或毫秒 Unix 时间戳与 UTC、固定 UTC+08:00 日期互转。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "DeveloperApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "为什么输入 13 位数字后日期很远？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "工具不会自动猜测单位。如果数据以毫秒表示，请明确选择毫秒；同时核对接口对该字段的定义。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "只知道日期和分钟，可以换算吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "可以。秒和毫秒留空会按零计算，精确到毫秒的旧格式也可继续粘贴使用。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/developer/uuid/",
+      "adScripts": [],
+      "title": "UUID在线生成器：单个或批量生成UUID v4｜顺手集 ToolHug",
+      "description": "使用浏览器安全随机数单次或批量生成 UUID v4，支持全部复制。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/developer/uuid/",
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "首页",
+                  "item": "https://www.v7luck.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "开发者工具",
+                  "item": "https://www.v7luck.com/developer/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "UUID 生成",
+                  "item": "https://www.v7luck.com/developer/uuid/"
+                }
+              ]
+            },
+            {
+              "@type": "WebApplication",
+              "name": "UUID 生成",
+              "url": "https://www.v7luck.com/developer/uuid/",
+              "description": "使用浏览器安全随机数单次或批量生成 UUID v4，支持全部复制。",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "applicationCategory": "DeveloperApplication"
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "支持 UUID v7 或自定义格式吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "当前仅支持小写、带连字符的 UUID v4，不生成其他版本，也不提供文件导出。"
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "刷新后能找回上次生成结果吗？",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "不能。本站不保存历史，输出只存在当前页面，复制后请在自己的应用中妥善管理。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/about/",
+      "adScripts": [],
+      "title": "关于顺手集｜顺手集 ToolHug",
+      "description": "了解顺手集 ToolHug的产品定位、本地处理原则与当前工具范围。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/about/",
+      "schema": []
+    },
+    {
+      "path": "/contact/",
+      "adScripts": [],
+      "title": "联系我们｜顺手集 ToolHug",
+      "description": "通过公开邮箱反馈工具问题、功能建议、内容纠错或隐私咨询。",
+      "adsense": [],
+      "robots": "noindex,follow",
+      "schema": []
+    },
+    {
+      "path": "/terms/",
+      "adScripts": [],
+      "title": "服务条款｜顺手集 ToolHug",
+      "description": "了解顺手集 ToolHug的服务范围、合理使用、结果局限与使用条款。",
+      "adsense": [],
+      "robots": "noindex,follow",
+      "schema": []
+    },
+    {
+      "path": "/privacy/",
+      "adScripts": [],
+      "title": "隐私政策｜顺手集 ToolHug",
+      "description": "了解工具输入的本地处理、不自动保存、复制权限及网站静态资源请求边界。",
+      "adsense": [],
+      "robots": "index,follow",
+      "canonical": "https://www.v7luck.com/privacy/",
+      "schema": []
+    },
+    {
+      "path": "/__missing__/",
+      "adScripts": [],
+      "title": "页面不存在｜顺手集 ToolHug",
+      "description": "请求的页面不存在，请返回首页或浏览工具分类。",
+      "adsense": [],
+      "robots": "noindex,follow",
+      "schema": []
+    }
+  ],
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "pages": 43,
+      "errors": [],
+      "external": []
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "pages": 43,
+      "errors": [],
+      "external": []
+    }
+  ],
+  "publicFiles": 396
+}

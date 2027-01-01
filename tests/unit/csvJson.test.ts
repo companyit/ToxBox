@@ -130,3 +130,23 @@ test('对象模式独立行列预算、重复字段名输出预算与转义长�
   expect(convert('k'.repeat(979) + '\n' + Array(1000).fill('x').join('\n'))).toEqual({ status: 'error', code: 'output-limit' })
   expect(success(convert('"2",a\n"\\""\t",😀')).output).toBe(JSON.stringify([{ '2': '\\"\t', a: '😀' }], null, 2))
 })
+
+test('有界预览使用规范化表格，保留数据与完整输出字节', () => {
+  const source = '[{"id":9007199254740993,"x":{"code":"001"},"note":null}]'
+  const normal = success(convertTable(source, 'json-to-csv', { flattenObjects: true }))
+  const result = success(convertTable(source, 'json-to-csv', { flattenObjects: true, preview: true }))
+  expect(result.output).toBe(normal.output)
+  expect(result.preview).toEqual({ headers: ['id','x.code','note'], rows: [['9007199254740993','001','null']], totalRows: 1, totalColumns: 3, clippedCells: 0 })
+  expect(success(convertTable('2,1\n001,002', 'csv-to-json', { csvOutput:'objects', preview:true })).preview).toMatchObject({ headers:['2','1'], rows:[['001','002']] })
+  expect(success(convertTable('a,b', 'csv-to-json', { csvOutput:'objects', preview:true })).preview).toMatchObject({ headers:['a','b'],rows:[],totalRows:0,totalColumns:2 })
+  expect(success(convertTable('[]','json-to-csv',{preview:true})).preview).toMatchObject({rows:[],totalRows:0,totalColumns:0})
+  const long = 'a'.repeat(119) + '😀end'
+  const rows = Array.from({length:13},()=>Array.from({length:13},()=>long))
+  const input = JSON.stringify(rows)
+  const bounded = success(convertTable(input,'json-to-csv',{preview:true}))
+  expect(bounded.preview).toMatchObject({totalRows:13,totalColumns:13,clippedCells:144})
+  expect(bounded.preview!.rows).toHaveLength(12)
+  expect(bounded.preview!.rows[0]).toHaveLength(12)
+  expect(bounded.preview!.rows[0]![0]).toBe('a'.repeat(119))
+  expect(bounded.output).toBe(success(convertTable(input,'json-to-csv')).output)
+})

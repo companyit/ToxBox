@@ -1,0 +1,382 @@
+[
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Document",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1581.425626
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Stylesheet",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.355541
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Stylesheet",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.355652
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Stylesheet",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.355671
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Stylesheet",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.35569
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Stylesheet",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.355709
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Stylesheet",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.355743
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Stylesheet",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.355757
+  },
+  {
+    "phase": "load",
+    "origin": "https://fonts.googleapis.com",
+    "method": "GET",
+    "type": "Stylesheet",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.355776
+  },
+  {
+    "phase": "load",
+    "origin": "https://fonts.googleapis.com",
+    "method": "GET",
+    "type": "Stylesheet",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.355795
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Image",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.355819
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Image",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.355839
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Image",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.357294
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Image",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.357324
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Image",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.357338
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.357357
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.357372
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.357385
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.357397
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.357408
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.357425
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.357444
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.357454
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.357465
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.357476
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.google.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.35749
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.googletagmanager.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1582.357505
+  },
+  {
+    "phase": "load",
+    "origin": "null",
+    "method": "GET",
+    "type": "Image",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1583.287195
+  },
+  {
+    "phase": "load",
+    "origin": "https://fonts.gstatic.com",
+    "method": "GET",
+    "type": "Font",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1583.296149
+  },
+  {
+    "phase": "load",
+    "origin": "https://fonts.gstatic.com",
+    "method": "GET",
+    "type": "Font",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1583.296212
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.gstatic.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1584.271692
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.googletagmanager.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1584.308868
+  },
+  {
+    "phase": "load",
+    "origin": "https://analytics.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1584.51105
+  },
+  {
+    "phase": "load",
+    "origin": "https://stats.g.doubleclick.net",
+    "method": "POST",
+    "type": "Ping",
+    "redirect": false,
+    "marker": false,
+    "payload": "UNKNOWN",
+    "time": 1584.511294
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.google.com.sg",
+    "method": "GET",
+    "type": "Image",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1584.51155
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "method": "GET",
+    "type": "Other",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1584.805862
+  },
+  {
+    "phase": "load",
+    "origin": "https://js.stripe.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1585.289815
+  },
+  {
+    "phase": "C01-execute",
+    "origin": "https://js.stripe.com",
+    "method": "GET",
+    "type": "Document",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1586.553934
+  }
+]

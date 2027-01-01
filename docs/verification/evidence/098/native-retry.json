@@ -1,0 +1,9 @@
+{
+  "attempted": true,
+  "passed": false,
+  "requests": [],
+  "capability": "可使用本地翻译，首次开始时浏览器可能下载语言模型。",
+  "forwardStatus": "翻译超过 180 秒，已停止。请缩短原文或等待模型准备后重试。",
+  "forward": "",
+  "source": "Hello, world!"
+}

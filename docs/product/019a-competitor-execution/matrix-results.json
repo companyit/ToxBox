@@ -1,0 +1,941 @@
+[
+  {
+    "product": "J1",
+    "task": "基本输入输出",
+    "status": "FAIL",
+    "observation": "格式化后复制得到正确结构，单编辑器替换原文，原文保留条件不满足",
+    "evidence": [
+      "J1-format-run.json"
+    ]
+  },
+  {
+    "product": "J1",
+    "task": "数字精度",
+    "status": "FAIL",
+    "observation": "长整数 9007199254740992，尾零、指数、负零规范化；拆分及额外模式未完成",
+    "evidence": [
+      "J1-format-run.json"
+    ]
+  },
+  {
+    "product": "J1",
+    "task": "前导零",
+    "status": "NOT VERIFIED",
+    "observation": "字符串 00123 保留，非法前导零输入原样返回，拒绝状态不明确",
+    "evidence": [
+      "J1-format-run.json"
+    ]
+  },
+  {
+    "product": "J1",
+    "task": "空值与缺失",
+    "status": "PASS",
+    "observation": "null、空串、缺失均保留",
+    "evidence": [
+      "J1-format-run.json"
+    ]
+  },
+  {
+    "product": "J1",
+    "task": "重复键",
+    "status": "FAIL",
+    "observation": "重复键后值覆盖，未证实明确拒绝",
+    "evidence": [
+      "J1-format-run.json"
+    ]
+  },
+  {
+    "product": "J1",
+    "task": "嵌套对象",
+    "status": "PASS",
+    "observation": "Unicode 语义和嵌套保持",
+    "evidence": [
+      "J1-format-run.json"
+    ]
+  },
+  {
+    "product": "J1",
+    "task": "错误定位",
+    "status": "NOT VERIFIED",
+    "observation": "非法输入原样返回，定位未读到",
+    "evidence": [
+      "J1-format-run.json"
+    ]
+  },
+  {
+    "product": "J1",
+    "task": "复制与下载",
+    "status": "NOT VERIFIED",
+    "observation": "复制取得正确文本；独立编辑器匹配及下载未确认",
+    "evidence": [
+      "J1-format-run.json"
+    ]
+  },
+  {
+    "product": "J1",
+    "task": "移动操作",
+    "status": "BLOCKED",
+    "observation": "无可用真实 iPhone/Android，桌面视口不计真机",
+    "evidence": [
+      "J1-0-probe.json"
+    ]
+  },
+  {
+    "product": "J1",
+    "task": "网络传输",
+    "status": "NOT VERIFIED",
+    "observation": "观测 1429 条请求或帧，0 条合成标记命中，0 条显式未知载荷；匹配器/覆盖局限仍在",
+    "evidence": [
+      "J1-format-network.json",
+      "J1-0-network.json"
+    ]
+  },
+  {
+    "product": "J2",
+    "task": "基本输入输出",
+    "status": "PASS",
+    "observation": "格式化正确，输入和输出独立",
+    "evidence": [
+      "J2-format-run.json"
+    ]
+  },
+  {
+    "product": "J2",
+    "task": "数字精度",
+    "status": "FAIL",
+    "observation": "默认 9007199254740993→9007199254740992，1.2300→1.23，1e3→1000，-0→0；四个拆分同样观察",
+    "evidence": [
+      "J2-0-run.json"
+    ]
+  },
+  {
+    "product": "J2",
+    "task": "前导零",
+    "status": "PASS",
+    "observation": "字符串前导零保留；非法 JSON 前导零被拒",
+    "evidence": [
+      "J2-0-run.json"
+    ]
+  },
+  {
+    "product": "J2",
+    "task": "空值与缺失",
+    "status": "PASS",
+    "observation": "null、空串、缺失保持",
+    "evidence": [
+      "J2-0-run.json"
+    ]
+  },
+  {
+    "product": "J2",
+    "task": "重复键",
+    "status": "FAIL",
+    "observation": "重复键后值覆盖",
+    "evidence": [
+      "J2-0-run.json"
+    ]
+  },
+  {
+    "product": "J2",
+    "task": "嵌套对象",
+    "status": "PASS",
+    "observation": "嵌套和 Unicode 解码值相同，转义写法变化",
+    "evidence": [
+      "J2-0-run.json"
+    ]
+  },
+  {
+    "product": "J2",
+    "task": "错误定位",
+    "status": "NOT VERIFIED",
+    "observation": "三非法样本拒绝并报告行号和插入符；列基数/UTF-16 未确认",
+    "evidence": [
+      "J2-0-run.json"
+    ]
+  },
+  {
+    "product": "J2",
+    "task": "复制与下载",
+    "status": "PASS",
+    "observation": "J01 实际选择复制及下载，UTF-8 原文均匹配",
+    "evidence": [
+      "J2-delivery.json"
+    ]
+  },
+  {
+    "product": "J2",
+    "task": "移动操作",
+    "status": "BLOCKED",
+    "observation": "无可用真实 iPhone/Android，桌面视口不计真机",
+    "evidence": [
+      "J2-0-probe.json"
+    ]
+  },
+  {
+    "product": "J2",
+    "task": "网络传输",
+    "status": "NOT VERIFIED",
+    "observation": "观测 305 条请求或帧，0 条合成标记命中，3 条显式未知载荷；匹配器/覆盖局限仍在",
+    "evidence": [
+      "J2-0-network.json",
+      "J2-format-network.json",
+      "J2-delivery-network.json"
+    ]
+  },
+  {
+    "product": "J3",
+    "task": "基本输入输出",
+    "status": "BLOCKED",
+    "observation": "公开页返回 HTTP 403 / Cloudflare，停止该对象",
+    "evidence": [
+      "J3-0-probe.json"
+    ]
+  },
+  {
+    "product": "J3",
+    "task": "数字精度",
+    "status": "BLOCKED",
+    "observation": "公开页返回 HTTP 403 / Cloudflare，停止该对象",
+    "evidence": [
+      "J3-0-probe.json"
+    ]
+  },
+  {
+    "product": "J3",
+    "task": "前导零",
+    "status": "BLOCKED",
+    "observation": "公开页返回 HTTP 403 / Cloudflare，停止该对象",
+    "evidence": [
+      "J3-0-probe.json"
+    ]
+  },
+  {
+    "product": "J3",
+    "task": "空值与缺失",
+    "status": "BLOCKED",
+    "observation": "公开页返回 HTTP 403 / Cloudflare，停止该对象",
+    "evidence": [
+      "J3-0-probe.json"
+    ]
+  },
+  {
+    "product": "J3",
+    "task": "重复键",
+    "status": "BLOCKED",
+    "observation": "公开页返回 HTTP 403 / Cloudflare，停止该对象",
+    "evidence": [
+      "J3-0-probe.json"
+    ]
+  },
+  {
+    "product": "J3",
+    "task": "嵌套对象",
+    "status": "BLOCKED",
+    "observation": "公开页返回 HTTP 403 / Cloudflare，停止该对象",
+    "evidence": [
+      "J3-0-probe.json"
+    ]
+  },
+  {
+    "product": "J3",
+    "task": "错误定位",
+    "status": "BLOCKED",
+    "observation": "公开页返回 HTTP 403 / Cloudflare，停止该对象",
+    "evidence": [
+      "J3-0-probe.json"
+    ]
+  },
+  {
+    "product": "J3",
+    "task": "复制与下载",
+    "status": "BLOCKED",
+    "observation": "公开页返回 HTTP 403 / Cloudflare，停止该对象",
+    "evidence": [
+      "J3-0-probe.json"
+    ]
+  },
+  {
+    "product": "J3",
+    "task": "移动操作",
+    "status": "BLOCKED",
+    "observation": "公开页返回 HTTP 403 / Cloudflare，停止该对象",
+    "evidence": [
+      "J3-0-probe.json"
+    ]
+  },
+  {
+    "product": "J3",
+    "task": "网络传输",
+    "status": "BLOCKED",
+    "observation": "公开页返回 HTTP 403 / Cloudflare，停止该对象",
+    "evidence": [
+      "J3-0-probe.json"
+    ]
+  },
+  {
+    "product": "J4",
+    "task": "基本输入输出",
+    "status": "NOT VERIFIED",
+    "observation": "J01 Minify 后内容与原本已压缩的输入一致，验证状态有效；Format 独立输出未观察到",
+    "evidence": [
+      "J4-0-run.json"
+    ]
+  },
+  {
+    "product": "J4",
+    "task": "数字精度",
+    "status": "PASS",
+    "observation": "J02 及四个拆分压缩后词元均保持，长整数警告；独立格式化输出待验证",
+    "evidence": [
+      "J4-0-run.json"
+    ]
+  },
+  {
+    "product": "J4",
+    "task": "前导零",
+    "status": "PASS",
+    "observation": "字符串保留，非法数字前导零报告错误",
+    "evidence": [
+      "J4-0-run.json"
+    ]
+  },
+  {
+    "product": "J4",
+    "task": "空值与缺失",
+    "status": "PASS",
+    "observation": "null、空串、缺失保持",
+    "evidence": [
+      "J4-0-run.json"
+    ]
+  },
+  {
+    "product": "J4",
+    "task": "重复键",
+    "status": "FAIL",
+    "observation": "保留重复键并给 lint warning，严格拒绝目标未满足",
+    "evidence": [
+      "J4-0-run.json"
+    ]
+  },
+  {
+    "product": "J4",
+    "task": "嵌套对象",
+    "status": "PASS",
+    "observation": "嵌套和 Unicode 词元保持",
+    "evidence": [
+      "J4-0-run.json"
+    ]
+  },
+  {
+    "product": "J4",
+    "task": "错误定位",
+    "status": "PASS",
+    "observation": "J07a 第1行6列、J07b 第3行8列、J07c 第1行6列错误反馈；复杂 Unicode 坐标未测",
+    "evidence": [
+      "J4-0-run.json"
+    ]
+  },
+  {
+    "product": "J4",
+    "task": "复制与下载",
+    "status": "PASS",
+    "observation": "J01 复制及下载字节匹配",
+    "evidence": [
+      "J4-delivery.json"
+    ]
+  },
+  {
+    "product": "J4",
+    "task": "移动操作",
+    "status": "BLOCKED",
+    "observation": "无可用真实 iPhone/Android，桌面视口不计真机",
+    "evidence": [
+      "J4-0-probe.json"
+    ]
+  },
+  {
+    "product": "J4",
+    "task": "网络传输",
+    "status": "NOT VERIFIED",
+    "observation": "观测 71 条请求或帧，0 条合成标记命中，4 条显式未知载荷；匹配器/覆盖局限仍在",
+    "evidence": [
+      "J4-delivery-network.json",
+      "J4-0-network.json",
+      "J4-format-network.json",
+      "J4-targeted-network.json"
+    ]
+  },
+  {
+    "product": "J5",
+    "task": "基本输入输出",
+    "status": "PASS",
+    "observation": "格式化结果正确、两编辑器独立",
+    "evidence": [
+      "J5-format-run.json"
+    ]
+  },
+  {
+    "product": "J5",
+    "task": "数字精度",
+    "status": "FAIL",
+    "observation": "默认模式长整数舍入，四个子样本规范化；Big Num 选中后组合样本四词元精确保留，替代模式为 PASS",
+    "evidence": [
+      "J5-format-run.json",
+      "J5-0-run.json"
+    ]
+  },
+  {
+    "product": "J5",
+    "task": "前导零",
+    "status": "NOT VERIFIED",
+    "observation": "字符串保留；非法前导零后旧结果仍可见，拒绝反馈未抓取",
+    "evidence": [
+      "J5-0-run.json"
+    ]
+  },
+  {
+    "product": "J5",
+    "task": "空值与缺失",
+    "status": "PASS",
+    "observation": "null、空串、缺失保持",
+    "evidence": [
+      "J5-0-run.json"
+    ]
+  },
+  {
+    "product": "J5",
+    "task": "重复键",
+    "status": "FAIL",
+    "observation": "默认后值覆盖；Big Num 重复键分支未确认",
+    "evidence": [
+      "J5-0-run.json"
+    ]
+  },
+  {
+    "product": "J5",
+    "task": "嵌套对象",
+    "status": "PASS",
+    "observation": "嵌套及 Unicode 解码语义一致",
+    "evidence": [
+      "J5-0-run.json"
+    ]
+  },
+  {
+    "product": "J5",
+    "task": "错误定位",
+    "status": "FAIL",
+    "observation": "J07a–c 仍展示上次 J06 输出，未捕获可靠诊断；旧结果清除目标未达成",
+    "evidence": [
+      "J5-0-run.json"
+    ]
+  },
+  {
+    "product": "J5",
+    "task": "复制与下载",
+    "status": "PASS",
+    "observation": "J01 复制及下载语义/字节一致",
+    "evidence": [
+      "J5-delivery.json"
+    ]
+  },
+  {
+    "product": "J5",
+    "task": "移动操作",
+    "status": "BLOCKED",
+    "observation": "无可用真实 iPhone/Android，桌面视口不计真机",
+    "evidence": [
+      "J5-0-probe.json"
+    ]
+  },
+  {
+    "product": "J5",
+    "task": "网络传输",
+    "status": "NOT VERIFIED",
+    "observation": "观测 248 条请求或帧，0 条合成标记命中，3 条显式未知载荷；匹配器/覆盖局限仍在",
+    "evidence": [
+      "J5-0-network.json",
+      "J5-format-network.json",
+      "J5-delivery-network.json"
+    ]
+  },
+  {
+    "product": "C1",
+    "task": "基本输入输出",
+    "status": "FAIL",
+    "observation": "默认 C01 的 00123 推断为数字123，note正确",
+    "evidence": [
+      "C1-0-run.json"
+    ]
+  },
+  {
+    "product": "C1",
+    "task": "数字精度",
+    "status": "FAIL",
+    "observation": "C02 部分列转为数字并规范化；C04 长整数舍入",
+    "evidence": [
+      "C1-0-run.json",
+      "C1-1-run.json"
+    ]
+  },
+  {
+    "product": "C1",
+    "task": "前导零",
+    "status": "FAIL",
+    "observation": "C01 前导零丢失，C02 ID列保留字符串",
+    "evidence": [
+      "C1-0-run.json"
+    ]
+  },
+  {
+    "product": "C1",
+    "task": "空值与缺失",
+    "status": "FAIL",
+    "observation": "null 文本转 null，C04 null/空串/缺失均空，长整数舍入",
+    "evidence": [
+      "C1-0-run.json",
+      "C1-1-run.json"
+    ]
+  },
+  {
+    "product": "C1",
+    "task": "重复键",
+    "status": "FAIL",
+    "observation": "重复表头生成数组（界面说明该行为），反向重复键后值覆盖",
+    "evidence": [
+      "C1-0-run.json",
+      "C1-1-run.json"
+    ]
+  },
+  {
+    "product": "C1",
+    "task": "嵌套对象",
+    "status": "FAIL",
+    "observation": "嵌套列 user/code，长整数舍入、null 变空；不要求列分隔符一致但值丢失",
+    "evidence": [
+      "C1-1-run.json"
+    ]
+  },
+  {
+    "product": "C1",
+    "task": "错误定位",
+    "status": "FAIL",
+    "observation": "C07b 未闭合引号仍转换、C07c 新增 FIELD3；严格拒绝目标不满足",
+    "evidence": [
+      "C1-0-run.json"
+    ]
+  },
+  {
+    "product": "C1",
+    "task": "复制与下载",
+    "status": "FAIL",
+    "observation": "实际复制匹配；下载 UTF-8 内容一致至换行归一化，但默认 CRLF 与编辑器 LF 的字节不符；不是数据内容损坏",
+    "evidence": [
+      "C1-0-run.json",
+      "C1-0-paste-run.json",
+      "C1-1-run.json"
+    ]
+  },
+  {
+    "product": "C1",
+    "task": "移动操作",
+    "status": "BLOCKED",
+    "observation": "无可用真实 iPhone/Android，桌面视口不计真机",
+    "evidence": [
+      "C1-0-probe.json"
+    ]
+  },
+  {
+    "product": "C1",
+    "task": "网络传输",
+    "status": "NOT VERIFIED",
+    "observation": "观测 207 条请求或帧，0 条合成标记命中，0 条显式未知载荷；匹配器/覆盖局限仍在",
+    "evidence": [
+      "C1-0-network.json",
+      "C1-1-paste-network.json",
+      "C1-1-network.json",
+      "C1-0-paste-network.json"
+    ]
+  },
+  {
+    "product": "C2",
+    "task": "基本输入输出",
+    "status": "PASS",
+    "observation": "C01 对象数组与字符串 ID 正确，复制与文件一致",
+    "evidence": [
+      "C2-0-run.json"
+    ]
+  },
+  {
+    "product": "C2",
+    "task": "数字精度",
+    "status": "FAIL",
+    "observation": "C02 值列数值化，C04 长整数舍入",
+    "evidence": [
+      "C2-0-paste-run.json",
+      "C2-1-paste-run.json"
+    ]
+  },
+  {
+    "product": "C2",
+    "task": "前导零",
+    "status": "PASS",
+    "observation": "C01/C02 ID前导零保持",
+    "evidence": [
+      "C2-0-paste-run.json"
+    ]
+  },
+  {
+    "product": "C2",
+    "task": "空值与缺失",
+    "status": "FAIL",
+    "observation": "C03 字面 null 转 null；C04 可用引号区分空串和缺失但长整数舍入",
+    "evidence": [
+      "C2-0-paste-run.json",
+      "C2-1-paste-run.json"
+    ]
+  },
+  {
+    "product": "C2",
+    "task": "重复键",
+    "status": "FAIL",
+    "observation": "重复表头自动改 id__1，JSON 重复键后值覆盖",
+    "evidence": [
+      "C2-0-paste-run.json",
+      "C2-1-paste-run.json"
+    ]
+  },
+  {
+    "product": "C2",
+    "task": "嵌套对象",
+    "status": "FAIL",
+    "observation": "嵌套对象作为 JSON 文本但长整数舍入，未测独立展开选项",
+    "evidence": [
+      "C2-1-paste-run.json"
+    ]
+  },
+  {
+    "product": "C2",
+    "task": "错误定位",
+    "status": "FAIL",
+    "observation": "C07b 接受未闭合引号、C07c 丢弃额外列；严格拒绝目标失败",
+    "evidence": [
+      "C2-0-paste-run.json"
+    ]
+  },
+  {
+    "product": "C2",
+    "task": "复制与下载",
+    "status": "PASS",
+    "observation": "C01 输出复制与正常下载同字节；独立编辑器未直接读取",
+    "evidence": [
+      "C2-0-run.json"
+    ]
+  },
+  {
+    "product": "C2",
+    "task": "移动操作",
+    "status": "BLOCKED",
+    "observation": "无可用真实 iPhone/Android，桌面视口不计真机",
+    "evidence": [
+      "C2-0-probe.json"
+    ]
+  },
+  {
+    "product": "C2",
+    "task": "网络传输",
+    "status": "NOT VERIFIED",
+    "observation": "观测 267 条请求或帧，0 条合成标记命中，2 条显式未知载荷；匹配器/覆盖局限仍在",
+    "evidence": [
+      "C2-0-paste-network.json",
+      "C2-0-network.json",
+      "C2-1-network.json",
+      "C2-1-paste-network.json"
+    ]
+  },
+  {
+    "product": "C3",
+    "task": "基本输入输出",
+    "status": "PASS",
+    "observation": "实际粘贴后正确对象数组；首轮 fill 空表结果保留",
+    "evidence": [
+      "C3-0-paste-run.json"
+    ]
+  },
+  {
+    "product": "C3",
+    "task": "数字精度",
+    "status": "FAIL",
+    "observation": "C02 字符串词元全部保持；C04 反向长整数舍入",
+    "evidence": [
+      "C3-0-paste-run.json",
+      "C3-1-paste-run.json"
+    ]
+  },
+  {
+    "product": "C3",
+    "task": "前导零",
+    "status": "PASS",
+    "observation": "C01/C02 前导零保留",
+    "evidence": [
+      "C3-0-paste-run.json"
+    ]
+  },
+  {
+    "product": "C3",
+    "task": "空值与缺失",
+    "status": "PASS",
+    "observation": "C03 空串/字面null保持；C04 CSV null 文本、空与缺失合并符合参考语义，长整数失败另计",
+    "evidence": [
+      "C3-0-paste-run.json",
+      "C3-1-paste-run.json"
+    ]
+  },
+  {
+    "product": "C3",
+    "task": "重复键",
+    "status": "FAIL",
+    "observation": "重复表头后值覆盖；JSON 重复键后值覆盖",
+    "evidence": [
+      "C3-0-paste-run.json",
+      "C3-1-paste-run.json"
+    ]
+  },
+  {
+    "product": "C3",
+    "task": "嵌套对象",
+    "status": "FAIL",
+    "observation": "反向对象成为 [object Object]，长整数舍入",
+    "evidence": [
+      "C3-1-paste-run.json"
+    ]
+  },
+  {
+    "product": "C3",
+    "task": "错误定位",
+    "status": "FAIL",
+    "observation": "C07b 旧输出残留，C07c 额外空名列；严格诊断目标失败",
+    "evidence": [
+      "C3-0-paste-run.json"
+    ]
+  },
+  {
+    "product": "C3",
+    "task": "复制与下载",
+    "status": "NOT VERIFIED",
+    "observation": "正确 C01 输出的复制匹配；下载与当前结果匹配但该次自动粘贴得到空表，正确样本下载待证实",
+    "evidence": [
+      "C3-0-paste-run.json",
+      "C3-delivery.json"
+    ]
+  },
+  {
+    "product": "C3",
+    "task": "移动操作",
+    "status": "BLOCKED",
+    "observation": "无可用真实 iPhone/Android，桌面视口不计真机",
+    "evidence": [
+      "C3-0-probe.json"
+    ]
+  },
+  {
+    "product": "C3",
+    "task": "网络传输",
+    "status": "NOT VERIFIED",
+    "observation": "观测 1713 条请求或帧，0 条合成标记命中，0 条显式未知载荷；匹配器/覆盖局限仍在",
+    "evidence": [
+      "C3-1-network.json",
+      "C3-0-paste-network.json",
+      "C3-0-network.json",
+      "C3-1-paste-network.json",
+      "C3-delivery-network.json"
+    ]
+  },
+  {
+    "product": "C4",
+    "task": "基本输入输出",
+    "status": "FAIL",
+    "observation": "关闭公开促销弹窗后正常转换，但 00123→123",
+    "evidence": [
+      "C4-close-run.json"
+    ]
+  },
+  {
+    "product": "C4",
+    "task": "数字精度",
+    "status": "FAIL",
+    "observation": "正反长整数舍入、前导零及负零变化",
+    "evidence": [
+      "C4-close-run.json"
+    ]
+  },
+  {
+    "product": "C4",
+    "task": "前导零",
+    "status": "FAIL",
+    "observation": "00123→123",
+    "evidence": [
+      "C4-close-run.json"
+    ]
+  },
+  {
+    "product": "C4",
+    "task": "空值与缺失",
+    "status": "FAIL",
+    "observation": "C03 literal null 保留但ID类型改变；反向 null/缺失空值合并",
+    "evidence": [
+      "C4-close-run.json"
+    ]
+  },
+  {
+    "product": "C4",
+    "task": "重复键",
+    "status": "FAIL",
+    "observation": "重复表头、重复 JSON 键均后值覆盖",
+    "evidence": [
+      "C4-close-run.json"
+    ]
+  },
+  {
+    "product": "C4",
+    "task": "嵌套对象",
+    "status": "FAIL",
+    "observation": "对象作为 JSON 文本，长整数舍入",
+    "evidence": [
+      "C4-close-run.json"
+    ]
+  },
+  {
+    "product": "C4",
+    "task": "错误定位",
+    "status": "FAIL",
+    "observation": "C07c 额外 field3；C07b 原样返回但诊断未抓取",
+    "evidence": [
+      "C4-close-run.json"
+    ]
+  },
+  {
+    "product": "C4",
+    "task": "复制与下载",
+    "status": "NOT SUPPORTED",
+    "observation": "复制实际匹配；两个单输入框工具只见 Convert 和 Copy，无下载功能入口",
+    "evidence": [
+      "C4-close-run.json",
+      "C4-visibility.png"
+    ]
+  },
+  {
+    "product": "C4",
+    "task": "移动操作",
+    "status": "BLOCKED",
+    "observation": "无可用真实 iPhone/Android，桌面视口不计真机",
+    "evidence": [
+      "C4-0-probe.json"
+    ]
+  },
+  {
+    "product": "C4",
+    "task": "网络传输",
+    "status": "NOT VERIFIED",
+    "observation": "观测 220 条请求或帧，0 条合成标记命中，4 条显式未知载荷；匹配器/覆盖局限仍在",
+    "evidence": [
+      "C4-targeted-network.json",
+      "C4-0-network.json",
+      "C4-close-network.json",
+      "C4-0-paste-network.json"
+    ]
+  },
+  {
+    "product": "C5",
+    "task": "基本输入输出",
+    "status": "NOT VERIFIED",
+    "observation": "默认 Employees/Employee 包装，值正确；定制空根行名或纯数组未验",
+    "evidence": [
+      "C5-0-run.json",
+      "C5-targeted.json"
+    ]
+  },
+  {
+    "product": "C5",
+    "task": "数字精度",
+    "status": "NOT VERIFIED",
+    "observation": "CSV 正向四种数字词元与长 ID 全部保持；反向入口未在080确认，未测",
+    "evidence": [
+      "C5-0-run.json"
+    ]
+  },
+  {
+    "product": "C5",
+    "task": "前导零",
+    "status": "PASS",
+    "observation": "CSV前导零保留",
+    "evidence": [
+      "C5-0-run.json"
+    ]
+  },
+  {
+    "product": "C5",
+    "task": "空值与缺失",
+    "status": "NOT VERIFIED",
+    "observation": "CSV空字段和字面null正确；反向未测",
+    "evidence": [
+      "C5-0-run.json"
+    ]
+  },
+  {
+    "product": "C5",
+    "task": "重复键",
+    "status": "FAIL",
+    "observation": "重复表头后值覆盖；反向重复 JSON 键未测",
+    "evidence": [
+      "C5-0-run.json"
+    ]
+  },
+  {
+    "product": "C5",
+    "task": "嵌套对象",
+    "status": "NOT VERIFIED",
+    "observation": "反向未测",
+    "evidence": [
+      "C5-0-probe.json"
+    ]
+  },
+  {
+    "product": "C5",
+    "task": "错误定位",
+    "status": "FAIL",
+    "observation": "C05 逗号引号多行拆错；C07b 接受未闭合引号、C07c 丢额外列",
+    "evidence": [
+      "C5-0-run.json"
+    ]
+  },
+  {
+    "product": "C5",
+    "task": "复制与下载",
+    "status": "NOT VERIFIED",
+    "observation": "下载内容及摘要一致；选区复制未获得可靠编辑器文本",
+    "evidence": [
+      "C5-delivery.json"
+    ]
+  },
+  {
+    "product": "C5",
+    "task": "移动操作",
+    "status": "BLOCKED",
+    "observation": "无可用真实 iPhone/Android，桌面视口不计真机",
+    "evidence": [
+      "C5-0-probe.json"
+    ]
+  },
+  {
+    "product": "C5",
+    "task": "网络传输",
+    "status": "NOT VERIFIED",
+    "observation": "观测 435 条请求或帧，0 条合成标记命中，4 条显式未知载荷；匹配器/覆盖局限仍在",
+    "evidence": [
+      "C5-0-network.json",
+      "C5-targeted-network.json",
+      "C5-0-paste-network.json",
+      "C5-delivery-network.json"
+    ]
+  }
+]

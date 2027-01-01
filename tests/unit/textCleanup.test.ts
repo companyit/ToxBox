@@ -52,3 +52,12 @@ test('预估结果恰好一百万通过，再多拒绝；收缩替换不被误�
   expect(replace('a'.repeat(1001), 'a', 'b'.repeat(1000)).status).toBe('error')
   expect(replace('a'.repeat(100000), 'a', '')).toEqual({ status: 'success', output: '' })
 })
+
+test('办公预设清理空白及名单，保留首次顺序和行内内容', async () => {
+  const { cleanupOfficeText } = await import('../../src/utils/textCleanup')
+  expect(cleanupOfficeText(' 乙 \r\n甲\n 乙 \n \nA B\nA  B\na b', 'office-list')).toEqual({ status: 'success', output: '乙\n甲\nA B\nA  B\na b' })
+  expect(cleanupOfficeText(' 乙 \n乙\n ', 'office-whitespace')).toEqual({ status: 'success', output: '乙\n乙' })
+  expect(cleanupOfficeText(' \n\t', 'office-list')).toEqual({ status: 'success', output: '' })
+  expect(cleanupOfficeText('', 'office-list')).toEqual({ status: 'empty' })
+  expect(cleanupOfficeText('a'.repeat(100001), 'office-list').status).toBe('error')
+})

@@ -1,0 +1,9 @@
+{
+  "nativeJSON": "{\"id\":9007199254740992,\"amount\":1.23,\"label\":\"demo\"}",
+  "preservedCSVIdentifiers": [
+    "001",
+    "0002",
+    "9007199254740993"
+  ],
+  "records": 3
+}

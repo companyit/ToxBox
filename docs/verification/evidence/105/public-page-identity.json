@@ -1,0 +1,110 @@
+[
+  {
+    "path": "/",
+    "h1": "让日常工作，轻松一点。",
+    "title": "免费在线工具箱：PDF、图片、文本与开发工具｜顺手集 ToolHug",
+    "canonical": "https://www.v7luck.com/",
+    "exactMode": false,
+    "csvObjectMode": false,
+    "csvFilter": false
+  },
+  {
+    "path": "/office/csv-json/",
+    "h1": "CSV 与 JSON 表格互转",
+    "title": "CSV 转 JSON 与 JSON 转 CSV｜表格预览、长编号｜顺手集 ToolHug",
+    "canonical": "https://www.v7luck.com/office/csv-json/",
+    "exactMode": false,
+    "csvObjectMode": true,
+    "csvFilter": false
+  },
+  {
+    "path": "/office/csv-viewer/",
+    "h1": "CSV 查看与筛选",
+    "title": "CSV 查看与筛选｜顺手集 ToolHug",
+    "canonical": null,
+    "exactMode": false,
+    "csvObjectMode": false,
+    "csvFilter": false
+  },
+  {
+    "path": "/office/excel-csv/",
+    "h1": "Excel 与 CSV 转换",
+    "title": "Excel 与 CSV 转换｜顺手集 ToolHug",
+    "canonical": null,
+    "exactMode": false,
+    "csvObjectMode": false,
+    "csvFilter": false
+  },
+  {
+    "path": "/office/pdf-merge/",
+    "h1": "PDF 合并",
+    "title": "PDF合并：多文件排序、页码范围预览｜顺手集 ToolHug",
+    "canonical": "https://www.v7luck.com/office/pdf-merge/",
+    "exactMode": false,
+    "csvObjectMode": false,
+    "csvFilter": false
+  },
+  {
+    "path": "/developer/json-formatter/",
+    "h1": "JSON 格式化与校验",
+    "title": "JSON 格式化与校验｜精确数字、错误定位｜顺手集 ToolHug",
+    "canonical": "https://www.v7luck.com/developer/json-formatter/",
+    "exactMode": true,
+    "csvObjectMode": false,
+    "csvFilter": false
+  },
+  {
+    "path": "/developer/json-redact/",
+    "h1": "JSON 字段脱敏",
+    "title": "JSON 字段脱敏｜顺手集 ToolHug",
+    "canonical": null,
+    "exactMode": false,
+    "csvObjectMode": false,
+    "csvFilter": false
+  },
+  {
+    "path": "/developer/ipv4-subnet/",
+    "h1": "IPv4 子网掩码换算",
+    "title": "IPv4 子网掩码换算｜顺手集 ToolHug",
+    "canonical": null,
+    "exactMode": false,
+    "csvObjectMode": false,
+    "csvFilter": false
+  },
+  {
+    "path": "/office/pdf-compress/",
+    "h1": "页面不存在",
+    "title": "页面不存在｜顺手集 ToolHug",
+    "canonical": null,
+    "exactMode": false,
+    "csvObjectMode": false,
+    "csvFilter": false
+  },
+  {
+    "path": "/office/image-ocr/",
+    "h1": "页面不存在",
+    "title": "页面不存在｜顺手集 ToolHug",
+    "canonical": null,
+    "exactMode": false,
+    "csvObjectMode": false,
+    "csvFilter": false
+  },
+  {
+    "path": "/developer/ndjson/",
+    "h1": "NDJSON 与 JSON 数组互转",
+    "title": "NDJSON 与 JSON 数组互转｜顺手集 ToolHug",
+    "canonical": null,
+    "exactMode": false,
+    "csvObjectMode": false,
+    "csvFilter": false
+  },
+  {
+    "path": "/en/",
+    "h1": "页面不存在",
+    "title": "页面不存在｜顺手集 ToolHug",
+    "canonical": null,
+    "exactMode": false,
+    "csvObjectMode": false,
+    "csvFilter": false
+  }
+]

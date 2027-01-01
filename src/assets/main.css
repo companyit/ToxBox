@@ -28,11 +28,6 @@ section[id] { scroll-margin-top: var(--space-5); }
 nav a[aria-current="page"] { color: var(--color-accent); text-decoration: none; font-weight: 650; }
 h1[tabindex="-1"]:focus-visible, #main-content:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 
-.container--home, .container--directory, .site-header .container, .site-footer .container { width: calc(100% - 2 * var(--ui-gutter)); max-width: var(--layout-home-width); }
-
-/* 工作区与目录共享边距，按页面用途切换上限。 */
-.container--workspace { width: calc(100% - 2 * var(--ui-gutter)); max-width: var(--layout-workspace-width); }
-
 .file-read-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .file-read-limits { margin: 0; color: var(--color-muted); font-size: .875rem; }
 
@@ -49,7 +44,6 @@ h1[tabindex="-1"]:focus-visible, #main-content:focus-visible { outline: 3px soli
 @media (min-width: 640px) { .tool-grid, .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .tool-grid, .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1280px) { .tool-grid, .category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-main:has(.tool-page), #app:has(.tool-page) :is(.site-header,.site-footer) .container { max-width: var(--layout-workspace-width); }
 .breadcrumbs { font-size: var(--type-label); }
 .breadcrumbs a { display: inline-flex; align-items: center; min-height: var(--control-size); color: var(--color-muted); }
 .breadcrumbs a:hover { color: var(--color-accent); }
@@ -124,7 +118,8 @@ main:has(.tool-page), #app:has(.tool-page) :is(.site-header,.site-footer) .conta
 #tool-operation .conversion-pane [role=status] ul { padding-inline-start: 1.25rem; color: var(--color-warning); }
 #tool-operation :is(.editor-pane,.conversion-pane,.local-tool):has([aria-invalid=true]) [role=status],
 #tool-operation .table-tool:has([aria-invalid=true]) #table-status p { color: var(--color-error); }
-#tool-operation :is(.pdf-controls,.image-controls,.docx-controls,.split-controls,.crop-controls,.convert-controls,.organizer) input[type=file] {
+@media screen {
+#tool-operation input[type=file]:not([hidden]) {
   display: block;
   width: 100%;
   max-width: 100%;
@@ -132,6 +127,9 @@ main:has(.tool-page), #app:has(.tool-page) :is(.site-header,.site-footer) .conta
   background: var(--color-field);
   border-radius: var(--ui-control-radius);
   border: 1px dashed var(--color-control-border);
+  min-width: 0;
+  font: inherit;
+}
 }
 #tool-operation :is(.workspace,.local-workspace) { align-items: stretch; }
 #tool-operation :is(.editor-heading,.result-heading) label { font-weight: 650; }
@@ -162,4 +160,105 @@ main:has(.tool-page), #app:has(.tool-page) :is(.site-header,.site-footer) .conta
   #tool-operation .editor-heading { line-height: 1.75rem; }
   #tool-operation .rules { line-height: 1.5rem; }
   #tool-operation :is(button, select, summary) { min-height: var(--touch-size); }
+}
+
+/* Recent file tools: readable native inputs and reliable narrow-screen action targets. */
+@media screen and (max-width: 639px) {
+  #tool-operation :is(.ocr-workspace,.excel-workspace,.csv-viewer,.compress-workspace) :is(textarea,select,input[type=search],input[type=file]) {
+    font-size: max(1rem,16px);
+    min-width: 0;
+    max-width: 100%;
+  }
+  #tool-operation :is(.ocr-workspace,.excel-workspace,.csv-viewer,.compress-workspace) :is(button,a[download],select,input[type=search]) {
+    min-height: 44px;
+    max-width: 100%;
+  }
+  #tool-operation :is(.ocr-workspace,.excel-workspace,.csv-viewer,.compress-workspace) a[download] {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* 文件处理结果的原地接力操作。 */
+#tool-operation .file-continuation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+#tool-operation .file-continuation .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+#tool-operation .file-continuation :is(button, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--ui-control-radius);
+  padding: 8px 12px;
+  font: inherit;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+#tool-operation .file-continuation button.primary-action {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+#tool-operation .file-continuation button:enabled { cursor: pointer; }
+#tool-operation .file-continuation button:disabled { opacity: .58; }
+#tool-operation .file-continuation a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; }
+#tool-operation .file-continuation textarea { width: 100%; }
+#tool-operation .continuation-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 12px;
+}
+#tool-operation .continuation-options label { display: grid; gap: 8px; min-width: 0; font-weight: 650; }
+#tool-operation .continuation-status:empty { margin: 0; height: 0; position: absolute; }
+
+@media screen {
+  #tool-operation { font-variant-numeric: tabular-nums; }
+  #tool-operation :is(code,pre,kbd,samp,textarea,.diff-text,.cron-results) { font-family: var(--font-mono); }
+  #tool-operation :is(dd,td,th,.file-summary,.ocr-filename) { font-variant-numeric: tabular-nums; }
+  #tool-operation :is(.editor-pane,.output-pane,.result-panel) { border-color: var(--color-border); border-radius: var(--ui-panel-radius); }
+  #tool-operation :is(.editor-heading,.result-heading) { color:var(--color-text); }
+  #tool-operation input[type=file]:focus-within { border-color:var(--color-accent); }
+  #tool-operation input[type=file]::file-selector-button { max-width:100%; white-space:normal; }
+  #tool-operation :is(button,select,.file-read-actions a) { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+}
+@media screen and (max-width:639px) {
+  #tool-operation input[type=file]:not([hidden]) { padding:6px; }
+}
+@media (forced-colors: active) {
+  :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline-color:Highlight; }
+  .tool-card:focus-within, .tool-card:hover { outline:2px solid Highlight; }
+  .scene-filters button[aria-pressed=true], #tool-operation button:is(.primary,.primary-action,.action-primary) { border:2px solid ButtonText; }
+  .discovery-panel::before, .stack-art { display:none; }
+  .site-header { backdrop-filter:none; }
+}
+
+@media screen {
+  #tool-operation .operation-limits { color:var(--color-muted); font-size:var(--type-label); min-width:0; border-bottom:1px solid var(--color-border); }
+  #tool-operation .operation-limits summary { cursor:pointer; padding:6px 0; }
+  #tool-operation .operation-limits p { padding:0 0 10px; }
+}
+/* Native controls without tool-specific styling inherit the shared workspace treatment. */
+@media screen {
+  :where(#tool-operation) button {
+    padding: 8px 14px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--ui-control-radius);
+    font: inherit;
+  }
+  :where(#tool-operation) fieldset {
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--ui-control-radius);
+  }
+  :where(#tool-operation) legend { font-weight: 650; }
 }

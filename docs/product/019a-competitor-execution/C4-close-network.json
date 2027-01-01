@@ -1,0 +1,650 @@
+[
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://fonts.googleapis.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://fonts.googleapis.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.google.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.googletagmanager.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "null",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://fonts.gstatic.com",
+    "type": "Font",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://fonts.gstatic.com",
+    "type": "Font",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.gstatic.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.googletagmanager.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://analytics.google.com",
+    "type": "Fetch",
+    "method": "POST",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://stats.g.doubleclick.net",
+    "type": "Ping",
+    "method": "POST",
+    "marker": false,
+    "payload": "UNKNOWN",
+    "redirect": false
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.google.com.sg",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Other",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C01-copy",
+    "origin": "https://js.stripe.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C05-convert",
+    "origin": "https://js.stripe.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Document",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://fonts.googleapis.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://fonts.googleapis.com",
+    "type": "Stylesheet",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.google.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.googletagmanager.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://fonts.gstatic.com",
+    "type": "Font",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://fonts.gstatic.com",
+    "type": "Font",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "null",
+    "type": "Image",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.gstatic.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.googletagmanager.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C07c-convert",
+    "origin": "https://www.browserling.com",
+    "type": "Other",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  },
+  {
+    "phase": "C06-convert",
+    "origin": "https://js.stripe.com",
+    "type": "Script",
+    "method": "GET",
+    "marker": false,
+    "payload": "none",
+    "redirect": false
+  }
+]

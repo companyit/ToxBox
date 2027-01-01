@@ -1,0 +1,178 @@
+{
+  "id": "C2",
+  "key": "C2-1",
+  "url": "https://csvjson.com/json2csv",
+  "date": "2026-12-24T12:11:03.626Z",
+  "browser": "159.0.8154.113",
+  "os": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+  "viewport": [
+    1440,
+    900
+  ],
+  "http": 200,
+  "finalOrigin": "https://csvjson.com",
+  "title": "CSV to JSON Converter — CSVJSON",
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "relative inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-panel px-2.5 text-xs font-medium text-muted-foreground transitio",
+      "type": "button",
+      "label": "Recent conversions",
+      "title": "Recent conversions",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "relative inline-flex size-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-panel text-muted-foreground transition-colors outline-",
+      "type": "button",
+      "label": "Changelog",
+      "title": "What's new",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "flex h-7 w-7 cursor-pointer items-center justify-center rounded-md transition-colors text-muted-foreground hover:bg-muted hover:text-foreground",
+      "type": "button",
+      "label": "Helpful — send an upvote",
+      "title": "Helpful",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "flex h-7 w-7 cursor-pointer items-center justify-center rounded-md transition-colors text-muted-foreground hover:bg-muted hover:text-foreground",
+      "type": "button",
+      "label": "Not helpful — send a downvote",
+      "title": "Not helpful",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "inline-flex size-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-panel text-muted-foreground transition-colors outline-none hove",
+      "type": "button",
+      "label": "Switch to dark mode",
+      "title": "Switch to dark mode",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 text-[13px] font-medium text-muted-foreground transition-colors outline-none hover:bg-muted ",
+      "type": "button",
+      "label": "Upload",
+      "title": "Upload",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 text-[13px] font-medium text-muted-foreground transition-colors outline-none hover:bg-muted ",
+      "type": "button",
+      "label": "Copy",
+      "title": "Copy",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 text-[13px] font-medium text-muted-foreground transition-colors outline-none hover:bg-muted ",
+      "type": "button",
+      "label": "Clear",
+      "title": "Clear",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 text-[13px] font-medium text-muted-foreground transition-colors outline-none hover:bg-muted ",
+      "type": "button",
+      "label": "Download",
+      "title": "Download",
+      "readonly": false
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "",
+      "cls": "min-h-11 w-full resize-none overflow-hidden rounded-md border border-border bg-background px-3 py-2.5 font-mono text-[12.5px] leading-relaxed text-foreground tr",
+      "type": null,
+      "label": "Paste JSON, JSONL, or API response data — or press ⌘V to paste anywhere on this page",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-border bg-background px-3 text-[13px] font-medium text-foreground",
+      "type": "button",
+      "label": "Choose file",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:text",
+      "type": "button",
+      "label": "Try an example",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-background px-3 text-xs font-medium text-muted-foreground sh",
+      "type": "button",
+      "label": "Switch conversion direction (currently JSON → CSV)",
+      "title": "Switch direction (currently JSON → CSV)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 text-[13px] font-medium text-muted-foreground transition-colors outline-none hover:bg-muted ",
+      "type": "button",
+      "label": "Copy",
+      "title": "Copy",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 text-[13px] font-medium text-muted-foreground transition-colors outline-none hover:bg-muted ",
+      "type": "button",
+      "label": "Download",
+      "title": "Download",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md py-0.5 text-[13px] font-medium text-foreground outline-none focus-visible:",
+      "type": "button",
+      "label": "Parse settings",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "flex w-full cursor-pointer items-center gap-1.5 py-2 text-[12.5px] text-muted-foreground hover:text-foreground",
+      "type": "button",
+      "label": "▸How it works & FAQ",
+      "title": "",
+      "readonly": false
+    }
+  ],
+  "editors": {
+    "ace": false,
+    "cm": false,
+    "monaco": false,
+    "aceNodes": [],
+    "cmNodes": 0,
+    "monacoNodes": 0
+  }
+}

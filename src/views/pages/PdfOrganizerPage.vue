@@ -1,9 +1,14 @@
 <script setup lang="ts">
-import { computed, ref, shallowRef, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
+import TransferActions from "@/components/tools/TransferActions.vue"
+import { consumeToolTransfer } from "@/utils/toolTransfer"
+
+import { defineAsyncComponent, computed, ref, shallowRef, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
+
 import ToolPageLayout from '@/components/layout/ToolPageLayout.vue'
 import { initialOrganizerPlan, moveOrganizerPage, validateOrganizerFile, type OrganizerPage, type OrganizerGeometry } from '@/utils/pdfOrganizerPlan'
 import type { PdfPreviewSession, PdfThumbnail } from '@/utils/pdfPreview'
 import { parsePdfSelection, PdfSelectionError } from '@/utils/pdfSelection'
+const PdfResultCompress = defineAsyncComponent(() => import('@/components/tools/PdfResultCompress.vue'))
 const file = shallowRef<File>(), plan = ref<OrganizerPage[]>([]), geometry = ref<OrganizerGeometry[]>([])
 const selected = ref(new Set<number>())
 const range = ref('')
@@ -15,6 +20,8 @@ const geometryReady = ref(false), previewChecking = ref(false)
 const status = ref('请选择本地 PDF。'), previewStatus = ref(''), phase = ref<'idle' | 'inspect' | 'export'>('idle')
 const picker = ref<HTMLInputElement>(), cards = ref<HTMLOListElement>(), download = ref(''), confirmRestore = ref(false)
 const thumbnails = shallowRef(new Map<string, PdfThumbnail>()), failures = shallowRef(new Set<string>())
+const pdfResult = shallowRef<File>()
+const resultPages = ref(0)
 let processing: Worker | undefined, processingTimer: ReturnType<typeof setTimeout> | undefined, previewTimer: ReturnType<typeof setTimeout> | undefined
 let previewVersion = 0, version = 0, fileVersion = 0, preview: PdfPreviewSession | undefined, observer: IntersectionObserver | undefined
 const visible = new Set<number>(); let dragging: number | undefined
@@ -29,6 +36,7 @@ function resetPlan() {
   dragging = undefined
 }
 function invalidate() {
+  pdfResult.value = undefined;
   version++; processing?.terminate(); processing = undefined; clearTimeout(processingTimer); phase.value = 'idle'
   if (download.value) URL.revokeObjectURL(download.value)
   download.value = ''
@@ -79,7 +87,9 @@ function clear(focus = false) {
 }
 function select(event: Event) {
   const next = (event.target as HTMLInputElement).files?.[0]
-  if (!next) return
+  if (next) acceptFile(next)
+}
+function acceptFile(next: File) {
   fileVersion++; invalidate(); stopPreview(); resetPlan(); geometry.value = []; file.value = next; previewStatus.value = ''
   run('inspect')
 }
@@ -110,7 +120,7 @@ function run(kind: 'inspect' | 'export', selectedOnly = false) {
         geometry.value = data.geometry; plan.value = initialOrganizerPlan(data.geometry.length)
         status.value = '文件检查通过，请整理页面后导出。'; void loadPreview(sourceRevision); return
       }
-      try { downloadName.value = selectedOnly ? 'selected-pages.pdf' : 'organized.pdf'; download.value = URL.createObjectURL(new Blob([data.bytes!], { type: 'application/pdf' })); status.value = '导出完成，请点击下载；是否保存由浏览器或系统处理。' }
+      try { downloadName.value = selectedOnly ? 'selected-pages.pdf' : 'organized.pdf'; const output = new File([data.bytes!], downloadName.value, { type: 'application/pdf' }); download.value = URL.createObjectURL(output); pdfResult.value = output; resultPages.value = exportPlan.length; status.value = '导出完成，请点击下载；是否保存由浏览器或系统处理。' }
       catch { status.value = '无法创建下载链接，请重新导出。' }
     }
     processing.postMessage(kind === 'inspect' ? { kind, file: file.value } : { kind, file: file.value, plan: exportPlan.map(p => ({ ...p })) })
@@ -191,6 +201,11 @@ function applyRange() {
   selected.value = new Set(next)
   selectionChanged()
 }
+function selectAllRetained() {
+  selected.value = new Set(plan.value.map(page => page.sourceIndex))
+  rangeError.value = ''
+  selectionChanged()
+}
 function clearSelection() {
   if (!selected.value.size) return
   selected.value.clear()
@@ -205,7 +220,7 @@ function startDrag(event: DragEvent, sourceIndex: number) {
 function drop(index: number) { if (dragging !== undefined) { const from = plan.value.findIndex(p => p.sourceIndex === dragging); if (from >= 0) move(from, index) }; dragging = undefined }
 watch(plan, updateWanted, { deep: true })
 const release = () => clear()
-onMounted(() => window.addEventListener('pagehide', release))
+onMounted(() => { window.addEventListener('pagehide', release); const data = consumeToolTransfer('pdf-organizer'); if (data?.kind === 'file' && !file.value) acceptFile(data.file) })
 onBeforeUnmount(() => { clear(); window.removeEventListener('pagehide', release) })
 </script>
 <template><ToolPageLayout page-name="pdf-organizer"><section class="organizer">
@@ -226,11 +241,13 @@ onBeforeUnmount(() => { clear(); window.removeEventListener('pagehide', release)
     <input id="organizer-range" v-model="range" placeholder="例如 1,3-5" autocomplete="off" spellcheck="false"
       :aria-invalid="!!rangeError" aria-describedby="organizer-range-help organizer-range-error" @input="rangeError = ''">
     <button type="submit">应用页码范围</button>
+    <button type="button" :disabled="selected.size === plan.length" @click="selectAllRetained">全选保留页</button>
     <button type="button" :disabled="!selected.size" @click="clearSelection">清除勾选</button>
   </div>
   <p id="organizer-range-error" role="alert">{{ rangeError }}</p>
 </form>
 <p v-if="plan.length">已选 {{ selectedPlan.length }} / {{ plan.length }} 页。所选页按当前排列导出。</p>
+<p v-if="selectedPlan.length" id="organizer-selected-order">所选实际页序：{{ selectedPlan.map(p => p.sourceIndex + 1).join(', ') }}</p>
 <p v-if="plan.length" id="organizer-order">实际页序：{{ plan.map(p => p.sourceIndex + 1).join(', ') }}</p>
 <ol v-if="plan.length" ref="cards" class="page-grid" aria-label="PDF 页面排列">
 <li v-for="(item, index) in plan" :key="item.sourceIndex" :data-page="item.sourceIndex" draggable="true" @dragstart="startDrag($event, item.sourceIndex)" @dragend="dragging = undefined" @dragover.prevent @drop.prevent="drop(index)">
@@ -246,6 +263,8 @@ onBeforeUnmount(() => { clear(); window.removeEventListener('pagehide', release)
 <div class="page-actions"><button :disabled="index === 0" :aria-label="`原第 ${item.sourceIndex + 1} 页前移`" @click="move(index, index - 1)">前移</button><button :disabled="index === plan.length - 1" :aria-label="`原第 ${item.sourceIndex + 1} 页后移`" @click="move(index, index + 1)">后移</button><button :aria-label="`原第 ${item.sourceIndex + 1} 页逆时针旋转`" @click="rotate(item, -90)">逆时针90°</button><button :aria-label="`原第 ${item.sourceIndex + 1} 页顺时针旋转`" @click="rotate(item, 90)">顺时针90°</button><button :disabled="plan.length === 1" :aria-label="`删除原第 ${item.sourceIndex + 1} 页`" @click="remove(index)">删除</button></div>
 </li></ol>
 <p>可拖动单页，或使用前移/后移按钮排序。导出复制原 PDF 页面，不把缩略图转成图片 PDF；不承诺书签、签名、附件或链接保真，也不提供安全清洗。预览失败不代表原页空白，请核对下载结果。输出最多 100 MiB。</p>
+<PdfResultCompress v-if="pdfResult" :file="pdfResult" :pages="resultPages" />
+<TransferActions v-if="pdfResult" source="pdf-organizer" :data="{kind:'file',file:pdfResult}" />
 </section></ToolPageLayout></template>
 <style scoped>
 .organizer { display: grid; gap: 16px; min-width: 0; overflow-wrap: anywhere; }
@@ -255,11 +274,11 @@ onBeforeUnmount(() => { clear(); window.removeEventListener('pagehide', release)
 .page-select { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; cursor: pointer; }
 .page-select input { accent-color: var(--color-accent); }
 .page-select input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
-.range-select { display: grid; gap: 8px; min-width: 0; }
+.range-select { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
 .range-select label { font-weight: 650; }
 .range-select p { margin: 0; }
 .range-select input {
-  flex: 0 1 16rem;
+  width: 100%;
   min-width: 0;
   min-height: 44px;
   max-width: 100%;

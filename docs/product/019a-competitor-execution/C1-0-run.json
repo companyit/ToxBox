@@ -1,0 +1,207 @@
+{
+  "id": "C1",
+  "key": "C1-0",
+  "url": "https://www.convertcsv.com/csv-to-json.htm",
+  "date": "2026-12-24T12:13:38.108Z",
+  "browser": "159.0.8154.113",
+  "os": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+  "viewport": [
+    1440,
+    900
+  ],
+  "results": [
+    {
+      "sid": "C01",
+      "source": "id,note\n00123,blue",
+      "sourceSha256": "ed94de3cacca47304b4d5fe301dbbfac12f0abfa9002e314d3c20b1f1a01cc17",
+      "mode": "default",
+      "date": "2026-12-24T12:13:35.012Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "txt1",
+            "label": "Enter or paste CSV here  New - duplicate column names are converted into an Array",
+            "value": "id,note\n00123,blue"
+          },
+          {
+            "id": "txta",
+            "label": "Output Results",
+            "value": "[\n {\n   \"id\": 123,\n   \"note\": \"blue\"\n }\n]"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": "[\n {\n   \"id\": 123,\n   \"note\": \"blue\"\n }\n]",
+      "outputSha256": "cba6641328b51c1b8e3b8756b235895d68f5b48ac90b48ac22461b3351470e3c",
+      "screenshot": "C1-0-C01.png",
+      "download": {
+        "status": "FAIL",
+        "sha256": "b3ff98be86598fbd677734d6781b07dc74d2e83237586f91901663d104131909",
+        "bytes": 46,
+        "bom": false,
+        "terminalNewline": false,
+        "crlf": true,
+        "content": "[\r\n {\r\n   \"id\": 123,\r\n   \"note\": \"blue\"\r\n }\r\n]",
+        "compare": "decoded UTF-8 vs result editor"
+      }
+    },
+    {
+      "sid": "C02",
+      "source": "id,value\n9007199254740993,1.2300\n00123,1e3\n000,-0",
+      "sourceSha256": "98d7b1594c951708c31536c223a7ace87f1631a3dbd83e23df3eb429bcfba3dd",
+      "mode": "default",
+      "date": "2026-12-24T12:13:35.516Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "txt1",
+            "label": "Enter or paste CSV here  New - duplicate column names are converted into an Array",
+            "value": "id,value\n9007199254740993,1.2300\n00123,1e3\n000,-0"
+          },
+          {
+            "id": "txta",
+            "label": "Output Results",
+            "value": "[\n {\n   \"id\": \"9007199254740993\",\n   \"value\": 1.23\n },\n {\n   \"id\": \"00123\",\n   \"value\": 1000\n },\n {\n   \"id\": \"000\",\n   \"value\": 0\n }\n]"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": "[\n {\n   \"id\": \"9007199254740993\",\n   \"value\": 1.23\n },\n {\n   \"id\": \"00123\",\n   \"value\": 1000\n },\n {\n   \"id\": \"000\",\n   \"value\": 0\n }\n]",
+      "outputSha256": "1a68fe3ed2fb0614d38754be391a0a14d442044744a9c7c1d02bae168092f55a"
+    },
+    {
+      "sid": "C03",
+      "source": "id,note\n00123,\n002,null",
+      "sourceSha256": "cd0c225360ae9c422c8d681a2be837fae2e85362b49b6d0834dc4f3245211931",
+      "mode": "default",
+      "date": "2026-12-24T12:13:35.943Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "txt1",
+            "label": "Enter or paste CSV here  New - duplicate column names are converted into an Array",
+            "value": "id,note\n00123,\n002,null"
+          },
+          {
+            "id": "txta",
+            "label": "Output Results",
+            "value": "[\n {\n   \"id\": 123,\n   \"note\": \"\"\n },\n {\n   \"id\": 2,\n   \"note\": null\n }\n]"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": "[\n {\n   \"id\": 123,\n   \"note\": \"\"\n },\n {\n   \"id\": 2,\n   \"note\": null\n }\n]",
+      "outputSha256": "cabb7dc0547a4fd1274c9e0076ddeca675b9f94469c158c8727ec6e31479e6c8"
+    },
+    {
+      "sid": "C05",
+      "source": "id,note\n00123,\"blue, \"\"large\"\"\"\n002,\"line1\nline2\"",
+      "sourceSha256": "71196ad3d0deadc79329d7fcd39b075cc69414e27a5b796b4c39572777a03551",
+      "mode": "default",
+      "date": "2026-12-24T12:13:36.357Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "txt1",
+            "label": "Enter or paste CSV here  New - duplicate column names are converted into an Array",
+            "value": "id,note\n00123,\"blue, \"\"large\"\"\"\n002,\"line1\nline2\""
+          },
+          {
+            "id": "txta",
+            "label": "Output Results",
+            "value": "[\n {\n   \"id\": 123,\n   \"note\": \"blue, \\\"large\\\"\"\n },\n {\n   \"id\": 2,\n   \"note\": \"line1\\nline2\"\n }\n]"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": "[\n {\n   \"id\": 123,\n   \"note\": \"blue, \\\"large\\\"\"\n },\n {\n   \"id\": 2,\n   \"note\": \"line1\\nline2\"\n }\n]",
+      "outputSha256": "7838ede18b5217b258507680930655856983310499ddd711234977354a1057eb"
+    },
+    {
+      "sid": "C07a",
+      "source": "id,id\n1,2",
+      "sourceSha256": "9ddce3294d31bde02c356fb7c27f495017e98b1a7b004bf9c634d948c03a357d",
+      "mode": "default",
+      "date": "2026-12-24T12:13:36.751Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "txt1",
+            "label": "Enter or paste CSV here  New - duplicate column names are converted into an Array",
+            "value": "id,id\n1,2"
+          },
+          {
+            "id": "txta",
+            "label": "Output Results",
+            "value": "[\n {\n   \"id\": [\n      1,\n      2\n   ]\n}\n]"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": "[\n {\n   \"id\": [\n      1,\n      2\n   ]\n}\n]",
+      "outputSha256": "18757441f0f890de16b65600198d74cfe2b831a889c4ba12abb5fcd95203869e"
+    },
+    {
+      "sid": "C07b",
+      "source": "id,note\n1,\"abc",
+      "sourceSha256": "efe65c207cd9f96acb4fc038df01a8cdff111ffd4233b1e69a78e65e9c5d90ed",
+      "mode": "default",
+      "date": "2026-12-24T12:13:37.154Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "txt1",
+            "label": "Enter or paste CSV here  New - duplicate column names are converted into an Array",
+            "value": "id,note\n1,\"abc"
+          },
+          {
+            "id": "txta",
+            "label": "Output Results",
+            "value": "[\n {\n   \"id\": 1,\n   \"note\": \"abc\"\n }\n]"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": "[\n {\n   \"id\": 1,\n   \"note\": \"abc\"\n }\n]",
+      "outputSha256": "ee483aa9c2631d2be93c2f60c14175b9fc980eeb4d4fceb535bee2f29d925876"
+    },
+    {
+      "sid": "C07c",
+      "source": "id,note\n1,2,3",
+      "sourceSha256": "a5e0be56021b3dd64e04be0090d360599a55e5affa386eb6423bcf39fecfa917",
+      "mode": "default",
+      "date": "2026-12-24T12:13:37.553Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "txt1",
+            "label": "Enter or paste CSV here  New - duplicate column names are converted into an Array",
+            "value": "id,note\n1,2,3"
+          },
+          {
+            "id": "txta",
+            "label": "Output Results",
+            "value": "[\n {\n   \"id\": 1,\n   \"note\": 2,\n   \"FIELD3\": 3\n }\n]"
+          }
+        ],
+        "ace": [],
+        "alerts": [],
+        "status": []
+      },
+      "output": "[\n {\n   \"id\": 1,\n   \"note\": 2,\n   \"FIELD3\": 3\n }\n]",
+      "outputSha256": "a69f5fb196f8b3dd22af88b7e1da2505b6c732e3112c3be54f54c60615e68f97"
+    }
+  ]
+}

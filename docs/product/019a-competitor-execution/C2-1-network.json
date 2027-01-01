@@ -1,0 +1,272 @@
+[
+  {
+    "phase": "load",
+    "origin": "https://csvjson.com",
+    "method": "GET",
+    "type": "Document",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1562.061151
+  },
+  {
+    "phase": "load",
+    "origin": "https://csvjson.com",
+    "method": "GET",
+    "type": "Document",
+    "redirect": true,
+    "marker": false,
+    "payload": "none",
+    "time": 1562.336068
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.googletagmanager.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1562.664138
+  },
+  {
+    "phase": "load",
+    "origin": "https://plausible.io",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1562.664513
+  },
+  {
+    "phase": "load",
+    "origin": "https://csvjson.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1562.664607
+  },
+  {
+    "phase": "load",
+    "origin": "https://csvjson.com",
+    "method": "GET",
+    "type": "Stylesheet",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1562.664675
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.googletagmanager.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1562.725329
+  },
+  {
+    "phase": "load",
+    "origin": "https://googleads.g.doubleclick.net",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1562.73556
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1562.736206
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1562.739756
+  },
+  {
+    "phase": "load",
+    "origin": "https://analytics.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1562.743332
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.google-analytics.com",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1562.759165
+  },
+  {
+    "phase": "load",
+    "origin": "https://googleads.g.doubleclick.net",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1563.14138
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1563.141733
+  },
+  {
+    "phase": "load",
+    "origin": "https://analytics.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1563.143326
+  },
+  {
+    "phase": "load",
+    "origin": "https://www.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1563.14544
+  },
+  {
+    "phase": "load",
+    "origin": "https://csvjson.com",
+    "method": "GET",
+    "type": "Other",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1563.255458
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://googleads.g.doubleclick.net",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1564.778228
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://www.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1564.778639
+  },
+  {
+    "phase": "C04-copy",
+    "origin": "https://www.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1564.781972
+  },
+  {
+    "phase": "C06-paste",
+    "origin": "https://googleads.g.doubleclick.net",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1566.381374
+  },
+  {
+    "phase": "C06-paste",
+    "origin": "https://www.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1566.38206
+  },
+  {
+    "phase": "C06-paste",
+    "origin": "https://googleads.g.doubleclick.net",
+    "method": "GET",
+    "type": "Script",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1566.392054
+  },
+  {
+    "phase": "C06-paste",
+    "origin": "https://www.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1566.39268
+  },
+  {
+    "phase": "C06-paste",
+    "origin": "https://www.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1566.39645
+  },
+  {
+    "phase": "C06-paste",
+    "origin": "https://www.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "none",
+    "time": 1566.396786
+  },
+  {
+    "phase": "C06-paste",
+    "origin": "https://analytics.google.com",
+    "method": "POST",
+    "type": "Fetch",
+    "redirect": false,
+    "marker": false,
+    "payload": "visible",
+    "time": 1568.146146
+  }
+]

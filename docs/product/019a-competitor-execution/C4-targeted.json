@@ -1,0 +1,42 @@
+{
+  "id": "C4",
+  "url": "https://www.browserling.com/tools/csv-to-json",
+  "date": "2026-12-24T12:16:08.927Z",
+  "browser": "159.0.8154.113",
+  "results": [],
+  "controls": [
+    {
+      "selector": "#csv-to-json-text",
+      "value": null,
+      "rect": [
+        494.96875,
+        570.953125,
+        450,
+        200
+      ],
+      "top": {
+        "tag": "DIV",
+        "id": "blackFridayOverlay",
+        "cls": ""
+      },
+      "disabled": false
+    },
+    {
+      "selector": "#csv-to-json-submit",
+      "value": "Convert!",
+      "rect": [
+        628.328125,
+        787.953125,
+        60.390625,
+        25
+      ],
+      "top": {
+        "tag": "DIV",
+        "id": "blackFridayOverlay",
+        "cls": ""
+      },
+      "disabled": false
+    }
+  ],
+  "reverse": "/tools/json-to-csv"
+}

@@ -1,0 +1,94 @@
+{
+  "kind": "synthetic",
+  "property": "https://www.v7luck.com",
+  "scopeSnapshotDate": "2026-12-01",
+  "scopePaths": [
+    "/",
+    "/office/csv-json/",
+    "/developer/json-formatter/",
+    "/office/pdf-merge/",
+    "/office/text-cleanup/",
+    "/office/pdf-organizer/"
+  ],
+  "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-30",
+    "dataThrough": "2026-12-31",
+    "searchTimezone": "America/Los_Angeles",
+    "indexCheckedOn": "2026-12-31"
+  },
+  "pages": [
+    {
+      "path": "/",
+      "indexed": true,
+      "impressions": 1000,
+      "clicks": 50,
+      "averagePosition": 4
+    },
+    {
+      "path": "/office/csv-json/",
+      "indexed": true,
+      "impressions": 500,
+      "clicks": 10,
+      "averagePosition": 8
+    },
+    {
+      "path": "/developer/json-formatter/",
+      "indexed": true,
+      "impressions": 100,
+      "clicks": 3,
+      "averagePosition": 20
+    },
+    {
+      "path": "/office/pdf-merge/",
+      "indexed": true,
+      "impressions": 10,
+      "clicks": 0,
+      "averagePosition": 12
+    },
+    {
+      "path": "/office/text-cleanup/",
+      "indexed": false,
+      "impressions": 0,
+      "clicks": 0,
+      "averagePosition": null
+    },
+    {
+      "path": "/office/pdf-organizer/",
+      "indexed": null,
+      "impressions": null,
+      "clicks": null,
+      "averagePosition": null
+    }
+  ],
+  "commercial": {
+    "status": "available",
+    "currency": "USD",
+    "rows": [
+      {
+        "country": "US",
+        "path": "/",
+        "reportPageViews": 2000,
+        "estimatedEarnings": 12
+      },
+      {
+        "country": "GB",
+        "path": "/",
+        "reportPageViews": 20,
+        "estimatedEarnings": 1
+      },
+      {
+        "country": "CA",
+        "path": "/",
+        "reportPageViews": 0,
+        "estimatedEarnings": 0
+      },
+      {
+        "country": "AU",
+        "path": "/",
+        "reportPageViews": null,
+        "estimatedEarnings": null
+      }
+    ]
+  }
+}

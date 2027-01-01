@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { consumeToolTransfer } from "@/utils/toolTransfer"
+
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import ToolPageLayout from '@/components/layout/ToolPageLayout.vue'
 import { tableErrors } from '@/utils/csvJson'
@@ -66,7 +68,12 @@ async function copy() {
     copying.value = false
   }
 }
-onMounted(() => window.addEventListener('pagehide', release))
+function fillExample() {
+  if (input.value) { status.value='当前输入已保留，请清空后试用示例。'; return }
+  const separator = format.value === 'csv' ? ',' : '\t'
+  input.value = [['编号','姓名'],['001','小明']].map(row=>row.join(separator)).join('\n')
+}
+onMounted(() => { window.addEventListener('pagehide', release); const data = consumeToolTransfer('markdown-table'); if (data?.kind === 'text' && !input.value) { format.value='csv'; firstRowIsHeader.value=data.hasHeader??true; input.value=data.text } })
 onBeforeUnmount(() => {
   window.removeEventListener('pagehide', release)
   release()
@@ -94,7 +101,7 @@ onBeforeUnmount(() => {
         <p id="markdown-table-help">从表格软件复制单元格可直接使用 TSV。最多 1,000 条数据、100 列和 100,000 个 UTF-16 码元。内容仅在浏览器本地处理。</p>
         <div class="actions">
           <button class="primary" type="submit" :disabled="composing">转换为 Markdown</button>
-          <button type="button" :disabled="composing || !input" @click="clear">清空</button>
+          <button type="button" :disabled="composing" @click="fillExample">填入示例</button><button type="button" :disabled="composing || !input" @click="clear">清空</button>
         </div>
         <p id="markdown-table-error" role="alert">{{ error }}</p>
       </form>
@@ -125,9 +132,9 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.markdown-tool, .input-form, .result-panel { display: grid; gap: 12px; min-width: 0; }
+.markdown-tool, .input-form, .result-panel { display: grid; grid-template-columns:minmax(0,1fr); gap: 12px; min-width: 0; }
 .format-options, .actions { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; }
-.format-field { display: grid; gap: 6px; min-width: 0; }
+.format-field { display: grid; grid-template-columns:minmax(0,1fr); gap: 6px; min-width: 0; max-width:100%; }
 .header-option { display: inline-flex; gap: 8px; min-height: 44px; align-items: center; }
 label { font-weight: 650; }
 textarea, select, button {

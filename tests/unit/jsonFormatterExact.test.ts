@@ -71,3 +71,13 @@ test('J1～J12 保持两模式输出和限制，只有实际序列化的负零�
   expect(run('{"n":-0,"n":1}', false)).toEqual({ status: 'converted', output: '{"n":1}' })
   expect(run('[-0,1e400]', false)).toEqual({ status: 'error', code: 'non-finite-number' })
 })
+
+test('原生诊断兼容重复键和合法转义，失败位置与精确模式语义独立', () => {
+  const input = '{"a":1,"a":"\\u0000",\r\n"bad":}'
+  const run = (source: string, preserveNumbers = false) => processJson({ input: source, action: 'validate', indent: 2, diagnostics: true, preserveNumbers })
+  expect(run(input)).toEqual({ status: 'error', code: 'invalid-json', detection: { offset: input.lastIndexOf('}') } })
+  expect(run(input, true)).toMatchObject({ status: 'error', code: 'duplicate-key' })
+  expect(run('{"a":1,"a":"\\ud800"}')).toEqual({ status: 'validated' })
+  const nearLimit = '["' + 'a'.repeat(99_990) + '",]'
+  expect(run(nearLimit)).toEqual({ status: 'error', code: 'invalid-json', detection: { offset: nearLimit.length - 1 } })
+})

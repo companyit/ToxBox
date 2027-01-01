@@ -1,0 +1,3079 @@
+{
+  "config": {
+    "argv": [
+      "/Users/user/.local/share/fnm/node-versions/v24.21.0/installation/bin/node",
+      "/Users/user/development/ToxBox/ToolHug-013/node_modules/.bin/playwright",
+      "test",
+      "e2e/ipv4-subnet.spec.ts",
+      "e2e/ui-layout.spec.ts",
+      "e2e/text-cleanup.spec.ts",
+      "e2e/ad-slot.spec.ts",
+      "e2e/commercial-preparation.spec.ts",
+      "e2e/batch-c5-presets.spec.ts",
+      "e2e/batch-c6-english.spec.ts",
+      "--project=chromium",
+      "--project=webkit",
+      "--workers=4",
+      "--grep",
+      "CIDR|网段关系|仅输掩码|F44-SUMMARY|CLEAN 键盘|E103|E104|默认值、示例|English"
+    ],
+    "configFile": "/Users/user/development/ToxBox/ToolHug-013/playwright.config.ts",
+    "rootDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 900000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/109/browser-fixed/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/109/browser-fixed/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/109/browser-fixed/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/109/browser-fixed/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/109/browser-fixed/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/109/browser-fixed/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/109/browser-fixed/html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 4,
+    "webServer": {
+      "command": "npm run preview:local -- --host 127.0.0.1 --port 4177 --strictPort",
+      "url": "http://127.0.0.1:4177/",
+      "reuseExistingServer": false,
+      "timeout": 60000,
+      "gracefulShutdown": {
+        "signal": "SIGTERM",
+        "timeout": 5000
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "ad-slot.spec.ts",
+      "file": "ad-slot.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E103 all static and hydrated routes have zero ad elements or space",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9270,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:14.085Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "slot-gap-measurements",
+                      "contentType": "application/json",
+                      "body": "W3sicm91dGUiOiJmaWxlLXRyYW5zbGF0aW9uIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiZmlsZS10cmFuc2xhdGlvbiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJpbWFnZS1vY3IiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJpbWFnZS1vY3IiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoicGRmLWNvbXByZXNzIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoicGRmLWNvbXByZXNzIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImV4Y2VsLWNzdiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImV4Y2VsLWNzdiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJjc3Ytdmlld2VyIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiY3N2LXZpZXdlciIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJpbWFnZS1jcm9wIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaW1hZ2UtY3JvcCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJwZGYtb3JnYW5pemVyIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoicGRmLW9yZ2FuaXplciIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ0ZXh0LXdvcmtiZW5jaCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtd29ya2JlbmNoIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtZGlmZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtZGlmZiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJyZWNvcmQtZGlmZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InJlY29yZC1kaWZmIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImZpbGUtZGlmZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImZpbGUtZGlmZiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLXlhbWwiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLXlhbWwiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoibmRqc29uIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoibmRqc29uIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImNyb24tcHJldmlldyIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImNyb24tcHJldmlldyIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJyZWdleC10ZXN0ZXIiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJyZWdleC10ZXN0ZXIiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXJsLXF1ZXJ5Iiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXJsLXF1ZXJ5Iiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImlwdjQtc3VibmV0Iiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaXB2NC1zdWJuZXQiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoianNvbi1yZWRhY3QiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLXJlZGFjdCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLWRpZmYiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLWRpZmYiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaW1hZ2UtY29udmVydCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImltYWdlLWNvbnZlcnQiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaW1hZ2VzLXRvLXBkZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImltYWdlcy10by1wZGYiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiZGF0ZS1jYWxjdWxhdG9yIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiZGF0ZS1jYWxjdWxhdG9yIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1tZXJnZSIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1tZXJnZSIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ3b3JkLXRvLXBkZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6IndvcmQtdG8tcGRmIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1zcGxpdCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1zcGxpdCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ0ZXh0LWNsZWFudXAiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ0ZXh0LWNsZWFudXAiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoibWFya2Rvd24tdGFibGUiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJtYXJrZG93bi10YWJsZSIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJjc3YtanNvbiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjAsImV4cGVjdGVkIjoyMH0seyJyb3V0ZSI6ImNzdi1qc29uIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjAsImV4cGVjdGVkIjoyMH0seyJyb3V0ZSI6InRleHQtc3RhdGlzdGljcyIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtc3RhdGlzdGljcyIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLWZvcm1hdHRlciIsIndpZHRoIjozNzUsImFjdHVhbCI6MjAsImV4cGVjdGVkIjoyMH0seyJyb3V0ZSI6Impzb24tZm9ybWF0dGVyIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjAsImV4cGVjdGVkIjoyMH0seyJyb3V0ZSI6InVybC1lbmNvZGVyIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXJsLWVuY29kZXIiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidG90cCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRvdHAiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiYmFzZTY0Iiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiYmFzZTY0Iiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRpbWVzdGFtcCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRpbWVzdGFtcCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ1dWlkIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXVpZCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJlbi1qc29uLWZvcm1hdHRlciIsIndpZHRoIjozNzUsImFjdHVhbCI6MTYsImV4cGVjdGVkIjoxNn0seyJyb3V0ZSI6ImVuLWpzb24tZm9ybWF0dGVyIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MTYsImV4cGVjdGVkIjoxNn0seyJyb3V0ZSI6ImVuLWNzdi1qc29uIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoxNiwiZXhwZWN0ZWQiOjE2fSx7InJvdXRlIjoiZW4tY3N2LWpzb24iLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoxNiwiZXhwZWN0ZWQiOjE2fSx7InJvdXRlIjoiY3N2LXRvLWpzb24tbGVhZGluZy16ZXJvcyIsIndpZHRoIjozNzUsImFjdHVhbCI6MjAsImV4cGVjdGVkIjoyMH0seyJyb3V0ZSI6ImNzdi10by1qc29uLWxlYWRpbmctemVyb3MiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyMCwiZXhwZWN0ZWQiOjIwfSx7InJvdXRlIjoibmVzdGVkLWpzb24tdG8tY3N2Iiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyMCwiZXhwZWN0ZWQiOjIwfSx7InJvdXRlIjoibmVzdGVkLWpzb24tdG8tY3N2Iiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjAsImV4cGVjdGVkIjoyMH0seyJyb3V0ZSI6Impzb24tYmlnaW50LWZvcm1hdHRlciIsIndpZHRoIjozNzUsImFjdHVhbCI6MjAsImV4cGVjdGVkIjoyMH0seyJyb3V0ZSI6Impzb24tYmlnaW50LWZvcm1hdHRlciIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjIwLCJleHBlY3RlZCI6MjB9XQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72a9d5587a086d79131f-69fcaea43c27fada66bb",
+          "file": "ad-slot.spec.ts",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "E103 navigation, sensitive tool and hash changes never insert an ad slot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 703,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:23.592Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72a9d5587a086d79131f-8f574dbd3961e5987c89",
+          "file": "ad-slot.spec.ts",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "E103 locally enabled synthetic slot reserves stable geometry before and after content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 944,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:24.307Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "enabled-fixture-geometry",
+                      "contentType": "application/json",
+                      "body": "W3sid2lkdGgiOjMyMCwiaGVpZ2h0IjoxMDAsImRvd25zdHJlYW1CZWZvcmUiOjIyNCwiZG93bnN0cmVhbUFmdGVyIjoyMjQsIm1lYXN1cmVkQ0xTIjowfSx7IndpZHRoIjozNzUsImhlaWdodCI6MTAwLCJkb3duc3RyZWFtQmVmb3JlIjoyMjQsImRvd25zdHJlYW1BZnRlciI6MjI0LCJtZWFzdXJlZENMUyI6MH0seyJ3aWR0aCI6NzY4LCJoZWlnaHQiOjEyMCwiZG93bnN0cmVhbUJlZm9yZSI6MjQ0LCJkb3duc3RyZWFtQWZ0ZXIiOjI0NCwibWVhc3VyZWRDTFMiOjB9LHsid2lkdGgiOjE0NDAsImhlaWdodCI6MTIwLCJkb3duc3RyZWFtQmVmb3JlIjoyNDQsImRvd25zdHJlYW1BZnRlciI6MjQ0LCJtZWFzdXJlZENMUyI6MH1d"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72a9d5587a086d79131f-ebe22722512282415eea",
+          "file": "ad-slot.spec.ts",
+          "line": 83,
+          "column": 1
+        },
+        {
+          "title": "E103 all static and hydrated routes have zero ad elements or space",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9136,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:21.989Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "slot-gap-measurements",
+                      "contentType": "application/json",
+                      "body": "W3sicm91dGUiOiJmaWxlLXRyYW5zbGF0aW9uIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiZmlsZS10cmFuc2xhdGlvbiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJpbWFnZS1vY3IiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJpbWFnZS1vY3IiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoicGRmLWNvbXByZXNzIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoicGRmLWNvbXByZXNzIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImV4Y2VsLWNzdiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImV4Y2VsLWNzdiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJjc3Ytdmlld2VyIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiY3N2LXZpZXdlciIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJpbWFnZS1jcm9wIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaW1hZ2UtY3JvcCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJwZGYtb3JnYW5pemVyIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoicGRmLW9yZ2FuaXplciIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ0ZXh0LXdvcmtiZW5jaCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtd29ya2JlbmNoIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtZGlmZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtZGlmZiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJyZWNvcmQtZGlmZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InJlY29yZC1kaWZmIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImZpbGUtZGlmZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImZpbGUtZGlmZiIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLXlhbWwiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLXlhbWwiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoibmRqc29uIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoibmRqc29uIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImNyb24tcHJldmlldyIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImNyb24tcHJldmlldyIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJyZWdleC10ZXN0ZXIiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJyZWdleC10ZXN0ZXIiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXJsLXF1ZXJ5Iiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXJsLXF1ZXJ5Iiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImlwdjQtc3VibmV0Iiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaXB2NC1zdWJuZXQiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoianNvbi1yZWRhY3QiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLXJlZGFjdCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLWRpZmYiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLWRpZmYiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaW1hZ2UtY29udmVydCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImltYWdlLWNvbnZlcnQiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiaW1hZ2VzLXRvLXBkZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6ImltYWdlcy10by1wZGYiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiZGF0ZS1jYWxjdWxhdG9yIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiZGF0ZS1jYWxjdWxhdG9yIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1tZXJnZSIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1tZXJnZSIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ3b3JkLXRvLXBkZiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6IndvcmQtdG8tcGRmIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1zcGxpdCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InBkZi1zcGxpdCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ0ZXh0LWNsZWFudXAiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ0ZXh0LWNsZWFudXAiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoibWFya2Rvd24tdGFibGUiLCJ3aWR0aCI6Mzc1LCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJtYXJrZG93bi10YWJsZSIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJjc3YtanNvbiIsIndpZHRoIjozNzUsImFjdHVhbCI6MjAsImV4cGVjdGVkIjoyMH0seyJyb3V0ZSI6ImNzdi1qc29uIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjAsImV4cGVjdGVkIjoyMH0seyJyb3V0ZSI6InRleHQtc3RhdGlzdGljcyIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRleHQtc3RhdGlzdGljcyIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJqc29uLWZvcm1hdHRlciIsIndpZHRoIjozNzUsImFjdHVhbCI6MjAsImV4cGVjdGVkIjoyMH0seyJyb3V0ZSI6Impzb24tZm9ybWF0dGVyIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjAsImV4cGVjdGVkIjoyMH0seyJyb3V0ZSI6InVybC1lbmNvZGVyIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXJsLWVuY29kZXIiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidG90cCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRvdHAiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiYmFzZTY0Iiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoiYmFzZTY0Iiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRpbWVzdGFtcCIsIndpZHRoIjozNzUsImFjdHVhbCI6MjQsImV4cGVjdGVkIjoyNH0seyJyb3V0ZSI6InRpbWVzdGFtcCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJ1dWlkIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyNCwiZXhwZWN0ZWQiOjI0fSx7InJvdXRlIjoidXVpZCIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjI0LCJleHBlY3RlZCI6MjR9LHsicm91dGUiOiJlbi1qc29uLWZvcm1hdHRlciIsIndpZHRoIjozNzUsImFjdHVhbCI6MTYsImV4cGVjdGVkIjoxNn0seyJyb3V0ZSI6ImVuLWpzb24tZm9ybWF0dGVyIiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MTYsImV4cGVjdGVkIjoxNn0seyJyb3V0ZSI6ImVuLWNzdi1qc29uIiwid2lkdGgiOjM3NSwiYWN0dWFsIjoxNiwiZXhwZWN0ZWQiOjE2fSx7InJvdXRlIjoiZW4tY3N2LWpzb24iLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoxNiwiZXhwZWN0ZWQiOjE2fSx7InJvdXRlIjoiY3N2LXRvLWpzb24tbGVhZGluZy16ZXJvcyIsIndpZHRoIjozNzUsImFjdHVhbCI6MjAsImV4cGVjdGVkIjoyMH0seyJyb3V0ZSI6ImNzdi10by1qc29uLWxlYWRpbmctemVyb3MiLCJ3aWR0aCI6MTQ0MCwiYWN0dWFsIjoyMCwiZXhwZWN0ZWQiOjIwfSx7InJvdXRlIjoibmVzdGVkLWpzb24tdG8tY3N2Iiwid2lkdGgiOjM3NSwiYWN0dWFsIjoyMCwiZXhwZWN0ZWQiOjIwfSx7InJvdXRlIjoibmVzdGVkLWpzb24tdG8tY3N2Iiwid2lkdGgiOjE0NDAsImFjdHVhbCI6MjAsImV4cGVjdGVkIjoyMH0seyJyb3V0ZSI6Impzb24tYmlnaW50LWZvcm1hdHRlciIsIndpZHRoIjozNzUsImFjdHVhbCI6MjAsImV4cGVjdGVkIjoyMH0seyJyb3V0ZSI6Impzb24tYmlnaW50LWZvcm1hdHRlciIsIndpZHRoIjoxNDQwLCJhY3R1YWwiOjIwLCJleHBlY3RlZCI6MjB9XQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72a9d5587a086d79131f-9d0fcbe1e9ddfd980c03",
+          "file": "ad-slot.spec.ts",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "E103 navigation, sensitive tool and hash changes never insert an ad slot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 823,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:31.462Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72a9d5587a086d79131f-091f465b1d4a25e0bde3",
+          "file": "ad-slot.spec.ts",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "E103 locally enabled synthetic slot reserves stable geometry before and after content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1018,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:32.298Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "enabled-fixture-geometry",
+                      "contentType": "application/json",
+                      "body": "W3sid2lkdGgiOjMyMCwiaGVpZ2h0IjoxMDAsImRvd25zdHJlYW1CZWZvcmUiOjIyNCwiZG93bnN0cmVhbUFmdGVyIjoyMjQsIm1lYXN1cmVkQ0xTIjpudWxsfSx7IndpZHRoIjozNzUsImhlaWdodCI6MTAwLCJkb3duc3RyZWFtQmVmb3JlIjoyMjQsImRvd25zdHJlYW1BZnRlciI6MjI0LCJtZWFzdXJlZENMUyI6bnVsbH0seyJ3aWR0aCI6NzY4LCJoZWlnaHQiOjEyMCwiZG93bnN0cmVhbUJlZm9yZSI6MjQ0LCJkb3duc3RyZWFtQWZ0ZXIiOjI0NCwibWVhc3VyZWRDTFMiOm51bGx9LHsid2lkdGgiOjE0NDAsImhlaWdodCI6MTIwLCJkb3duc3RyZWFtQmVmb3JlIjoyNDQsImRvd25zdHJlYW1BZnRlciI6MjQ0LCJtZWFzdXJlZENMUyI6bnVsbH1d"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72a9d5587a086d79131f-1623b422998bd0867493",
+          "file": "ad-slot.spec.ts",
+          "line": 83,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "batch-c5-presets.spec.ts",
+      "file": "batch-c5-presets.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "csv-to-json-leading-zeros · 默认值、示例、实际转换、清空与返回",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1325,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:13.992Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "251b0fa9af440108cf8d-5da71411e5727eb63056",
+          "file": "batch-c5-presets.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "nested-json-to-csv · 默认值、示例、实际转换、清空与返回",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1078,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:15.648Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "251b0fa9af440108cf8d-7fdefddb318d391cb970",
+          "file": "batch-c5-presets.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "json-bigint-formatter · 默认值、示例、实际转换、清空与返回",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1073,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:16.740Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "251b0fa9af440108cf8d-6df09b00f50ee7e732a4",
+          "file": "batch-c5-presets.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "csv-to-json-leading-zeros · 默认值、示例、实际转换、清空与返回",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 1286,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:22.621Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "251b0fa9af440108cf8d-b02f7e5a75eafeee6338",
+          "file": "batch-c5-presets.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "nested-json-to-csv · 默认值、示例、实际转换、清空与返回",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 844,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:24.241Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "251b0fa9af440108cf8d-ce94ee167bb7a60bf32b",
+          "file": "batch-c5-presets.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "json-bigint-formatter · 默认值、示例、实际转换、清空与返回",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 1124,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:25.100Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "251b0fa9af440108cf8d-a387af76f258b39ad2f2",
+          "file": "batch-c5-presets.spec.ts",
+          "line": 6,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "batch-c6-english.spec.ts",
+      "file": "batch-c6-english.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "English home navigation and language pairs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1202,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:13.992Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6203dba4c6a222a10142-2b5045b196f81f20b6e2",
+          "file": "batch-c6-english.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "English JSON exact, native error, validation, sample protection and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 990,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:15.525Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6203dba4c6a222a10142-770a1b5e93d2e8bd911a",
+          "file": "batch-c6-english.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "English CSV both directions, preview, download and local error",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 687,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:16.523Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6203dba4c6a222a10142-fe88aee352f1d4a3c67f",
+          "file": "batch-c6-english.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "English copy and download preserve exact text, language switch clears draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 749,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:17.219Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6203dba4c6a222a10142-40b1b633bbdef6f3725e",
+          "file": "batch-c6-english.spec.ts",
+          "line": 70,
+          "column": 1
+        },
+        {
+          "title": "English home navigation and language pairs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1081,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:25.653Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6203dba4c6a222a10142-6fad375fe0bb8372fbc7",
+          "file": "batch-c6-english.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "English JSON exact, native error, validation, sample protection and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 888,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:27.018Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6203dba4c6a222a10142-61b83c5f333ee97a852e",
+          "file": "batch-c6-english.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "English CSV both directions, preview, download and local error",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 766,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:27.918Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6203dba4c6a222a10142-052b987e51bbf8a37ead",
+          "file": "batch-c6-english.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "English copy and download preserve exact text, language switch clears draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1090,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:28.704Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6203dba4c6a222a10142-0a8348df009a6c41d5ab",
+          "file": "batch-c6-english.spec.ts",
+          "line": 70,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "commercial-preparation.spec.ts",
+      "file": "commercial-preparation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E104 disabled commercial configuration across every preview route",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 7111,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:13.971Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "checked-routes",
+                      "contentType": "application/json",
+                      "body": "WyJob21lIiwiZmlsZS10cmFuc2xhdGlvbiIsImltYWdlLW9jciIsInBkZi1jb21wcmVzcyIsImV4Y2VsLWNzdiIsImNzdi12aWV3ZXIiLCJpbWFnZS1jcm9wIiwicGRmLW9yZ2FuaXplciIsInRleHQtd29ya2JlbmNoIiwidGV4dC1kaWZmIiwicmVjb3JkLWRpZmYiLCJmaWxlLWRpZmYiLCJqc29uLXlhbWwiLCJuZGpzb24iLCJjcm9uLXByZXZpZXciLCJyZWdleC10ZXN0ZXIiLCJ1cmwtcXVlcnkiLCJpcHY0LXN1Ym5ldCIsImpzb24tcmVkYWN0IiwianNvbi1kaWZmIiwiaW1hZ2UtY29udmVydCIsImltYWdlcy10by1wZGYiLCJkYXRlLWNhbGN1bGF0b3IiLCJwZGYtbWVyZ2UiLCJ3b3JkLXRvLXBkZiIsInBkZi1zcGxpdCIsInRleHQtY2xlYW51cCIsIm1hcmtkb3duLXRhYmxlIiwiY3N2LWpzb24iLCJvZmZpY2UiLCJ0ZXh0LXN0YXRpc3RpY3MiLCJkZXZlbG9wZXIiLCJqc29uLWZvcm1hdHRlciIsInVybC1lbmNvZGVyIiwidG90cCIsImJhc2U2NCIsInRpbWVzdGFtcCIsInV1aWQiLCJhYm91dCIsImNvbnRhY3QiLCJ0ZXJtcyIsInByaXZhY3kiLCJlbi1ob21lIiwiZW4tanNvbi1mb3JtYXR0ZXIiLCJlbi1jc3YtanNvbiIsImNzdi10by1qc29uLWxlYWRpbmctemVyb3MiLCJuZXN0ZWQtanNvbi10by1jc3YiLCJqc29uLWJpZ2ludC1mb3JtYXR0ZXIiLCJub3QtZm91bmQiXQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6e1c834254aad8516e57-f8338fa743d485d0c2bf",
+          "file": "commercial-preparation.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "E104 about page has no commercial placeholder and unpublished ads.txt is absent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 652,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:21.431Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6e1c834254aad8516e57-b9bcff63770e98d97614",
+          "file": "commercial-preparation.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "E104 disabled commercial configuration across every preview route",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 6101,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:26.236Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "checked-routes",
+                      "contentType": "application/json",
+                      "body": "WyJob21lIiwiZmlsZS10cmFuc2xhdGlvbiIsImltYWdlLW9jciIsInBkZi1jb21wcmVzcyIsImV4Y2VsLWNzdiIsImNzdi12aWV3ZXIiLCJpbWFnZS1jcm9wIiwicGRmLW9yZ2FuaXplciIsInRleHQtd29ya2JlbmNoIiwidGV4dC1kaWZmIiwicmVjb3JkLWRpZmYiLCJmaWxlLWRpZmYiLCJqc29uLXlhbWwiLCJuZGpzb24iLCJjcm9uLXByZXZpZXciLCJyZWdleC10ZXN0ZXIiLCJ1cmwtcXVlcnkiLCJpcHY0LXN1Ym5ldCIsImpzb24tcmVkYWN0IiwianNvbi1kaWZmIiwiaW1hZ2UtY29udmVydCIsImltYWdlcy10by1wZGYiLCJkYXRlLWNhbGN1bGF0b3IiLCJwZGYtbWVyZ2UiLCJ3b3JkLXRvLXBkZiIsInBkZi1zcGxpdCIsInRleHQtY2xlYW51cCIsIm1hcmtkb3duLXRhYmxlIiwiY3N2LWpzb24iLCJvZmZpY2UiLCJ0ZXh0LXN0YXRpc3RpY3MiLCJkZXZlbG9wZXIiLCJqc29uLWZvcm1hdHRlciIsInVybC1lbmNvZGVyIiwidG90cCIsImJhc2U2NCIsInRpbWVzdGFtcCIsInV1aWQiLCJhYm91dCIsImNvbnRhY3QiLCJ0ZXJtcyIsInByaXZhY3kiLCJlbi1ob21lIiwiZW4tanNvbi1mb3JtYXR0ZXIiLCJlbi1jc3YtanNvbiIsImNzdi10by1qc29uLWxlYWRpbmctemVyb3MiLCJuZXN0ZWQtanNvbi10by1jc3YiLCJqc29uLWJpZ2ludC1mb3JtYXR0ZXIiLCJub3QtZm91bmQiXQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6e1c834254aad8516e57-2073d40e240bfab254bb",
+          "file": "commercial-preparation.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "E104 about page has no commercial placeholder and unpublished ads.txt is absent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 542,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:32.345Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6e1c834254aad8516e57-dde33b51ea7636eaa696",
+          "file": "commercial-preparation.spec.ts",
+          "line": 19,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ipv4-subnet.spec.ts",
+      "file": "ipv4-subnet.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "从首页查找 CIDR 工具，换算、复制与离页清理",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 700,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:17.830Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90eab57065bab43cf20e-324e1fe561b0ef056ec1",
+          "file": "ipv4-subnet.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "同页合并多条 CIDR，复制精确结果并报告坏行",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 675,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:18.534Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90eab57065bab43cf20e-d814b84d980f94ff17c8",
+          "file": "ipv4-subnet.spec.ts",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "搜索网段关系，键盘切换并复制归一化的交集报告",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 770,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:19.216Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90eab57065bab43cf20e-eb3452f0506c9b3d0997",
+          "file": "ipv4-subnet.spec.ts",
+          "line": 94,
+          "column": 1
+        },
+        {
+          "title": "仅输掩码仍可换算，复制失败可手动复制",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 629,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:19.993Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90eab57065bab43cf20e-b9f07ddaf4547ca424ef",
+          "file": "ipv4-subnet.spec.ts",
+          "line": 137,
+          "column": 1
+        },
+        {
+          "title": "按地址范围找到工具，同页切换后精确转换并只复制 CIDR 行",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 693,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:20.633Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90eab57065bab43cf20e-c83ed5aebd4b6e0c87ca",
+          "file": "ipv4-subnet.spec.ts",
+          "line": 157,
+          "column": 1
+        },
+        {
+          "title": "从首页查找 CIDR 工具，换算、复制与离页清理",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1296,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:30.321Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90eab57065bab43cf20e-0b927ee4100136d35782",
+          "file": "ipv4-subnet.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "同页合并多条 CIDR，复制精确结果并报告坏行",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 915,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:32.002Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90eab57065bab43cf20e-ae04d1243d993017ba3a",
+          "file": "ipv4-subnet.spec.ts",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "搜索网段关系，键盘切换并复制归一化的交集报告",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 705,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:32.931Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90eab57065bab43cf20e-a75783db0225a5262c4a",
+          "file": "ipv4-subnet.spec.ts",
+          "line": 94,
+          "column": 1
+        },
+        {
+          "title": "仅输掩码仍可换算，复制失败可手动复制",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 467,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:33.643Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90eab57065bab43cf20e-5337cfe49fbbd588b8d0",
+          "file": "ipv4-subnet.spec.ts",
+          "line": 137,
+          "column": 1
+        },
+        {
+          "title": "按地址范围找到工具，同页切换后精确转换并只复制 CIDR 行",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 547,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:34.115Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90eab57065bab43cf20e-4fedc7698028f237cb96",
+          "file": "ipv4-subnet.spec.ts",
+          "line": 157,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "text-cleanup.spec.ts",
+      "file": "text-cleanup.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CLEAN 键盘、超限与复制失败、离页清理及搜索入口",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1003,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:17.986Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "917a7f9c53d6a73a740c-2a106f1e2ff138949f47",
+          "file": "text-cleanup.spec.ts",
+          "line": 47,
+          "column": 1
+        },
+        {
+          "title": "CLEAN 键盘、超限与复制失败、离页清理及搜索入口",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1465,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:29.812Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "917a7f9c53d6a73a740c-62680fbdc1314b132843",
+          "file": "text-cleanup.spec.ts",
+          "line": 47,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ui-layout.spec.ts",
+      "file": "ui-layout.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "F44-SUMMARY 320",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1008,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:19.017Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MzIwLCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4IjoxNiwieSI6MTY2Ny42MjUsImRvY3VtZW50WSI6MTY2Ny42MjUsIndpZHRoIjoyODgsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjE2LCJ5IjoxNjY3LjYyNSwiZG9jdW1lbnRZIjoxNjY3LjYyNSwid2lkdGgiOjI4OCwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjE2LCJ5IjoxMzY3LjYyNSwiZG9jdW1lbnRZIjoxMzY3LjYyNSwid2lkdGgiOjI4OCwiaGVpZ2h0IjozNDZ9LCJmb290ZXIiOnsieCI6MCwieSI6MzcyMi4wNDY4NzUsImRvY3VtZW50WSI6MzcyMi4wNDY4NzUsIndpZHRoIjozMjAsImhlaWdodCI6MjIzLjc4MTI1fSwiaW5wdXQiOnsieCI6MzMsInkiOjQwNy42NzE4NzUsImRvY3VtZW50WSI6NDA3LjY3MTg3NSwid2lkdGgiOjI1NCwiaGVpZ2h0IjoyMjR9LCJzdGF0aXN0aWNzIjp7IngiOjE2LCJ5Ijo4MTkuODU5Mzc1LCJkb2N1bWVudFkiOjgxOS44NTkzNzUsIndpZHRoIjoyODgsImhlaWdodCI6NTMxLjc2NTYyNX0sIm9wZW4iOmZhbHNlLCJtYXJrZXIiOiJub3JtYWwifSwib3BlbmVkIjp7InNjcm9sbFkiOjExNzksInN1bW1hcnkiOnsieCI6MTYsInkiOjQ4OC42MjUsImRvY3VtZW50WSI6MTY2Ny42MjUsIndpZHRoIjoyODgsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjE2LCJ5Ijo0ODguNjI1LCJkb2N1bWVudFkiOjE2NjcuNjI1LCJ3aWR0aCI6Mjg4LCJoZWlnaHQiOjM1MH0sInJ1bGVzIjp7IngiOjE2LCJ5IjoxODguNjI1LCJkb2N1bWVudFkiOjEzNjcuNjI1LCJ3aWR0aCI6Mjg4LCJoZWlnaHQiOjY1MH0sImZvb3RlciI6eyJ4IjowLCJ5IjoyODQ3LjA0Njg3NSwiZG9jdW1lbnRZIjo0MDI2LjA0Njg3NSwid2lkdGgiOjMyMCwiaGVpZ2h0IjoyMjMuNzgxMjV9LCJpbnB1dCI6eyJ4IjozMywieSI6LTc3MS4zMjgxMjUsImRvY3VtZW50WSI6NDA3LjY3MTg3NSwid2lkdGgiOjI1NCwiaGVpZ2h0IjoyMjR9LCJzdGF0aXN0aWNzIjp7IngiOjE2LCJ5IjotMzU5LjE0MDYyNSwiZG9jdW1lbnRZIjo4MTkuODU5Mzc1LCJ3aWR0aCI6Mjg4LCJoZWlnaHQiOjUzMS43NjU2MjV9LCJvcGVuIjp0cnVlLCJtYXJrZXIiOiJub3JtYWwifSwiZmluYWwiOnsic2Nyb2xsWSI6MTE5MCwic3VtbWFyeSI6eyJ4IjoxNiwieSI6NDc3LjYyNSwiZG9jdW1lbnRZIjoxNjY3LjYyNSwid2lkdGgiOjI4OCwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6MTYsInkiOjQ3Ny42MjUsImRvY3VtZW50WSI6MTY2Ny42MjUsIndpZHRoIjoyODgsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4IjoxNiwieSI6MTc3LjYyNSwiZG9jdW1lbnRZIjoxMzY3LjYyNSwid2lkdGgiOjI4OCwiaGVpZ2h0IjozNDZ9LCJmb290ZXIiOnsieCI6MCwieSI6MjUzMi4wNDY4NzUsImRvY3VtZW50WSI6MzcyMi4wNDY4NzUsIndpZHRoIjozMjAsImhlaWdodCI6MjIzLjc4MTI1fSwiaW5wdXQiOnsieCI6MzMsInkiOi03ODIuMzI4MTI1LCJkb2N1bWVudFkiOjQwNy42NzE4NzUsIndpZHRoIjoyNTQsImhlaWdodCI6MjI0fSwic3RhdGlzdGljcyI6eyJ4IjoxNiwieSI6LTM3MC4xNDA2MjUsImRvY3VtZW50WSI6ODE5Ljg1OTM3NSwid2lkdGgiOjI4OCwiaGVpZ2h0Ijo1MzEuNzY1NjI1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-f20fcb36eab50be6069c",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 375",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 717,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:20.037Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6Mzc1LCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4IjoyNywieSI6MTI4MC4yMzQzNzUsImRvY3VtZW50WSI6MTI4MC4yMzQzNzUsIndpZHRoIjozMjEsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjI3LCJ5IjoxMjgwLjIzNDM3NSwiZG9jdW1lbnRZIjoxMjgwLjIzNDM3NSwid2lkdGgiOjMyMSwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjI3LCJ5Ijo5ODAuMjM0Mzc1LCJkb2N1bWVudFkiOjk4MC4yMzQzNzUsIndpZHRoIjozMjEsImhlaWdodCI6MzQ2fSwiZm9vdGVyIjp7IngiOjAsInkiOjMyMzYuNjA5Mzc1LCJkb2N1bWVudFkiOjMyMzYuNjA5Mzc1LCJ3aWR0aCI6Mzc1LCJoZWlnaHQiOjE3NS43ODEyNX0sImlucHV0Ijp7IngiOjQ0LCJ5IjoyNjMuNjcxODc1LCJkb2N1bWVudFkiOjI2My42NzE4NzUsIndpZHRoIjoyODcsImhlaWdodCI6MjI0fSwic3RhdGlzdGljcyI6eyJ4IjoyNywieSI6NjIxLjg1OTM3NSwiZG9jdW1lbnRZIjo2MjEuODU5Mzc1LCJ3aWR0aCI6MzIxLCJoZWlnaHQiOjM0Mi4zNzV9LCJvcGVuIjpmYWxzZSwibWFya2VyIjoibm9ybWFsIn0sIm9wZW5lZCI6eyJzY3JvbGxZIjo4NDYsInN1bW1hcnkiOnsieCI6MjcsInkiOjQzNC4yMzQzNzUsImRvY3VtZW50WSI6MTI4MC4yMzQzNzUsIndpZHRoIjozMjEsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjI3LCJ5Ijo0MzQuMjM0Mzc1LCJkb2N1bWVudFkiOjEyODAuMjM0Mzc1LCJ3aWR0aCI6MzIxLCJoZWlnaHQiOjMyNn0sInJ1bGVzIjp7IngiOjI3LCJ5IjoxMzQuMjM0Mzc1LCJkb2N1bWVudFkiOjk4MC4yMzQzNzUsIndpZHRoIjozMjEsImhlaWdodCI6NjI2fSwiZm9vdGVyIjp7IngiOjAsInkiOjI2NzAuNjA5Mzc1LCJkb2N1bWVudFkiOjM1MTYuNjA5Mzc1LCJ3aWR0aCI6Mzc1LCJoZWlnaHQiOjE3NS43ODEyNX0sImlucHV0Ijp7IngiOjQ0LCJ5IjotNTgyLjMyODEyNSwiZG9jdW1lbnRZIjoyNjMuNjcxODc1LCJ3aWR0aCI6Mjg3LCJoZWlnaHQiOjIyNH0sInN0YXRpc3RpY3MiOnsieCI6MjcsInkiOi0yMjQuMTQwNjI1LCJkb2N1bWVudFkiOjYyMS44NTkzNzUsIndpZHRoIjozMjEsImhlaWdodCI6MzQyLjM3NX0sIm9wZW4iOnRydWUsIm1hcmtlciI6Im5vcm1hbCJ9LCJmaW5hbCI6eyJzY3JvbGxZIjo4NTcsInN1bW1hcnkiOnsieCI6MjcsInkiOjQyMy4yMzQzNzUsImRvY3VtZW50WSI6MTI4MC4yMzQzNzUsIndpZHRoIjozMjEsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjI3LCJ5Ijo0MjMuMjM0Mzc1LCJkb2N1bWVudFkiOjEyODAuMjM0Mzc1LCJ3aWR0aCI6MzIxLCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6MjcsInkiOjEyMy4yMzQzNzUsImRvY3VtZW50WSI6OTgwLjIzNDM3NSwid2lkdGgiOjMyMSwiaGVpZ2h0IjozNDZ9LCJmb290ZXIiOnsieCI6MCwieSI6MjM3OS42MDkzNzUsImRvY3VtZW50WSI6MzIzNi42MDkzNzUsIndpZHRoIjozNzUsImhlaWdodCI6MTc1Ljc4MTI1fSwiaW5wdXQiOnsieCI6NDQsInkiOi01OTMuMzI4MTI1LCJkb2N1bWVudFkiOjI2My42NzE4NzUsIndpZHRoIjoyODcsImhlaWdodCI6MjI0fSwic3RhdGlzdGljcyI6eyJ4IjoyNywieSI6LTIzNS4xNDA2MjUsImRvY3VtZW50WSI6NjIxLjg1OTM3NSwid2lkdGgiOjMyMSwiaGVpZ2h0IjozNDIuMzc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-31c386a9fd244e19d56d",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 652,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:20.764Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MzkwLCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4IjoyNywieSI6MTI2My4zNDM3NSwiZG9jdW1lbnRZIjoxMjYzLjM0Mzc1LCJ3aWR0aCI6MzM2LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjoyNywieSI6MTI2My4zNDM3NSwiZG9jdW1lbnRZIjoxMjYzLjM0Mzc1LCJ3aWR0aCI6MzM2LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6MjcsInkiOjk2My4zNDM3NSwiZG9jdW1lbnRZIjo5NjMuMzQzNzUsIndpZHRoIjozMzYsImhlaWdodCI6MzQ2fSwiZm9vdGVyIjp7IngiOjAsInkiOjMxOTQuOTY4NzUsImRvY3VtZW50WSI6MzE5NC45Njg3NSwid2lkdGgiOjM5MCwiaGVpZ2h0IjoxNzUuNzgxMjV9LCJpbnB1dCI6eyJ4Ijo0NCwieSI6MjQ2Ljc4MTI1LCJkb2N1bWVudFkiOjI0Ni43ODEyNSwid2lkdGgiOjMwMiwiaGVpZ2h0IjoyMjR9LCJzdGF0aXN0aWNzIjp7IngiOjI3LCJ5Ijo2MDQuOTY4NzUsImRvY3VtZW50WSI6NjA0Ljk2ODc1LCJ3aWR0aCI6MzM2LCJoZWlnaHQiOjM0Mi4zNzV9LCJvcGVuIjpmYWxzZSwibWFya2VyIjoibm9ybWFsIn0sIm9wZW5lZCI6eyJzY3JvbGxZIjo4MjksInN1bW1hcnkiOnsieCI6MjcsInkiOjQzNC4zNDM3NSwiZG9jdW1lbnRZIjoxMjYzLjM0Mzc1LCJ3aWR0aCI6MzM2LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjoyNywieSI6NDM0LjM0Mzc1LCJkb2N1bWVudFkiOjEyNjMuMzQzNzUsIndpZHRoIjozMzYsImhlaWdodCI6MzAyfSwicnVsZXMiOnsieCI6MjcsInkiOjEzNC4zNDM3NSwiZG9jdW1lbnRZIjo5NjMuMzQzNzUsIndpZHRoIjozMzYsImhlaWdodCI6NjAyfSwiZm9vdGVyIjp7IngiOjAsInkiOjI2MjEuOTY4NzUsImRvY3VtZW50WSI6MzQ1MC45Njg3NSwid2lkdGgiOjM5MCwiaGVpZ2h0IjoxNzUuNzgxMjV9LCJpbnB1dCI6eyJ4Ijo0NCwieSI6LTU4Mi4yMTg3NSwiZG9jdW1lbnRZIjoyNDYuNzgxMjUsIndpZHRoIjozMDIsImhlaWdodCI6MjI0fSwic3RhdGlzdGljcyI6eyJ4IjoyNywieSI6LTIyNC4wMzEyNSwiZG9jdW1lbnRZIjo2MDQuOTY4NzUsIndpZHRoIjozMzYsImhlaWdodCI6MzQyLjM3NX0sIm9wZW4iOnRydWUsIm1hcmtlciI6Im5vcm1hbCJ9LCJmaW5hbCI6eyJzY3JvbGxZIjo4NDAsInN1bW1hcnkiOnsieCI6MjcsInkiOjQyMy4zNDM3NSwiZG9jdW1lbnRZIjoxMjYzLjM0Mzc1LCJ3aWR0aCI6MzM2LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjoyNywieSI6NDIzLjM0Mzc1LCJkb2N1bWVudFkiOjEyNjMuMzQzNzUsIndpZHRoIjozMzYsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4IjoyNywieSI6MTIzLjM0Mzc1LCJkb2N1bWVudFkiOjk2My4zNDM3NSwid2lkdGgiOjMzNiwiaGVpZ2h0IjozNDZ9LCJmb290ZXIiOnsieCI6MCwieSI6MjM1NC45Njg3NSwiZG9jdW1lbnRZIjozMTk0Ljk2ODc1LCJ3aWR0aCI6MzkwLCJoZWlnaHQiOjE3NS43ODEyNX0sImlucHV0Ijp7IngiOjQ0LCJ5IjotNTkzLjIxODc1LCJkb2N1bWVudFkiOjI0Ni43ODEyNSwid2lkdGgiOjMwMiwiaGVpZ2h0IjoyMjR9LCJzdGF0aXN0aWNzIjp7IngiOjI3LCJ5IjotMjM1LjAzMTI1LCJkb2N1bWVudFkiOjYwNC45Njg3NSwid2lkdGgiOjMzNiwiaGVpZ2h0IjozNDIuMzc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-0f4e4ff0f58bdcc5304c",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 430",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 641,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:21.424Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6NDMwLCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4IjoyNywieSI6MTIzOS41NDY4NzUsImRvY3VtZW50WSI6MTIzOS41NDY4NzUsIndpZHRoIjozNzYsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjI3LCJ5IjoxMjM5LjU0Njg3NSwiZG9jdW1lbnRZIjoxMjM5LjU0Njg3NSwid2lkdGgiOjM3NiwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjI3LCJ5Ijo5MzkuNTQ2ODc1LCJkb2N1bWVudFkiOjkzOS41NDY4NzUsIndpZHRoIjozNzYsImhlaWdodCI6MzQ2fSwiZm9vdGVyIjp7IngiOjAsInkiOjMxMTQuNjI1LCJkb2N1bWVudFkiOjMxMTQuNjI1LCJ3aWR0aCI6NDMwLCJoZWlnaHQiOjE3NS43ODEyNX0sImlucHV0Ijp7IngiOjQ0LCJ5IjoyNDYuNzgxMjUsImRvY3VtZW50WSI6MjQ2Ljc4MTI1LCJ3aWR0aCI6MzQyLCJoZWlnaHQiOjIyNH0sInN0YXRpc3RpY3MiOnsieCI6MjcsInkiOjYwNC45Njg3NSwiZG9jdW1lbnRZIjo2MDQuOTY4NzUsIndpZHRoIjozNzYsImhlaWdodCI6MzE4LjU3ODEyNX0sIm9wZW4iOmZhbHNlLCJtYXJrZXIiOiJub3JtYWwifSwib3BlbmVkIjp7InNjcm9sbFkiOjgwNSwic3VtbWFyeSI6eyJ4IjoyNywieSI6NDM0LjU0Njg3NSwiZG9jdW1lbnRZIjoxMjM5LjU0Njg3NSwid2lkdGgiOjM3NiwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6MjcsInkiOjQzNC41NDY4NzUsImRvY3VtZW50WSI6MTIzOS41NDY4NzUsIndpZHRoIjozNzYsImhlaWdodCI6MzAyfSwicnVsZXMiOnsieCI6MjcsInkiOjEzNC41NDY4NzUsImRvY3VtZW50WSI6OTM5LjU0Njg3NSwid2lkdGgiOjM3NiwiaGVpZ2h0Ijo2MDJ9LCJmb290ZXIiOnsieCI6MCwieSI6MjU2NS42MjUsImRvY3VtZW50WSI6MzM3MC42MjUsIndpZHRoIjo0MzAsImhlaWdodCI6MTc1Ljc4MTI1fSwiaW5wdXQiOnsieCI6NDQsInkiOi01NTguMjE4NzUsImRvY3VtZW50WSI6MjQ2Ljc4MTI1LCJ3aWR0aCI6MzQyLCJoZWlnaHQiOjIyNH0sInN0YXRpc3RpY3MiOnsieCI6MjcsInkiOi0yMDAuMDMxMjUsImRvY3VtZW50WSI6NjA0Ljk2ODc1LCJ3aWR0aCI6Mzc2LCJoZWlnaHQiOjMxOC41NzgxMjV9LCJvcGVuIjp0cnVlLCJtYXJrZXIiOiJub3JtYWwifSwiZmluYWwiOnsic2Nyb2xsWSI6ODE2LCJzdW1tYXJ5Ijp7IngiOjI3LCJ5Ijo0MjMuNTQ2ODc1LCJkb2N1bWVudFkiOjEyMzkuNTQ2ODc1LCJ3aWR0aCI6Mzc2LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjoyNywieSI6NDIzLjU0Njg3NSwiZG9jdW1lbnRZIjoxMjM5LjU0Njg3NSwid2lkdGgiOjM3NiwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjI3LCJ5IjoxMjMuNTQ2ODc1LCJkb2N1bWVudFkiOjkzOS41NDY4NzUsIndpZHRoIjozNzYsImhlaWdodCI6MzQ2fSwiZm9vdGVyIjp7IngiOjAsInkiOjIyOTguNjI1LCJkb2N1bWVudFkiOjMxMTQuNjI1LCJ3aWR0aCI6NDMwLCJoZWlnaHQiOjE3NS43ODEyNX0sImlucHV0Ijp7IngiOjQ0LCJ5IjotNTY5LjIxODc1LCJkb2N1bWVudFkiOjI0Ni43ODEyNSwid2lkdGgiOjM0MiwiaGVpZ2h0IjoyMjR9LCJzdGF0aXN0aWNzIjp7IngiOjI3LCJ5IjotMjExLjAzMTI1LCJkb2N1bWVudFkiOjYwNC45Njg3NSwid2lkdGgiOjM3NiwiaGVpZ2h0IjozMTguNTc4MTI1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-85176abbf1ccfdda0f70",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 639",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 653,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:22.073Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6NjM5LCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4IjoyOS43NjU2MjUsInkiOjExNTQuMzQzNzUsImRvY3VtZW50WSI6MTE1NC4zNDM3NSwid2lkdGgiOjU3OS40Njg3NSwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6MjkuNzY1NjI1LCJ5IjoxMTU0LjM0Mzc1LCJkb2N1bWVudFkiOjExNTQuMzQzNzUsIndpZHRoIjo1NzkuNDY4NzUsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4IjoyOS43NjU2MjUsInkiOjk1MC4zNDM3NSwiZG9jdW1lbnRZIjo5NTAuMzQzNzUsIndpZHRoIjo1NzkuNDY4NzUsImhlaWdodCI6MjUwfSwiZm9vdGVyIjp7IngiOjAsInkiOjI3NzMuNTc4MTI1LCJkb2N1bWVudFkiOjI3NzMuNTc4MTI1LCJ3aWR0aCI6NjM5LCJoZWlnaHQiOjE3NS43ODEyNX0sImlucHV0Ijp7IngiOjQ2Ljc2NTYyNSwieSI6MjUxLjU0Njg3NSwiZG9jdW1lbnRZIjoyNTEuNTQ2ODc1LCJ3aWR0aCI6NTQ1LjQ2ODc1LCJoZWlnaHQiOjIzMC4wMzEyNX0sInN0YXRpc3RpY3MiOnsieCI6MjkuNzY1NjI1LCJ5Ijo2MTUuNzY1NjI1LCJkb2N1bWVudFkiOjYxNS43NjU2MjUsIndpZHRoIjo1NzkuNDY4NzUsImhlaWdodCI6MzE4LjU3ODEyNX0sIm9wZW4iOmZhbHNlLCJtYXJrZXIiOiJub3JtYWwifSwib3BlbmVkIjp7InNjcm9sbFkiOjcyMCwic3VtbWFyeSI6eyJ4IjoyOS43NjU2MjUsInkiOjQzNC4zNDM3NSwiZG9jdW1lbnRZIjoxMTU0LjM0Mzc1LCJ3aWR0aCI6NTc5LjQ2ODc1LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjoyOS43NjU2MjUsInkiOjQzNC4zNDM3NSwiZG9jdW1lbnRZIjoxMTU0LjM0Mzc1LCJ3aWR0aCI6NTc5LjQ2ODc1LCJoZWlnaHQiOjIwNn0sInJ1bGVzIjp7IngiOjI5Ljc2NTYyNSwieSI6MjMwLjM0Mzc1LCJkb2N1bWVudFkiOjk1MC4zNDM3NSwid2lkdGgiOjU3OS40Njg3NSwiaGVpZ2h0Ijo0MTB9LCJmb290ZXIiOnsieCI6MCwieSI6MjIxMy41NzgxMjUsImRvY3VtZW50WSI6MjkzMy41NzgxMjUsIndpZHRoIjo2MzksImhlaWdodCI6MTc1Ljc4MTI1fSwiaW5wdXQiOnsieCI6NDYuNzY1NjI1LCJ5IjotNDY4LjQ1MzEyNSwiZG9jdW1lbnRZIjoyNTEuNTQ2ODc1LCJ3aWR0aCI6NTQ1LjQ2ODc1LCJoZWlnaHQiOjIzMC4wMzEyNX0sInN0YXRpc3RpY3MiOnsieCI6MjkuNzY1NjI1LCJ5IjotMTA0LjIzNDM3NSwiZG9jdW1lbnRZIjo2MTUuNzY1NjI1LCJ3aWR0aCI6NTc5LjQ2ODc1LCJoZWlnaHQiOjMxOC41NzgxMjV9LCJvcGVuIjp0cnVlLCJtYXJrZXIiOiJub3JtYWwifSwiZmluYWwiOnsic2Nyb2xsWSI6NzMxLCJzdW1tYXJ5Ijp7IngiOjI5Ljc2NTYyNSwieSI6NDIzLjM0Mzc1LCJkb2N1bWVudFkiOjExNTQuMzQzNzUsIndpZHRoIjo1NzkuNDY4NzUsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjI5Ljc2NTYyNSwieSI6NDIzLjM0Mzc1LCJkb2N1bWVudFkiOjExNTQuMzQzNzUsIndpZHRoIjo1NzkuNDY4NzUsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4IjoyOS43NjU2MjUsInkiOjIxOS4zNDM3NSwiZG9jdW1lbnRZIjo5NTAuMzQzNzUsIndpZHRoIjo1NzkuNDY4NzUsImhlaWdodCI6MjUwfSwiZm9vdGVyIjp7IngiOjAsInkiOjIwNDIuNTc4MTI1LCJkb2N1bWVudFkiOjI3NzMuNTc4MTI1LCJ3aWR0aCI6NjM5LCJoZWlnaHQiOjE3NS43ODEyNX0sImlucHV0Ijp7IngiOjQ2Ljc2NTYyNSwieSI6LTQ3OS40NTMxMjUsImRvY3VtZW50WSI6MjUxLjU0Njg3NSwid2lkdGgiOjU0NS40Njg3NSwiaGVpZ2h0IjoyMzAuMDMxMjV9LCJzdGF0aXN0aWNzIjp7IngiOjI5Ljc2NTYyNSwieSI6LTExNS4yMzQzNzUsImRvY3VtZW50WSI6NjE1Ljc2NTYyNSwid2lkdGgiOjU3OS40Njg3NSwiaGVpZ2h0IjozMTguNTc4MTI1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-ddc2b79a5bf785ff73b8",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 640",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 764,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:22.734Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6NjQwLCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4IjozNy43OTY4NzUsInkiOjEzODAuNTQ2ODc1LCJkb2N1bWVudFkiOjEzODAuNTQ2ODc1LCJ3aWR0aCI6NTY0LjQwNjI1LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjozNy43OTY4NzUsInkiOjEzODAuNTQ2ODc1LCJkb2N1bWVudFkiOjEzODAuNTQ2ODc1LCJ3aWR0aCI6NTY0LjQwNjI1LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6MzcuNzk2ODc1LCJ5IjoxMTY0LjU0Njg3NSwiZG9jdW1lbnRZIjoxMTY0LjU0Njg3NSwid2lkdGgiOjU2NC40MDYyNSwiaGVpZ2h0IjoyNjJ9LCJmb290ZXIiOnsieCI6MCwieSI6MzAwMC4wNjI1LCJkb2N1bWVudFkiOjMwMDAuMDYyNSwid2lkdGgiOjY0MCwiaGVpZ2h0IjoxNzUuNzgxMjV9LCJpbnB1dCI6eyJ4Ijo2Mi43OTY4NzUsInkiOjM5NS43OTY4NzUsImRvY3VtZW50WSI6Mzk1Ljc5Njg3NSwid2lkdGgiOjUxNC40MDYyNSwiaGVpZ2h0IjoyMzAuMzkwNjI1fSwic3RhdGlzdGljcyI6eyJ4IjozNy43OTY4NzUsInkiOjc3Ni4zNzUsImRvY3VtZW50WSI6Nzc2LjM3NSwid2lkdGgiOjU2NC40MDYyNSwiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9LCJvcGVuZWQiOnsic2Nyb2xsWSI6ODk2LCJzdW1tYXJ5Ijp7IngiOjM3Ljc5Njg3NSwieSI6NDg0LjU0Njg3NSwiZG9jdW1lbnRZIjoxMzgwLjU0Njg3NSwid2lkdGgiOjU2NC40MDYyNSwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6MzcuNzk2ODc1LCJ5Ijo0ODQuNTQ2ODc1LCJkb2N1bWVudFkiOjEzODAuNTQ2ODc1LCJ3aWR0aCI6NTY0LjQwNjI1LCJoZWlnaHQiOjIzOH0sInJ1bGVzIjp7IngiOjM3Ljc5Njg3NSwieSI6MjY4LjU0Njg3NSwiZG9jdW1lbnRZIjoxMTY0LjU0Njg3NSwid2lkdGgiOjU2NC40MDYyNSwiaGVpZ2h0Ijo0NTR9LCJmb290ZXIiOnsieCI6MCwieSI6MjI5Ni4wNjI1LCJkb2N1bWVudFkiOjMxOTIuMDYyNSwid2lkdGgiOjY0MCwiaGVpZ2h0IjoxNzUuNzgxMjV9LCJpbnB1dCI6eyJ4Ijo2Mi43OTY4NzUsInkiOi01MDAuMjAzMTI1LCJkb2N1bWVudFkiOjM5NS43OTY4NzUsIndpZHRoIjo1MTQuNDA2MjUsImhlaWdodCI6MjMwLjM5MDYyNX0sInN0YXRpc3RpY3MiOnsieCI6MzcuNzk2ODc1LCJ5IjotMTE5LjYyNSwiZG9jdW1lbnRZIjo3NzYuMzc1LCJ3aWR0aCI6NTY0LjQwNjI1LCJoZWlnaHQiOjM2NC4xNzE4NzV9LCJvcGVuIjp0cnVlLCJtYXJrZXIiOiJub3JtYWwifSwiZmluYWwiOnsic2Nyb2xsWSI6OTA3LCJzdW1tYXJ5Ijp7IngiOjM3Ljc5Njg3NSwieSI6NDczLjU0Njg3NSwiZG9jdW1lbnRZIjoxMzgwLjU0Njg3NSwid2lkdGgiOjU2NC40MDYyNSwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6MzcuNzk2ODc1LCJ5Ijo0NzMuNTQ2ODc1LCJkb2N1bWVudFkiOjEzODAuNTQ2ODc1LCJ3aWR0aCI6NTY0LjQwNjI1LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6MzcuNzk2ODc1LCJ5IjoyNTcuNTQ2ODc1LCJkb2N1bWVudFkiOjExNjQuNTQ2ODc1LCJ3aWR0aCI6NTY0LjQwNjI1LCJoZWlnaHQiOjI2Mn0sImZvb3RlciI6eyJ4IjowLCJ5IjoyMDkzLjA2MjUsImRvY3VtZW50WSI6MzAwMC4wNjI1LCJ3aWR0aCI6NjQwLCJoZWlnaHQiOjE3NS43ODEyNX0sImlucHV0Ijp7IngiOjYyLjc5Njg3NSwieSI6LTUxMS4yMDMxMjUsImRvY3VtZW50WSI6Mzk1Ljc5Njg3NSwid2lkdGgiOjUxNC40MDYyNSwiaGVpZ2h0IjoyMzAuMzkwNjI1fSwic3RhdGlzdGljcyI6eyJ4IjozNy43OTY4NzUsInkiOi0xMzAuNjI1LCJkb2N1bWVudFkiOjc3Ni4zNzUsIndpZHRoIjo1NjQuNDA2MjUsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOmZhbHNlLCJtYXJrZXIiOiJub3JtYWwifX0="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-8507ebfb52b97d29dc9b",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 768",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 637,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:23.511Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6NzY4LCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4Ijo0MC4zNTkzNzUsInkiOjE0MDMuMTg3NSwiZG9jdW1lbnRZIjoxNDAzLjE4NzUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjQwLjM1OTM3NSwieSI6MTQwMy4xODc1LCJkb2N1bWVudFkiOjE0MDMuMTg3NSwid2lkdGgiOjY4Ny4yODEyNSwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjQwLjM1OTM3NSwieSI6MTE4Ny4xODc1LCJkb2N1bWVudFkiOjExODcuMTg3NSwid2lkdGgiOjY4Ny4yODEyNSwiaGVpZ2h0IjoyNjJ9LCJmb290ZXIiOnsieCI6MCwieSI6Mjk3Mi40Njg3NSwiZG9jdW1lbnRZIjoyOTcyLjQ2ODc1LCJ3aWR0aCI6NzY4LCJoZWlnaHQiOjEyNX0sImlucHV0Ijp7IngiOjY1LjM1OTM3NSwieSI6MzcyLjM1OTM3NSwiZG9jdW1lbnRZIjozNzIuMzU5Mzc1LCJ3aWR0aCI6NjM3LjI4MTI1LCJoZWlnaHQiOjI3Ni40Njg3NX0sInN0YXRpc3RpY3MiOnsieCI6NDAuMzU5Mzc1LCJ5Ijo3OTkuMDE1NjI1LCJkb2N1bWVudFkiOjc5OS4wMTU2MjUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOmZhbHNlLCJtYXJrZXIiOiJub3JtYWwifSwib3BlbmVkIjp7InNjcm9sbFkiOjkxOSwic3VtbWFyeSI6eyJ4Ijo0MC4zNTkzNzUsInkiOjQ4NC4xODc1LCJkb2N1bWVudFkiOjE0MDMuMTg3NSwid2lkdGgiOjY4Ny4yODEyNSwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NDAuMzU5Mzc1LCJ5Ijo0ODQuMTg3NSwiZG9jdW1lbnRZIjoxNDAzLjE4NzUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6MTkwfSwicnVsZXMiOnsieCI6NDAuMzU5Mzc1LCJ5IjoyNjguMTg3NSwiZG9jdW1lbnRZIjoxMTg3LjE4NzUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6NDA2fSwiZm9vdGVyIjp7IngiOjAsInkiOjIxOTcuNDY4NzUsImRvY3VtZW50WSI6MzExNi40Njg3NSwid2lkdGgiOjc2OCwiaGVpZ2h0IjoxMjV9LCJpbnB1dCI6eyJ4Ijo2NS4zNTkzNzUsInkiOi01NDYuNjQwNjI1LCJkb2N1bWVudFkiOjM3Mi4zNTkzNzUsIndpZHRoIjo2MzcuMjgxMjUsImhlaWdodCI6Mjc2LjQ2ODc1fSwic3RhdGlzdGljcyI6eyJ4Ijo0MC4zNTkzNzUsInkiOi0xMTkuOTg0Mzc1LCJkb2N1bWVudFkiOjc5OS4wMTU2MjUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOnRydWUsIm1hcmtlciI6Im5vcm1hbCJ9LCJmaW5hbCI6eyJzY3JvbGxZIjo5MzAsInN1bW1hcnkiOnsieCI6NDAuMzU5Mzc1LCJ5Ijo0NzMuMTg3NSwiZG9jdW1lbnRZIjoxNDAzLjE4NzUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjQwLjM1OTM3NSwieSI6NDczLjE4NzUsImRvY3VtZW50WSI6MTQwMy4xODc1LCJ3aWR0aCI6Njg3LjI4MTI1LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6NDAuMzU5Mzc1LCJ5IjoyNTcuMTg3NSwiZG9jdW1lbnRZIjoxMTg3LjE4NzUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6MjYyfSwiZm9vdGVyIjp7IngiOjAsInkiOjIwNDIuNDY4NzUsImRvY3VtZW50WSI6Mjk3Mi40Njg3NSwid2lkdGgiOjc2OCwiaGVpZ2h0IjoxMjV9LCJpbnB1dCI6eyJ4Ijo2NS4zNTkzNzUsInkiOi01NTcuNjQwNjI1LCJkb2N1bWVudFkiOjM3Mi4zNTkzNzUsIndpZHRoIjo2MzcuMjgxMjUsImhlaWdodCI6Mjc2LjQ2ODc1fSwic3RhdGlzdGljcyI6eyJ4Ijo0MC4zNTkzNzUsInkiOi0xMzAuOTg0Mzc1LCJkb2N1bWVudFkiOjc5OS4wMTU2MjUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOmZhbHNlLCJtYXJrZXIiOiJub3JtYWwifX0="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-3bee6a19429b29fcbafe",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 820",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 488,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:24.159Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6ODIwLCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4Ijo0MS4zOTA2MjUsInkiOjE0MTUuNzUsImRvY3VtZW50WSI6MTQxNS43NSwid2lkdGgiOjczNy4yMTg3NSwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NDEuMzkwNjI1LCJ5IjoxNDE1Ljc1LCJkb2N1bWVudFkiOjE0MTUuNzUsIndpZHRoIjo3MzcuMjE4NzUsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4Ijo0MS4zOTA2MjUsInkiOjExOTkuNzUsImRvY3VtZW50WSI6MTE5OS43NSwid2lkdGgiOjczNy4yMTg3NSwiaGVpZ2h0IjoyNjJ9LCJmb290ZXIiOnsieCI6MCwieSI6Mjg0OS41NzgxMjUsImRvY3VtZW50WSI6Mjg0OS41NzgxMjUsIndpZHRoIjo4MjAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NjYuMzkwNjI1LCJ5IjozNzMuMzkwNjI1LCJkb2N1bWVudFkiOjM3My4zOTA2MjUsIndpZHRoIjo2ODcuMjE4NzUsImhlaWdodCI6Mjg4fSwic3RhdGlzdGljcyI6eyJ4Ijo0MS4zOTA2MjUsInkiOjgxMS41NzgxMjUsImRvY3VtZW50WSI6ODExLjU3ODEyNSwid2lkdGgiOjczNy4yMTg3NSwiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9LCJvcGVuZWQiOnsic2Nyb2xsWSI6OTMxLCJzdW1tYXJ5Ijp7IngiOjQxLjM5MDYyNSwieSI6NDg0Ljc1LCJkb2N1bWVudFkiOjE0MTUuNzUsIndpZHRoIjo3MzcuMjE4NzUsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjQxLjM5MDYyNSwieSI6NDg0Ljc1LCJkb2N1bWVudFkiOjE0MTUuNzUsIndpZHRoIjo3MzcuMjE4NzUsImhlaWdodCI6MTkwfSwicnVsZXMiOnsieCI6NDEuMzkwNjI1LCJ5IjoyNjguNzUsImRvY3VtZW50WSI6MTE5OS43NSwid2lkdGgiOjczNy4yMTg3NSwiaGVpZ2h0Ijo0MDZ9LCJmb290ZXIiOnsieCI6MCwieSI6MjA2Mi41NzgxMjUsImRvY3VtZW50WSI6Mjk5My41NzgxMjUsIndpZHRoIjo4MjAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NjYuMzkwNjI1LCJ5IjotNTU3LjYwOTM3NSwiZG9jdW1lbnRZIjozNzMuMzkwNjI1LCJ3aWR0aCI6Njg3LjIxODc1LCJoZWlnaHQiOjI4OH0sInN0YXRpc3RpY3MiOnsieCI6NDEuMzkwNjI1LCJ5IjotMTE5LjQyMTg3NSwiZG9jdW1lbnRZIjo4MTEuNTc4MTI1LCJ3aWR0aCI6NzM3LjIxODc1LCJoZWlnaHQiOjM2NC4xNzE4NzV9LCJvcGVuIjp0cnVlLCJtYXJrZXIiOiJub3JtYWwifSwiZmluYWwiOnsic2Nyb2xsWSI6OTQyLCJzdW1tYXJ5Ijp7IngiOjQxLjM5MDYyNSwieSI6NDczLjc1LCJkb2N1bWVudFkiOjE0MTUuNzUsIndpZHRoIjo3MzcuMjE4NzUsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjQxLjM5MDYyNSwieSI6NDczLjc1LCJkb2N1bWVudFkiOjE0MTUuNzUsIndpZHRoIjo3MzcuMjE4NzUsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4Ijo0MS4zOTA2MjUsInkiOjI1Ny43NSwiZG9jdW1lbnRZIjoxMTk5Ljc1LCJ3aWR0aCI6NzM3LjIxODc1LCJoZWlnaHQiOjI2Mn0sImZvb3RlciI6eyJ4IjowLCJ5IjoxOTA3LjU3ODEyNSwiZG9jdW1lbnRZIjoyODQ5LjU3ODEyNSwid2lkdGgiOjgyMCwiaGVpZ2h0IjoxMjV9LCJpbnB1dCI6eyJ4Ijo2Ni4zOTA2MjUsInkiOi01NjguNjA5Mzc1LCJkb2N1bWVudFkiOjM3My4zOTA2MjUsIndpZHRoIjo2ODcuMjE4NzUsImhlaWdodCI6Mjg4fSwic3RhdGlzdGljcyI6eyJ4Ijo0MS4zOTA2MjUsInkiOi0xMzAuNDIxODc1LCJkb2N1bWVudFkiOjgxMS41NzgxMjUsIndpZHRoIjo3MzcuMjE4NzUsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOmZhbHNlLCJtYXJrZXIiOiJub3JtYWwifX0="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-f7ae30e17e5f6c99eb13",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 959",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 439,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:24.656Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6OTU5LCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4Ijo0NC4xNzE4NzUsInkiOjEzNDYuNTMxMjUsImRvY3VtZW50WSI6MTM0Ni41MzEyNSwid2lkdGgiOjg3MC42NTYyNSwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NDQuMTcxODc1LCJ5IjoxMzQ2LjUzMTI1LCJkb2N1bWVudFkiOjEzNDYuNTMxMjUsIndpZHRoIjo4NzAuNjU2MjUsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4Ijo0NC4xNzE4NzUsInkiOjEyMDIuNTMxMjUsImRvY3VtZW50WSI6MTIwMi41MzEyNSwid2lkdGgiOjg3MC42NTYyNSwiaGVpZ2h0IjoxOTB9LCJmb290ZXIiOnsieCI6MCwieSI6MjQ1Ni44OTA2MjUsImRvY3VtZW50WSI6MjQ1Ni44OTA2MjUsIndpZHRoIjo5NTksImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NjkuMTcxODc1LCJ5IjozNzYuMTcxODc1LCJkb2N1bWVudFkiOjM3Ni4xNzE4NzUsIndpZHRoIjo4MjAuNjU2MjUsImhlaWdodCI6Mjg4fSwic3RhdGlzdGljcyI6eyJ4Ijo0NC4xNzE4NzUsInkiOjgxNC4zNTkzNzUsImRvY3VtZW50WSI6ODE0LjM1OTM3NSwid2lkdGgiOjg3MC42NTYyNSwiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9LCJvcGVuZWQiOnsic2Nyb2xsWSI6ODYyLCJzdW1tYXJ5Ijp7IngiOjQ0LjE3MTg3NSwieSI6NDg0LjUzMTI1LCJkb2N1bWVudFkiOjEzNDYuNTMxMjUsIndpZHRoIjo4NzAuNjU2MjUsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjQ0LjE3MTg3NSwieSI6NDg0LjUzMTI1LCJkb2N1bWVudFkiOjEzNDYuNTMxMjUsIndpZHRoIjo4NzAuNjU2MjUsImhlaWdodCI6MTkwfSwicnVsZXMiOnsieCI6NDQuMTcxODc1LCJ5IjozNDAuNTMxMjUsImRvY3VtZW50WSI6MTIwMi41MzEyNSwid2lkdGgiOjg3MC42NTYyNSwiaGVpZ2h0IjozMzR9LCJmb290ZXIiOnsieCI6MCwieSI6MTczOC44OTA2MjUsImRvY3VtZW50WSI6MjYwMC44OTA2MjUsIndpZHRoIjo5NTksImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NjkuMTcxODc1LCJ5IjotNDg1LjgyODEyNSwiZG9jdW1lbnRZIjozNzYuMTcxODc1LCJ3aWR0aCI6ODIwLjY1NjI1LCJoZWlnaHQiOjI4OH0sInN0YXRpc3RpY3MiOnsieCI6NDQuMTcxODc1LCJ5IjotNDcuNjQwNjI1LCJkb2N1bWVudFkiOjgxNC4zNTkzNzUsIndpZHRoIjo4NzAuNjU2MjUsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOnRydWUsIm1hcmtlciI6Im5vcm1hbCJ9LCJmaW5hbCI6eyJzY3JvbGxZIjo4NzMsInN1bW1hcnkiOnsieCI6NDQuMTcxODc1LCJ5Ijo0NzMuNTMxMjUsImRvY3VtZW50WSI6MTM0Ni41MzEyNSwid2lkdGgiOjg3MC42NTYyNSwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NDQuMTcxODc1LCJ5Ijo0NzMuNTMxMjUsImRvY3VtZW50WSI6MTM0Ni41MzEyNSwid2lkdGgiOjg3MC42NTYyNSwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjQ0LjE3MTg3NSwieSI6MzI5LjUzMTI1LCJkb2N1bWVudFkiOjEyMDIuNTMxMjUsIndpZHRoIjo4NzAuNjU2MjUsImhlaWdodCI6MTkwfSwiZm9vdGVyIjp7IngiOjAsInkiOjE1ODMuODkwNjI1LCJkb2N1bWVudFkiOjI0NTYuODkwNjI1LCJ3aWR0aCI6OTU5LCJoZWlnaHQiOjEyNX0sImlucHV0Ijp7IngiOjY5LjE3MTg3NSwieSI6LTQ5Ni44MjgxMjUsImRvY3VtZW50WSI6Mzc2LjE3MTg3NSwid2lkdGgiOjgyMC42NTYyNSwiaGVpZ2h0IjoyODh9LCJzdGF0aXN0aWNzIjp7IngiOjQ0LjE3MTg3NSwieSI6LTU4LjY0MDYyNSwiZG9jdW1lbnRZIjo4MTQuMzU5Mzc1LCJ3aWR0aCI6ODcwLjY1NjI1LCJoZWlnaHQiOjM2NC4xNzE4NzV9LCJvcGVuIjpmYWxzZSwibWFya2VyIjoibm9ybWFsIn19"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-147fc910520b68b69ce4",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 960",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 554,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:25.100Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6OTYwLCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4Ijo1Mi4xODc1LCJ5IjoxMzQ2LjU0Njg3NSwiZG9jdW1lbnRZIjoxMzQ2LjU0Njg3NSwid2lkdGgiOjg1NS42MjUsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjUyLjE4NzUsInkiOjEzNDYuNTQ2ODc1LCJkb2N1bWVudFkiOjEzNDYuNTQ2ODc1LCJ3aWR0aCI6ODU1LjYyNSwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjUyLjE4NzUsInkiOjEyMDIuNTQ2ODc1LCJkb2N1bWVudFkiOjEyMDIuNTQ2ODc1LCJ3aWR0aCI6ODU1LjYyNSwiaGVpZ2h0IjoxOTB9LCJmb290ZXIiOnsieCI6MCwieSI6MjQ1Ni45ODQzNzUsImRvY3VtZW50WSI6MjQ1Ni45ODQzNzUsIndpZHRoIjo5NjAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NzcuMTg3NSwieSI6Mzc2LjE4NzUsImRvY3VtZW50WSI6Mzc2LjE4NzUsIndpZHRoIjo4MDUuNjI1LCJoZWlnaHQiOjI4OH0sInN0YXRpc3RpY3MiOnsieCI6NTIuMTg3NSwieSI6ODE0LjM3NSwiZG9jdW1lbnRZIjo4MTQuMzc1LCJ3aWR0aCI6ODU1LjYyNSwiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9LCJvcGVuZWQiOnsic2Nyb2xsWSI6ODYyLCJzdW1tYXJ5Ijp7IngiOjUyLjE4NzUsInkiOjQ4NC41NDY4NzUsImRvY3VtZW50WSI6MTM0Ni41NDY4NzUsIndpZHRoIjo4NTUuNjI1LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4Ijo1Mi4xODc1LCJ5Ijo0ODQuNTQ2ODc1LCJkb2N1bWVudFkiOjEzNDYuNTQ2ODc1LCJ3aWR0aCI6ODU1LjYyNSwiaGVpZ2h0IjoxOTB9LCJydWxlcyI6eyJ4Ijo1Mi4xODc1LCJ5IjozNDAuNTQ2ODc1LCJkb2N1bWVudFkiOjEyMDIuNTQ2ODc1LCJ3aWR0aCI6ODU1LjYyNSwiaGVpZ2h0IjozMzR9LCJmb290ZXIiOnsieCI6MCwieSI6MTczOC45ODQzNzUsImRvY3VtZW50WSI6MjYwMC45ODQzNzUsIndpZHRoIjo5NjAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NzcuMTg3NSwieSI6LTQ4NS44MTI1LCJkb2N1bWVudFkiOjM3Ni4xODc1LCJ3aWR0aCI6ODA1LjYyNSwiaGVpZ2h0IjoyODh9LCJzdGF0aXN0aWNzIjp7IngiOjUyLjE4NzUsInkiOi00Ny42MjUsImRvY3VtZW50WSI6ODE0LjM3NSwid2lkdGgiOjg1NS42MjUsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOnRydWUsIm1hcmtlciI6Im5vcm1hbCJ9LCJmaW5hbCI6eyJzY3JvbGxZIjo4NzMsInN1bW1hcnkiOnsieCI6NTIuMTg3NSwieSI6NDczLjU0Njg3NSwiZG9jdW1lbnRZIjoxMzQ2LjU0Njg3NSwid2lkdGgiOjg1NS42MjUsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjUyLjE4NzUsInkiOjQ3My41NDY4NzUsImRvY3VtZW50WSI6MTM0Ni41NDY4NzUsIndpZHRoIjo4NTUuNjI1LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6NTIuMTg3NSwieSI6MzI5LjU0Njg3NSwiZG9jdW1lbnRZIjoxMjAyLjU0Njg3NSwid2lkdGgiOjg1NS42MjUsImhlaWdodCI6MTkwfSwiZm9vdGVyIjp7IngiOjAsInkiOjE1ODMuOTg0Mzc1LCJkb2N1bWVudFkiOjI0NTYuOTg0Mzc1LCJ3aWR0aCI6OTYwLCJoZWlnaHQiOjEyNX0sImlucHV0Ijp7IngiOjc3LjE4NzUsInkiOi00OTYuODEyNSwiZG9jdW1lbnRZIjozNzYuMTg3NSwid2lkdGgiOjgwNS42MjUsImhlaWdodCI6Mjg4fSwic3RhdGlzdGljcyI6eyJ4Ijo1Mi4xODc1LCJ5IjotNTguNjI1LCJkb2N1bWVudFkiOjgxNC4zNzUsIndpZHRoIjo4NTUuNjI1LCJoZWlnaHQiOjM2NC4xNzE4NzV9LCJvcGVuIjpmYWxzZSwibWFya2VyIjoibm9ybWFsIn19"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-83740e2968db5b2df43e",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 1024",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 544,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:25.659Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MTAyNCwiY2xvc2VkIjp7InNjcm9sbFkiOjAsInN1bW1hcnkiOnsieCI6NTMsInkiOjEzNDcuMzU5Mzc1LCJkb2N1bWVudFkiOjEzNDcuMzU5Mzc1LCJ3aWR0aCI6OTE4LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4Ijo1MywieSI6MTM0Ny4zNTkzNzUsImRvY3VtZW50WSI6MTM0Ny4zNTkzNzUsIndpZHRoIjo5MTgsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4Ijo1MywieSI6MTIwMy4zNTkzNzUsImRvY3VtZW50WSI6MTIwMy4zNTkzNzUsIndpZHRoIjo5MTgsImhlaWdodCI6MTkwfSwiZm9vdGVyIjp7IngiOjAsInkiOjI0MzcuMTA5Mzc1LCJkb2N1bWVudFkiOjI0MzcuMTA5Mzc1LCJ3aWR0aCI6MTAyNCwiaGVpZ2h0IjoxMjV9LCJpbnB1dCI6eyJ4Ijo3OCwieSI6Mzc3LCJkb2N1bWVudFkiOjM3Nywid2lkdGgiOjg2OCwiaGVpZ2h0IjoyODh9LCJzdGF0aXN0aWNzIjp7IngiOjUzLCJ5Ijo4MTUuMTg3NSwiZG9jdW1lbnRZIjo4MTUuMTg3NSwid2lkdGgiOjkxOCwiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9LCJvcGVuZWQiOnsic2Nyb2xsWSI6ODYzLCJzdW1tYXJ5Ijp7IngiOjUzLCJ5Ijo0ODQuMzU5Mzc1LCJkb2N1bWVudFkiOjEzNDcuMzU5Mzc1LCJ3aWR0aCI6OTE4LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4Ijo1MywieSI6NDg0LjM1OTM3NSwiZG9jdW1lbnRZIjoxMzQ3LjM1OTM3NSwid2lkdGgiOjkxOCwiaGVpZ2h0IjoxOTB9LCJydWxlcyI6eyJ4Ijo1MywieSI6MzQwLjM1OTM3NSwiZG9jdW1lbnRZIjoxMjAzLjM1OTM3NSwid2lkdGgiOjkxOCwiaGVpZ2h0IjozMzR9LCJmb290ZXIiOnsieCI6MCwieSI6MTcxOC4xMDkzNzUsImRvY3VtZW50WSI6MjU4MS4xMDkzNzUsIndpZHRoIjoxMDI0LCJoZWlnaHQiOjEyNX0sImlucHV0Ijp7IngiOjc4LCJ5IjotNDg2LCJkb2N1bWVudFkiOjM3Nywid2lkdGgiOjg2OCwiaGVpZ2h0IjoyODh9LCJzdGF0aXN0aWNzIjp7IngiOjUzLCJ5IjotNDcuODEyNSwiZG9jdW1lbnRZIjo4MTUuMTg3NSwid2lkdGgiOjkxOCwiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6dHJ1ZSwibWFya2VyIjoibm9ybWFsIn0sImZpbmFsIjp7InNjcm9sbFkiOjg3NCwic3VtbWFyeSI6eyJ4Ijo1MywieSI6NDczLjM1OTM3NSwiZG9jdW1lbnRZIjoxMzQ3LjM1OTM3NSwid2lkdGgiOjkxOCwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NTMsInkiOjQ3My4zNTkzNzUsImRvY3VtZW50WSI6MTM0Ny4zNTkzNzUsIndpZHRoIjo5MTgsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4Ijo1MywieSI6MzI5LjM1OTM3NSwiZG9jdW1lbnRZIjoxMjAzLjM1OTM3NSwid2lkdGgiOjkxOCwiaGVpZ2h0IjoxOTB9LCJmb290ZXIiOnsieCI6MCwieSI6MTU2My4xMDkzNzUsImRvY3VtZW50WSI6MjQzNy4xMDkzNzUsIndpZHRoIjoxMDI0LCJoZWlnaHQiOjEyNX0sImlucHV0Ijp7IngiOjc4LCJ5IjotNDk3LCJkb2N1bWVudFkiOjM3Nywid2lkdGgiOjg2OCwiaGVpZ2h0IjoyODh9LCJzdGF0aXN0aWNzIjp7IngiOjUzLCJ5IjotNTguODEyNSwiZG9jdW1lbnRZIjo4MTUuMTg3NSwid2lkdGgiOjkxOCwiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-bbf662df96c5834942ec",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 1199",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 895,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:26.211Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MTE5OSwiY2xvc2VkIjp7InNjcm9sbFkiOjAsInN1bW1hcnkiOnsieCI6NTMsInkiOjEzNDcuMzU5Mzc1LCJkb2N1bWVudFkiOjEzNDcuMzU5Mzc1LCJ3aWR0aCI6MTA5MywiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NTMsInkiOjEzNDcuMzU5Mzc1LCJkb2N1bWVudFkiOjEzNDcuMzU5Mzc1LCJ3aWR0aCI6MTA5MywiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjUzLCJ5IjoxMjAzLjM1OTM3NSwiZG9jdW1lbnRZIjoxMjAzLjM1OTM3NSwid2lkdGgiOjEwOTMsImhlaWdodCI6MTkwfSwiZm9vdGVyIjp7IngiOjAsInkiOjI0MzIuMjk2ODc1LCJkb2N1bWVudFkiOjI0MzIuMjk2ODc1LCJ3aWR0aCI6MTE5OSwiaGVpZ2h0IjoxMjV9LCJpbnB1dCI6eyJ4Ijo3OCwieSI6Mzc3LCJkb2N1bWVudFkiOjM3Nywid2lkdGgiOjEwNDMsImhlaWdodCI6Mjg4fSwic3RhdGlzdGljcyI6eyJ4Ijo1MywieSI6ODE1LjE4NzUsImRvY3VtZW50WSI6ODE1LjE4NzUsIndpZHRoIjoxMDkzLCJoZWlnaHQiOjM2NC4xNzE4NzV9LCJvcGVuIjpmYWxzZSwibWFya2VyIjoibm9ybWFsIn0sIm9wZW5lZCI6eyJzY3JvbGxZIjo4NjMsInN1bW1hcnkiOnsieCI6NTMsInkiOjQ4NC4zNTkzNzUsImRvY3VtZW50WSI6MTM0Ny4zNTkzNzUsIndpZHRoIjoxMDkzLCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4Ijo1MywieSI6NDg0LjM1OTM3NSwiZG9jdW1lbnRZIjoxMzQ3LjM1OTM3NSwid2lkdGgiOjEwOTMsImhlaWdodCI6MTkwfSwicnVsZXMiOnsieCI6NTMsInkiOjM0MC4zNTkzNzUsImRvY3VtZW50WSI6MTIwMy4zNTkzNzUsIndpZHRoIjoxMDkzLCJoZWlnaHQiOjMzNH0sImZvb3RlciI6eyJ4IjowLCJ5IjoxNzEzLjI5Njg3NSwiZG9jdW1lbnRZIjoyNTc2LjI5Njg3NSwid2lkdGgiOjExOTksImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NzgsInkiOi00ODYsImRvY3VtZW50WSI6Mzc3LCJ3aWR0aCI6MTA0MywiaGVpZ2h0IjoyODh9LCJzdGF0aXN0aWNzIjp7IngiOjUzLCJ5IjotNDcuODEyNSwiZG9jdW1lbnRZIjo4MTUuMTg3NSwid2lkdGgiOjEwOTMsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOnRydWUsIm1hcmtlciI6Im5vcm1hbCJ9LCJmaW5hbCI6eyJzY3JvbGxZIjo4NzQsInN1bW1hcnkiOnsieCI6NTMsInkiOjQ3My4zNTkzNzUsImRvY3VtZW50WSI6MTM0Ny4zNTkzNzUsIndpZHRoIjoxMDkzLCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4Ijo1MywieSI6NDczLjM1OTM3NSwiZG9jdW1lbnRZIjoxMzQ3LjM1OTM3NSwid2lkdGgiOjEwOTMsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4Ijo1MywieSI6MzI5LjM1OTM3NSwiZG9jdW1lbnRZIjoxMjAzLjM1OTM3NSwid2lkdGgiOjEwOTMsImhlaWdodCI6MTkwfSwiZm9vdGVyIjp7IngiOjAsInkiOjE1NTguMjk2ODc1LCJkb2N1bWVudFkiOjI0MzIuMjk2ODc1LCJ3aWR0aCI6MTE5OSwiaGVpZ2h0IjoxMjV9LCJpbnB1dCI6eyJ4Ijo3OCwieSI6LTQ5NywiZG9jdW1lbnRZIjozNzcsIndpZHRoIjoxMDQzLCJoZWlnaHQiOjI4OH0sInN0YXRpc3RpY3MiOnsieCI6NTMsInkiOi01OC44MTI1LCJkb2N1bWVudFkiOjgxNS4xODc1LCJ3aWR0aCI6MTA5MywiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-b878876a1129d05bf77f",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 1200",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 810,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:27.118Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MTIwMCwiY2xvc2VkIjp7InNjcm9sbFkiOjAsInN1bW1hcnkiOnsieCI6NTMsInkiOjEwOTQuOTUzMTI1LCJkb2N1bWVudFkiOjEwOTQuOTUzMTI1LCJ3aWR0aCI6MTA5NCwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NTMsInkiOjEwOTQuOTUzMTI1LCJkb2N1bWVudFkiOjEwOTQuOTUzMTI1LCJ3aWR0aCI6MTA5NCwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjUzLCJ5Ijo5NTAuOTUzMTI1LCJkb2N1bWVudFkiOjk1MC45NTMxMjUsIndpZHRoIjoxMDk0LCJoZWlnaHQiOjE5MH0sImZvb3RlciI6eyJ4IjowLCJ5IjoyMTc5Ljg5MDYyNSwiZG9jdW1lbnRZIjoyMTc5Ljg5MDYyNSwid2lkdGgiOjEyMDAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NzgsInkiOjM3NywiZG9jdW1lbnRZIjozNzcsIndpZHRoIjo2NjMuMzI4MTI1LCJoZWlnaHQiOjM4NH0sInN0YXRpc3RpY3MiOnsieCI6NzkwLjMyODEyNSwieSI6MzEyLCJkb2N1bWVudFkiOjMxMiwid2lkdGgiOjM1Ni42NTYyNSwiaGVpZ2h0Ijo2MTQuOTUzMTI1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9LCJvcGVuZWQiOnsic2Nyb2xsWSI6NjEwLCJzdW1tYXJ5Ijp7IngiOjUzLCJ5Ijo0ODQuOTUzMTI1LCJkb2N1bWVudFkiOjEwOTQuOTUzMTI1LCJ3aWR0aCI6MTA5NCwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NTMsInkiOjQ4NC45NTMxMjUsImRvY3VtZW50WSI6MTA5NC45NTMxMjUsIndpZHRoIjoxMDk0LCJoZWlnaHQiOjE5MH0sInJ1bGVzIjp7IngiOjUzLCJ5IjozNDAuOTUzMTI1LCJkb2N1bWVudFkiOjk1MC45NTMxMjUsIndpZHRoIjoxMDk0LCJoZWlnaHQiOjMzNH0sImZvb3RlciI6eyJ4IjowLCJ5IjoxNzEzLjg5MDYyNSwiZG9jdW1lbnRZIjoyMzIzLjg5MDYyNSwid2lkdGgiOjEyMDAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NzgsInkiOi0yMzMsImRvY3VtZW50WSI6Mzc3LCJ3aWR0aCI6NjYzLjMyODEyNSwiaGVpZ2h0IjozODR9LCJzdGF0aXN0aWNzIjp7IngiOjc5MC4zMjgxMjUsInkiOi0yOTgsImRvY3VtZW50WSI6MzEyLCJ3aWR0aCI6MzU2LjY1NjI1LCJoZWlnaHQiOjYxNC45NTMxMjV9LCJvcGVuIjp0cnVlLCJtYXJrZXIiOiJub3JtYWwifSwiZmluYWwiOnsic2Nyb2xsWSI6Mjg1LCJzdW1tYXJ5Ijp7IngiOjUzLCJ5Ijo4MDkuOTUzMTI1LCJkb2N1bWVudFkiOjEwOTQuOTUzMTI1LCJ3aWR0aCI6MTA5NCwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NTMsInkiOjgwOS45NTMxMjUsImRvY3VtZW50WSI6MTA5NC45NTMxMjUsIndpZHRoIjoxMDk0LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6NTMsInkiOjY2NS45NTMxMjUsImRvY3VtZW50WSI6OTUwLjk1MzEyNSwid2lkdGgiOjEwOTQsImhlaWdodCI6MTkwfSwiZm9vdGVyIjp7IngiOjAsInkiOjE4OTQuODkwNjI1LCJkb2N1bWVudFkiOjIxNzkuODkwNjI1LCJ3aWR0aCI6MTIwMCwiaGVpZ2h0IjoxMjV9LCJpbnB1dCI6eyJ4Ijo3OCwieSI6OTIsImRvY3VtZW50WSI6Mzc3LCJ3aWR0aCI6NjYzLjMyODEyNSwiaGVpZ2h0IjozODR9LCJzdGF0aXN0aWNzIjp7IngiOjc5MC4zMjgxMjUsInkiOjI3LCJkb2N1bWVudFkiOjMxMiwid2lkdGgiOjM1Ni42NTYyNSwiaGVpZ2h0Ijo2MTQuOTUzMTI1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-26aa81c9eacb54e20cb6",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 793,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:27.940Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MTQ0MCwiY2xvc2VkIjp7InNjcm9sbFkiOjAsInN1bW1hcnkiOnsieCI6NTMsInkiOjEwOTUuNDUzMTI1LCJkb2N1bWVudFkiOjEwOTUuNDUzMTI1LCJ3aWR0aCI6MTMzNCwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NTMsInkiOjEwOTUuNDUzMTI1LCJkb2N1bWVudFkiOjEwOTUuNDUzMTI1LCJ3aWR0aCI6MTMzNCwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjUzLCJ5Ijo5NTEuNDUzMTI1LCJkb2N1bWVudFkiOjk1MS40NTMxMjUsIndpZHRoIjoxMzM0LCJoZWlnaHQiOjE5MH0sImZvb3RlciI6eyJ4IjowLCJ5IjoyMTc2Ljg5MDYyNSwiZG9jdW1lbnRZIjoyMTc2Ljg5MDYyNSwid2lkdGgiOjE0NDAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NzgsInkiOjM3Ny41LCJkb2N1bWVudFkiOjM3Ny41LCJ3aWR0aCI6ODIzLjMyODEyNSwiaGVpZ2h0IjozODR9LCJzdGF0aXN0aWNzIjp7IngiOjk1MC4zMjgxMjUsInkiOjMxMi41LCJkb2N1bWVudFkiOjMxMi41LCJ3aWR0aCI6NDM2LjY1NjI1LCJoZWlnaHQiOjYxNC45NTMxMjV9LCJvcGVuIjpmYWxzZSwibWFya2VyIjoibm9ybWFsIn0sIm9wZW5lZCI6eyJzY3JvbGxZIjo2MTEsInN1bW1hcnkiOnsieCI6NTMsInkiOjQ4NC40NTMxMjUsImRvY3VtZW50WSI6MTA5NS40NTMxMjUsIndpZHRoIjoxMzM0LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4Ijo1MywieSI6NDg0LjQ1MzEyNSwiZG9jdW1lbnRZIjoxMDk1LjQ1MzEyNSwid2lkdGgiOjEzMzQsImhlaWdodCI6MTQyfSwicnVsZXMiOnsieCI6NTMsInkiOjM0MC40NTMxMjUsImRvY3VtZW50WSI6OTUxLjQ1MzEyNSwid2lkdGgiOjEzMzQsImhlaWdodCI6Mjg2fSwiZm9vdGVyIjp7IngiOjAsInkiOjE2NjEuODkwNjI1LCJkb2N1bWVudFkiOjIyNzIuODkwNjI1LCJ3aWR0aCI6MTQ0MCwiaGVpZ2h0IjoxMjV9LCJpbnB1dCI6eyJ4Ijo3OCwieSI6LTIzMy41LCJkb2N1bWVudFkiOjM3Ny41LCJ3aWR0aCI6ODIzLjMyODEyNSwiaGVpZ2h0IjozODR9LCJzdGF0aXN0aWNzIjp7IngiOjk1MC4zMjgxMjUsInkiOi0yOTguNSwiZG9jdW1lbnRZIjozMTIuNSwid2lkdGgiOjQzNi42NTYyNSwiaGVpZ2h0Ijo2MTQuOTUzMTI1fSwib3BlbiI6dHJ1ZSwibWFya2VyIjoibm9ybWFsIn0sImZpbmFsIjp7InNjcm9sbFkiOjI4Niwic3VtbWFyeSI6eyJ4Ijo1MywieSI6ODA5LjQ1MzEyNSwiZG9jdW1lbnRZIjoxMDk1LjQ1MzEyNSwid2lkdGgiOjEzMzQsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjUzLCJ5Ijo4MDkuNDUzMTI1LCJkb2N1bWVudFkiOjEwOTUuNDUzMTI1LCJ3aWR0aCI6MTMzNCwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjUzLCJ5Ijo2NjUuNDUzMTI1LCJkb2N1bWVudFkiOjk1MS40NTMxMjUsIndpZHRoIjoxMzM0LCJoZWlnaHQiOjE5MH0sImZvb3RlciI6eyJ4IjowLCJ5IjoxODkwLjg5MDYyNSwiZG9jdW1lbnRZIjoyMTc2Ljg5MDYyNSwid2lkdGgiOjE0NDAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NzgsInkiOjkxLjUsImRvY3VtZW50WSI6Mzc3LjUsIndpZHRoIjo4MjMuMzI4MTI1LCJoZWlnaHQiOjM4NH0sInN0YXRpc3RpY3MiOnsieCI6OTUwLjMyODEyNSwieSI6MjYuNSwiZG9jdW1lbnRZIjozMTIuNSwid2lkdGgiOjQzNi42NTYyNSwiaGVpZ2h0Ijo2MTQuOTUzMTI1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-718c66c6c92cdab4eec8",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 1920",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1007,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:28.741Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MTkyMCwiY2xvc2VkIjp7InNjcm9sbFkiOjAsInN1bW1hcnkiOnsieCI6MjYxLCJ5IjoxMDk1LjQ1MzEyNSwiZG9jdW1lbnRZIjoxMDk1LjQ1MzEyNSwid2lkdGgiOjEzOTgsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjI2MSwieSI6MTA5NS40NTMxMjUsImRvY3VtZW50WSI6MTA5NS40NTMxMjUsIndpZHRoIjoxMzk4LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6MjYxLCJ5Ijo5NTEuNDUzMTI1LCJkb2N1bWVudFkiOjk1MS40NTMxMjUsIndpZHRoIjoxMzk4LCJoZWlnaHQiOjE5MH0sImZvb3RlciI6eyJ4IjowLCJ5IjoyMTU1Ljg5MDYyNSwiZG9jdW1lbnRZIjoyMTU1Ljg5MDYyNSwid2lkdGgiOjE5MjAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6Mjg2LCJ5IjozNzcuNSwiZG9jdW1lbnRZIjozNzcuNSwid2lkdGgiOjg2NiwiaGVpZ2h0IjozODR9LCJzdGF0aXN0aWNzIjp7IngiOjEyMDEsInkiOjMxMi41LCJkb2N1bWVudFkiOjMxMi41LCJ3aWR0aCI6NDU4LCJoZWlnaHQiOjYxNC45NTMxMjV9LCJvcGVuIjpmYWxzZSwibWFya2VyIjoibm9ybWFsIn0sIm9wZW5lZCI6eyJzY3JvbGxZIjo1MjEsInN1bW1hcnkiOnsieCI6MjYxLCJ5Ijo1NzQuNDUzMTI1LCJkb2N1bWVudFkiOjEwOTUuNDUzMTI1LCJ3aWR0aCI6MTM5OCwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6MjYxLCJ5Ijo1NzQuNDUzMTI1LCJkb2N1bWVudFkiOjEwOTUuNDUzMTI1LCJ3aWR0aCI6MTM5OCwiaGVpZ2h0IjoxNDJ9LCJydWxlcyI6eyJ4IjoyNjEsInkiOjQzMC40NTMxMjUsImRvY3VtZW50WSI6OTUxLjQ1MzEyNSwid2lkdGgiOjEzOTgsImhlaWdodCI6Mjg2fSwiZm9vdGVyIjp7IngiOjAsInkiOjE3MzAuODkwNjI1LCJkb2N1bWVudFkiOjIyNTEuODkwNjI1LCJ3aWR0aCI6MTkyMCwiaGVpZ2h0IjoxMjV9LCJpbnB1dCI6eyJ4IjoyODYsInkiOi0xNDMuNSwiZG9jdW1lbnRZIjozNzcuNSwid2lkdGgiOjg2NiwiaGVpZ2h0IjozODR9LCJzdGF0aXN0aWNzIjp7IngiOjEyMDEsInkiOi0yMDguNSwiZG9jdW1lbnRZIjozMTIuNSwid2lkdGgiOjQ1OCwiaGVpZ2h0Ijo2MTQuOTUzMTI1fSwib3BlbiI6dHJ1ZSwibWFya2VyIjoibm9ybWFsIn0sImZpbmFsIjp7InNjcm9sbFkiOjI4Niwic3VtbWFyeSI6eyJ4IjoyNjEsInkiOjgwOS40NTMxMjUsImRvY3VtZW50WSI6MTA5NS40NTMxMjUsIndpZHRoIjoxMzk4LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjoyNjEsInkiOjgwOS40NTMxMjUsImRvY3VtZW50WSI6MTA5NS40NTMxMjUsIndpZHRoIjoxMzk4LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6MjYxLCJ5Ijo2NjUuNDUzMTI1LCJkb2N1bWVudFkiOjk1MS40NTMxMjUsIndpZHRoIjoxMzk4LCJoZWlnaHQiOjE5MH0sImZvb3RlciI6eyJ4IjowLCJ5IjoxODY5Ljg5MDYyNSwiZG9jdW1lbnRZIjoyMTU1Ljg5MDYyNSwid2lkdGgiOjE5MjAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6Mjg2LCJ5Ijo5MS41LCJkb2N1bWVudFkiOjM3Ny41LCJ3aWR0aCI6ODY2LCJoZWlnaHQiOjM4NH0sInN0YXRpc3RpY3MiOnsieCI6MTIwMSwieSI6MjYuNSwiZG9jdW1lbnRZIjozMTIuNSwid2lkdGgiOjQ1OCwiaGVpZ2h0Ijo2MTQuOTUzMTI1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-9a058b4a8b7bdcc4c59b",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 320",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 902,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:31.307Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MzIwLCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4IjoxNiwieSI6MTY2Ny42MjUsImRvY3VtZW50WSI6MTY2Ny42MjUsIndpZHRoIjoyODgsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjE2LCJ5IjoxNjY3LjYyNSwiZG9jdW1lbnRZIjoxNjY3LjYyNSwid2lkdGgiOjI4OCwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjE2LCJ5IjoxMzY3LjYyNSwiZG9jdW1lbnRZIjoxMzY3LjYyNSwid2lkdGgiOjI4OCwiaGVpZ2h0IjozNDZ9LCJmb290ZXIiOnsieCI6MCwieSI6MzY5Ny4yOTY4NzUsImRvY3VtZW50WSI6MzY5Ny4yOTY4NzUsIndpZHRoIjozMjAsImhlaWdodCI6MTc1Ljc4MTI1fSwiaW5wdXQiOnsieCI6MzMsInkiOjQwNy42NzE4NzUsImRvY3VtZW50WSI6NDA3LjY3MTg3NSwid2lkdGgiOjI1NCwiaGVpZ2h0IjoyMjR9LCJzdGF0aXN0aWNzIjp7IngiOjE2LCJ5Ijo4MTkuODU5Mzc1LCJkb2N1bWVudFkiOjgxOS44NTkzNzUsIndpZHRoIjoyODgsImhlaWdodCI6NTMxLjc2NTYyNX0sIm9wZW4iOmZhbHNlLCJtYXJrZXIiOiJub3JtYWwifSwib3BlbmVkIjp7InNjcm9sbFkiOjExNzksInN1bW1hcnkiOnsieCI6MTYsInkiOjQ4OC42MjUsImRvY3VtZW50WSI6MTY2Ny42MjUsIndpZHRoIjoyODgsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjE2LCJ5Ijo0ODguNjI1LCJkb2N1bWVudFkiOjE2NjcuNjI1LCJ3aWR0aCI6Mjg4LCJoZWlnaHQiOjMyNn0sInJ1bGVzIjp7IngiOjE2LCJ5IjoxODguNjI1LCJkb2N1bWVudFkiOjEzNjcuNjI1LCJ3aWR0aCI6Mjg4LCJoZWlnaHQiOjYyNn0sImZvb3RlciI6eyJ4IjowLCJ5IjoyNzk4LjI5Njg3NSwiZG9jdW1lbnRZIjozOTc3LjI5Njg3NSwid2lkdGgiOjMyMCwiaGVpZ2h0IjoxNzUuNzgxMjV9LCJpbnB1dCI6eyJ4IjozMywieSI6LTc3MS4zMjgxMjUsImRvY3VtZW50WSI6NDA3LjY3MTg3NSwid2lkdGgiOjI1NCwiaGVpZ2h0IjoyMjR9LCJzdGF0aXN0aWNzIjp7IngiOjE2LCJ5IjotMzU5LjE0MDYyNSwiZG9jdW1lbnRZIjo4MTkuODU5Mzc1LCJ3aWR0aCI6Mjg4LCJoZWlnaHQiOjUzMS43NjU2MjV9LCJvcGVuIjp0cnVlLCJtYXJrZXIiOiJub3JtYWwifSwiZmluYWwiOnsic2Nyb2xsWSI6MTE5MSwic3VtbWFyeSI6eyJ4IjoxNiwieSI6NDc2LjYyNSwiZG9jdW1lbnRZIjoxNjY3LjYyNSwid2lkdGgiOjI4OCwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6MTYsInkiOjQ3Ni42MjUsImRvY3VtZW50WSI6MTY2Ny42MjUsIndpZHRoIjoyODgsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4IjoxNiwieSI6MTc2LjYyNSwiZG9jdW1lbnRZIjoxMzY3LjYyNSwid2lkdGgiOjI4OCwiaGVpZ2h0IjozNDZ9LCJmb290ZXIiOnsieCI6MCwieSI6MjUwNi4yOTY4NzUsImRvY3VtZW50WSI6MzY5Ny4yOTY4NzUsIndpZHRoIjozMjAsImhlaWdodCI6MTc1Ljc4MTI1fSwiaW5wdXQiOnsieCI6MzMsInkiOi03ODMuMzI4MTI1LCJkb2N1bWVudFkiOjQwNy42NzE4NzUsIndpZHRoIjoyNTQsImhlaWdodCI6MjI0fSwic3RhdGlzdGljcyI6eyJ4IjoxNiwieSI6LTM3MS4xNDA2MjUsImRvY3VtZW50WSI6ODE5Ljg1OTM3NSwid2lkdGgiOjI4OCwiaGVpZ2h0Ijo1MzEuNzY1NjI1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-ab1258f4467f17f412f4",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 375",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 609,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:32.220Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6Mzc1LCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4IjoyNywieSI6MTI2My4zNDM3NSwiZG9jdW1lbnRZIjoxMjYzLjM0Mzc1LCJ3aWR0aCI6MzIxLCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjoyNywieSI6MTI2My4zNDM3NSwiZG9jdW1lbnRZIjoxMjYzLjM0Mzc1LCJ3aWR0aCI6MzIxLCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6MjcsInkiOjk2My4zNDM3NSwiZG9jdW1lbnRZIjo5NjMuMzQzNzUsIndpZHRoIjozMjEsImhlaWdodCI6MzQ2fSwiZm9vdGVyIjp7IngiOjAsInkiOjMxOTQuOTY4NzUsImRvY3VtZW50WSI6MzE5NC45Njg3NSwid2lkdGgiOjM3NSwiaGVpZ2h0IjoxNzUuNzgxMjV9LCJpbnB1dCI6eyJ4Ijo0NCwieSI6MjQ2Ljc4MTI1LCJkb2N1bWVudFkiOjI0Ni43ODEyNSwid2lkdGgiOjI4NywiaGVpZ2h0IjoyMjR9LCJzdGF0aXN0aWNzIjp7IngiOjI3LCJ5Ijo2MDQuOTY4NzUsImRvY3VtZW50WSI6NjA0Ljk2ODc1LCJ3aWR0aCI6MzIxLCJoZWlnaHQiOjM0Mi4zNzV9LCJvcGVuIjpmYWxzZSwibWFya2VyIjoibm9ybWFsIn0sIm9wZW5lZCI6eyJzY3JvbGxZIjo4MjksInN1bW1hcnkiOnsieCI6MjcsInkiOjQzNC4zNDM3NSwiZG9jdW1lbnRZIjoxMjYzLjM0Mzc1LCJ3aWR0aCI6MzIxLCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjoyNywieSI6NDM0LjM0Mzc1LCJkb2N1bWVudFkiOjEyNjMuMzQzNzUsIndpZHRoIjozMjEsImhlaWdodCI6MzI2fSwicnVsZXMiOnsieCI6MjcsInkiOjEzNC4zNDM3NSwiZG9jdW1lbnRZIjo5NjMuMzQzNzUsIndpZHRoIjozMjEsImhlaWdodCI6NjI2fSwiZm9vdGVyIjp7IngiOjAsInkiOjI2NDUuOTY4NzUsImRvY3VtZW50WSI6MzQ3NC45Njg3NSwid2lkdGgiOjM3NSwiaGVpZ2h0IjoxNzUuNzgxMjV9LCJpbnB1dCI6eyJ4Ijo0NCwieSI6LTU4Mi4yMTg3NSwiZG9jdW1lbnRZIjoyNDYuNzgxMjUsIndpZHRoIjoyODcsImhlaWdodCI6MjI0fSwic3RhdGlzdGljcyI6eyJ4IjoyNywieSI6LTIyNC4wMzEyNSwiZG9jdW1lbnRZIjo2MDQuOTY4NzUsIndpZHRoIjozMjEsImhlaWdodCI6MzQyLjM3NX0sIm9wZW4iOnRydWUsIm1hcmtlciI6Im5vcm1hbCJ9LCJmaW5hbCI6eyJzY3JvbGxZIjo4NDAsInN1bW1hcnkiOnsieCI6MjcsInkiOjQyMy4zNDM3NSwiZG9jdW1lbnRZIjoxMjYzLjM0Mzc1LCJ3aWR0aCI6MzIxLCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjoyNywieSI6NDIzLjM0Mzc1LCJkb2N1bWVudFkiOjEyNjMuMzQzNzUsIndpZHRoIjozMjEsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4IjoyNywieSI6MTIzLjM0Mzc1LCJkb2N1bWVudFkiOjk2My4zNDM3NSwid2lkdGgiOjMyMSwiaGVpZ2h0IjozNDZ9LCJmb290ZXIiOnsieCI6MCwieSI6MjM1NC45Njg3NSwiZG9jdW1lbnRZIjozMTk0Ljk2ODc1LCJ3aWR0aCI6Mzc1LCJoZWlnaHQiOjE3NS43ODEyNX0sImlucHV0Ijp7IngiOjQ0LCJ5IjotNTkzLjIxODc1LCJkb2N1bWVudFkiOjI0Ni43ODEyNSwid2lkdGgiOjI4NywiaGVpZ2h0IjoyMjR9LCJzdGF0aXN0aWNzIjp7IngiOjI3LCJ5IjotMjM1LjAzMTI1LCJkb2N1bWVudFkiOjYwNC45Njg3NSwid2lkdGgiOjMyMSwiaGVpZ2h0IjozNDIuMzc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-2b43ced34f7690a1849b",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 551,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:32.835Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MzkwLCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4IjoyNywieSI6MTI2My4zNDM3NSwiZG9jdW1lbnRZIjoxMjYzLjM0Mzc1LCJ3aWR0aCI6MzM2LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjoyNywieSI6MTI2My4zNDM3NSwiZG9jdW1lbnRZIjoxMjYzLjM0Mzc1LCJ3aWR0aCI6MzM2LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6MjcsInkiOjk2My4zNDM3NSwiZG9jdW1lbnRZIjo5NjMuMzQzNzUsIndpZHRoIjozMzYsImhlaWdodCI6MzQ2fSwiZm9vdGVyIjp7IngiOjAsInkiOjMxNzAuMjE4NzUsImRvY3VtZW50WSI6MzE3MC4yMTg3NSwid2lkdGgiOjM5MCwiaGVpZ2h0IjoxNzUuNzgxMjV9LCJpbnB1dCI6eyJ4Ijo0NCwieSI6MjQ2Ljc4MTI1LCJkb2N1bWVudFkiOjI0Ni43ODEyNSwid2lkdGgiOjMwMiwiaGVpZ2h0IjoyMjR9LCJzdGF0aXN0aWNzIjp7IngiOjI3LCJ5Ijo2MDQuOTY4NzUsImRvY3VtZW50WSI6NjA0Ljk2ODc1LCJ3aWR0aCI6MzM2LCJoZWlnaHQiOjM0Mi4zNzV9LCJvcGVuIjpmYWxzZSwibWFya2VyIjoibm9ybWFsIn0sIm9wZW5lZCI6eyJzY3JvbGxZIjo4MjksInN1bW1hcnkiOnsieCI6MjcsInkiOjQzNC4zNDM3NSwiZG9jdW1lbnRZIjoxMjYzLjM0Mzc1LCJ3aWR0aCI6MzM2LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjoyNywieSI6NDM0LjM0Mzc1LCJkb2N1bWVudFkiOjEyNjMuMzQzNzUsIndpZHRoIjozMzYsImhlaWdodCI6MzAyfSwicnVsZXMiOnsieCI6MjcsInkiOjEzNC4zNDM3NSwiZG9jdW1lbnRZIjo5NjMuMzQzNzUsIndpZHRoIjozMzYsImhlaWdodCI6NjAyfSwiZm9vdGVyIjp7IngiOjAsInkiOjI1OTcuMjE4NzUsImRvY3VtZW50WSI6MzQyNi4yMTg3NSwid2lkdGgiOjM5MCwiaGVpZ2h0IjoxNzUuNzgxMjV9LCJpbnB1dCI6eyJ4Ijo0NCwieSI6LTU4Mi4yMTg3NSwiZG9jdW1lbnRZIjoyNDYuNzgxMjUsIndpZHRoIjozMDIsImhlaWdodCI6MjI0fSwic3RhdGlzdGljcyI6eyJ4IjoyNywieSI6LTIyNC4wMzEyNSwiZG9jdW1lbnRZIjo2MDQuOTY4NzUsIndpZHRoIjozMzYsImhlaWdodCI6MzQyLjM3NX0sIm9wZW4iOnRydWUsIm1hcmtlciI6Im5vcm1hbCJ9LCJmaW5hbCI6eyJzY3JvbGxZIjo4NDAsInN1bW1hcnkiOnsieCI6MjcsInkiOjQyMy4zNDM3NSwiZG9jdW1lbnRZIjoxMjYzLjM0Mzc1LCJ3aWR0aCI6MzM2LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjoyNywieSI6NDIzLjM0Mzc1LCJkb2N1bWVudFkiOjEyNjMuMzQzNzUsIndpZHRoIjozMzYsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4IjoyNywieSI6MTIzLjM0Mzc1LCJkb2N1bWVudFkiOjk2My4zNDM3NSwid2lkdGgiOjMzNiwiaGVpZ2h0IjozNDZ9LCJmb290ZXIiOnsieCI6MCwieSI6MjMzMC4yMTg3NSwiZG9jdW1lbnRZIjozMTcwLjIxODc1LCJ3aWR0aCI6MzkwLCJoZWlnaHQiOjE3NS43ODEyNX0sImlucHV0Ijp7IngiOjQ0LCJ5IjotNTkzLjIxODc1LCJkb2N1bWVudFkiOjI0Ni43ODEyNSwid2lkdGgiOjMwMiwiaGVpZ2h0IjoyMjR9LCJzdGF0aXN0aWNzIjp7IngiOjI3LCJ5IjotMjM1LjAzMTI1LCJkb2N1bWVudFkiOjYwNC45Njg3NSwid2lkdGgiOjMzNiwiaGVpZ2h0IjozNDIuMzc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-830bde763af9c2482b20",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 430",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 515,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:33.391Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6NDMwLCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4IjoyNywieSI6MTIxNS41NDY4NzUsImRvY3VtZW50WSI6MTIxNS41NDY4NzUsIndpZHRoIjozNzYsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjI3LCJ5IjoxMjE1LjU0Njg3NSwiZG9jdW1lbnRZIjoxMjE1LjU0Njg3NSwid2lkdGgiOjM3NiwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjI3LCJ5Ijo5MzkuNTQ2ODc1LCJkb2N1bWVudFkiOjkzOS41NDY4NzUsIndpZHRoIjozNzYsImhlaWdodCI6MzIyfSwiZm9vdGVyIjp7IngiOjAsInkiOjMwNjUuODc1LCJkb2N1bWVudFkiOjMwNjUuODc1LCJ3aWR0aCI6NDMwLCJoZWlnaHQiOjE3NS43ODEyNX0sImlucHV0Ijp7IngiOjQ0LCJ5IjoyNDYuNzgxMjUsImRvY3VtZW50WSI6MjQ2Ljc4MTI1LCJ3aWR0aCI6MzQyLCJoZWlnaHQiOjIyNH0sInN0YXRpc3RpY3MiOnsieCI6MjcsInkiOjYwNC45Njg3NSwiZG9jdW1lbnRZIjo2MDQuOTY4NzUsIndpZHRoIjozNzYsImhlaWdodCI6MzE4LjU3ODEyNX0sIm9wZW4iOmZhbHNlLCJtYXJrZXIiOiJub3JtYWwifSwib3BlbmVkIjp7InNjcm9sbFkiOjc4MSwic3VtbWFyeSI6eyJ4IjoyNywieSI6NDM0LjU0Njg3NSwiZG9jdW1lbnRZIjoxMjE1LjU0Njg3NSwid2lkdGgiOjM3NiwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6MjcsInkiOjQzNC41NDY4NzUsImRvY3VtZW50WSI6MTIxNS41NDY4NzUsIndpZHRoIjozNzYsImhlaWdodCI6MzAyfSwicnVsZXMiOnsieCI6MjcsInkiOjE1OC41NDY4NzUsImRvY3VtZW50WSI6OTM5LjU0Njg3NSwid2lkdGgiOjM3NiwiaGVpZ2h0Ijo1Nzh9LCJmb290ZXIiOnsieCI6MCwieSI6MjU0MC44NzUsImRvY3VtZW50WSI6MzMyMS44NzUsIndpZHRoIjo0MzAsImhlaWdodCI6MTc1Ljc4MTI1fSwiaW5wdXQiOnsieCI6NDQsInkiOi01MzQuMjE4NzUsImRvY3VtZW50WSI6MjQ2Ljc4MTI1LCJ3aWR0aCI6MzQyLCJoZWlnaHQiOjIyNH0sInN0YXRpc3RpY3MiOnsieCI6MjcsInkiOi0xNzYuMDMxMjUsImRvY3VtZW50WSI6NjA0Ljk2ODc1LCJ3aWR0aCI6Mzc2LCJoZWlnaHQiOjMxOC41NzgxMjV9LCJvcGVuIjp0cnVlLCJtYXJrZXIiOiJub3JtYWwifSwiZmluYWwiOnsic2Nyb2xsWSI6NzkzLCJzdW1tYXJ5Ijp7IngiOjI3LCJ5Ijo0MjIuNTQ2ODc1LCJkb2N1bWVudFkiOjEyMTUuNTQ2ODc1LCJ3aWR0aCI6Mzc2LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjoyNywieSI6NDIyLjU0Njg3NSwiZG9jdW1lbnRZIjoxMjE1LjU0Njg3NSwid2lkdGgiOjM3NiwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjI3LCJ5IjoxNDYuNTQ2ODc1LCJkb2N1bWVudFkiOjkzOS41NDY4NzUsIndpZHRoIjozNzYsImhlaWdodCI6MzIyfSwiZm9vdGVyIjp7IngiOjAsInkiOjIyNzIuODc1LCJkb2N1bWVudFkiOjMwNjUuODc1LCJ3aWR0aCI6NDMwLCJoZWlnaHQiOjE3NS43ODEyNX0sImlucHV0Ijp7IngiOjQ0LCJ5IjotNTQ2LjIxODc1LCJkb2N1bWVudFkiOjI0Ni43ODEyNSwid2lkdGgiOjM0MiwiaGVpZ2h0IjoyMjR9LCJzdGF0aXN0aWNzIjp7IngiOjI3LCJ5IjotMTg4LjAzMTI1LCJkb2N1bWVudFkiOjYwNC45Njg3NSwid2lkdGgiOjM3NiwiaGVpZ2h0IjozMTguNTc4MTI1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-bc5dcfab02c453af52ce",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 639",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 562,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:33.910Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6NjM5LCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4IjoyOS43NjU2MjUsInkiOjExNTQuMzQzNzUsImRvY3VtZW50WSI6MTE1NC4zNDM3NSwid2lkdGgiOjU3OS40Njg3NSwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6MjkuNzY1NjI1LCJ5IjoxMTU0LjM0Mzc1LCJkb2N1bWVudFkiOjExNTQuMzQzNzUsIndpZHRoIjo1NzkuNDY4NzUsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4IjoyOS43NjU2MjUsInkiOjk1MC4zNDM3NSwiZG9jdW1lbnRZIjo5NTAuMzQzNzUsIndpZHRoIjo1NzkuNDY4NzUsImhlaWdodCI6MjUwfSwiZm9vdGVyIjp7IngiOjAsInkiOjI3NzMuNTc4MTI1LCJkb2N1bWVudFkiOjI3NzMuNTc4MTI1LCJ3aWR0aCI6NjM5LCJoZWlnaHQiOjEyNX0sImlucHV0Ijp7IngiOjQ2Ljc2NTYyNSwieSI6MjUxLjU0Njg3NSwiZG9jdW1lbnRZIjoyNTEuNTQ2ODc1LCJ3aWR0aCI6NTQ1LjQ2ODc1LCJoZWlnaHQiOjIzMC4wMzEyNX0sInN0YXRpc3RpY3MiOnsieCI6MjkuNzY1NjI1LCJ5Ijo2MTUuNzY1NjI1LCJkb2N1bWVudFkiOjYxNS43NjU2MjUsIndpZHRoIjo1NzkuNDY4NzUsImhlaWdodCI6MzE4LjU3ODEyNX0sIm9wZW4iOmZhbHNlLCJtYXJrZXIiOiJub3JtYWwifSwib3BlbmVkIjp7InNjcm9sbFkiOjcyMCwic3VtbWFyeSI6eyJ4IjoyOS43NjU2MjUsInkiOjQzNC4zNDM3NSwiZG9jdW1lbnRZIjoxMTU0LjM0Mzc1LCJ3aWR0aCI6NTc5LjQ2ODc1LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjoyOS43NjU2MjUsInkiOjQzNC4zNDM3NSwiZG9jdW1lbnRZIjoxMTU0LjM0Mzc1LCJ3aWR0aCI6NTc5LjQ2ODc1LCJoZWlnaHQiOjIwNn0sInJ1bGVzIjp7IngiOjI5Ljc2NTYyNSwieSI6MjMwLjM0Mzc1LCJkb2N1bWVudFkiOjk1MC4zNDM3NSwid2lkdGgiOjU3OS40Njg3NSwiaGVpZ2h0Ijo0MTB9LCJmb290ZXIiOnsieCI6MCwieSI6MjIxMy41NzgxMjUsImRvY3VtZW50WSI6MjkzMy41NzgxMjUsIndpZHRoIjo2MzksImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NDYuNzY1NjI1LCJ5IjotNDY4LjQ1MzEyNSwiZG9jdW1lbnRZIjoyNTEuNTQ2ODc1LCJ3aWR0aCI6NTQ1LjQ2ODc1LCJoZWlnaHQiOjIzMC4wMzEyNX0sInN0YXRpc3RpY3MiOnsieCI6MjkuNzY1NjI1LCJ5IjotMTA0LjIzNDM3NSwiZG9jdW1lbnRZIjo2MTUuNzY1NjI1LCJ3aWR0aCI6NTc5LjQ2ODc1LCJoZWlnaHQiOjMxOC41NzgxMjV9LCJvcGVuIjp0cnVlLCJtYXJrZXIiOiJub3JtYWwifSwiZmluYWwiOnsic2Nyb2xsWSI6NzMxLCJzdW1tYXJ5Ijp7IngiOjI5Ljc2NTYyNSwieSI6NDIzLjM0Mzc1LCJkb2N1bWVudFkiOjExNTQuMzQzNzUsIndpZHRoIjo1NzkuNDY4NzUsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjI5Ljc2NTYyNSwieSI6NDIzLjM0Mzc1LCJkb2N1bWVudFkiOjExNTQuMzQzNzUsIndpZHRoIjo1NzkuNDY4NzUsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4IjoyOS43NjU2MjUsInkiOjIxOS4zNDM3NSwiZG9jdW1lbnRZIjo5NTAuMzQzNzUsIndpZHRoIjo1NzkuNDY4NzUsImhlaWdodCI6MjUwfSwiZm9vdGVyIjp7IngiOjAsInkiOjIwNDIuNTc4MTI1LCJkb2N1bWVudFkiOjI3NzMuNTc4MTI1LCJ3aWR0aCI6NjM5LCJoZWlnaHQiOjEyNX0sImlucHV0Ijp7IngiOjQ2Ljc2NTYyNSwieSI6LTQ3OS40NTMxMjUsImRvY3VtZW50WSI6MjUxLjU0Njg3NSwid2lkdGgiOjU0NS40Njg3NSwiaGVpZ2h0IjoyMzAuMDMxMjV9LCJzdGF0aXN0aWNzIjp7IngiOjI5Ljc2NTYyNSwieSI6LTExNS4yMzQzNzUsImRvY3VtZW50WSI6NjE1Ljc2NTYyNSwid2lkdGgiOjU3OS40Njg3NSwiaGVpZ2h0IjozMTguNTc4MTI1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-21494299f92e0a6a0724",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 640",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 490,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:34.478Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6NjQwLCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4IjozNy43OTY4NzUsInkiOjEzODAuNTQ2ODc1LCJkb2N1bWVudFkiOjEzODAuNTQ2ODc1LCJ3aWR0aCI6NTY0LjQwNjI1LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4IjozNy43OTY4NzUsInkiOjEzODAuNTQ2ODc1LCJkb2N1bWVudFkiOjEzODAuNTQ2ODc1LCJ3aWR0aCI6NTY0LjQwNjI1LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6MzcuNzk2ODc1LCJ5IjoxMTY0LjU0Njg3NSwiZG9jdW1lbnRZIjoxMTY0LjU0Njg3NSwid2lkdGgiOjU2NC40MDYyNSwiaGVpZ2h0IjoyNjJ9LCJmb290ZXIiOnsieCI6MCwieSI6MzAwMC4wNjI1LCJkb2N1bWVudFkiOjMwMDAuMDYyNSwid2lkdGgiOjY0MCwiaGVpZ2h0IjoxNzUuNzgxMjV9LCJpbnB1dCI6eyJ4Ijo2Mi43OTY4NzUsInkiOjM5NS43OTY4NzUsImRvY3VtZW50WSI6Mzk1Ljc5Njg3NSwid2lkdGgiOjUxNC40MDYyNSwiaGVpZ2h0IjoyMzAuMzkwNjI1fSwic3RhdGlzdGljcyI6eyJ4IjozNy43OTY4NzUsInkiOjc3Ni4zNzUsImRvY3VtZW50WSI6Nzc2LjM3NSwid2lkdGgiOjU2NC40MDYyNSwiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9LCJvcGVuZWQiOnsic2Nyb2xsWSI6ODk2LCJzdW1tYXJ5Ijp7IngiOjM3Ljc5Njg3NSwieSI6NDg0LjU0Njg3NSwiZG9jdW1lbnRZIjoxMzgwLjU0Njg3NSwid2lkdGgiOjU2NC40MDYyNSwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6MzcuNzk2ODc1LCJ5Ijo0ODQuNTQ2ODc1LCJkb2N1bWVudFkiOjEzODAuNTQ2ODc1LCJ3aWR0aCI6NTY0LjQwNjI1LCJoZWlnaHQiOjIxNH0sInJ1bGVzIjp7IngiOjM3Ljc5Njg3NSwieSI6MjY4LjU0Njg3NSwiZG9jdW1lbnRZIjoxMTY0LjU0Njg3NSwid2lkdGgiOjU2NC40MDYyNSwiaGVpZ2h0Ijo0MzB9LCJmb290ZXIiOnsieCI6MCwieSI6MjI3Mi4wNjI1LCJkb2N1bWVudFkiOjMxNjguMDYyNSwid2lkdGgiOjY0MCwiaGVpZ2h0IjoxNzUuNzgxMjV9LCJpbnB1dCI6eyJ4Ijo2Mi43OTY4NzUsInkiOi01MDAuMjAzMTI1LCJkb2N1bWVudFkiOjM5NS43OTY4NzUsIndpZHRoIjo1MTQuNDA2MjUsImhlaWdodCI6MjMwLjM5MDYyNX0sInN0YXRpc3RpY3MiOnsieCI6MzcuNzk2ODc1LCJ5IjotMTE5LjYyNSwiZG9jdW1lbnRZIjo3NzYuMzc1LCJ3aWR0aCI6NTY0LjQwNjI1LCJoZWlnaHQiOjM2NC4xNzE4NzV9LCJvcGVuIjp0cnVlLCJtYXJrZXIiOiJub3JtYWwifSwiZmluYWwiOnsic2Nyb2xsWSI6OTA4LCJzdW1tYXJ5Ijp7IngiOjM3Ljc5Njg3NSwieSI6NDcyLjU0Njg3NSwiZG9jdW1lbnRZIjoxMzgwLjU0Njg3NSwid2lkdGgiOjU2NC40MDYyNSwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6MzcuNzk2ODc1LCJ5Ijo0NzIuNTQ2ODc1LCJkb2N1bWVudFkiOjEzODAuNTQ2ODc1LCJ3aWR0aCI6NTY0LjQwNjI1LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6MzcuNzk2ODc1LCJ5IjoyNTYuNTQ2ODc1LCJkb2N1bWVudFkiOjExNjQuNTQ2ODc1LCJ3aWR0aCI6NTY0LjQwNjI1LCJoZWlnaHQiOjI2Mn0sImZvb3RlciI6eyJ4IjowLCJ5IjoyMDkyLjA2MjUsImRvY3VtZW50WSI6MzAwMC4wNjI1LCJ3aWR0aCI6NjQwLCJoZWlnaHQiOjE3NS43ODEyNX0sImlucHV0Ijp7IngiOjYyLjc5Njg3NSwieSI6LTUxMi4yMDMxMjUsImRvY3VtZW50WSI6Mzk1Ljc5Njg3NSwid2lkdGgiOjUxNC40MDYyNSwiaGVpZ2h0IjoyMzAuMzkwNjI1fSwic3RhdGlzdGljcyI6eyJ4IjozNy43OTY4NzUsInkiOi0xMzEuNjI1LCJkb2N1bWVudFkiOjc3Ni4zNzUsIndpZHRoIjo1NjQuNDA2MjUsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOmZhbHNlLCJtYXJrZXIiOiJub3JtYWwifX0="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-efc8c224a018e97b6069",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 768",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 410,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:34.973Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6NzY4LCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4Ijo0MC4zNTkzNzUsInkiOjE0MDMuMTg3NSwiZG9jdW1lbnRZIjoxNDAzLjE4NzUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjQwLjM1OTM3NSwieSI6MTQwMy4xODc1LCJkb2N1bWVudFkiOjE0MDMuMTg3NSwid2lkdGgiOjY4Ny4yODEyNSwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjQwLjM1OTM3NSwieSI6MTE4Ny4xODc1LCJkb2N1bWVudFkiOjExODcuMTg3NSwid2lkdGgiOjY4Ny4yODEyNSwiaGVpZ2h0IjoyNjJ9LCJmb290ZXIiOnsieCI6MCwieSI6Mjk3Mi40Njg3NSwiZG9jdW1lbnRZIjoyOTcyLjQ2ODc1LCJ3aWR0aCI6NzY4LCJoZWlnaHQiOjEyNX0sImlucHV0Ijp7IngiOjY1LjM1OTM3NSwieSI6MzcyLjM1OTM3NSwiZG9jdW1lbnRZIjozNzIuMzU5Mzc1LCJ3aWR0aCI6NjM3LjI4MTI1LCJoZWlnaHQiOjI3Ni40Njg3NX0sInN0YXRpc3RpY3MiOnsieCI6NDAuMzU5Mzc1LCJ5Ijo3OTkuMDE1NjI1LCJkb2N1bWVudFkiOjc5OS4wMTU2MjUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOmZhbHNlLCJtYXJrZXIiOiJub3JtYWwifSwib3BlbmVkIjp7InNjcm9sbFkiOjkxOSwic3VtbWFyeSI6eyJ4Ijo0MC4zNTkzNzUsInkiOjQ4NC4xODc1LCJkb2N1bWVudFkiOjE0MDMuMTg3NSwid2lkdGgiOjY4Ny4yODEyNSwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NDAuMzU5Mzc1LCJ5Ijo0ODQuMTg3NSwiZG9jdW1lbnRZIjoxNDAzLjE4NzUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6MTkwfSwicnVsZXMiOnsieCI6NDAuMzU5Mzc1LCJ5IjoyNjguMTg3NSwiZG9jdW1lbnRZIjoxMTg3LjE4NzUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6NDA2fSwiZm9vdGVyIjp7IngiOjAsInkiOjIxOTcuNDY4NzUsImRvY3VtZW50WSI6MzExNi40Njg3NSwid2lkdGgiOjc2OCwiaGVpZ2h0IjoxMjV9LCJpbnB1dCI6eyJ4Ijo2NS4zNTkzNzUsInkiOi01NDYuNjQwNjI1LCJkb2N1bWVudFkiOjM3Mi4zNTkzNzUsIndpZHRoIjo2MzcuMjgxMjUsImhlaWdodCI6Mjc2LjQ2ODc1fSwic3RhdGlzdGljcyI6eyJ4Ijo0MC4zNTkzNzUsInkiOi0xMTkuOTg0Mzc1LCJkb2N1bWVudFkiOjc5OS4wMTU2MjUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOnRydWUsIm1hcmtlciI6Im5vcm1hbCJ9LCJmaW5hbCI6eyJzY3JvbGxZIjo5MzAsInN1bW1hcnkiOnsieCI6NDAuMzU5Mzc1LCJ5Ijo0NzMuMTg3NSwiZG9jdW1lbnRZIjoxNDAzLjE4NzUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjQwLjM1OTM3NSwieSI6NDczLjE4NzUsImRvY3VtZW50WSI6MTQwMy4xODc1LCJ3aWR0aCI6Njg3LjI4MTI1LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6NDAuMzU5Mzc1LCJ5IjoyNTcuMTg3NSwiZG9jdW1lbnRZIjoxMTg3LjE4NzUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6MjYyfSwiZm9vdGVyIjp7IngiOjAsInkiOjIwNDIuNDY4NzUsImRvY3VtZW50WSI6Mjk3Mi40Njg3NSwid2lkdGgiOjc2OCwiaGVpZ2h0IjoxMjV9LCJpbnB1dCI6eyJ4Ijo2NS4zNTkzNzUsInkiOi01NTcuNjQwNjI1LCJkb2N1bWVudFkiOjM3Mi4zNTkzNzUsIndpZHRoIjo2MzcuMjgxMjUsImhlaWdodCI6Mjc2LjQ2ODc1fSwic3RhdGlzdGljcyI6eyJ4Ijo0MC4zNTkzNzUsInkiOi0xMzAuOTg0Mzc1LCJkb2N1bWVudFkiOjc5OS4wMTU2MjUsIndpZHRoIjo2ODcuMjgxMjUsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOmZhbHNlLCJtYXJrZXIiOiJub3JtYWwifX0="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-9e62d427611019c8c0ff",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 820",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 413,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:35.386Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6ODIwLCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4Ijo0MS4zOTA2MjUsInkiOjEzOTEuNzUsImRvY3VtZW50WSI6MTM5MS43NSwid2lkdGgiOjczNy4yMTg3NSwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NDEuMzkwNjI1LCJ5IjoxMzkxLjc1LCJkb2N1bWVudFkiOjEzOTEuNzUsIndpZHRoIjo3MzcuMjE4NzUsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4Ijo0MS4zOTA2MjUsInkiOjExOTkuNzUsImRvY3VtZW50WSI6MTE5OS43NSwid2lkdGgiOjczNy4yMTg3NSwiaGVpZ2h0IjoyMzh9LCJmb290ZXIiOnsieCI6MCwieSI6MjgwNC41NzgxMjUsImRvY3VtZW50WSI6MjgwNC41NzgxMjUsIndpZHRoIjo4MjAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NjYuMzkwNjI1LCJ5IjozNzMuMzkwNjI1LCJkb2N1bWVudFkiOjM3My4zOTA2MjUsIndpZHRoIjo2ODcuMjE4NzUsImhlaWdodCI6Mjg4fSwic3RhdGlzdGljcyI6eyJ4Ijo0MS4zOTA2MjUsInkiOjgxMS41NzgxMjUsImRvY3VtZW50WSI6ODExLjU3ODEyNSwid2lkdGgiOjczNy4yMTg3NSwiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9LCJvcGVuZWQiOnsic2Nyb2xsWSI6OTA3LCJzdW1tYXJ5Ijp7IngiOjQxLjM5MDYyNSwieSI6NDg0Ljc1LCJkb2N1bWVudFkiOjEzOTEuNzUsIndpZHRoIjo3MzcuMjE4NzUsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjQxLjM5MDYyNSwieSI6NDg0Ljc1LCJkb2N1bWVudFkiOjEzOTEuNzUsIndpZHRoIjo3MzcuMjE4NzUsImhlaWdodCI6MTkwfSwicnVsZXMiOnsieCI6NDEuMzkwNjI1LCJ5IjoyOTIuNzUsImRvY3VtZW50WSI6MTE5OS43NSwid2lkdGgiOjczNy4yMTg3NSwiaGVpZ2h0IjozODJ9LCJmb290ZXIiOnsieCI6MCwieSI6MjA0MS41NzgxMjUsImRvY3VtZW50WSI6Mjk0OC41NzgxMjUsIndpZHRoIjo4MjAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NjYuMzkwNjI1LCJ5IjotNTMzLjYwOTM3NSwiZG9jdW1lbnRZIjozNzMuMzkwNjI1LCJ3aWR0aCI6Njg3LjIxODc1LCJoZWlnaHQiOjI4OH0sInN0YXRpc3RpY3MiOnsieCI6NDEuMzkwNjI1LCJ5IjotOTUuNDIxODc1LCJkb2N1bWVudFkiOjgxMS41NzgxMjUsIndpZHRoIjo3MzcuMjE4NzUsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOnRydWUsIm1hcmtlciI6Im5vcm1hbCJ9LCJmaW5hbCI6eyJzY3JvbGxZIjo5MTksInN1bW1hcnkiOnsieCI6NDEuMzkwNjI1LCJ5Ijo0NzIuNzUsImRvY3VtZW50WSI6MTM5MS43NSwid2lkdGgiOjczNy4yMTg3NSwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NDEuMzkwNjI1LCJ5Ijo0NzIuNzUsImRvY3VtZW50WSI6MTM5MS43NSwid2lkdGgiOjczNy4yMTg3NSwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjQxLjM5MDYyNSwieSI6MjgwLjc1LCJkb2N1bWVudFkiOjExOTkuNzUsIndpZHRoIjo3MzcuMjE4NzUsImhlaWdodCI6MjM4fSwiZm9vdGVyIjp7IngiOjAsInkiOjE4ODUuNTc4MTI1LCJkb2N1bWVudFkiOjI4MDQuNTc4MTI1LCJ3aWR0aCI6ODIwLCJoZWlnaHQiOjEyNX0sImlucHV0Ijp7IngiOjY2LjM5MDYyNSwieSI6LTU0NS42MDkzNzUsImRvY3VtZW50WSI6MzczLjM5MDYyNSwid2lkdGgiOjY4Ny4yMTg3NSwiaGVpZ2h0IjoyODh9LCJzdGF0aXN0aWNzIjp7IngiOjQxLjM5MDYyNSwieSI6LTEwNy40MjE4NzUsImRvY3VtZW50WSI6ODExLjU3ODEyNSwid2lkdGgiOjczNy4yMTg3NSwiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-431949dcbfb6d7a389d3",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 959",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 419,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:35.803Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6OTU5LCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4Ijo0NC4xNzE4NzUsInkiOjEzNDYuNTMxMjUsImRvY3VtZW50WSI6MTM0Ni41MzEyNSwid2lkdGgiOjg3MC42NTYyNSwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NDQuMTcxODc1LCJ5IjoxMzQ2LjUzMTI1LCJkb2N1bWVudFkiOjEzNDYuNTMxMjUsIndpZHRoIjo4NzAuNjU2MjUsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4Ijo0NC4xNzE4NzUsInkiOjEyMDIuNTMxMjUsImRvY3VtZW50WSI6MTIwMi41MzEyNSwid2lkdGgiOjg3MC42NTYyNSwiaGVpZ2h0IjoxOTB9LCJmb290ZXIiOnsieCI6MCwieSI6MjQzMi4xNDA2MjUsImRvY3VtZW50WSI6MjQzMi4xNDA2MjUsIndpZHRoIjo5NTksImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NjkuMTcxODc1LCJ5IjozNzYuMTcxODc1LCJkb2N1bWVudFkiOjM3Ni4xNzE4NzUsIndpZHRoIjo4MjAuNjU2MjUsImhlaWdodCI6Mjg4fSwic3RhdGlzdGljcyI6eyJ4Ijo0NC4xNzE4NzUsInkiOjgxNC4zNTkzNzUsImRvY3VtZW50WSI6ODE0LjM1OTM3NSwid2lkdGgiOjg3MC42NTYyNSwiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9LCJvcGVuZWQiOnsic2Nyb2xsWSI6ODYyLCJzdW1tYXJ5Ijp7IngiOjQ0LjE3MTg3NSwieSI6NDg0LjUzMTI1LCJkb2N1bWVudFkiOjEzNDYuNTMxMjUsIndpZHRoIjo4NzAuNjU2MjUsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjQ0LjE3MTg3NSwieSI6NDg0LjUzMTI1LCJkb2N1bWVudFkiOjEzNDYuNTMxMjUsIndpZHRoIjo4NzAuNjU2MjUsImhlaWdodCI6MTkwfSwicnVsZXMiOnsieCI6NDQuMTcxODc1LCJ5IjozNDAuNTMxMjUsImRvY3VtZW50WSI6MTIwMi41MzEyNSwid2lkdGgiOjg3MC42NTYyNSwiaGVpZ2h0IjozMzR9LCJmb290ZXIiOnsieCI6MCwieSI6MTcxNC4xNDA2MjUsImRvY3VtZW50WSI6MjU3Ni4xNDA2MjUsIndpZHRoIjo5NTksImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NjkuMTcxODc1LCJ5IjotNDg1LjgyODEyNSwiZG9jdW1lbnRZIjozNzYuMTcxODc1LCJ3aWR0aCI6ODIwLjY1NjI1LCJoZWlnaHQiOjI4OH0sInN0YXRpc3RpY3MiOnsieCI6NDQuMTcxODc1LCJ5IjotNDcuNjQwNjI1LCJkb2N1bWVudFkiOjgxNC4zNTkzNzUsIndpZHRoIjo4NzAuNjU2MjUsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOnRydWUsIm1hcmtlciI6Im5vcm1hbCJ9LCJmaW5hbCI6eyJzY3JvbGxZIjo4NzQsInN1bW1hcnkiOnsieCI6NDQuMTcxODc1LCJ5Ijo0NzIuNTMxMjUsImRvY3VtZW50WSI6MTM0Ni41MzEyNSwid2lkdGgiOjg3MC42NTYyNSwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NDQuMTcxODc1LCJ5Ijo0NzIuNTMxMjUsImRvY3VtZW50WSI6MTM0Ni41MzEyNSwid2lkdGgiOjg3MC42NTYyNSwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjQ0LjE3MTg3NSwieSI6MzI4LjUzMTI1LCJkb2N1bWVudFkiOjEyMDIuNTMxMjUsIndpZHRoIjo4NzAuNjU2MjUsImhlaWdodCI6MTkwfSwiZm9vdGVyIjp7IngiOjAsInkiOjE1NTguMTQwNjI1LCJkb2N1bWVudFkiOjI0MzIuMTQwNjI1LCJ3aWR0aCI6OTU5LCJoZWlnaHQiOjEyNX0sImlucHV0Ijp7IngiOjY5LjE3MTg3NSwieSI6LTQ5Ny44MjgxMjUsImRvY3VtZW50WSI6Mzc2LjE3MTg3NSwid2lkdGgiOjgyMC42NTYyNSwiaGVpZ2h0IjoyODh9LCJzdGF0aXN0aWNzIjp7IngiOjQ0LjE3MTg3NSwieSI6LTU5LjY0MDYyNSwiZG9jdW1lbnRZIjo4MTQuMzU5Mzc1LCJ3aWR0aCI6ODcwLjY1NjI1LCJoZWlnaHQiOjM2NC4xNzE4NzV9LCJvcGVuIjpmYWxzZSwibWFya2VyIjoibm9ybWFsIn19"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-12465455d5c3edd27229",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 960",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 413,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:36.225Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6OTYwLCJjbG9zZWQiOnsic2Nyb2xsWSI6MCwic3VtbWFyeSI6eyJ4Ijo1Mi4xODc1LCJ5IjoxMzQ2LjU0Njg3NSwiZG9jdW1lbnRZIjoxMzQ2LjU0Njg3NSwid2lkdGgiOjg1NS42MjUsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjUyLjE4NzUsInkiOjEzNDYuNTQ2ODc1LCJkb2N1bWVudFkiOjEzNDYuNTQ2ODc1LCJ3aWR0aCI6ODU1LjYyNSwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjUyLjE4NzUsInkiOjEyMDIuNTQ2ODc1LCJkb2N1bWVudFkiOjEyMDIuNTQ2ODc1LCJ3aWR0aCI6ODU1LjYyNSwiaGVpZ2h0IjoxOTB9LCJmb290ZXIiOnsieCI6MCwieSI6MjQ1Ni45ODQzNzUsImRvY3VtZW50WSI6MjQ1Ni45ODQzNzUsIndpZHRoIjo5NjAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NzcuMTg3NSwieSI6Mzc2LjE4NzUsImRvY3VtZW50WSI6Mzc2LjE4NzUsIndpZHRoIjo4MDUuNjI1LCJoZWlnaHQiOjI4OH0sInN0YXRpc3RpY3MiOnsieCI6NTIuMTg3NSwieSI6ODE0LjM3NSwiZG9jdW1lbnRZIjo4MTQuMzc1LCJ3aWR0aCI6ODU1LjYyNSwiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9LCJvcGVuZWQiOnsic2Nyb2xsWSI6ODYyLCJzdW1tYXJ5Ijp7IngiOjUyLjE4NzUsInkiOjQ4NC41NDY4NzUsImRvY3VtZW50WSI6MTM0Ni41NDY4NzUsIndpZHRoIjo4NTUuNjI1LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4Ijo1Mi4xODc1LCJ5Ijo0ODQuNTQ2ODc1LCJkb2N1bWVudFkiOjEzNDYuNTQ2ODc1LCJ3aWR0aCI6ODU1LjYyNSwiaGVpZ2h0IjoxOTB9LCJydWxlcyI6eyJ4Ijo1Mi4xODc1LCJ5IjozNDAuNTQ2ODc1LCJkb2N1bWVudFkiOjEyMDIuNTQ2ODc1LCJ3aWR0aCI6ODU1LjYyNSwiaGVpZ2h0IjozMzR9LCJmb290ZXIiOnsieCI6MCwieSI6MTczOC45ODQzNzUsImRvY3VtZW50WSI6MjYwMC45ODQzNzUsIndpZHRoIjo5NjAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NzcuMTg3NSwieSI6LTQ4NS44MTI1LCJkb2N1bWVudFkiOjM3Ni4xODc1LCJ3aWR0aCI6ODA1LjYyNSwiaGVpZ2h0IjoyODh9LCJzdGF0aXN0aWNzIjp7IngiOjUyLjE4NzUsInkiOi00Ny42MjUsImRvY3VtZW50WSI6ODE0LjM3NSwid2lkdGgiOjg1NS42MjUsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOnRydWUsIm1hcmtlciI6Im5vcm1hbCJ9LCJmaW5hbCI6eyJzY3JvbGxZIjo4NzQsInN1bW1hcnkiOnsieCI6NTIuMTg3NSwieSI6NDcyLjU0Njg3NSwiZG9jdW1lbnRZIjoxMzQ2LjU0Njg3NSwid2lkdGgiOjg1NS42MjUsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjUyLjE4NzUsInkiOjQ3Mi41NDY4NzUsImRvY3VtZW50WSI6MTM0Ni41NDY4NzUsIndpZHRoIjo4NTUuNjI1LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6NTIuMTg3NSwieSI6MzI4LjU0Njg3NSwiZG9jdW1lbnRZIjoxMjAyLjU0Njg3NSwid2lkdGgiOjg1NS42MjUsImhlaWdodCI6MTkwfSwiZm9vdGVyIjp7IngiOjAsInkiOjE1ODIuOTg0Mzc1LCJkb2N1bWVudFkiOjI0NTYuOTg0Mzc1LCJ3aWR0aCI6OTYwLCJoZWlnaHQiOjEyNX0sImlucHV0Ijp7IngiOjc3LjE4NzUsInkiOi00OTcuODEyNSwiZG9jdW1lbnRZIjozNzYuMTg3NSwid2lkdGgiOjgwNS42MjUsImhlaWdodCI6Mjg4fSwic3RhdGlzdGljcyI6eyJ4Ijo1Mi4xODc1LCJ5IjotNTkuNjI1LCJkb2N1bWVudFkiOjgxNC4zNzUsIndpZHRoIjo4NTUuNjI1LCJoZWlnaHQiOjM2NC4xNzE4NzV9LCJvcGVuIjpmYWxzZSwibWFya2VyIjoibm9ybWFsIn19"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-b6c581eeb3819f7ba934",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 1024",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 428,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:36.641Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MTAyNCwiY2xvc2VkIjp7InNjcm9sbFkiOjAsInN1bW1hcnkiOnsieCI6NTMsInkiOjEzNDcuMzU5Mzc1LCJkb2N1bWVudFkiOjEzNDcuMzU5Mzc1LCJ3aWR0aCI6OTE4LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4Ijo1MywieSI6MTM0Ny4zNTkzNzUsImRvY3VtZW50WSI6MTM0Ny4zNTkzNzUsIndpZHRoIjo5MTgsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4Ijo1MywieSI6MTIwMy4zNTkzNzUsImRvY3VtZW50WSI6MTIwMy4zNTkzNzUsIndpZHRoIjo5MTgsImhlaWdodCI6MTkwfSwiZm9vdGVyIjp7IngiOjAsInkiOjI0MzIuMjk2ODc1LCJkb2N1bWVudFkiOjI0MzIuMjk2ODc1LCJ3aWR0aCI6MTAyNCwiaGVpZ2h0IjoxMjV9LCJpbnB1dCI6eyJ4Ijo3OCwieSI6Mzc3LCJkb2N1bWVudFkiOjM3Nywid2lkdGgiOjg2OCwiaGVpZ2h0IjoyODh9LCJzdGF0aXN0aWNzIjp7IngiOjUzLCJ5Ijo4MTUuMTg3NSwiZG9jdW1lbnRZIjo4MTUuMTg3NSwid2lkdGgiOjkxOCwiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9LCJvcGVuZWQiOnsic2Nyb2xsWSI6ODYzLCJzdW1tYXJ5Ijp7IngiOjUzLCJ5Ijo0ODQuMzU5Mzc1LCJkb2N1bWVudFkiOjEzNDcuMzU5Mzc1LCJ3aWR0aCI6OTE4LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4Ijo1MywieSI6NDg0LjM1OTM3NSwiZG9jdW1lbnRZIjoxMzQ3LjM1OTM3NSwid2lkdGgiOjkxOCwiaGVpZ2h0IjoxOTB9LCJydWxlcyI6eyJ4Ijo1MywieSI6MzQwLjM1OTM3NSwiZG9jdW1lbnRZIjoxMjAzLjM1OTM3NSwid2lkdGgiOjkxOCwiaGVpZ2h0IjozMzR9LCJmb290ZXIiOnsieCI6MCwieSI6MTcxMy4yOTY4NzUsImRvY3VtZW50WSI6MjU3Ni4yOTY4NzUsIndpZHRoIjoxMDI0LCJoZWlnaHQiOjEyNX0sImlucHV0Ijp7IngiOjc4LCJ5IjotNDg2LCJkb2N1bWVudFkiOjM3Nywid2lkdGgiOjg2OCwiaGVpZ2h0IjoyODh9LCJzdGF0aXN0aWNzIjp7IngiOjUzLCJ5IjotNDcuODEyNSwiZG9jdW1lbnRZIjo4MTUuMTg3NSwid2lkdGgiOjkxOCwiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6dHJ1ZSwibWFya2VyIjoibm9ybWFsIn0sImZpbmFsIjp7InNjcm9sbFkiOjg3NCwic3VtbWFyeSI6eyJ4Ijo1MywieSI6NDczLjM1OTM3NSwiZG9jdW1lbnRZIjoxMzQ3LjM1OTM3NSwid2lkdGgiOjkxOCwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NTMsInkiOjQ3My4zNTkzNzUsImRvY3VtZW50WSI6MTM0Ny4zNTkzNzUsIndpZHRoIjo5MTgsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4Ijo1MywieSI6MzI5LjM1OTM3NSwiZG9jdW1lbnRZIjoxMjAzLjM1OTM3NSwid2lkdGgiOjkxOCwiaGVpZ2h0IjoxOTB9LCJmb290ZXIiOnsieCI6MCwieSI6MTU1OC4yOTY4NzUsImRvY3VtZW50WSI6MjQzMi4yOTY4NzUsIndpZHRoIjoxMDI0LCJoZWlnaHQiOjEyNX0sImlucHV0Ijp7IngiOjc4LCJ5IjotNDk3LCJkb2N1bWVudFkiOjM3Nywid2lkdGgiOjg2OCwiaGVpZ2h0IjoyODh9LCJzdGF0aXN0aWNzIjp7IngiOjUzLCJ5IjotNTguODEyNSwiZG9jdW1lbnRZIjo4MTUuMTg3NSwid2lkdGgiOjkxOCwiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-e0e8e191b43cf2cac277",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 1199",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 473,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:37.072Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MTE5OSwiY2xvc2VkIjp7InNjcm9sbFkiOjAsInN1bW1hcnkiOnsieCI6NTMsInkiOjEzNDcuMzU5Mzc1LCJkb2N1bWVudFkiOjEzNDcuMzU5Mzc1LCJ3aWR0aCI6MTA5MywiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NTMsInkiOjEzNDcuMzU5Mzc1LCJkb2N1bWVudFkiOjEzNDcuMzU5Mzc1LCJ3aWR0aCI6MTA5MywiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjUzLCJ5IjoxMjAzLjM1OTM3NSwiZG9jdW1lbnRZIjoxMjAzLjM1OTM3NSwid2lkdGgiOjEwOTMsImhlaWdodCI6MTkwfSwiZm9vdGVyIjp7IngiOjAsInkiOjI0MjguNzk2ODc1LCJkb2N1bWVudFkiOjI0MjguNzk2ODc1LCJ3aWR0aCI6MTE5OSwiaGVpZ2h0IjoxMjV9LCJpbnB1dCI6eyJ4Ijo3OCwieSI6Mzc3LCJkb2N1bWVudFkiOjM3Nywid2lkdGgiOjEwNDMsImhlaWdodCI6Mjg4fSwic3RhdGlzdGljcyI6eyJ4Ijo1MywieSI6ODE1LjE4NzUsImRvY3VtZW50WSI6ODE1LjE4NzUsIndpZHRoIjoxMDkzLCJoZWlnaHQiOjM2NC4xNzE4NzV9LCJvcGVuIjpmYWxzZSwibWFya2VyIjoibm9ybWFsIn0sIm9wZW5lZCI6eyJzY3JvbGxZIjo4NjMsInN1bW1hcnkiOnsieCI6NTMsInkiOjQ4NC4zNTkzNzUsImRvY3VtZW50WSI6MTM0Ny4zNTkzNzUsIndpZHRoIjoxMDkzLCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4Ijo1MywieSI6NDg0LjM1OTM3NSwiZG9jdW1lbnRZIjoxMzQ3LjM1OTM3NSwid2lkdGgiOjEwOTMsImhlaWdodCI6MTkwfSwicnVsZXMiOnsieCI6NTMsInkiOjM0MC4zNTkzNzUsImRvY3VtZW50WSI6MTIwMy4zNTkzNzUsIndpZHRoIjoxMDkzLCJoZWlnaHQiOjMzNH0sImZvb3RlciI6eyJ4IjowLCJ5IjoxNzA5Ljc5Njg3NSwiZG9jdW1lbnRZIjoyNTcyLjc5Njg3NSwid2lkdGgiOjExOTksImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NzgsInkiOi00ODYsImRvY3VtZW50WSI6Mzc3LCJ3aWR0aCI6MTA0MywiaGVpZ2h0IjoyODh9LCJzdGF0aXN0aWNzIjp7IngiOjUzLCJ5IjotNDcuODEyNSwiZG9jdW1lbnRZIjo4MTUuMTg3NSwid2lkdGgiOjEwOTMsImhlaWdodCI6MzY0LjE3MTg3NX0sIm9wZW4iOnRydWUsIm1hcmtlciI6Im5vcm1hbCJ9LCJmaW5hbCI6eyJzY3JvbGxZIjo4NzQsInN1bW1hcnkiOnsieCI6NTMsInkiOjQ3My4zNTkzNzUsImRvY3VtZW50WSI6MTM0Ny4zNTkzNzUsIndpZHRoIjoxMDkzLCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4Ijo1MywieSI6NDczLjM1OTM3NSwiZG9jdW1lbnRZIjoxMzQ3LjM1OTM3NSwid2lkdGgiOjEwOTMsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4Ijo1MywieSI6MzI5LjM1OTM3NSwiZG9jdW1lbnRZIjoxMjAzLjM1OTM3NSwid2lkdGgiOjEwOTMsImhlaWdodCI6MTkwfSwiZm9vdGVyIjp7IngiOjAsInkiOjE1NTQuNzk2ODc1LCJkb2N1bWVudFkiOjI0MjguNzk2ODc1LCJ3aWR0aCI6MTE5OSwiaGVpZ2h0IjoxMjV9LCJpbnB1dCI6eyJ4Ijo3OCwieSI6LTQ5NywiZG9jdW1lbnRZIjozNzcsIndpZHRoIjoxMDQzLCJoZWlnaHQiOjI4OH0sInN0YXRpc3RpY3MiOnsieCI6NTMsInkiOi01OC44MTI1LCJkb2N1bWVudFkiOjgxNS4xODc1LCJ3aWR0aCI6MTA5MywiaGVpZ2h0IjozNjQuMTcxODc1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-f1da71ec8f946d15d367",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 1200",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 513,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:37.548Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MTIwMCwiY2xvc2VkIjp7InNjcm9sbFkiOjAsInN1bW1hcnkiOnsieCI6NTMsInkiOjEwOTQuOTUzMTI1LCJkb2N1bWVudFkiOjEwOTQuOTUzMTI1LCJ3aWR0aCI6MTA5NCwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NTMsInkiOjEwOTQuOTUzMTI1LCJkb2N1bWVudFkiOjEwOTQuOTUzMTI1LCJ3aWR0aCI6MTA5NCwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjUzLCJ5Ijo5NTAuOTUzMTI1LCJkb2N1bWVudFkiOjk1MC45NTMxMjUsIndpZHRoIjoxMDk0LCJoZWlnaHQiOjE5MH0sImZvb3RlciI6eyJ4IjowLCJ5IjoyMTc2LjM5MDYyNSwiZG9jdW1lbnRZIjoyMTc2LjM5MDYyNSwid2lkdGgiOjEyMDAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NzgsInkiOjM3NywiZG9jdW1lbnRZIjozNzcsIndpZHRoIjo2NjMuMzI4MTI1LCJoZWlnaHQiOjM4NH0sInN0YXRpc3RpY3MiOnsieCI6NzkwLjMyODEyNSwieSI6MzEyLCJkb2N1bWVudFkiOjMxMiwid2lkdGgiOjM1Ni42NzE4NzUsImhlaWdodCI6NjE0Ljk1MzEyNX0sIm9wZW4iOmZhbHNlLCJtYXJrZXIiOiJub3JtYWwifSwib3BlbmVkIjp7InNjcm9sbFkiOjYxMCwic3VtbWFyeSI6eyJ4Ijo1MywieSI6NDg0Ljk1MzEyNSwiZG9jdW1lbnRZIjoxMDk0Ljk1MzEyNSwid2lkdGgiOjEwOTQsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjUzLCJ5Ijo0ODQuOTUzMTI1LCJkb2N1bWVudFkiOjEwOTQuOTUzMTI1LCJ3aWR0aCI6MTA5NCwiaGVpZ2h0IjoxOTB9LCJydWxlcyI6eyJ4Ijo1MywieSI6MzQwLjk1MzEyNSwiZG9jdW1lbnRZIjo5NTAuOTUzMTI1LCJ3aWR0aCI6MTA5NCwiaGVpZ2h0IjozMzR9LCJmb290ZXIiOnsieCI6MCwieSI6MTcxMC4zOTA2MjUsImRvY3VtZW50WSI6MjMyMC4zOTA2MjUsIndpZHRoIjoxMjAwLCJoZWlnaHQiOjEyNX0sImlucHV0Ijp7IngiOjc4LCJ5IjotMjMzLCJkb2N1bWVudFkiOjM3Nywid2lkdGgiOjY2My4zMjgxMjUsImhlaWdodCI6Mzg0fSwic3RhdGlzdGljcyI6eyJ4Ijo3OTAuMzI4MTI1LCJ5IjotMjk4LCJkb2N1bWVudFkiOjMxMiwid2lkdGgiOjM1Ni42NzE4NzUsImhlaWdodCI6NjE0Ljk1MzEyNX0sIm9wZW4iOnRydWUsIm1hcmtlciI6Im5vcm1hbCJ9LCJmaW5hbCI6eyJzY3JvbGxZIjoyODQsInN1bW1hcnkiOnsieCI6NTMsInkiOjgxMC45NTMxMjUsImRvY3VtZW50WSI6MTA5NC45NTMxMjUsIndpZHRoIjoxMDk0LCJoZWlnaHQiOjQ2fSwiZGV0YWlscyI6eyJ4Ijo1MywieSI6ODEwLjk1MzEyNSwiZG9jdW1lbnRZIjoxMDk0Ljk1MzEyNSwid2lkdGgiOjEwOTQsImhlaWdodCI6NDZ9LCJydWxlcyI6eyJ4Ijo1MywieSI6NjY2Ljk1MzEyNSwiZG9jdW1lbnRZIjo5NTAuOTUzMTI1LCJ3aWR0aCI6MTA5NCwiaGVpZ2h0IjoxOTB9LCJmb290ZXIiOnsieCI6MCwieSI6MTg5Mi4zOTA2MjUsImRvY3VtZW50WSI6MjE3Ni4zOTA2MjUsIndpZHRoIjoxMjAwLCJoZWlnaHQiOjEyNX0sImlucHV0Ijp7IngiOjc4LCJ5Ijo5MywiZG9jdW1lbnRZIjozNzcsIndpZHRoIjo2NjMuMzI4MTI1LCJoZWlnaHQiOjM4NH0sInN0YXRpc3RpY3MiOnsieCI6NzkwLjMyODEyNSwieSI6MjgsImRvY3VtZW50WSI6MzEyLCJ3aWR0aCI6MzU2LjY3MTg3NSwiaGVpZ2h0Ijo2MTQuOTUzMTI1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-cf8a6ce1e48c4aaa905c",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 519,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:38.065Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MTQ0MCwiY2xvc2VkIjp7InNjcm9sbFkiOjAsInN1bW1hcnkiOnsieCI6NTMsInkiOjEwOTUuNDUzMTI1LCJkb2N1bWVudFkiOjEwOTUuNDUzMTI1LCJ3aWR0aCI6MTMzNCwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NTMsInkiOjEwOTUuNDUzMTI1LCJkb2N1bWVudFkiOjEwOTUuNDUzMTI1LCJ3aWR0aCI6MTMzNCwiaGVpZ2h0Ijo0Nn0sInJ1bGVzIjp7IngiOjUzLCJ5Ijo5NTEuNDUzMTI1LCJkb2N1bWVudFkiOjk1MS40NTMxMjUsIndpZHRoIjoxMzM0LCJoZWlnaHQiOjE5MH0sImZvb3RlciI6eyJ4IjowLCJ5IjoyMTc2Ljg5MDYyNSwiZG9jdW1lbnRZIjoyMTc2Ljg5MDYyNSwid2lkdGgiOjE0NDAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NzgsInkiOjM3Ny41LCJkb2N1bWVudFkiOjM3Ny41LCJ3aWR0aCI6ODIzLjMyODEyNSwiaGVpZ2h0IjozODR9LCJzdGF0aXN0aWNzIjp7IngiOjk1MC4zMjgxMjUsInkiOjMxMi41LCJkb2N1bWVudFkiOjMxMi41LCJ3aWR0aCI6NDM2LjY3MTg3NSwiaGVpZ2h0Ijo2MTQuOTUzMTI1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9LCJvcGVuZWQiOnsic2Nyb2xsWSI6NjExLCJzdW1tYXJ5Ijp7IngiOjUzLCJ5Ijo0ODQuNDUzMTI1LCJkb2N1bWVudFkiOjEwOTUuNDUzMTI1LCJ3aWR0aCI6MTMzNCwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NTMsInkiOjQ4NC40NTMxMjUsImRvY3VtZW50WSI6MTA5NS40NTMxMjUsIndpZHRoIjoxMzM0LCJoZWlnaHQiOjE0Mn0sInJ1bGVzIjp7IngiOjUzLCJ5IjozNDAuNDUzMTI1LCJkb2N1bWVudFkiOjk1MS40NTMxMjUsIndpZHRoIjoxMzM0LCJoZWlnaHQiOjI4Nn0sImZvb3RlciI6eyJ4IjowLCJ5IjoxNjYxLjg5MDYyNSwiZG9jdW1lbnRZIjoyMjcyLjg5MDYyNSwid2lkdGgiOjE0NDAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6NzgsInkiOi0yMzMuNSwiZG9jdW1lbnRZIjozNzcuNSwid2lkdGgiOjgyMy4zMjgxMjUsImhlaWdodCI6Mzg0fSwic3RhdGlzdGljcyI6eyJ4Ijo5NTAuMzI4MTI1LCJ5IjotMjk4LjUsImRvY3VtZW50WSI6MzEyLjUsIndpZHRoIjo0MzYuNjcxODc1LCJoZWlnaHQiOjYxNC45NTMxMjV9LCJvcGVuIjp0cnVlLCJtYXJrZXIiOiJub3JtYWwifSwiZmluYWwiOnsic2Nyb2xsWSI6Mjg0LCJzdW1tYXJ5Ijp7IngiOjUzLCJ5Ijo4MTEuNDUzMTI1LCJkb2N1bWVudFkiOjEwOTUuNDUzMTI1LCJ3aWR0aCI6MTMzNCwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6NTMsInkiOjgxMS40NTMxMjUsImRvY3VtZW50WSI6MTA5NS40NTMxMjUsIndpZHRoIjoxMzM0LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6NTMsInkiOjY2Ny40NTMxMjUsImRvY3VtZW50WSI6OTUxLjQ1MzEyNSwid2lkdGgiOjEzMzQsImhlaWdodCI6MTkwfSwiZm9vdGVyIjp7IngiOjAsInkiOjE4OTIuODkwNjI1LCJkb2N1bWVudFkiOjIxNzYuODkwNjI1LCJ3aWR0aCI6MTQ0MCwiaGVpZ2h0IjoxMjV9LCJpbnB1dCI6eyJ4Ijo3OCwieSI6OTMuNSwiZG9jdW1lbnRZIjozNzcuNSwid2lkdGgiOjgyMy4zMjgxMjUsImhlaWdodCI6Mzg0fSwic3RhdGlzdGljcyI6eyJ4Ijo5NTAuMzI4MTI1LCJ5IjoyOC41LCJkb2N1bWVudFkiOjMxMi41LCJ3aWR0aCI6NDM2LjY3MTg3NSwiaGVpZ2h0Ijo2MTQuOTUzMTI1fSwib3BlbiI6ZmFsc2UsIm1hcmtlciI6Im5vcm1hbCJ9fQ=="
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-b446b5afa82506f83d46",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "F44-SUMMARY 1920",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 543,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T12:35:38.587Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "F44-summary-geometry",
+                      "contentType": "application/json",
+                      "body": "eyJ3aWR0aCI6MTkyMCwiY2xvc2VkIjp7InNjcm9sbFkiOjAsInN1bW1hcnkiOnsieCI6MjYxLCJ5IjoxMDk1LjQ1MzEyNSwiZG9jdW1lbnRZIjoxMDk1LjQ1MzEyNSwid2lkdGgiOjEzOTgsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjI2MSwieSI6MTA5NS40NTMxMjUsImRvY3VtZW50WSI6MTA5NS40NTMxMjUsIndpZHRoIjoxMzk4LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6MjYxLCJ5Ijo5NTEuNDUzMTI1LCJkb2N1bWVudFkiOjk1MS40NTMxMjUsIndpZHRoIjoxMzk4LCJoZWlnaHQiOjE5MH0sImZvb3RlciI6eyJ4IjowLCJ5IjoyMTMxLjE0MDYyNSwiZG9jdW1lbnRZIjoyMTMxLjE0MDYyNSwid2lkdGgiOjE5MjAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6Mjg2LCJ5IjozNzcuNSwiZG9jdW1lbnRZIjozNzcuNSwid2lkdGgiOjg2NiwiaGVpZ2h0IjozODR9LCJzdGF0aXN0aWNzIjp7IngiOjEyMDEsInkiOjMxMi41LCJkb2N1bWVudFkiOjMxMi41LCJ3aWR0aCI6NDU4LCJoZWlnaHQiOjYxNC45NTMxMjV9LCJvcGVuIjpmYWxzZSwibWFya2VyIjoibm9ybWFsIn0sIm9wZW5lZCI6eyJzY3JvbGxZIjoyOCwic3VtbWFyeSI6eyJ4IjoyNjEsInkiOjEwNjcuNDUzMTI1LCJkb2N1bWVudFkiOjEwOTUuNDUzMTI1LCJ3aWR0aCI6MTM5OCwiaGVpZ2h0Ijo0Nn0sImRldGFpbHMiOnsieCI6MjYxLCJ5IjoxMDY3LjQ1MzEyNSwiZG9jdW1lbnRZIjoxMDk1LjQ1MzEyNSwid2lkdGgiOjEzOTgsImhlaWdodCI6MTQyfSwicnVsZXMiOnsieCI6MjYxLCJ5Ijo5MjMuNDUzMTI1LCJkb2N1bWVudFkiOjk1MS40NTMxMjUsIndpZHRoIjoxMzk4LCJoZWlnaHQiOjI4Nn0sImZvb3RlciI6eyJ4IjowLCJ5IjoyMTk5LjE0MDYyNSwiZG9jdW1lbnRZIjoyMjI3LjE0MDYyNSwid2lkdGgiOjE5MjAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6Mjg2LCJ5IjozNDkuNSwiZG9jdW1lbnRZIjozNzcuNSwid2lkdGgiOjg2NiwiaGVpZ2h0IjozODR9LCJzdGF0aXN0aWNzIjp7IngiOjEyMDEsInkiOjI4NC41LCJkb2N1bWVudFkiOjMxMi41LCJ3aWR0aCI6NDU4LCJoZWlnaHQiOjYxNC45NTMxMjV9LCJvcGVuIjp0cnVlLCJtYXJrZXIiOiJub3JtYWwifSwiZmluYWwiOnsic2Nyb2xsWSI6NjEsInN1bW1hcnkiOnsieCI6MjYxLCJ5IjoxMDM0LjQ1MzEyNSwiZG9jdW1lbnRZIjoxMDk1LjQ1MzEyNSwid2lkdGgiOjEzOTgsImhlaWdodCI6NDZ9LCJkZXRhaWxzIjp7IngiOjI2MSwieSI6MTAzNC40NTMxMjUsImRvY3VtZW50WSI6MTA5NS40NTMxMjUsIndpZHRoIjoxMzk4LCJoZWlnaHQiOjQ2fSwicnVsZXMiOnsieCI6MjYxLCJ5Ijo4OTAuNDUzMTI1LCJkb2N1bWVudFkiOjk1MS40NTMxMjUsIndpZHRoIjoxMzk4LCJoZWlnaHQiOjE5MH0sImZvb3RlciI6eyJ4IjowLCJ5IjoyMDcwLjE0MDYyNSwiZG9jdW1lbnRZIjoyMTMxLjE0MDYyNSwid2lkdGgiOjE5MjAsImhlaWdodCI6MTI1fSwiaW5wdXQiOnsieCI6Mjg2LCJ5IjozMTYuNSwiZG9jdW1lbnRZIjozNzcuNSwid2lkdGgiOjg2NiwiaGVpZ2h0IjozODR9LCJzdGF0aXN0aWNzIjp7IngiOjEyMDEsInkiOjI1MS41LCJkb2N1bWVudFkiOjMxMi41LCJ3aWR0aCI6NDU4LCJoZWlnaHQiOjYxNC45NTMxMjV9LCJvcGVuIjpmYWxzZSwibWFya2VyIjoibm9ybWFsIn19"
+                    },
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8d96ce8588ecc9b0472-6437efcb9c0baa42a6d7",
+          "file": "ui-layout.spec.ts",
+          "line": 527,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T12:35:13.124Z",
+    "duration": 26050.234,
+    "expected": 66,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

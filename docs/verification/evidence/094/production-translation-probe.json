@@ -1,0 +1,61 @@
+{
+  "http": true,
+  "results": [
+    {
+      "engine": "chrome",
+      "version": "159.0.8154.113",
+      "capability": "可使用本地翻译，首次开始时浏览器可能下载语言模型。",
+      "attempts": [
+        {
+          "direction": "en-zh",
+          "source": "Hello, world!\n\nThank you.",
+          "result": "你好，世界！\n\n谢谢。",
+          "status": "翻译完成，请核对原文与译文。",
+          "durationMs": 9984,
+          "sourcePreserved": true,
+          "qualityKeyword": true,
+          "blankLinePreserved": true,
+          "downloadEqual": true
+        },
+        {
+          "direction": "zh-en",
+          "source": "你好，世界！\n\n谢谢。",
+          "result": "hello world!\n\nThanks.",
+          "status": "翻译完成，请核对原文与译文。",
+          "durationMs": 145,
+          "sourcePreserved": true,
+          "qualityKeyword": true,
+          "blankLinePreserved": true,
+          "downloadEqual": true
+        }
+      ],
+      "externalPageRequests": 0,
+      "storageUnchanged": true,
+      "fileNameAbsent": true,
+      "pagehideClear": true,
+      "font200Fits": true
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "capability": "当前浏览器或访问环境不支持原生本地翻译。请使用支持 Translator API 的 HTTPS 浏览器。",
+      "attempts": [
+        {
+          "direction": "en-zh",
+          "available": false,
+          "sourcePreserved": true
+        },
+        {
+          "direction": "zh-en",
+          "available": false,
+          "sourcePreserved": true
+        }
+      ],
+      "externalPageRequests": 0,
+      "storageUnchanged": true,
+      "fileNameAbsent": true,
+      "pagehideClear": true,
+      "font200Fits": true
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "J4",
+  "key": "J4-0",
+  "url": "https://www.jsonfyi.com/",
+  "date": "2026-12-24T12:10:49.094Z",
+  "browser": "159.0.8154.113",
+  "os": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+  "viewport": [
+    1440,
+    900
+  ],
+  "http": 200,
+  "finalOrigin": "https://www.jsonfyi.com",
+  "title": "Free JSON Formatter, Validator & Linter Online",
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition hover:text-foreground hover:bg-ac",
+      "type": "button",
+      "label": "Toggle theme",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "rounded px-2.5 py-1 capitalize transition bg-accent text-foreground",
+      "type": null,
+      "label": "validate",
+      "title": "Show validation status (read-only)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "rounded px-2.5 py-1 capitalize transition text-muted-foreground hover:text-foreground",
+      "type": null,
+      "label": "format",
+      "title": "Preview the formatted output (read-only)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "rounded px-2.5 py-1 capitalize transition text-muted-foreground hover:text-foreground",
+      "type": null,
+      "label": "minify",
+      "title": "Preview the minified output (read-only)",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "rounded px-2.5 py-1 capitalize transition text-muted-foreground hover:text-foreground",
+      "type": null,
+      "label": "Tree",
+      "title": "Explore the parsed structure (read-only)",
+      "readonly": false
+    },
+    {
+      "tag": "SELECT",
+      "id": "",
+      "cls": "h-7 w-auto max-w-[8rem] rounded-md border border-border bg-background px-2 text-xs",
+      "type": null,
+      "label": "Indent",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "h-3.5 w-3.5 accent-[var(--color-primary)]",
+      "type": "checkbox",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "h-3.5 w-3.5 accent-[var(--color-primary)]",
+      "type": "checkbox",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "h-7 rounded-md border border-border bg-background px-2.5 text-xs hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed",
+      "type": null,
+      "label": "Copy",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "h-7 rounded-md border border-border bg-background px-2.5 text-xs hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed",
+      "type": null,
+      "label": "Download",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "h-7 rounded-md border border-border bg-background px-2.5 text-xs hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed",
+      "type": null,
+      "label": "Share",
+      "title": "Copy a link that reopens this JSON — encoded in the URL, never uploaded",
+      "readonly": false
+    },
+    {
+      "tag": "SELECT",
+      "id": "",
+      "cls": "h-7 w-auto max-w-[10rem] rounded-md border border-border bg-background px-2 text-xs hover:bg-accent",
+      "type": null,
+      "label": "Load sample JSON",
+      "title": "Load a sample",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "h-7 rounded-md border border-border bg-background px-2.5 text-xs hover:bg-accent",
+      "type": null,
+      "label": "Clear",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "h-7 rounded-md border border-border bg-background px-2.5 text-xs hover:bg-accent",
+      "type": null,
+      "label": "Undo",
+      "title": "⌘+Z",
+      "readonly": false
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "",
+      "cls": "relative h-full w-full resize-none bg-transparent py-3 px-3 font-mono text-[13px] leading-5 outline-none placeholder:text-muted-foreground/60",
+      "type": null,
+      "label": "JSON input",
+      "title": "",
+      "readonly": false
+    }
+  ],
+  "editors": {
+    "ace": false,
+    "cm": false,
+    "monaco": false,
+    "aceNodes": [],
+    "cmNodes": 0,
+    "monacoNodes": 0
+  }
+}

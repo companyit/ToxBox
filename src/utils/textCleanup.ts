@@ -42,3 +42,13 @@ export function cleanupText(request: CleanupRequest): CleanupResult {
   if (output.length > CLEANUP_OUTPUT_LIMIT) return { status: 'error', message: '结果超过 1,000,000 个 UTF-16 码元，请减少内容后重试。' }
   return { status: 'success', output }
 }
+
+export type OfficeCleanupPreset = 'office-whitespace' | 'office-list'
+
+export function cleanupOfficeText(input: string, preset: OfficeCleanupPreset): CleanupResult {
+  const trimmed = cleanupText({ input, operation: 'trim' })
+  if (trimmed.status !== 'success' || !trimmed.output) return trimmed
+  const nonEmpty = cleanupText({ input: trimmed.output, operation: 'remove-empty' })
+  if (preset !== 'office-list' || nonEmpty.status !== 'success' || !nonEmpty.output) return nonEmpty
+  return cleanupText({ input: nonEmpty.output, operation: 'dedupe' })
+}

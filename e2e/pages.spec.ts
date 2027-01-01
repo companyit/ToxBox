@@ -1,4 +1,5 @@
 import { test, expect, pages, notFoundPage, hydrated, metadata, origin, toolCases } from './helpers'
+import { isEnglishPage } from '../src/data/englishPages'
 import fs from 'node:fs/promises'
 
 test.describe('E01 无JavaScript静态可读', () => {
@@ -9,10 +10,10 @@ test.describe('E01 无JavaScript静态可读', () => {
       expect(response?.status()).toBe(definition.routeName === 'not-found' ? 404 : 200)
       expect(await response!.text()).toContain('data-render-mode="ssg"')
       await metadata(page, definition)
-      await expect(page.getByRole('navigation', { name: '主导航' })).toBeVisible()
+      await expect(page.getByRole('navigation', { name: isEnglishPage(definition.routeName) ? 'Main navigation' : '主导航' })).toBeVisible()
       // Playwright的通用elementText会跳过NOSCRIPT，直接验证解析后的子段落和DOM文本。
       await expect(page.locator('noscript > p')).toBeVisible()
-      expect(await page.locator('noscript').evaluate(node => node.textContent)).toContain('工具交互需要 JavaScript')
+      expect(await page.locator('noscript').evaluate(node => node.textContent)).toContain(isEnglishPage(definition.routeName) ? 'tool interaction requires JavaScript' : '工具交互需要 JavaScript')
       const defaults: Record<string, Record<string, string>> = {
         uuid: { 'local-input': '1' },
         'json-redact': { 'redact-paths': '[]', 'redact-replacement': '***' },
@@ -143,7 +144,7 @@ for (const path of ['/missing/', '/office/missing/', '/developer/missing/']) {
 test('E08 实际静态资源与禁止泄漏文件', async ({ request }) => {
   const files = await fs.readdir('dist-ssg', { recursive: true })
   const htmlFiles = files.filter(file => file.endsWith('.html'))
-  expect(htmlFiles).toHaveLength(38)
+  expect(htmlFiles).toHaveLength(49)
   const resources = new Set<string>()
   for (const file of htmlFiles) {
     const html = await fs.readFile('dist-ssg/' + file, 'utf8')

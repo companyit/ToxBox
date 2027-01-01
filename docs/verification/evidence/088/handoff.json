@@ -1,0 +1,15 @@
+{
+  "candidateId": "toolhug-20261226120319248-c0cfd933",
+  "receipt": ".ci/release-01/candidates/toolhug-20261226120319248-c0cfd933/receipt.json",
+  "receiptSha256": "6988a8a04100aa8a9c47db81328993ff5b95c5c6c81a5089809b8d56e6fc3940",
+  "packageId": "toolhug-20261226120319248-c0cfd933",
+  "root": "/Users/user/development/ToxBox/ToolHug-013/.ci/release-01/packages/toolhug-20261226120319248-c0cfd933",
+  "site": "/Users/user/development/ToxBox/ToolHug-013/.ci/release-01/packages/toolhug-20261226120319248-c0cfd933/site",
+  "manifestSha256": "55bd9741b263c693869b469f1d594a4a8dd029d223e4650d8d95791291b4cac1",
+  "files": 350,
+  "origin": "https://www.v7luck.com",
+  "archive": "/Users/user/development/ToxBox/ToolHug-013/.ci/handoff/toolhug-20261226120319248-c0cfd933/toolhug-20261226120319248-c0cfd933-site.tar.gz",
+  "archiveSha256": "2d77e6d503f89c25f708085ec081c87d728e4e0d76d11f1c262ac35b94771043",
+  "dist": "/Users/user/development/ToxBox/ToolHug-013/dist",
+  "previousDist": "/Users/user/development/ToxBox/ToolHug-013/.ci/handoff/toolhug-20261226120319248-c0cfd933/previous-dist"
+}

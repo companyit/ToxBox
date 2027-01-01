@@ -10,11 +10,13 @@ self.onmessage=async(event:MessageEvent<{files:File[];options:ImageConvertOption
   for(const [index,file] of files.entries()){
    const bytes=new Uint8Array(await file.arrayBuffer()),info=inspectConvertImage(bytes,file.name)
    checkConvertPixels(info.width,info.height,pixels);pixels+=info.width*info.height
-   const bitmap=await createImageBitmap(new Blob([bytes],{type:info.type}),{imageOrientation:'from-image'})
+   const bitmap=await createImageBitmap(file.slice(0,file.size,info.type),{imageOrientation:'from-image'})
+   let canvas:OffscreenCanvas|undefined
    try {
     checkConvertPixels(bitmap.width,bitmap.height)
     const {width,height}=fitImage(bitmap.width,bitmap.height,options.maxSide)
-    const canvas=new OffscreenCanvas(width,height),ctx=canvas.getContext('2d')
+    canvas=new OffscreenCanvas(width,height)
+    const ctx=canvas.getContext('2d')
     if(!ctx)throw new ImageConvertError('capability')
     if(options.format==='jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height)}
     ctx.drawImage(bitmap,0,0,width,height)
@@ -24,10 +26,13 @@ self.onmessage=async(event:MessageEvent<{files:File[];options:ImageConvertOption
     const name=`image-${String(index+1).padStart(2,'0')}.${options.format==='jpeg'?'jpg':options.format}`
     zip.file(name,await blob.arrayBuffer());results.push({name,blob,width,height,originalBytes:file.size})
     self.postMessage({progress:index+1,total:files.length})
-   } finally {bitmap.close()}
+   } finally {
+    if(canvas)canvas.width=canvas.height=0
+    bitmap.close()
+   }
   }
   const archive=await zip.generateAsync({type:'uint8array',compression:'STORE'})
   if(archive.byteLength>100*1024**2)throw new ImageConvertError('output')
-  self.postMessage({ok:true,results,archive})
+  self.postMessage({ok:true,results,archive},{transfer:[archive.buffer]})
  }catch(error){self.postMessage({ok:false,code:error instanceof ImageConvertError?error.code:'failed'})}
 }

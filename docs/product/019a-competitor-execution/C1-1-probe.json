@@ -1,0 +1,178 @@
+{
+  "id": "C1",
+  "key": "C1-1",
+  "url": "https://www.convertcsv.com/json-to-csv.htm",
+  "date": "2026-12-24T12:10:57.722Z",
+  "browser": "159.0.8154.113",
+  "os": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+  "viewport": [
+    1440,
+    900
+  ],
+  "http": 200,
+  "finalOrigin": "https://www.convertcsv.com",
+  "title": "JSON To CSV Converter",
+  "controls": [
+    {
+      "tag": "TEXTAREA",
+      "id": "txt1",
+      "cls": "form-control",
+      "type": null,
+      "label": "Enter or paste here",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "btn btn-primary",
+      "type": "button",
+      "label": "",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "btn btn-primary",
+      "type": "button",
+      "label": "",
+      "title": "JSON Pretty",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "btn btn-primary",
+      "type": "button",
+      "label": "",
+      "title": "Load and run example",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "btn btn-primary",
+      "type": "button",
+      "label": "",
+      "title": "Load and run example",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "btn btn-primary",
+      "type": "button",
+      "label": "",
+      "title": "Load and run example",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "btn btn-primary",
+      "type": "button",
+      "label": "",
+      "title": "Load and run example",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "btn btn-primary",
+      "type": "button",
+      "label": "",
+      "title": "Load and run example",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "btn btn-primary",
+      "type": "button",
+      "label": "",
+      "title": "Load  and run example",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "btn btn-primary",
+      "type": "button",
+      "label": "",
+      "title": "Load JSON from web page",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "btnRun",
+      "cls": "btn btn-primary",
+      "type": "button",
+      "label": "",
+      "title": "Convert JSON To CSV",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "cls": "btn btn-primary",
+      "type": "button",
+      "label": "",
+      "title": "Convert HTML Table to Excel file",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "",
+      "type": null,
+      "label": "",
+      "title": "Copy Result to Clipboard",
+      "readonly": false
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "txta",
+      "cls": "form-control",
+      "type": null,
+      "label": "Output Results",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "INPUT",
+      "id": "fn",
+      "cls": "form-control",
+      "type": "text",
+      "label": "",
+      "title": "Enter filename without extension",
+      "readonly": false
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "btn btn-primary",
+      "type": null,
+      "label": "Download Result",
+      "title": "",
+      "readonly": false
+    },
+    {
+      "tag": "SELECT",
+      "id": "eol",
+      "cls": "",
+      "type": null,
+      "label": "CRLFLF",
+      "title": "CRLF=Windows,LF=Unix/Linux/New Apple/Android",
+      "readonly": false
+    }
+  ],
+  "editors": {
+    "ace": false,
+    "cm": false,
+    "monaco": false,
+    "aceNodes": [],
+    "cmNodes": 0,
+    "monacoNodes": 0
+  }
+}

@@ -2,6 +2,9 @@ import assert from 'node:assert/strict'
 import config from '../config/adsense-readiness.json' with { type: 'json' }
 export function validateAdSenseDocument(doc, { mode, isHome, hydrated = false, pagePath = isHome ? '/' : '' }) {
   assert.equal(typeof config.adScriptEnabled, 'boolean')
+  assert.equal(typeof config.analyticsEnabled, 'boolean')
+  const analyticsLoaders = [...doc.scripts].filter(script => script.id === 'workdev-google-tag' || /googletagmanager\.com\/gtag|google-analytics\.com|\bgtag\s*\(|\bdataLayer\s*\.\s*push\s*\(/i.test((script.getAttribute('src') ?? script.getAttribute('data-src') ?? '') + script.textContent))
+  assert.equal(analyticsLoaders.length, 0, '静态统计脚本不允许在HTML中初始化')
   assert.deepEqual(config.allowedPaths, ['/', '/office/', '/developer/', '/about/'])
   assert(config.allowedPaths.every(path => !config.excludedPaths.includes(path)), '广告白名单不得包含敏感路径')
   assert.equal(config.verificationMethod, 'meta-home')

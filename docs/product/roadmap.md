@@ -226,3 +226,107 @@ SSG方案和测试依赖均待批准，不将仅文档设计称实现完成；00
 ## 2026-12-22 · TASK-PRODUCT-013
 
 [076 视觉系统](../specs/076-global-design-system/spec.md) 在 011 的独立工作副本实施。覆盖 38 份 HTML、30 个工具和嵌入式指南。负责人视觉验收与真机复核仍待完成。维持 NO-GO，既有隐私与发布门禁继续有效。
+
+## 2026-12-23 · TASK-PRODUCT-014
+
+[077 体验审计](../verification/077-real-device-quality.md) 已在 013 副本完成系统 Safari 脚本与桌面 Chrome 观察。发布 NO-GO。下一决策为离页取舍、真实设备与辅助技术补验。任何实现另行授权。
+
+## TASK-PRODUCT-016 · 增长与商业化研究
+
+先验证 JSON Formatter 和 CSV/JSON 的英文意图及现有指南，第二批验证批量图片和文本整理。广告商业决策依赖四页审核、同意与报表证据。CSV 查看及筛选仅保留需求验证。正式发布 NO-GO。 [五国研究](growth-opportunity-review.md) · [收益情景](revenue-model-v2.md)
+
+## TASK-PRODUCT-018 · 英文需求验证准备
+
+JSON Formatter 与 CSV/JSON 分别完成研究执行规格，等待五国真实数据、竞品实跑、各五名用户试做及独立评分。后续内容与独立英文页另行审批，正式发布 NO-GO。[081 研究验收](../verification/081-english-validation.md)
+
+## TASK-PRODUCT-019B · 真实用户验证准备
+
+两个核心工具的匿名招募、七项JSON及八项CSV任务卡与分开评分已准备。实际参与者安排 BLOCKED，待负责人组织。技术差异已有019A证据，真实完成率和持续投资尚待验证。维持 NO-GO。[082 验收](../verification/082-real-user-validation.md)
+
+## 2026-12-24 · V1.0 产品完善与上线准备
+
+负责人批准 [四阶段开发计划](v1-development-plan.md) 并启动 [084 / PRODUCT-021](../specs/084-product-quality/tasks.md)：先验收30工具、真实设备、Safari键盘与读屏、文件流程及资源稳定性，按实际复现问题修复、完整回归。其余阶段按先前边界推进。正式发布仍 NO-GO。
+
+084 本地可执行验收已通过，完整阶段真实设备与负责人签收仍待完成。详见 [084 验收报告](../verification/084-product-quality.md)。
+
+## 2026-12-24 · PRODUCT-022 隐私安全与发布准备
+
+负责人确认021本地验收，真实设备与人工验收暂留。批准按 [085 需求](../specs/085-privacy-release/spec.md)、[设计](../specs/085-privacy-release/design.md)、[任务](../specs/085-privacy-release/tasks.md) 启动本地执行和缺陷修复；071 已知兼容风险的策略单独裁决。真实账户、托管及发布继续独立授权。
+
+负责人已选择双停策略，正式候选保留 SEO、首页验证标记及隔离。隐私专项、实际历史缓存和回环撤回演练已通过；完整本地门禁及重新冻结候选结论见 [085验收报告](../verification/085-privacy-release.md)。
+
+## 2026-12-25 · PRODUCT-023 核心产品竞争力与 SEO 优化
+
+负责人确认022本地验收，批准 [086 规格](../specs/086-core-product-seo/spec.md)、[设计](../specs/086-core-product-seo/design.md)、[任务](../specs/086-core-product-seo/tasks.md) 范围的本地代码及测试优化；实际通过与限制以本轮报告为准。正式发布仍 NO-GO。
+
+086 核心功能与共享SEO/指南已实施，定向三引擎和本机对照通过。完整门禁见 [086验收报告](../verification/086-core-product-seo.md)，真实市场与用户试用保留给后续024。
+
+## 2026-12-25 · PRODUCT-024 增长与商业化验证
+
+负责人确认023本地验收，批准 [087需求](../specs/087-growth-commercial-validation/spec.md)、[设计](../specs/087-growth-commercial-validation/design.md)、[任务](../specs/087-growth-commercial-validation/tasks.md) 的公开研究及本地验证。真实环境、真机及人工验收保留；正式候选保持双停，NO-GO。
+
+## PRODUCT-024（087）可执行验收完成
+
+2026-12-25，五国公开场景、10竞品公开入口、15项内部演练、38+38页SEO和三种收入情景复核通过。两工具分别继续观察，评分12–92，真实市场报表、用户、竞品交互复测、真机及正式托管仍待验证；正式发布NO-GO、广告与GA双停。[详细验收](../verification/087-growth-commercial-validation.md)。
+
+## PRODUCT-025（088）
+负责人批准 CSV 查看与筛选；纯本地 UTF-8、严格 CSV、按列筛选、分页及下载。31工具，正式发布仍NO-GO。见 [规范](../specs/088-csv-viewer/spec.md)。
+
+025可执行本地验收通过，549单元/组件、23 SSG、792双引擎完整E2E。Firefox本地环境启动阻塞和外部验收独立保留。正式发布NO-GO。[088验收](../verification/088-csv-viewer.md)。
+
+## PRODUCT-026（089）
+负责人确认025并批准Excel/CSV本地双向转换及本地正式包交付。新增办公工具，32工具、40 HTML、正式24索引URL名单保持。见 [089规范](../specs/089-excel-csv/spec.md)。
+
+026所有可执行本地验收通过，563单元/组件、23 SSG、802双引擎E2E；正式dist及归档交付，负责人自行上传。Firefox及外部验证保留。[详细报告](../verification/089-excel-csv.md)。
+
+## PRODUCT-027（090）
+负责人确认026已发布，批准新增纯浏览器PDF压缩工具，本地正式包交付后自行上传。默认无损优化、可选JPEG有损、压缩效果和页面质量逐项验证。33工具、41 HTML，24正式索引URL维持。[090规范](../specs/090-pdf-compress/spec.md)。
+
+027所有可执行本地验收通过，570单元/组件、23 SSG、814双引擎E2E及真实合成文档压缩质量和完整性。正式dist及归档交付，负责人自行上传；Firefox及外部验收保留。[090报告](../verification/090-pdf-compress.md)。
+
+## PRODUCT-028（091）
+负责人确认027发布，批准纯浏览器图片OCR及必要依赖/同源模型资源，本地正式包由负责人上传。新增办公工具，34工具、42HTML，24正式索引URL保持。见 [091规格](../specs/091-image-ocr/spec.md)。
+
+028所有可执行本地验收通过，575单元/组件、23 SSG、826双引擎E2E及真实本地OCR。正式dist及归档交付，负责人自行上传；Firefox及外部验证保留。[091报告](../verification/091-image-ocr.md)。
+
+## PRODUCT-029（092）
+负责人批准全站体验、OCR、工具加载、搜索和文件稳定性迭代，继续按本地验收后打包、负责人上传。见 [092规范](../specs/092-experience-performance/spec.md)。
+
+029全部可执行本地验收通过，578单元/组件、23 SSG、834双引擎E2E、6正式入口；Excel页面入口JS减少94.4%。正式dist及归档交付，负责人自行上传。Firefox及外部验证独立保留。[092详细报告](../verification/092-experience-performance.md)。
+
+## PRODUCT-030（093）
+全站交互一致性、实际操作路径、示例输入保护、反馈及相关工具入口；沿用既有依赖。[093规范](../specs/093-interaction-consistency/spec.md)。
+
+030全部可执行本地验收通过，578单元/组件、23 SSG、840双引擎E2E、68项生产导航大字号探针、6正式发布入口通过。正式dist及归档交付，负责人自行上传，Firefox及外部事项保留。[093详细报告](../verification/093-interaction-consistency.md)。
+
+## PRODUCT-031（094）
+负责人确认030上线并批准原生本地文件翻译，恢复046候选的新本地路线。35工具、43HTML、24索引URL规划不改变既有索引白名单。[094规范](../specs/094-file-translation/spec.md)。
+
+031全部可执行本地验收通过，584单元/组件、23 SSG、854双引擎E2E、6正式入口、6正式SEO及真实Chrome原生中英文件翻译。正式dist及归档已交付，负责人自行上传；Firefox、其他真实设备及人工验收保留。[094详细报告](../verification/094-file-translation.md)。
+
+## PRODUCT-032（095）
+同类工具就地联动，优先CSV筛选Excel输出、双向转换接力及文本统计；持续开发、小步迭代、大版本集中打包。本轮仅本地预览。[095规范](../specs/095-workflow-integration/spec.md)。
+
+032全部可执行本地验收通过，586单元/组件、23 SSG、866双引擎E2E及60项布局断言；本地预览已启动并打开，未打包或部署。Firefox及真机、外部验收保留。[095报告](../verification/095-workflow-integration.md)。
+
+## PRODUCT-033（096）
+
+图片、PDF与文档结果原地接力，复用现有依赖及处理限制；本轮本地预览。[096规范](../specs/096-document-workflow-integration/spec.md)。
+
+033全部可执行本地验收通过，七工具接力、588单元/组件、23 SSG、874双引擎E2E、80项布局、26项恢复/隐私，35工具及43HTML。正式dist及既有归档保持，本地预览供负责人体验。Firefox及外部未验证事项保留。[096详细报告](../verification/096-document-workflow-integration.md)。
+
+## PRODUCT-034（098）
+
+继续复用现有工具算法和接力状态，完善表格、翻译与识别文字连续操作。[098规范](../specs/098-operation-continuation/spec.md)。
+
+034完成CSV/JSON及翻译反向接力、OCR及DOCX正文就地整理，588单元/组件、23 SSG、972双引擎E2E、40项布局通过。真实Chrome模型准备两次超时，原文保留；真实模型反向输出、Firefox及外部验收独立保留。本轮仅本地预览。[098验收报告](../verification/098-operation-continuation.md)。
+
+## PRODUCT-035（099）
+
+优化高频办公任务及一步完成的操作，沿用现有算法、浏览器本地处理和统一页面宽度。[099规范](../specs/099-office-efficiency/spec.md)。
+
+035完成常用办公入口、名单及空白一键整理、筛选表格复制和Excel/CSV一键转换下载；591单元/组件、23 SSG、982双引擎E2E、48项布局全部通过。正式dist保留，本地预览；外部未验证事项独立记录。[099验收报告](../verification/099-office-efficiency.md)。
+
+## SEO 起飞包（100 · A1/A3/C1～C3）本地完成
+
+2026-12-27，负责人批准的批次完成：统一35工具分类、16工具元信息、33工具正式图谱、38条正式索引与确定性lastmod。449单元、145组件、25 SSG、154库存、类型、预览构建、隔离正式6项、定向E2E 12项通过。正式dist及广告统计暂停状态保留，现网仍为24条sitemap。见[验收报告](../verification/100-seo-launch-batch.md)。

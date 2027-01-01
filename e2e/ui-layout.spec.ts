@@ -9,7 +9,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
       const main = await page.locator('main').boundingBox()
-      expect(main!.width).toBeLessThanOrEqual(1280)
+      expect(main!.width).toBe(Math.min(1440, width - 2 * (width < 640 ? 16 : width < 960 ? 24 : 32)))
       for (const link of await page.locator('.site-header nav a, .tool-card a').all()) {
         await expect(link).toBeVisible()
         const bounds = await link.boundingBox()
@@ -23,7 +23,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
           await expect(page.getByRole('link', { name, exact: true })).toHaveCount(1)
         }
         const cards = await page.locator('.tool-card').all()
-        expect(cards).toHaveLength(30)
+        expect(cards).toHaveLength(35)
         const boxes = await Promise.all(cards.map(card => card.boundingBox()))
         const office = await page.locator('.office .tool-card').first().boundingBox()
         const developer = await page.locator('.developer .tool-card').first().boundingBox()
@@ -449,7 +449,7 @@ for (const [width, height] of [[320, 812], [375, 812], [390, 844], [430, 932], [
       await expect(input).toHaveValue(bad)
       await expect(input).toHaveAttribute('aria-invalid', 'true')
       await expect(page.locator(`#${name}-output`)).toHaveValue('')
-      await expect(status).toHaveText(name === 'json' ? 'JSON 语法错误，请检查引号、逗号或括号。' : '无法解码：百分号转义或 UTF-8 编码无效；原文已保留。')
+      await expect(status).toHaveText(name === 'json' ? '第 1 行，第 2 列（输入末尾）：JSON 语法错误，请检查引号、逗号或括号。' : '无法解码：百分号转义或 UTF-8 编码无效；原文已保留。')
       await expect(status).toHaveAttribute('role', 'status')
       await expect(status).toHaveAttribute('aria-live', 'polite')
       await expect(status).toHaveAttribute('aria-atomic', 'true')
@@ -528,8 +528,8 @@ for (const width of f44Widths) {
     await page.setViewportSize({ width, height: width === 1920 ? 1080 : width < 640 ? 812 : 900 })
     await page.goto('/office/text-statistics/')
     await hydrated(page)
-    const summary = page.locator('details > summary')
-    const details = page.locator('details')
+    const summary = page.locator('#tool-operation details > summary')
+    const details = page.locator('#tool-operation details')
     await expect(summary).toHaveText('查看空白与字符计数细则')
     expect(await summary.evaluate(el => el.tagName)).toBe('SUMMARY')
     expect(await summary.evaluate(el => getComputedStyle(el).display)).toBe('list-item')
@@ -540,7 +540,7 @@ for (const width of f44Widths) {
     const values = await page.locator('.statistics dd').allTextContents()
     const geometry = async () => page.evaluate(() => {
       const rect = (s: string) => { const el = document.querySelector(s)!; const b = el.getBoundingClientRect(); return { x: b.x, y: b.y, documentY: b.y + scrollY, width: b.width, height: b.height } }
-      return { scrollY, summary: rect('summary'), details: rect('details'), rules: rect('.rules'), footer: rect('footer'), input: rect('textarea'), statistics: rect('.statistics'), open: document.querySelector('details')!.open, marker: getComputedStyle(document.querySelector('summary')!, '::marker').content }
+      return { scrollY, summary: rect('#tool-operation summary'), details: rect('#tool-operation details'), rules: rect('.rules'), footer: rect('footer'), input: rect('textarea'), statistics: rect('.statistics'), open: document.querySelector<HTMLDetailsElement>('#tool-operation details')!.open, marker: getComputedStyle(document.querySelector('#tool-operation summary')!, '::marker').content }
     })
     const closed = await geometry()
     expect(closed.summary.height).toBeGreaterThanOrEqual(44)

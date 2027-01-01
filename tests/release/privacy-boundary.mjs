@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import config from '../../config/adsense-readiness.json' with { type: 'json' }
 
 // Controlled substitutes only. Report booleans, never transmit a captured value.
 function observer(tag) {
@@ -57,6 +58,8 @@ export async function verifyBoundary(browser, candidate, origin, ads, ga) {
     return page
   }
   async function verifyPage(page, path, ad = false, analytics = false, old = '') {
+    ad = ad && config.adScriptEnabled
+    analytics = analytics && config.analyticsEnabled
     await page.waitForURL(origin + path, {waitUntil:'commit'})
     await page.waitForFunction(([path, old, ad, ga]) => location.href === path && window.docId !== old &&
       document.readyState === 'complete' && !!document.querySelector('#app')?.__vue_app__ &&
@@ -67,12 +70,13 @@ export async function verifyBoundary(browser, candidate, origin, ads, ga) {
       JSON.stringify(window.dataLayer ?? []).includes('R2SYNTH') || document.referrer.includes('R2SYNTH'),
     ])
     assert.deepEqual([a,g,scripts,leaked],[ad,analytics,Number(ad)+Number(analytics),false],path)
+    if (!analytics) assert.equal(await page.evaluate(() => Boolean(window.dataLayer || window.gtag)), false)
     assert.deepEqual(failures,[])
     return id
   }
   const query = '?x=R2SYNTH%2B1&x=two+words&empty='
   const hash = '#R2SYNTH'
-  for (const path of ['/','/office/','/developer/','/about/','/office/csv-json/','/developer/json-formatter/']) {
+  for (const path of ['/','/office/','/developer/','/about/','/office/file-translation/','/office/image-ocr/','/office/pdf-compress/','/office/excel-csv/','/office/csv-viewer/','/office/csv-json/','/developer/json-formatter/']) {
     const entry = await open()
     for (const suffix of [query, hash, '?empty=', '?flag', '?encoded=%23%26%3D', query + hash]) {
       await entry.goto(origin + path + suffix)
@@ -100,7 +104,7 @@ export async function verifyBoundary(browser, candidate, origin, ads, ga) {
     const before = requests.length
     await page.evaluate(([method,path]) => history[method](null,'',path),[method,path])
     id = await ready(path,ad,analytics,id)
-    if (!ad && !analytics) assert.equal(requests.length,before)
+    if ((!ad || !config.adScriptEnabled) && (!analytics || !config.analyticsEnabled)) assert.equal(requests.length,before)
   }
   await change('pushState','/' + query)
   await page.reload()
@@ -145,13 +149,30 @@ export async function verifyBoundary(browser, candidate, origin, ads, ga) {
   assert.equal(events.some(e=>e.search || e.referrer || e.sensitive),false)
   assert.equal(events.some(e=>e.hash),false)
   assert.equal(visible,false,'old document could read the new fragment')
-  assert.equal(events.some(e=>e.kind==='init' && e.tag==='adProbe'),true)
-  assert.equal(events.some(e=>e.kind==='init' && e.tag==='gaProbe'),true)
-  assert(events.some(e=>e.kind==='click' && e.download), 'positive control: synthetic download attribute')
-  assert(events.some(e=>e.kind==='input' && e.input), 'positive control: GA substitute on permitted input')
+  assert.equal(events.some(e=>e.kind==='init' && e.tag==='adProbe'),config.adScriptEnabled)
+  assert.equal(events.some(e=>e.kind==='init' && e.tag==='gaProbe'),config.analyticsEnabled)
+  assert.equal(events.some(e=>e.kind==='click' && e.download), config.analyticsEnabled, 'synthetic download attribute')
+  assert.equal(events.some(e=>e.kind==='input' && e.input), config.analyticsEnabled, 'GA substitute on formerly permitted input')
   console.log('071', browser.browserType().name(), JSON.stringify({
     directHashVisibleBeforeNavigation:visible, hashEventsVisible:events.filter(e=>e.hash).length,
-    nativeCacheRestores:events.filter(e=>e.kind==='restored').length, allowedInputVisible:true,
+    nativeCacheRestores:events.filter(e=>e.kind==='restored').length, allowedInputVisible:events.some(e=>e.input), thirdPartyRequests:requests.length,
   }))
+  if (!config.adScriptEnabled && !config.analyticsEnabled) {
+    assert.deepEqual(requests, [])
+    const legacy = await open()
+    await legacy.addInitScript(() => Object.defineProperty(window, 'navigation', { value: undefined, configurable: true }))
+    await legacy.goto(origin + '/office/')
+    const oldDocument = await verifyPage(legacy, '/office/')
+    const legacyState = await legacy.evaluate(() => {
+      location.hash = 'R2SYNTH'
+      return { navigationMissing: !window.navigation, hashVisible: location.hash.includes('R2SYNTH'), thirdParty: Boolean(window.adProbe || window.gaProbe || window.gtag || window.dataLayer) }
+    })
+    assert.equal(legacyState.navigationMissing, true)
+    assert.equal(legacyState.thirdParty, false)
+    await verifyPage(legacy, '/office/' + hash, false, false, oldDocument)
+    assert.deepEqual(requests, [])
+    console.log('085 legacy', browser.browserType().name(), JSON.stringify(legacyState))
+    await legacy.close()
+  }
   await context.close()
 }

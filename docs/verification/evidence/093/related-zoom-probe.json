@@ -1,0 +1,478 @@
+[
+  {
+    "name": "chromium",
+    "route": "image-ocr",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "pdf-compress",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "excel-csv",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "csv-viewer",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "image-crop",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "pdf-organizer",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "text-workbench",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "text-diff",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "record-diff",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "file-diff",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "json-yaml",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "ndjson",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "cron-preview",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "regex-tester",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "url-query",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "ipv4-subnet",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "json-redact",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "json-diff",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "image-convert",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "images-to-pdf",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "date-calculator",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "pdf-merge",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "word-to-pdf",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "pdf-split",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "text-cleanup",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "markdown-table",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "csv-json",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "text-statistics",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "json-formatter",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "url-encoder",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "totp",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "base64",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "timestamp",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "chromium",
+    "route": "uuid",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "image-ocr",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "pdf-compress",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "excel-csv",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "csv-viewer",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "image-crop",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "pdf-organizer",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "text-workbench",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "text-diff",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "record-diff",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "file-diff",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "json-yaml",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "ndjson",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "cron-preview",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "regex-tester",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "url-query",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "ipv4-subnet",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "json-redact",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "json-diff",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "image-convert",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "images-to-pdf",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "date-calculator",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "pdf-merge",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "word-to-pdf",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "pdf-split",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "text-cleanup",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "markdown-table",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "csv-json",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "text-statistics",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "json-formatter",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "url-encoder",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "totp",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "base64",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "timestamp",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  },
+  {
+    "name": "webkit",
+    "route": "uuid",
+    "width": 320,
+    "fontPercent": 200,
+    "relatedRegionFits": true
+  }
+]

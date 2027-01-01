@@ -1,3 +1,4 @@
+import config from '../../config/adsense-readiness.json' with { type: 'json' }
 import { isSensitiveRoute } from './sensitivePages'
 import type { Router, RouteLocationNormalized } from 'vue-router'
 import { getPage } from '../data/pages'
@@ -13,7 +14,7 @@ type AnalyticsWindow = Window & {
 const analyticsPages = new Set([
   'home', 'office', 'developer', 'about', 'privacy', 'contact', 'terms',
   'json-formatter', 'base64', 'timestamp', 'uuid', 'url-encoder',
-  'text-statistics', 'text-cleanup', 'csv-json', 'date-calculator',
+  'text-statistics', 'date-calculator',
 ])
 export function analyticsPage(name: string) {
   return analyticsPages.has(name) && !isSensitiveRoute(name)
@@ -31,7 +32,7 @@ function cleanLocation(target: Window, route: RouteLocationNormalized) {
 
 // 统计独立于 SEO 索引模式；仅发布构建在正式 origin 启用。
 export function startAnalytics(router: Router, releaseBuild: boolean, target: Window = window) {
-  if (!releaseBuild || target.location.origin !== productionOrigin || !cleanLocation(target, router.currentRoute.value)) return
+  if (!config.analyticsEnabled || !releaseBuild || target.location.origin !== productionOrigin || !cleanLocation(target, router.currentRoute.value)) return
   const client = target as AnalyticsWindow
   if (client.document.getElementById('workdev-google-tag')) return
   client.dataLayer ??= []

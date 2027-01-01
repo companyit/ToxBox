@@ -5,20 +5,35 @@ import { searchTools, TOOL_SEARCH_LIMIT, TOOL_SEARCH_LIMIT_MESSAGE } from '@/uti
 import { RouterLink, useRouter } from 'vue-router'
 import ToolStack from '@/components/brand/ToolStack.vue'
 import ToolCard from '@/components/tools/ToolCard.vue'
+import { searchPresetDestinations } from '@/data/toolSearchDestinations'
+import { getToolPreset } from '@/data/toolPresets'
+import { toolScenes } from '@/data/toolScenes'
 import { tools } from '@/data/tools'
 const ready = inject(interactionReadyKey, ref(false))
 const router = useRouter()
 const query = ref('')
+const scene = ref('all')
 const composing = ref(false)
 const searchInput = ref<HTMLInputElement>()
 const searchError = computed(() => query.value.length > TOOL_SEARCH_LIMIT ? TOOL_SEARCH_LIMIT_MESSAGE : '')
-const matches = computed(() => searchError.value ? [] : searchTools(tools, query.value))
+const matches = computed(() => searchError.value ? [] : searchTools(tools, query.value).filter(tool => scene.value === 'all' || toolScenes.some(group => group.id === scene.value && tool.status === 'preview' && group.routes.includes(tool.routeName))))
+const presetMatches = computed(() => {
+  if (searchError.value) return []
+  const entries = searchPresetDestinations(query.value)
+  if (scene.value === 'all') return entries
+  const group = toolScenes.find(item => item.id === scene.value)
+  return entries.filter(entry => {
+    const preset = getToolPreset(entry.routeName)
+    return preset && group?.routes.includes(preset.parent)
+  })
+})
 const uniqueMatch = computed(() => {
+  if (presetMatches.value.length) return presetMatches.value.length === 1 ? presetMatches.value[0] : undefined
   const first = matches.value[0]
   if (query.value.trim() && matches.value.length === 1 && first?.status === 'preview') return first
 })
 const visibleCategories = computed(() => categories.filter(section => matches.value.some(tool => tool.category === section.category)))
-function releaseQuery() { query.value = ''; composing.value = false }
+function releaseQuery() { query.value = ''; composing.value = false; scene.value = 'all' }
 onMounted(() => window.addEventListener('pagehide', releaseQuery))
 onBeforeUnmount(() => { window.removeEventListener('pagehide', releaseQuery); releaseQuery() })
 function clearSearch() { query.value = ''; searchInput.value?.focus() }
@@ -51,6 +66,7 @@ const categories = [
         <input id="tool-search" ref="searchInput" v-model="query" type="text" :disabled="!ready" autocomplete="off" :spellcheck="false"
           :aria-invalid="!!searchError" aria-describedby="search-status" placeholder="搜索名称、用途或缩写"
           @compositionstart="composing = true" @compositionend="composing = false" @keydown.enter="openSingleMatch" />
+        <kbd class="command-hint" aria-hidden="true">⌘/Ctrl K</kbd>
         <button type="button" autocomplete="off" :disabled="!ready" @click="clearSearch">清除搜索</button>
       </div>
       <div v-if="!query" class="quick-tools">
@@ -59,10 +75,17 @@ const categories = [
         <RouterLink :to="{ name: 'pdf-merge' }">PDF 合并</RouterLink>
         <RouterLink :to="{ name: 'json-formatter' }">JSON 格式化</RouterLink>
         <RouterLink :to="{ name: 'text-cleanup' }">文本整理</RouterLink>
+        <RouterLink :to="{ name: 'csv-viewer' }">表格筛选</RouterLink>
+        <RouterLink :to="{ name: 'image-ocr' }">图片转文字</RouterLink>
       </div>
-      <p id="search-status" :class="{ 'sr-only': !query }" role="status" aria-live="polite">{{ searchError || `找到 ${matches.length} 个工具` }}<template v-if="uniqueMatch">，按 Enter 打开</template></p>
-      <p v-if="!searchError && !matches.length">没有找到匹配工具，请调整关键词或清除搜索条件。</p>
+      <p id="search-status" :class="{ 'sr-only': !query && scene === 'all' }" role="status" aria-live="polite">{{ searchError || `找到 ${matches.length} 个工具${presetMatches.length ? '，'+presetMatches.length+' 个专用任务' : ''}` }}<template v-if="uniqueMatch">，按 Enter 打开</template></p>
+      <p v-if="!searchError && !matches.length && !presetMatches.length">没有找到匹配工具，请调整关键词或清除搜索条件。</p>
     </section>
+  </div>
+  <nav v-if="presetMatches.length" class="preset-search-results" aria-label="匹配的专用任务"><RouterLink v-for="entry in presetMatches" :key="entry.routeName" :to="{name:entry.routeName}">{{ entry.name }} →</RouterLink></nav>
+  <div class="scene-filters" role="group" aria-label="按工作场景筛选">
+    <button type="button" :disabled="!ready" :aria-pressed="scene === 'all'" @click="scene = 'all'">全部 ({{ tools.length }})</button>
+    <button v-for="group in toolScenes" :key="group.id" type="button" :disabled="!ready" :aria-pressed="scene === group.id" @click="scene = group.id">{{ group.label }}</button>
   </div>
   <nav v-if="visibleCategories.length" class="category-shortcuts" aria-label="工具分类快捷入口">
     <a v-for="section in visibleCategories" :key="section.id" :href="`#${section.id}`"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
@@ -87,17 +110,19 @@ const categories = [
 
   <section id="privacy" class="privacy-section" aria-labelledby="privacy-title">
     <h2 id="privacy-title">在本地处理，放心完成。</h2>
-    <p>工具输入在浏览器本地处理，应用不主动上传或保存历史，请在离页前清空输入。正式站点在部分页面使用 Google Analytics 统计访问。AdSense 仅接入首页、办公工具分类、开发者工具分类和关于页。</p>
+    <p>工具输入在浏览器本地处理，应用不主动上传或保存历史，请在离页前清空输入。当前版本暂不加载 Google Analytics 访问统计或 Google AdSense 广告脚本。</p>
     <p><RouterLink :to="{ name: 'privacy' }">查看完整隐私说明</RouterLink></p>
   </section>
 </template>
 
 <style scoped>
+.preset-search-results { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:12px; }
+.preset-search-results a { display:inline-flex; align-items:center; min-height:44px; padding:6px 12px; border:1px solid var(--color-border); border-radius:var(--ui-control-radius); overflow-wrap:anywhere; }
 .discovery-panel {
   position: relative;
   isolation: isolate;
-  margin-block: var(--page-start);
-  padding: 36px clamp(24px, 4vw, 60px) 24px;
+  margin-block: 20px 16px;
+  padding: 24px clamp(24px, 4vw, 48px) 12px;
   border-radius: var(--radius-hero);
   border: 1px solid var(--color-border);
   background: radial-gradient(ellipse at 85% 95%, var(--hero-glow), transparent 55%), linear-gradient(118deg, var(--color-surface), var(--hero-surface) 72%);
@@ -105,7 +130,7 @@ const categories = [
 .discovery-panel::before {
   content: ''; position: absolute; inset: 0; z-index: -2; border-radius: inherit;
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg,var(--grid-line) 1px, transparent 1px);
-  background-size: 32px 32px; mask-image: linear-gradient(90deg, transparent 30%, black);
+  background-size: 40px 40px; mask-image: linear-gradient(90deg, transparent 30%, black);
 }
 .stack-art { position: absolute; z-index: -1; width: 42%; height: 95%; right: 2%; top: 2.5%; }
 .hero-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: var(--type-small); font-weight: 700; letter-spacing: .1em; color: var(--color-accent); }
@@ -113,22 +138,25 @@ const categories = [
 h1 { margin-bottom: 10px; font-size: clamp(1.65rem, 3.65vw, 3.125rem); line-height: 1.26; letter-spacing: -.04em; }
 h1 > span { color: var(--color-accent); }
 .hero-description { color: var(--color-muted); max-width: 56%; }
-.tool-search { width: 56%; margin-top: 22px; }
+.tool-search { width: 56%; margin-top: 14px; }
 .search-controls { position: relative; display: flex; align-items: center; }
 .search-controls svg { position: absolute; left: 16px; width: 21px; color: var(--color-muted); pointer-events: none; }
-.tool-search input { width: 100%; min-width: 0; padding: 12px 7.5rem 12px 48px; height: 58px; background: var(--color-surface); color: var(--color-text); font: inherit; border: 1px solid var(--color-control-border); border-radius: var(--ui-panel-radius); box-shadow: var(--card-shadow); }
-.tool-search button { position: absolute; right: 7px; min-height: 44px; padding: 8px 18px; border: none; border-radius: var(--ui-control-radius); font: inherit; font-weight: 600; font-size: var(--type-label); cursor: pointer; background: var(--color-accent); color: var(--color-on-accent); }
-.tool-search button:hover { background: var(--color-hover); }
+.tool-search input { width: 100%; min-width: 0; padding: 12px 13rem 12px 44px; height: 54px; background: var(--color-surface); color: var(--color-text); font: inherit; border: 1px solid var(--color-control-border); border-radius: var(--ui-panel-radius); box-shadow: var(--card-shadow); }
+.tool-search button { position: absolute; right: 7px; min-height: 44px; padding: 8px 18px; border: none; border-radius: var(--ui-control-radius); font: inherit; font-weight: 600; font-size: var(--type-label); cursor: pointer; background: var(--color-accent-soft); color: var(--color-accent); }
+.tool-search button:hover { background: var(--color-accent); color: var(--color-on-accent); }
+.command-hint { position:absolute; right:7.6rem; padding:2px 6px; font: .75rem var(--font-mono); color:var(--color-muted); border:1px solid var(--color-border); border-radius:5px; pointer-events:none; }
+.search-controls:focus-within { border-radius:var(--ui-panel-radius); box-shadow:0 0 0 3px var(--color-accent-soft); }
+@media(max-width:959px) { .command-hint { display:none; } .tool-search input { padding-right:7rem; } }
 .tool-search input:focus-visible, .tool-search button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .quick-tools, .tool-search p:not(.sr-only) { display: flex; flex-wrap: wrap; align-items: center; min-height: 44px; column-gap: 16px; margin-top: 6px; font-size: var(--type-small); color: var(--color-muted); }
 .quick-tools a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-text); font-weight: 550; }
 .quick-tools a:hover { color: var(--color-accent); }
-.category-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 28px; }
+.category-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
 .category-shortcuts a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--color-border); border-radius: var(--ui-control-radius); background: var(--color-surface); font-weight: 600; color: var(--color-text); }
 .category-shortcuts svg { width: 19px; color: var(--color-accent); }
 .category-shortcuts a:hover { border-color: var(--color-accent); }
 .category-shortcuts span { padding: 0 7px; border-radius: 8px; background: var(--color-accent-soft); color: var(--color-accent); font-size: var(--type-small); }
-.directory-sections { display: grid; gap: 36px; }
+.directory-sections { display: grid; gap: 28px; }
 .tool-section { min-width: 0; }
 .section-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 h2 { font-size: var(--type-section); line-height: 1.4; }
@@ -150,7 +178,7 @@ h2 { font-size: var(--type-section); line-height: 1.4; }
   .tool-search input { font-size: 1rem; padding-inline: 36px 5rem; height: 54px; }
   .search-controls svg { width: 18px; left: 11px; }
   .tool-search button { right: 5px; padding-inline: 9px; font-size: var(--type-small); }
-  .quick-tools { justify-content: space-between; gap: 0 6px; }
+  .quick-tools { justify-content: flex-start; gap: 0 12px; }
   .quick-tools span { display: none; }
 }
 @media (max-width: 359px) {
@@ -165,4 +193,7 @@ h2 { font-size: var(--type-section); line-height: 1.4; }
   .category-shortcuts a { font-size: var(--type-label); padding-inline: 9px; gap: 6px; }
   .privacy-section { padding: 16px; }
 }
+.scene-filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.scene-filters button { min-height:44px; padding:8px 12px; font:inherit; border:1px solid var(--color-border); border-radius:999px; background:var(--color-surface); color:var(--color-text); }
+.scene-filters button[aria-pressed="true"] { background:var(--color-accent-soft); color:var(--color-accent); border-color:var(--color-accent); font-weight:650; }
 </style>

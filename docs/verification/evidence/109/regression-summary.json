@@ -1,0 +1,13 @@
+{
+  "fullRun": "docs/verification/evidence/m106c3/runs/2026-12-29T12-28-33.696Z-2438",
+  "sourceUnchanged": true,
+  "testFilesChangedAfterFullRun": [
+    "ipv4-subnet.spec.ts",
+    "text-cleanup.spec.ts",
+    "ui-layout.spec.ts"
+  ],
+  "packageLockUnchanged": true,
+  "fullPassed": 1041,
+  "fullFailed": 39,
+  "targetedPassed": 66
+}

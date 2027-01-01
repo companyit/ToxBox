@@ -1,4 +1,5 @@
 import { test as base, expect, type Page } from '@playwright/test'
+import { pageLanguage } from '../src/data/englishPages'
 import { pages, notFoundPage } from '../src/data/pages'
 
 export { expect, pages, notFoundPage }
@@ -54,7 +55,7 @@ export async function metadata(page: Page, definition: typeof pages[number]) {
   await expect(page).toHaveTitle(definition.title)
   await expect(page.locator('meta[name="description"]')).toHaveCount(1)
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', definition.description)
-  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
+  await expect(page.locator('html')).toHaveAttribute('lang', pageLanguage(definition.routeName))
   await expect(page.getByRole('main')).toHaveCount(1)
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(definition.routeName === 'home' ? '让日常工作，轻松一点。' : definition.heading)

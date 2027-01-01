@@ -4,7 +4,7 @@ import ToolPageLayout from '@/components/layout/ToolPageLayout.vue'
 import LocalToolEditor from '@/components/tools/LocalToolEditor.vue'
 import { convertBase64 } from '@/utils/base64'
 
-const direction = ref('encode')
+const direction = ref<'encode' | 'decode'>('encode')
 </script>
 
 <template>
@@ -18,6 +18,7 @@ const direction = ref('encode')
       :example="direction === 'encode' ? '你好' : '5L2g5aW9'"
       :limit="100000"
       :revision-key="direction"
+      v-model:reverse-direction="direction"
       :transform="input => convertBase64(input, direction === 'decode')"
     >
       <div class="direction-field">
@@ -32,5 +33,6 @@ const direction = ref('encode')
 </template>
 
 <style scoped>
-.direction-field { display: grid; gap: 10px; justify-items: start; min-width: 0; }
+.direction-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; justify-items: start; min-width: 0; }
+.direction-field select { min-width: 0; max-width: 100%; }
 </style>

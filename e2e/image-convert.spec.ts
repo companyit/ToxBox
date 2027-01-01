@@ -6,6 +6,7 @@ for(const width of [375,768,1440])test(`CONVERT 真实图片三格式、体积�
  const png=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=80;c.height=40;c.getContext('2d')!.fillRect(0,0,40,20);return Array.from(Uint8Array.from(atob(c.toDataURL().split(',')[1]!),c=>c.charCodeAt(0)))})
  const picker=page.getByLabel('选择或追加图片',{exact:true})
  await picker.setInputFiles([{name:'PRIVATE-A.png',mimeType:'image/png',buffer:Buffer.from(png)},{name:'B.png',mimeType:'image/png',buffer:Buffer.from(png)}])
+ await expect(page.locator('#convert-input-summary')).toContainText('已选 2 张图片')
  await page.getByLabel('最长边（像素）',{exact:true}).fill('40')
  for(const format of ['png','jpeg','webp']){
   await page.getByLabel('输出格式',{exact:true}).selectOption(format)
@@ -20,6 +21,10 @@ for(const width of [375,768,1440])test(`CONVERT 真实图片三格式、体积�
   const path=info.outputPath(`converted-${format}.zip`);await download.saveAs(path);const zip=await JSZip.loadAsync(await fs.readFile(path))
   expect(Object.keys(zip.files)).toEqual([`image-01.${ext}`,`image-02.${ext}`])
   const bytes=await zip.file(`image-01.${ext}`)!.async('uint8array')
+  const total=bytes.length+(await zip.file(`image-02.${ext}`)!.async('uint8array')).length
+  const archiveBytes=(await fs.stat(path)).size
+  await expect(page.locator('#convert-result-summary')).toContainText(`输出合计 ${(total/1024).toFixed(1)} KiB`)
+  await expect(page.locator('#convert-result-summary')).toContainText(`ZIP 文件 ${(archiveBytes/1024).toFixed(1)} KiB`)
   if(format==='png')expect([...bytes.slice(0,4)]).toEqual([137,80,78,71])
   if(format==='jpeg')expect([...bytes.slice(0,2)]).toEqual([255,216])
   if(format==='webp')expect(Buffer.from(bytes.slice(8,12)).toString()).toBe('WEBP')
@@ -49,6 +54,7 @@ test('CONVERT 本地隐私、参数校验、取消和pagehide清理',async({page
  await expect(page.locator('.selected-images li')).toHaveCount(1)
  await page.getByLabel('最长边（像素）',{exact:true}).fill('1920')
  await page.evaluate(async()=>{(Array.from(document.querySelectorAll('button')).find(b=>b.textContent==='开始处理') as HTMLButtonElement).click();await Promise.resolve();(Array.from(document.querySelectorAll('button')).find(b=>b.textContent==='取消处理') as HTMLButtonElement).click()});await expect(page.getByRole('status')).toContainText('已取消');await expect(page.locator('a[download]')).toHaveCount(0)
+ await expect(page.getByRole('button',{name:'开始处理',exact:true})).toBeFocused()
  await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true})))
  await expect(page.locator('.selected-images li')).toHaveCount(0)
  expect(requests.every(u=>!u.includes('PRIVATE')&&!/google|adsbygoogle/i.test(u))).toBe(true)

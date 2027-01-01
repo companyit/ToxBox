@@ -1,0 +1,646 @@
+{
+  "config": {
+    "argv": [
+      "/Users/user/.local/share/fnm/node-versions/v24.21.0/installation/bin/node",
+      "/Users/user/development/ToxBox/ToolHug-013/node_modules/.bin/playwright",
+      "test",
+      "e2e/batch-c4-reference.spec.ts",
+      "--project=chromium",
+      "--project=webkit"
+    ],
+    "configFile": "/Users/user/development/ToxBox/ToolHug-013/playwright.config.ts",
+    "rootDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 900000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit",
+        "testDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "snapshotDir": "/Users/user/development/ToxBox/ToolHug-013/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4177",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "zh-CN",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "browserName": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/user/development/ToxBox/ToolHug-013/docs/verification/evidence/106/browser/html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview:local -- --host 127.0.0.1 --port 4177 --strictPort",
+      "url": "http://127.0.0.1:4177/",
+      "reuseExistingServer": false,
+      "timeout": 60000,
+      "gracefulShutdown": {
+        "signal": "SIGTERM",
+        "timeout": 5000
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "batch-c4-reference.spec.ts",
+      "file": "batch-c4-reference.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "全部35工具链接角色及10参考区在320px可阅读",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3560,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "/office/file-translation/",
+                      "duration": 135
+                    },
+                    {
+                      "title": "/office/image-ocr/",
+                      "duration": 63
+                    },
+                    {
+                      "title": "/office/pdf-compress/",
+                      "duration": 97
+                    },
+                    {
+                      "title": "/office/excel-csv/",
+                      "duration": 99
+                    },
+                    {
+                      "title": "/office/csv-viewer/",
+                      "duration": 99
+                    },
+                    {
+                      "title": "/office/image-crop/",
+                      "duration": 55
+                    },
+                    {
+                      "title": "/office/pdf-organizer/",
+                      "duration": 55
+                    },
+                    {
+                      "title": "/office/text-workbench/",
+                      "duration": 58
+                    },
+                    {
+                      "title": "/office/text-diff/",
+                      "duration": 50
+                    },
+                    {
+                      "title": "/office/record-diff/",
+                      "duration": 155
+                    },
+                    {
+                      "title": "/office/file-diff/",
+                      "duration": 52
+                    },
+                    {
+                      "title": "/developer/json-yaml/",
+                      "duration": 153
+                    },
+                    {
+                      "title": "/developer/ndjson/",
+                      "duration": 155
+                    },
+                    {
+                      "title": "/developer/cron-preview/",
+                      "duration": 96
+                    },
+                    {
+                      "title": "/developer/regex-tester/",
+                      "duration": 47
+                    },
+                    {
+                      "title": "/developer/url-query/",
+                      "duration": 46
+                    },
+                    {
+                      "title": "/developer/ipv4-subnet/",
+                      "duration": 196
+                    },
+                    {
+                      "title": "/developer/json-redact/",
+                      "duration": 47
+                    },
+                    {
+                      "title": "/developer/json-diff/",
+                      "duration": 155
+                    },
+                    {
+                      "title": "/office/image-convert/",
+                      "duration": 197
+                    },
+                    {
+                      "title": "/office/images-to-pdf/",
+                      "duration": 48
+                    },
+                    {
+                      "title": "/office/date-calculator/",
+                      "duration": 44
+                    },
+                    {
+                      "title": "/office/pdf-merge/",
+                      "duration": 78
+                    },
+                    {
+                      "title": "/office/word-to-pdf/",
+                      "duration": 47
+                    },
+                    {
+                      "title": "/office/pdf-split/",
+                      "duration": 146
+                    },
+                    {
+                      "title": "/office/text-cleanup/",
+                      "duration": 52
+                    },
+                    {
+                      "title": "/office/markdown-table/",
+                      "duration": 44
+                    },
+                    {
+                      "title": "/office/csv-json/",
+                      "duration": 94
+                    },
+                    {
+                      "title": "/office/text-statistics/",
+                      "duration": 46
+                    },
+                    {
+                      "title": "/developer/json-formatter/",
+                      "duration": 176
+                    },
+                    {
+                      "title": "/developer/url-encoder/",
+                      "duration": 96
+                    },
+                    {
+                      "title": "/developer/2fa/",
+                      "duration": 43
+                    },
+                    {
+                      "title": "/developer/base64/",
+                      "duration": 150
+                    },
+                    {
+                      "title": "/developer/timestamp/",
+                      "duration": 152
+                    },
+                    {
+                      "title": "/developer/uuid/",
+                      "duration": 154
+                    }
+                  ],
+                  "startTime": "2026-12-28T12:14:44.219Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59acb8954e0cdcb8a0fb-994c88d91c0bf366ef07",
+          "file": "batch-c4-reference.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "路由按需加载参考正文且打印隐藏",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1020,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:14:48.070Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMTU2LjAuODA3OC40IiwicHJvamVjdCI6ImNocm9taXVtIiwibWlzbWF0Y2giOltdLCJlcnJvcnMiOltdLCJleHRlcm5hbCI6MCwicmVzb3VyY2VzIjpbXSwiZXhwZWN0ZWRCbG9ja0Vycm9ycyI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59acb8954e0cdcb8a0fb-8ff26667d788a71cb58d",
+          "file": "batch-c4-reference.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "全部35工具链接角色及10参考区在320px可阅读",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3020,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "/office/file-translation/",
+                      "duration": 197
+                    },
+                    {
+                      "title": "/office/image-ocr/",
+                      "duration": 61
+                    },
+                    {
+                      "title": "/office/pdf-compress/",
+                      "duration": 103
+                    },
+                    {
+                      "title": "/office/excel-csv/",
+                      "duration": 101
+                    },
+                    {
+                      "title": "/office/csv-viewer/",
+                      "duration": 99
+                    },
+                    {
+                      "title": "/office/image-crop/",
+                      "duration": 55
+                    },
+                    {
+                      "title": "/office/pdf-organizer/",
+                      "duration": 62
+                    },
+                    {
+                      "title": "/office/text-workbench/",
+                      "duration": 78
+                    },
+                    {
+                      "title": "/office/text-diff/",
+                      "duration": 54
+                    },
+                    {
+                      "title": "/office/record-diff/",
+                      "duration": 53
+                    },
+                    {
+                      "title": "/office/file-diff/",
+                      "duration": 52
+                    },
+                    {
+                      "title": "/developer/json-yaml/",
+                      "duration": 76
+                    },
+                    {
+                      "title": "/developer/ndjson/",
+                      "duration": 51
+                    },
+                    {
+                      "title": "/developer/cron-preview/",
+                      "duration": 88
+                    },
+                    {
+                      "title": "/developer/regex-tester/",
+                      "duration": 49
+                    },
+                    {
+                      "title": "/developer/url-query/",
+                      "duration": 50
+                    },
+                    {
+                      "title": "/developer/ipv4-subnet/",
+                      "duration": 99
+                    },
+                    {
+                      "title": "/developer/json-redact/",
+                      "duration": 50
+                    },
+                    {
+                      "title": "/developer/json-diff/",
+                      "duration": 50
+                    },
+                    {
+                      "title": "/office/image-convert/",
+                      "duration": 99
+                    },
+                    {
+                      "title": "/office/images-to-pdf/",
+                      "duration": 93
+                    },
+                    {
+                      "title": "/office/date-calculator/",
+                      "duration": 53
+                    },
+                    {
+                      "title": "/office/pdf-merge/",
+                      "duration": 105
+                    },
+                    {
+                      "title": "/office/word-to-pdf/",
+                      "duration": 67
+                    },
+                    {
+                      "title": "/office/pdf-split/",
+                      "duration": 59
+                    },
+                    {
+                      "title": "/office/text-cleanup/",
+                      "duration": 55
+                    },
+                    {
+                      "title": "/office/markdown-table/",
+                      "duration": 46
+                    },
+                    {
+                      "title": "/office/csv-json/",
+                      "duration": 103
+                    },
+                    {
+                      "title": "/office/text-statistics/",
+                      "duration": 81
+                    },
+                    {
+                      "title": "/developer/json-formatter/",
+                      "duration": 101
+                    },
+                    {
+                      "title": "/developer/url-encoder/",
+                      "duration": 84
+                    },
+                    {
+                      "title": "/developer/2fa/",
+                      "duration": 56
+                    },
+                    {
+                      "title": "/developer/base64/",
+                      "duration": 47
+                    },
+                    {
+                      "title": "/developer/timestamp/",
+                      "duration": 49
+                    },
+                    {
+                      "title": "/developer/uuid/",
+                      "duration": 51
+                    }
+                  ],
+                  "startTime": "2026-12-28T12:14:49.282Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59acb8954e0cdcb8a0fb-cc518737633a6ba0b705",
+          "file": "batch-c4-reference.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "路由按需加载参考正文且打印隐藏",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1156,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T12:14:52.494Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "运行摘要",
+                      "contentType": "application/json",
+                      "body": "eyJicm93c2VyIjoiMjcuMiIsInByb2plY3QiOiJ3ZWJraXQiLCJtaXNtYXRjaCI6W10sImVycm9ycyI6W10sImV4dGVybmFsIjowLCJyZXNvdXJjZXMiOltdLCJleHBlY3RlZEJsb2NrRXJyb3JzIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "59acb8954e0cdcb8a0fb-fcd4416fc90745d2f83c",
+          "file": "batch-c4-reference.spec.ts",
+          "line": 29,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T12:14:43.632Z",
+    "duration": 10051.696,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

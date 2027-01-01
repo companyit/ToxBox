@@ -1,5 +1,18 @@
 # TASK-PRODUCT-010B 最终发布决策单
 
+## 2026-12-25 · PRODUCT-023 本地竞争力优化
+
+负责人确认022本地验收，正式托管、真机与人工验收暂留。086在双停和原静态SEO白名单下更新核心工具及内容；本地证据见 [086验收报告](../verification/086-core-product-seo.md)。正式发布 NO-GO，未取得真实发布授权。
+
+
+## 2026-12-24 · PRODUCT-022 当前决策
+
+**NO-GO · BLOCKED（真实环境与人工验收）。** 负责人确认021本地验收，真机及人工延期，并批准022本地候选同时暂停 AdSense 与 GA。保留首页非执行所有权 meta、原隔离和索引；三引擎本地路径/第三方隔离及旧端风险专项通过。已执行本机原子撤回及重激活演练，真实旧版本、源站及边缘的恢复目标、实际 DNS/TLS、缓存和注入仍须独立授权核验；账户与同意作为重新启用两类脚本前的门禁。当前没有独立正式发布授权。见 [085 验收报告](../verification/085-privacy-release.md)。
+
+## 2026-12-23 · TASK-PRODUCT-014
+
+**NO-GO · BLOCKED**。[077 设备矩阵](../verification/077-device-matrix.md) 未获得真实按键、iPhone、Android 或人工听读结果。Safari 命中 BFCache 后 JSON 仍清空，文本统计和 URL 编解码未主动清空时可恢复内容。见 [077 决策项](../verification/077-defect-backlog.md)。真实环境、第三方合规、回滚、负责人发布授权仍独立核验。仅审计，无应用变更。
+
 ## TASK-PRODUCT-011 · JSON 页内指南
 
 **NO-GO · BLOCKED**。本轮授权限于 JSON 指南。页内帮助与独立离页分项签收。独立返回完整恢复 FAIL，默认 WebKit Tab 仍有限制。须负责人明确离页隐私取舍，完成真机、读屏和既有环境门禁。此检查点无上线效力。 见 [074 验证](../verification/074-json-guide-interaction.md)。

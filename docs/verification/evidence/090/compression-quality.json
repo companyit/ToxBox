@@ -1,0 +1,38 @@
+[
+  {
+    "engine": "chromium",
+    "kind": "lossless-evidence",
+    "originalBytes": 88826,
+    "outputBytes": 1633,
+    "pages": 2,
+    "contentStreamsEqual": true,
+    "renderedPixelsEqual": true
+  },
+  {
+    "engine": "chromium",
+    "kind": "image-evidence",
+    "sourceBytes": 4397220,
+    "outputBytes": 109851,
+    "pageContentEqual": true,
+    "imageWidth": 1600,
+    "meanAbsolutePixelDifference": 1.3068870708154507
+  },
+  {
+    "engine": "webkit",
+    "kind": "lossless-evidence",
+    "originalBytes": 88826,
+    "outputBytes": 1633,
+    "pages": 2,
+    "contentStreamsEqual": true,
+    "renderedPixelsEqual": true
+  },
+  {
+    "engine": "webkit",
+    "kind": "image-evidence",
+    "sourceBytes": 4825431,
+    "outputBytes": 288700,
+    "pageContentEqual": true,
+    "imageWidth": 1600,
+    "meanAbsolutePixelDifference": 1.3923450912017168
+  }
+]

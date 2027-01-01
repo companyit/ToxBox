@@ -1,5 +1,6 @@
 import { nextTick, onMounted, onUnmounted, ref } from 'vue'
 import type { Router } from 'vue-router'
+import { isEnglishPage } from '@/data/englishPages'
 import { getPage } from '@/data/pages'
 import { applyPageHead, createPageHead } from '@/utils/seo'
 import { hashTarget } from '@/router'
@@ -27,7 +28,7 @@ export function useRouteAccessibility(router: Router) {
       if (from.name !== undefined) {
         const focus = target ?? document.querySelector<HTMLElement>('main h1') ?? document.getElementById('main-content')
         if (focus) { focus.setAttribute('tabindex', '-1'); focus.focus({ preventScroll: true }) }
-        if (to.name !== from.name) announcement.value = `已进入：${getPage(to.name).heading}`
+        if (to.name !== from.name) announcement.value = isEnglishPage(to.name) ? `Opened: ${getPage(to.name).heading}` : `已进入：${getPage(to.name).heading}`
       }
     })
     const removeError = router.onError((_error, to) => {

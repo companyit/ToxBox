@@ -1,0 +1,27 @@
+{
+  "id": "C5",
+  "url": "https://jsonformatter.org/csv-to-json",
+  "date": "2026-12-24T12:16:13.389Z",
+  "browser": "159.0.8154.113",
+  "results": [],
+  "options": [
+    {
+      "id": "default_file",
+      "value": "",
+      "placeholder": "",
+      "type": "file"
+    },
+    {
+      "id": "rootname",
+      "value": "Employees",
+      "placeholder": "Root",
+      "type": "text"
+    },
+    {
+      "id": "rowname",
+      "value": "Employee",
+      "placeholder": "Row",
+      "type": "text"
+    }
+  ]
+}

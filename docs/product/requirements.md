@@ -411,3 +411,71 @@ NDJSON 按 FIC-02 继续读取已选文件。对编辑区当前内容执行转�
 ## 2026-12-20 · TASK-PRODUCT-010A
 
 接受 009 审计，维持 NO-GO。按 [070](../specs/070-launch-blockers/spec.md) 修复本地文件别名、第三方隔离、发布入口检查与对外披露。真实环境及独立授权留待 010B。
+
+## PRODUCT-031 浏览器本地文件翻译（094）
+
+负责人明确恢复历史046文件翻译候选，批准浏览器原生Translator API及浏览器管理的语言模型下载；TXT/Markdown/CSV/JSON按纯文本中英互译，纯浏览器处理，无新增依赖或云回退。实际本机Chrome双向翻译、合成文件下载和隐私通过；其他不支持浏览器明确说明。35工具、43HTML、24索引URL；完整验收及限制见[094报告](../verification/094-file-translation.md)。正式包由负责人上传。
+
+## PRODUCT-032 功能简化与集成（095）
+
+负责人批准持续开发与集中大版本发布。本轮CSV查看筛选直接导出Excel，复用原安全写入器；文本整理与工作台增加统计及显式结果接力，Base64/JSON-YAML/URL转换可主动接力与撤销。仅本页内存，无新依赖、跨工具数据转移或上传。全部可执行本地验收通过，正式dist保留，打开本地预览供体验。[095报告](../verification/095-workflow-integration.md)。
+
+## PRODUCT-033 图片、PDF及文档流程集成
+
+负责人授权在现有工具内减少重复导入、导出和页面切换。图片结果接力生成PDF、PDF结果无损压缩、DOCX正文提取均采用本页内存及现有依赖。[096规范](../specs/096-document-workflow-integration/spec.md)。
+
+## 全站页面宽度统一（097）
+
+负责人授权统一首页、分类及全部工具页面的外容器与左右留白。最大内容宽度1440px，沿用16/24/32px响应式留白，保留长文阅读区。见[097规范](../specs/097-unified-page-width/spec.md)。
+
+## PRODUCT-034 连续操作简化
+
+CSV/JSON、文件翻译直接反向接力，OCR及DOCX正文就地整理，沿用本地处理及既有依赖。[098规范](../specs/098-operation-continuation/spec.md)。
+
+## PRODUCT-035 日常办公一键操作
+
+负责人授权按普通职工工作习惯优化效率：常用入口、一键名单与空白整理、筛选表格直接复制、Excel/CSV一键转换下载。沿用本地边界和既有算法。[099规范](../specs/099-office-efficiency/spec.md)。
+
+## SEO 起飞包（100 · A1、A3、C1～C3）
+
+负责人明确批准统一分类查询、补齐16工具SEO元信息、正式工具图谱及14工具索引扩面至38URL，sitemap使用确定性维护日期。仅本地验证，广告、统计继续暂停。[100规范](../specs/100-seo-launch-batch/spec.md)。
+
+## Batch B（101）跨工具一键接力
+
+负责人授权按[101规范](../specs/101-batch-b-workflow/spec.md)执行B1～B3。接力只允许同一敏感文档组，新增接收页收紧分类；其余隔离边界延续。
+
+## Batch D（102）视觉与工作台升级
+
+负责人授权 D1～D4，采用现有 Vue 及 CSS 完成主题、首页、工具工作区和辅助环境优化。[规格](../specs/102-batch-d-visual/spec.md)。
+
+## Batch E1（103）零 CLS 广告位契约
+
+负责人授权以关闭为默认状态实现固定内联槽位组件及强制豁免。实际广告供应商、开关、白名单及部署维持现状。[规格](../specs/103-batch-e1-ad-slot/spec.md)。
+
+## Batch E2（104）合规与多元化变现准备
+
+负责人授权核查 ads.txt 配置、评估 CMP、建设默认关闭的合规推荐位规范；不批准真实账号或第三方服务启用、正式发布。[104规格](../specs/104-batch-e2-commercial-readiness/spec.md)。
+
+## Batch E3（105）低成本增长与30天复盘
+
+负责人授权渠道内容准备、数据复盘流程与离线合成验证；广告、统计及推荐保持关闭，真实推广和发布独立授权。[105规格](../specs/105-batch-e3-growth-review/spec.md)。
+
+## Batch C4（106）实用参考与工作流内链
+
+负责人授权10工具内容增厚及全35工具的相关工作流标注，复用既有路由分包和指南结构，保持广告统计暂停。[106规格](../specs/106-batch-c4-reference/spec.md)。
+
+## Batch C5（107）长尾工具试点
+
+三个独立任务预设入口复用表格与JSON工具，保留35工具目录，要求实际默认模式、示例、独立指南FAQ、可抓取内链及敏感隔离。[107规格](../specs/107-batch-c5-presets/spec.md)。
+
+## Batch C6（108）英文出海试点
+
+批准英文首页、JSON格式化、CSV/JSON三页及配对语言切换和正式候选hreflang；复用现有算法，无新依赖或部署。见[108规格](../specs/108-batch-c6-english/spec.md)。
+
+## 109 大版本综合验收
+
+负责人批准全站综合本地验收与正式 dist 归档。保持广告统计关闭，由负责人上传。[109规格](../specs/109-major-release-verification/spec.md)。
+
+## PRODUCT-036（110）搜索与高频办公操作
+
+批准任务语义搜索、专属入口发现、英文快捷面板、双语表格一键转换下载、纯内存结果接力扩充。[110规格](../specs/110-product-036-discovery-workflow/spec.md)。

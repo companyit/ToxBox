@@ -1,0 +1,290 @@
+{
+  "id": "J2",
+  "key": "J2-0",
+  "url": "https://jsonformatter.org/",
+  "date": "2026-12-24T12:13:15.893Z",
+  "browser": "159.0.8154.113",
+  "os": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+  "viewport": [
+    1440,
+    900
+  ],
+  "results": [
+    {
+      "sid": "J01",
+      "source": "{\"b\":2,\"a\":[true,\"x\"]}",
+      "sourceSha256": "00999e867fce39ad63271bce3cdc726c8ee54e719501afd13cf796d11c5664af",
+      "mode": "default",
+      "date": "2026-12-24T12:13:10.000Z",
+      "editors": {
+        "textareas": [],
+        "ace": [
+          "{\"b\":2,\"a\":[true,\"x\"]}",
+          "{\"b\":2,\"a\":[true,\"x\"]}"
+        ],
+        "alerts": [
+          "Copied to Clipboard"
+        ],
+        "status": []
+      },
+      "output": "{\"b\":2,\"a\":[true,\"x\"]}",
+      "outputSha256": "00999e867fce39ad63271bce3cdc726c8ee54e719501afd13cf796d11c5664af",
+      "screenshot": "J2-0-J01.png"
+    },
+    {
+      "sid": "J02",
+      "source": "{\"id\":9007199254740993,\"p\":1.2300,\"e\":1e3,\"z\":-0}",
+      "sourceSha256": "deeb5f2ae8b81763f9cc514f052dfbc2ec884107189543e69cdd5588253c6735",
+      "mode": "default",
+      "date": "2026-12-24T12:13:10.466Z",
+      "editors": {
+        "textareas": [],
+        "ace": [
+          "{\"id\":9007199254740993,\"p\":1.2300,\"e\":1e3,\"z\":-0}",
+          "{\"id\":9007199254740992,\"p\":1.23,\"e\":1000,\"z\":0}"
+        ],
+        "alerts": [
+          "Copied to Clipboard"
+        ],
+        "status": []
+      },
+      "output": "{\"id\":9007199254740992,\"p\":1.23,\"e\":1000,\"z\":0}",
+      "outputSha256": "ff785f1ecd2169e3ab467ad702916e304cf38dba21bd6ceb90c38e44d4ac3698"
+    },
+    {
+      "sid": "J03",
+      "source": "{\"id\":\"00123\",\"long\":\"9007199254740993\"}",
+      "sourceSha256": "5993ab6089c73d407ccb2789dbce3b14431946f56e4c2217f928e6dc8272d76e",
+      "mode": "default",
+      "date": "2026-12-24T12:13:10.939Z",
+      "editors": {
+        "textareas": [],
+        "ace": [
+          "{\"id\":\"00123\",\"long\":\"9007199254740993\"}",
+          "{\"id\":\"00123\",\"long\":\"9007199254740993\"}"
+        ],
+        "alerts": [
+          "Copied to Clipboard"
+        ],
+        "status": []
+      },
+      "output": "{\"id\":\"00123\",\"long\":\"9007199254740993\"}",
+      "outputSha256": "5993ab6089c73d407ccb2789dbce3b14431946f56e4c2217f928e6dc8272d76e"
+    },
+    {
+      "sid": "J04",
+      "source": "[{\"x\":null},{\"x\":\"\"},{}]",
+      "sourceSha256": "5969b53fa1d8204d63719dfaa1c2cee9d49bbe78ebb6b9da63aea714822a75b2",
+      "mode": "default",
+      "date": "2026-12-24T12:13:11.354Z",
+      "editors": {
+        "textareas": [],
+        "ace": [
+          "[{\"x\":null},{\"x\":\"\"},{}]",
+          "[{\"x\":null},{\"x\":\"\"},{}]"
+        ],
+        "alerts": [
+          "Copied to Clipboard"
+        ],
+        "status": []
+      },
+      "output": "[{\"x\":null},{\"x\":\"\"},{}]",
+      "outputSha256": "5969b53fa1d8204d63719dfaa1c2cee9d49bbe78ebb6b9da63aea714822a75b2"
+    },
+    {
+      "sid": "J05",
+      "source": "{\"x\":1,\"x\":2}",
+      "sourceSha256": "d38245cfdb5d2239d67fe2a719312768b668a6928d8d97d04fbce83215e50b44",
+      "mode": "default",
+      "date": "2026-12-24T12:13:11.788Z",
+      "editors": {
+        "textareas": [],
+        "ace": [
+          "{\"x\":1,\"x\":2}",
+          "{\"x\":2}"
+        ],
+        "alerts": [
+          "Copied to Clipboard"
+        ],
+        "status": []
+      },
+      "output": "{\"x\":2}",
+      "outputSha256": "5e2b030a4a0f1582d78c0fd9924511cd6b1f2df9879e574f5ea1406c94052418"
+    },
+    {
+      "sid": "J06",
+      "source": "{\"user\":{\"code\":\"001\",\"labels\":[\"星\",\"😀\",\"e\\u0301\"]},\"escaped\":\"\\u0041\"}",
+      "sourceSha256": "d3bdacd52ab794c2311dc0d3dcb8d66a6fde3f2f7a41aaef7412b8c641a813d2",
+      "mode": "default",
+      "date": "2026-12-24T12:13:12.202Z",
+      "editors": {
+        "textareas": [],
+        "ace": [
+          "{\"user\":{\"code\":\"001\",\"labels\":[\"星\",\"😀\",\"e\\u0301\"]},\"escaped\":\"\\u0041\"}",
+          "{\"user\":{\"code\":\"001\",\"labels\":[\"星\",\"😀\",\"é\"]},\"escaped\":\"A\"}"
+        ],
+        "alerts": [
+          "Copied to Clipboard"
+        ],
+        "status": []
+      },
+      "output": "{\"user\":{\"code\":\"001\",\"labels\":[\"星\",\"😀\",\"é\"]},\"escaped\":\"A\"}",
+      "outputSha256": "2a380ad2796219903d1770ff9cc9b6b6eb415fa1e65b7bd9a56a5e0236b2a8d3"
+    },
+    {
+      "sid": "J07a",
+      "source": "{\"x\":}",
+      "sourceSha256": "dde93f1100e4f08c4ded6dfc33ab6ce1ac1c0c3a353f8195ae02b683f4746586",
+      "mode": "default",
+      "date": "2026-12-24T12:13:12.623Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "",
+            "label": null,
+            "value": "Parse error on line 1:\n{\"x\":}\n-----^\nExpecting 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '[', got '}'"
+          }
+        ],
+        "ace": [
+          "{\"x\":}"
+        ],
+        "alerts": [
+          "Copied to Clipboard",
+          "×\nError: Parse error on line 1: {\"x\":} -----^ Expecting 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '[', got '}'"
+        ],
+        "status": []
+      },
+      "output": null
+    },
+    {
+      "sid": "J07b",
+      "source": "{\n  \"x\": 1,\n  \"y\": }",
+      "sourceSha256": "d17ab7374c16dec8596dd4609de595167e0b81180b0e472357395b9fe45cc830",
+      "mode": "default",
+      "date": "2026-12-24T12:13:13.062Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "",
+            "label": null,
+            "value": "Parse error on line 3:\n{  \"x\": 1,  \"y\": }\n-----------------^\nExpecting 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '[', got '}'"
+          }
+        ],
+        "ace": [
+          "{\n  \"x\": 1,\n  \"y\": }"
+        ],
+        "alerts": [
+          "Copied to Clipboard",
+          "×\nError: Parse error on line 3: { \"x\": 1, \"y\": } -----------------^ Expecting 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '[', got '}'"
+        ],
+        "status": []
+      },
+      "output": null
+    },
+    {
+      "sid": "J07c",
+      "source": "{\"x\":01}",
+      "sourceSha256": "43022ca90e71c62ee14e400472572343518c62a5a475c8a0ae24e23cbe2d80af",
+      "mode": "default",
+      "date": "2026-12-24T12:13:13.505Z",
+      "editors": {
+        "textareas": [
+          {
+            "id": "",
+            "label": null,
+            "value": "Parse error on line 1:\n{\"x\":01}\n-----^\nExpecting 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '[', got 'undefined'"
+          }
+        ],
+        "ace": [
+          "{\"x\":01}"
+        ],
+        "alerts": [
+          "Copied to Clipboard",
+          "×\nError: Parse error on line 1: {\"x\":01} -----^ Expecting 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '[', got 'undefined'"
+        ],
+        "status": []
+      },
+      "output": null
+    },
+    {
+      "sid": "J02a",
+      "source": "{\"id\":9007199254740993}",
+      "sourceSha256": "2185812179ffd2b19c8154d2d409599d231fb75ef4968df59b7f02b435c094fa",
+      "mode": "default",
+      "date": "2026-12-24T12:13:13.941Z",
+      "editors": {
+        "textareas": [],
+        "ace": [
+          "{\"id\":9007199254740993}",
+          "{\"id\":9007199254740992}"
+        ],
+        "alerts": [
+          "Copied to Clipboard"
+        ],
+        "status": []
+      },
+      "output": "{\"id\":9007199254740992}",
+      "outputSha256": "24bb430971eb50f964e63784a7ad4f3411bc7cdb1659188e371150793e872da1"
+    },
+    {
+      "sid": "J02b",
+      "source": "{\"p\":1.2300}",
+      "sourceSha256": "8af6975661e9314f4e74f6b58beb5a88a5494314e51699593da1452ad9e9d329",
+      "mode": "default",
+      "date": "2026-12-24T12:13:14.378Z",
+      "editors": {
+        "textareas": [],
+        "ace": [
+          "{\"p\":1.2300}",
+          "{\"p\":1.23}"
+        ],
+        "alerts": [
+          "Copied to Clipboard"
+        ],
+        "status": []
+      },
+      "output": "{\"p\":1.23}",
+      "outputSha256": "706998ebc82cba42d4457acb9f59557fc2823800b77e10a079602885269f814e"
+    },
+    {
+      "sid": "J02c",
+      "source": "{\"e\":1e3}",
+      "sourceSha256": "1ee82946e84fd9a7177587cfdf5339d872a619a0a2f075b2efcedda8979db069",
+      "mode": "default",
+      "date": "2026-12-24T12:13:14.808Z",
+      "editors": {
+        "textareas": [],
+        "ace": [
+          "{\"e\":1e3}",
+          "{\"e\":1000}"
+        ],
+        "alerts": [
+          "Copied to Clipboard"
+        ],
+        "status": []
+      },
+      "output": "{\"e\":1000}",
+      "outputSha256": "f46f9ab76a1a02df89e338b8c3efbe7f972090a8ad759bc359da46cd27be29de"
+    },
+    {
+      "sid": "J02d",
+      "source": "{\"z\":-0}",
+      "sourceSha256": "18b0d93fefaa7a59b9806fb40d5b430e5ccc88c1e50b370977256e2aa56d3f2c",
+      "mode": "default",
+      "date": "2026-12-24T12:13:15.277Z",
+      "editors": {
+        "textareas": [],
+        "ace": [
+          "{\"z\":-0}",
+          "{\"z\":0}"
+        ],
+        "alerts": [
+          "Copied to Clipboard"
+        ],
+        "status": []
+      },
+      "output": "{\"z\":0}",
+      "outputSha256": "e313adcae40818c4a48a6f5a32c7ab937365ffb0962282a5bf1a629f8d456b63"
+    }
+  ]
+}

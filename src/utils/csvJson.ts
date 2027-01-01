@@ -2,10 +2,17 @@ import { parseJsonTable, validTableUnicode, type JsonTableError, type JsonTableF
 import { sourceOffsetFromLf, type DetectionKind, type InputDetection } from './inputDiagnostic'
 
 export type CsvOutput = 'matrix' | 'objects'
-export type TableOptions = JsonTableOptions & { csvOutput?: CsvOutput }
+export type TableOptions = JsonTableOptions & { csvOutput?: CsvOutput; preview?: boolean }
 export type TableDirection = 'csv-to-json' | 'json-to-csv'
 export type TableError = 'input-limit' | 'output-limit' | 'invalid-csv' | 'shape' | 'empty-header' | 'duplicate-header' | JsonTableError
-export type TableResult = { status: 'empty' } | { status: 'error'; code: TableError; line?: number; column?: number; detection?: InputDetection } | { status: 'success'; output: string; rows: number; columns: number; format?: JsonTableFormat; notices?: JsonTableNotice[] }
+export interface TablePreview {
+  headers?: string[]
+  rows: string[][]
+  totalRows: number
+  totalColumns: number
+  clippedCells: number
+}
+export type TableResult = { status: 'empty' } | { status: 'error'; code: TableError; line?: number; column?: number; detection?: InputDetection } | { status: 'success'; output: string; rows: number; columns: number; format?: JsonTableFormat; notices?: JsonTableNotice[]; preview?: TablePreview }
 export const TABLE_INPUT_LIMIT = 100000
 export const TABLE_ROW_LIMIT = 1000
 export const TABLE_COLUMN_LIMIT = 100
@@ -95,8 +102,22 @@ function jsonStringLength(text: string): number {
   return size
 }
 
+function previewRows(table: string[][], hasHeader = false): TablePreview {
+  const rows = hasHeader ? table.slice(1) : table
+  let clippedCells = 0
+  const clip = (cell: string) => {
+    if (cell.length <= 120) return cell
+    clippedCells++
+    const end = /[\uD800-\uDBFF]/.test(cell[119]!) ? 119 : 120
+    return cell.slice(0, end)
+  }
+  const visible = (row: string[]) => row.slice(0, 12).map(clip)
+  const headers = hasHeader && table[0] ? visible(table[0]) : undefined
+  return { ...(headers ? { headers } : {}), rows: rows.slice(0, 12).map(visible), totalRows: rows.length, totalColumns: table[0]?.length ?? 0, clippedCells }
+}
+
 /** Serializes a validated, normalized rectangle; also guards independently supplied tables. */
-function serializeRows(value: unknown, direction: TableDirection, rowLimit: number): TableResult {
+function serializeRows(value: unknown, direction: TableDirection, rowLimit: number, includePreview = false, hasHeader = false): TableResult {
   if (!Array.isArray(value)) return error('shape')
   if (value.length > rowLimit) return error('row-limit')
   const table: string[][] = []
@@ -127,10 +148,10 @@ function serializeRows(value: unknown, direction: TableDirection, rowLimit: numb
     ? JSON.stringify(table, null, 2)
     : table.map(row => row.map(cell => '"' + cell.replace(/"/g, '""') + '"').join(',')).join('\n')
   if (output.length > TABLE_OUTPUT_LIMIT || output.length !== size) return error('output-limit')
-  return { status: 'success', output, rows: table.length, columns }
+  return { status: 'success', output, rows: table.length, columns, ...(includePreview ? { preview: previewRows(table, hasHeader) } : {}) }
 }
 
-function serializeObjects(table: string[][]): TableResult {
+function serializeObjects(table: string[][], includePreview = false): TableResult {
   const headers = table[0]!
   if (headers.some(header => !header.trim())) return error('empty-header')
   if (new Set(headers).size !== headers.length) return error('duplicate-header')
@@ -151,7 +172,7 @@ function serializeObjects(table: string[][]): TableResult {
   }
   const output = JSON.stringify(records, null, 2)
   if (output.length !== size || output.length > TABLE_OUTPUT_LIMIT) return error('output-limit')
-  return { status: 'success', output, rows: records.length, columns: headers.length }
+  return { status: 'success', output, rows: records.length, columns: headers.length, ...(includePreview ? { preview: previewRows(table, true) } : {}) }
 }
 
 export function serializeTable(value: unknown, direction: TableDirection): TableResult {
@@ -171,12 +192,12 @@ export function convertTable(input: string, direction: TableDirection, options: 
         ...parsed.detection, offset: parsed.detection.offset + input.length - source.length,
       } }
     }
-    return options.csvOutput === 'objects' ? serializeObjects(parsed) : serializeTable(parsed, direction)
+    return options.csvOutput === 'objects' ? serializeObjects(parsed, options.preview) : serializeRows(parsed, direction, TABLE_ROW_LIMIT, options.preview)
   }
   if (!input) return { status: 'empty' }
   const parsed = parseJsonTable(input, options, TABLE_ROW_LIMIT, TABLE_COLUMN_LIMIT)
   if (parsed.status === 'error') return parsed
-  const result = serializeRows(parsed.table, direction, TABLE_ROW_LIMIT + (parsed.header ? 1 : 0))
+  const result = serializeRows(parsed.table, direction, TABLE_ROW_LIMIT + (parsed.header ? 1 : 0), options.preview, parsed.header)
   if (result.status !== 'success') return result
   return { ...result, rows: parsed.records, ...(parsed.records ? { format: parsed.format } : {}), ...(parsed.notices.length ? { notices: parsed.notices } : {}) }
 }
