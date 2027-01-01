@@ -412,6 +412,7 @@ NDJSON 按 FIC-02 继续读取已选文件。对编辑区当前内容执行转�
 
 接受 009 审计，维持 NO-GO。按 [070](../specs/070-launch-blockers/spec.md) 修复本地文件别名、第三方隔离、发布入口检查与对外披露。真实环境及独立授权留待 010B。
 
+<<<<<<< HEAD
 ## PRODUCT-031 浏览器本地文件翻译（094）
 
 负责人明确恢复历史046文件翻译候选，批准浏览器原生Translator API及浏览器管理的语言模型下载；TXT/Markdown/CSV/JSON按纯文本中英互译，纯浏览器处理，无新增依赖或云回退。实际本机Chrome双向翻译、合成文件下载和隐私通过；其他不支持浏览器明确说明。35工具、43HTML、24索引URL；完整验收及限制见[094报告](../verification/094-file-translation.md)。正式包由负责人上传。
@@ -479,3 +480,20 @@ CSV/JSON、文件翻译直接反向接力，OCR及DOCX正文就地整理，沿�
 ## PRODUCT-036（110）搜索与高频办公操作
 
 批准任务语义搜索、专属入口发现、英文快捷面板、双语表格一键转换下载、纯内存结果接力扩充。[110规格](../specs/110-product-036-discovery-workflow/spec.md)。
+=======
+## 076 JSON Formatter 返回草稿保护
+
+负责人 2026-12-24 授权按 [076 规格](../specs/076-json-draft-return/spec.md) 实施。默认离页清空，可显式启用浏览器往返缓存内的原文保护；返回时重新执行转换。无应用持久存储或第三方权限变化。
+
+## 077 JSON Formatter 本地文件工作流
+
+按负责人本轮授权实现 [077 规格](../specs/077-json-file-workflow/spec.md)，支持严格 UTF-8 JSON 文件导入、手动格式化或压缩、固定文件名的本地结果下载。继承既有输入和输出预算、精度模式及草稿边界。
+
+## 078 JSON Formatter 树形结构与字段搜索
+
+按负责人明确授权实施 [078 规格](../specs/078-json-tree-search/spec.md)，以精确原文结构检查、字段名搜索、展折分页、标准 JSON Pointer 复制辅助阅读复杂 JSON，保留既有转换与文件交付工作流。
+
+## 079 JSON Formatter 工作台体验优化
+
+按负责人本轮要求实施 [079 规格](../specs/079-json-workspace-refinement/spec.md)，降低首屏操作距离、统一编辑器与结果视觉层级，精简树形搜索及路径操作，保留现有数据处理和隐私约束。
+>>>>>>> 213bb8bf496c9151816e7afacbba5109c28945ab

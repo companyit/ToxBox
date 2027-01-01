@@ -63,3 +63,46 @@ for (const [name, text, end] of [
     }
   })
 }
+
+
+test.each([
+  { keep: false, persisted: true, composing: false },
+  { keep: true, persisted: false, composing: false },
+  { keep: true, persisted: true, composing: true },
+  { keep: true, persisted: true, composing: false },
+])('离页草稿选择 $keep / 缓存 $persisted / 组合 $composing', async ({keep, persisted, composing}) => {
+  const w = mount(Page, {global:{provide:{[interactionReadyKey]:ref(true)},stubs:{RouterLink:true}}})
+  try {
+    const input = w.get<HTMLTextAreaElement>('#json-input')
+    const output = w.get<HTMLTextAreaElement>('#json-output')
+    const option = w.get<HTMLInputElement>('input[type=checkbox]')
+    const mode = w.get<HTMLInputElement>('#json-mode-exact')
+    const indent = w.get<HTMLSelectElement>('#json-indent')
+    const text = '{"id":9007199254740993}'
+    expect(option.element.checked).toBe(false)
+    await option.setValue(keep)
+    await input.setValue(text)
+    await mode.setValue(true)
+    await indent.setValue('4')
+    await w.get('.action-primary').trigger('click')
+    expect(output.element.value).toContain('9007199254740993')
+    if (composing) await input.trigger('compositionstart')
+    window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted}))
+    window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted}))
+    await nextTick()
+    const restored = keep && persisted && !composing
+    expect(input.element.value).toBe(restored ? text : '')
+    expect(output.element.value).toBe('')
+    expect(mode.element.checked).toBe(restored)
+    expect(indent.element.value).toBe(restored ? '4' : '2')
+    expect(option.element.checked).toBe(restored)
+    if (restored) {
+      expect(w.get('#json-status').text()).toContain('已恢复原文')
+      await w.get('.action-primary').trigger('click')
+      expect(output.element.value).toContain('9007199254740993')
+      await w.get('button.action-quiet:last-child').trigger('click')
+      expect(input.element.value).toBe('')
+      expect(option.element.checked).toBe(false)
+    }
+  } finally { w.unmount() }
+})

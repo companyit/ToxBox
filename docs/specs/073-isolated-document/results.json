@@ -1,0 +1,746 @@
+{
+  "chromium": {
+    "matrix": [
+      {
+        "label": "same-path-control",
+        "parentReads": true,
+        "after": {
+          "dom": true,
+          "query": true,
+          "hash": true,
+          "frame": true,
+          "referrer": false,
+          "own": false
+        },
+        "storage": {
+          "cookie": true,
+          "parentCookie": true,
+          "localStorage": true,
+          "sessionStorage": true,
+          "idb": true,
+          "camera": false
+        },
+        "csp": "connect-src"
+      },
+      {
+        "label": "same-both",
+        "parentReads": true,
+        "after": {
+          "dom": true,
+          "query": true,
+          "hash": true,
+          "frame": true,
+          "referrer": false,
+          "own": false
+        },
+        "storage": {
+          "cookie": true,
+          "parentCookie": true,
+          "localStorage": true,
+          "sessionStorage": true,
+          "idb": true,
+          "camera": false
+        },
+        "csp": "connect-src"
+      },
+      {
+        "label": "same-opaque",
+        "parentReads": false,
+        "after": {
+          "dom": false,
+          "query": false,
+          "hash": false,
+          "frame": false,
+          "referrer": false,
+          "own": false
+        },
+        "storage": {
+          "parentCookie": false,
+          "cookie": false,
+          "localStorage": false,
+          "sessionStorage": false,
+          "idb": false,
+          "camera": false
+        },
+        "csp": "connect-src"
+      },
+      {
+        "label": "subdomain",
+        "parentReads": false,
+        "after": {
+          "dom": false,
+          "query": false,
+          "hash": false,
+          "frame": false,
+          "referrer": false,
+          "own": false
+        },
+        "storage": {
+          "cookie": true,
+          "parentCookie": false,
+          "localStorage": true,
+          "sessionStorage": true,
+          "idb": true,
+          "camera": false
+        },
+        "csp": "connect-src"
+      },
+      {
+        "label": "separate-site",
+        "parentReads": false,
+        "after": {
+          "dom": false,
+          "query": false,
+          "hash": false,
+          "frame": false,
+          "referrer": false,
+          "own": false
+        },
+        "storage": {
+          "cookie": true,
+          "parentCookie": false,
+          "localStorage": true,
+          "sessionStorage": true,
+          "idb": true,
+          "camera": false
+        },
+        "csp": "connect-src"
+      },
+      {
+        "label": "no-script",
+        "script": false,
+        "parentReads": false
+      }
+    ],
+    "messages": {
+      "parentRejects": [
+        "origin",
+        "origin",
+        "source",
+        "schema",
+        "schema",
+        "sequence",
+        "sequence",
+        "synthetic",
+        "closed",
+        "sequence"
+      ],
+      "acks": 2,
+      "sensitiveMessage": false,
+      "childRejects": [
+        "schema",
+        "schema",
+        "schema",
+        "sender",
+        "sequence"
+      ],
+      "retained": true
+    },
+    "layout": [
+      304,
+      374,
+      1008
+    ],
+    "guide": [
+      {
+        "width": 390,
+        "mode": "scroll",
+        "tab": true,
+        "optionTab": false,
+        "restored": true
+      },
+      {
+        "width": 390,
+        "mode": "expand",
+        "tab": true,
+        "optionTab": false,
+        "restored": true
+      },
+      {
+        "width": 390,
+        "mode": "drawer",
+        "tab": true,
+        "optionTab": false,
+        "restored": true
+      },
+      {
+        "width": 390,
+        "mode": "document",
+        "draftOnBack": true
+      },
+      {
+        "width": 1024,
+        "mode": "scroll",
+        "tab": true,
+        "optionTab": false,
+        "restored": true
+      },
+      {
+        "width": 1024,
+        "mode": "expand",
+        "tab": true,
+        "optionTab": false,
+        "restored": true
+      },
+      {
+        "width": 1024,
+        "mode": "drawer",
+        "tab": true,
+        "optionTab": false,
+        "restored": true
+      },
+      {
+        "width": 1024,
+        "mode": "document",
+        "draftOnBack": true
+      }
+    ],
+    "version": "156.0.8078.4",
+    "lifecycle": [
+      {
+        "step": 0,
+        "same": false,
+        "stored": false,
+        "clean": true,
+        "frame": true,
+        "sensitive": false
+      },
+      {
+        "step": 1,
+        "same": false,
+        "stored": false,
+        "clean": true,
+        "frame": false,
+        "sensitive": true
+      },
+      {
+        "step": 2,
+        "same": true,
+        "stored": true,
+        "clean": true,
+        "frame": false,
+        "sensitive": false
+      },
+      {
+        "step": 3,
+        "same": true,
+        "stored": true,
+        "clean": true,
+        "frame": false,
+        "sensitive": true
+      }
+    ],
+    "R3": [
+      {
+        "withoutAPI": false,
+        "nativeSync": false,
+        "intentRead": true,
+        "draftLost": true,
+        "aliasSync": false
+      },
+      {
+        "withoutAPI": true,
+        "nativeSync": true,
+        "intentRead": true,
+        "draftLost": true,
+        "aliasSync": false
+      }
+    ]
+  },
+  "firefox": {
+    "matrix": [
+      {
+        "label": "same-path-control",
+        "parentReads": true,
+        "after": {
+          "dom": true,
+          "query": true,
+          "hash": true,
+          "frame": true,
+          "referrer": false,
+          "own": false
+        },
+        "storage": {
+          "cookie": true,
+          "parentCookie": true,
+          "localStorage": true,
+          "sessionStorage": true,
+          "idb": true,
+          "camera": null
+        },
+        "csp": "connect-src"
+      },
+      {
+        "label": "same-both",
+        "parentReads": true,
+        "after": {
+          "dom": true,
+          "query": true,
+          "hash": true,
+          "frame": true,
+          "referrer": false,
+          "own": false
+        },
+        "storage": {
+          "cookie": true,
+          "parentCookie": true,
+          "localStorage": true,
+          "sessionStorage": true,
+          "idb": true,
+          "camera": null
+        },
+        "csp": "connect-src"
+      },
+      {
+        "label": "same-opaque",
+        "parentReads": false,
+        "after": {
+          "dom": false,
+          "query": false,
+          "hash": false,
+          "frame": false,
+          "referrer": false,
+          "own": false
+        },
+        "storage": {
+          "parentCookie": false,
+          "cookie": false,
+          "localStorage": false,
+          "sessionStorage": false,
+          "idb": false,
+          "camera": null
+        },
+        "csp": "connect-src"
+      },
+      {
+        "label": "subdomain",
+        "parentReads": false,
+        "after": {
+          "dom": false,
+          "query": false,
+          "hash": false,
+          "frame": false,
+          "referrer": false,
+          "own": false
+        },
+        "storage": {
+          "cookie": true,
+          "parentCookie": false,
+          "localStorage": true,
+          "sessionStorage": true,
+          "idb": true,
+          "camera": null
+        },
+        "csp": "connect-src"
+      },
+      {
+        "label": "separate-site",
+        "parentReads": false,
+        "after": {
+          "dom": false,
+          "query": false,
+          "hash": false,
+          "frame": false,
+          "referrer": false,
+          "own": false
+        },
+        "storage": {
+          "cookie": true,
+          "parentCookie": false,
+          "localStorage": true,
+          "sessionStorage": true,
+          "idb": true,
+          "camera": null
+        },
+        "csp": "connect-src"
+      },
+      {
+        "label": "no-script",
+        "script": false,
+        "parentReads": false
+      }
+    ],
+    "messages": {
+      "parentRejects": [
+        "origin",
+        "origin",
+        "source",
+        "schema",
+        "schema",
+        "sequence",
+        "sequence",
+        "synthetic",
+        "closed",
+        "sequence"
+      ],
+      "acks": 2,
+      "sensitiveMessage": false,
+      "childRejects": [
+        "schema",
+        "schema",
+        "schema",
+        "sender",
+        "sequence"
+      ],
+      "retained": true
+    },
+    "layout": [
+      304,
+      374,
+      1008
+    ],
+    "guide": [
+      {
+        "width": 390,
+        "mode": "scroll",
+        "tab": true,
+        "optionTab": false,
+        "restored": true
+      },
+      {
+        "width": 390,
+        "mode": "expand",
+        "tab": true,
+        "optionTab": false,
+        "restored": true
+      },
+      {
+        "width": 390,
+        "mode": "drawer",
+        "tab": true,
+        "optionTab": false,
+        "restored": true
+      },
+      {
+        "width": 390,
+        "mode": "document",
+        "draftOnBack": true
+      },
+      {
+        "width": 1024,
+        "mode": "scroll",
+        "tab": true,
+        "optionTab": false,
+        "restored": true
+      },
+      {
+        "width": 1024,
+        "mode": "expand",
+        "tab": true,
+        "optionTab": false,
+        "restored": true
+      },
+      {
+        "width": 1024,
+        "mode": "drawer",
+        "tab": true,
+        "optionTab": false,
+        "restored": true
+      },
+      {
+        "width": 1024,
+        "mode": "document",
+        "draftOnBack": true
+      }
+    ],
+    "version": "157.0",
+    "lifecycle": [
+      {
+        "step": 0,
+        "same": false,
+        "stored": false,
+        "clean": true,
+        "frame": true,
+        "sensitive": false
+      },
+      {
+        "step": 1,
+        "same": false,
+        "stored": false,
+        "clean": true,
+        "frame": false,
+        "sensitive": true
+      },
+      {
+        "step": 2,
+        "same": false,
+        "stored": false,
+        "clean": true,
+        "frame": false,
+        "sensitive": false
+      },
+      {
+        "step": 3,
+        "same": false,
+        "stored": false,
+        "clean": true,
+        "frame": false,
+        "sensitive": true
+      }
+    ],
+    "R3": [
+      {
+        "withoutAPI": false,
+        "nativeSync": false,
+        "intentRead": true,
+        "draftLost": true,
+        "aliasSync": false
+      },
+      {
+        "withoutAPI": true,
+        "nativeSync": true,
+        "intentRead": true,
+        "draftLost": true,
+        "aliasSync": false
+      }
+    ]
+  },
+  "webkit": {
+    "matrix": [
+      {
+        "label": "same-path-control",
+        "parentReads": true,
+        "after": {
+          "dom": true,
+          "query": true,
+          "hash": true,
+          "frame": true,
+          "referrer": false,
+          "own": false
+        },
+        "storage": {
+          "cookie": true,
+          "parentCookie": true,
+          "localStorage": true,
+          "sessionStorage": true,
+          "idb": true,
+          "camera": null
+        },
+        "csp": "connect-src"
+      },
+      {
+        "label": "same-both",
+        "parentReads": true,
+        "after": {
+          "dom": true,
+          "query": true,
+          "hash": true,
+          "frame": true,
+          "referrer": false,
+          "own": false
+        },
+        "storage": {
+          "cookie": true,
+          "parentCookie": true,
+          "localStorage": true,
+          "sessionStorage": true,
+          "idb": true,
+          "camera": null
+        },
+        "csp": "connect-src"
+      },
+      {
+        "label": "same-opaque",
+        "parentReads": false,
+        "after": {
+          "dom": false,
+          "query": false,
+          "hash": false,
+          "frame": false,
+          "referrer": false,
+          "own": false
+        },
+        "storage": {
+          "parentCookie": false,
+          "cookie": false,
+          "localStorage": false,
+          "sessionStorage": false,
+          "idb": false,
+          "camera": null
+        },
+        "csp": "connect-src"
+      },
+      {
+        "label": "subdomain",
+        "parentReads": false,
+        "after": {
+          "dom": false,
+          "query": false,
+          "hash": false,
+          "frame": false,
+          "referrer": false,
+          "own": false
+        },
+        "storage": {
+          "cookie": true,
+          "parentCookie": false,
+          "localStorage": true,
+          "sessionStorage": true,
+          "idb": true,
+          "camera": null
+        },
+        "csp": "connect-src"
+      },
+      {
+        "label": "separate-site",
+        "parentReads": false,
+        "after": {
+          "dom": false,
+          "query": false,
+          "hash": false,
+          "frame": false,
+          "referrer": false,
+          "own": false
+        },
+        "storage": {
+          "cookie": false,
+          "parentCookie": false,
+          "localStorage": true,
+          "sessionStorage": true,
+          "idb": true,
+          "camera": null
+        },
+        "csp": "connect-src"
+      },
+      {
+        "label": "no-script",
+        "script": false,
+        "parentReads": false
+      }
+    ],
+    "messages": {
+      "parentRejects": [
+        "origin",
+        "origin",
+        "source",
+        "schema",
+        "schema",
+        "sequence",
+        "sequence",
+        "synthetic",
+        "closed",
+        "sequence"
+      ],
+      "acks": 2,
+      "sensitiveMessage": false,
+      "childRejects": [
+        "schema",
+        "schema",
+        "schema",
+        "sender",
+        "sequence"
+      ],
+      "retained": true
+    },
+    "layout": [
+      304,
+      374,
+      1008
+    ],
+    "guide": [
+      {
+        "width": 390,
+        "mode": "scroll",
+        "tab": false,
+        "optionTab": true,
+        "restored": true
+      },
+      {
+        "width": 390,
+        "mode": "expand",
+        "tab": false,
+        "optionTab": true,
+        "restored": true
+      },
+      {
+        "width": 390,
+        "mode": "drawer",
+        "tab": false,
+        "optionTab": true,
+        "restored": true
+      },
+      {
+        "width": 390,
+        "mode": "document",
+        "draftOnBack": true
+      },
+      {
+        "width": 1024,
+        "mode": "scroll",
+        "tab": false,
+        "optionTab": true,
+        "restored": true
+      },
+      {
+        "width": 1024,
+        "mode": "expand",
+        "tab": false,
+        "optionTab": true,
+        "restored": true
+      },
+      {
+        "width": 1024,
+        "mode": "drawer",
+        "tab": false,
+        "optionTab": true,
+        "restored": true
+      },
+      {
+        "width": 1024,
+        "mode": "document",
+        "draftOnBack": true
+      }
+    ],
+    "version": "27.2",
+    "lifecycle": [
+      {
+        "step": 0,
+        "same": false,
+        "stored": false,
+        "clean": true,
+        "frame": true,
+        "sensitive": false
+      },
+      {
+        "step": 1,
+        "same": false,
+        "stored": false,
+        "clean": true,
+        "frame": false,
+        "sensitive": true
+      },
+      {
+        "step": 2,
+        "same": false,
+        "stored": false,
+        "clean": true,
+        "frame": false,
+        "sensitive": false
+      },
+      {
+        "step": 3,
+        "same": false,
+        "stored": false,
+        "clean": true,
+        "frame": false,
+        "sensitive": true
+      }
+    ],
+    "R3": [
+      {
+        "withoutAPI": false,
+        "nativeSync": false,
+        "intentRead": true,
+        "draftLost": true,
+        "aliasSync": false
+      },
+      {
+        "withoutAPI": true,
+        "nativeSync": true,
+        "intentRead": true,
+        "draftLost": true,
+        "aliasSync": false
+      }
+    ]
+  }
+}

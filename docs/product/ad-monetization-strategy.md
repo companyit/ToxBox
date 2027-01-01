@@ -1,5 +1,9 @@
 # 纯广告模式的选择
 
+## 2026-12-21 · 010B-R4 隔离子文档研究
+
+本节的 C 指 073 隔离子文档，与下文 009 的经营方案 C 分开。发布商自建 iframe 承载 AdSense 的政策兼容性 FAIL，见 [Google 官方 FAQ](https://support.google.com/adsense/answer/3394713?hl=en)。模拟展示不计入库存或收入。保留四个顶层入口的现有规则，账户审核、实际展示及同意验证 BLOCKED。建议仅另审 B 页内帮助和 A 旧端覆盖取舍。 见 [073 设计](../specs/073-isolated-document/design.md) 和 [验证报告](../verification/073-isolated-document-research.md)。
+
 2026-12-20 · TASK-PRODUCT-009。**推荐 C 作为经营方向，当前保持 A 的配置边界，暂缓正式投放决策。** 优先验证已有入口的独立价值和合规性。即使用户只用一次工具就离开，也应允许顺利完成。接受部分搜索访问没有直接广告收入。
 
 ## 已核实的边界

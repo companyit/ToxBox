@@ -1,5 +1,9 @@
 # 真机、辅助技术与键盘验收
 
+## 2026-12-22 · TASK-PRODUCT-012 真实 Safari 核验
+
+macOS 27.0（26A428），Safari 27.0（22625.1.29.11.27）。真实浏览器中首部、底部关闭及合成 Escape 的页内状态检查 PASS。驱动拒绝会话，系统事件权限不可用，实际 Tab、Shift+Tab、Option+Tab、Enter、Space、Escape 及 VoiceOver 听读均 BLOCKED。系统及浏览器键盘设置 NOT VERIFIED。iPhone 设备不可用，保留 BLOCKED。 详见 [075 验证报告](../verification/075-real-safari-accessibility.md)。
+
 ## 2026-12-20 · 010B-R1 WebKit 对照调查
 
 **默认 Tab 复现 FAIL，未确认产品缺陷，人工验收 BLOCKED。** 本机 macOS 27.0 arm64、Playwright WebKit 27.2。通过本地受控请求加载 [R1 干净检查点 A 包](../verification/product-010b-r1.md)。读取系统键盘导航偏好未取得键值，当前执行环境未取得 Safari 偏好域。没有修改设置，也不能从缺失值推断开关状态。
