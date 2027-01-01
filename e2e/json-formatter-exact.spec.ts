@@ -58,7 +58,7 @@ test('保留数字原文、拒绝重复键，切换模式时清除旧结果', as
   await expect(status).not.toContainText('负零')
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })))
   await expect(output).toHaveValue('')
-  await expect(input).toHaveValue('"-0"')
+  await expect(input).toHaveValue('')
   await expect(copy).toBeDisabled()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
 })

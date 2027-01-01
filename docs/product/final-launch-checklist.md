@@ -1,8 +1,37 @@
 # TASK-PRODUCT-010B 最终发布决策单
 
+## 2026-12-24 · 078 树形结构查看与字段搜索
+
+**NO-GO · 本地部分验收通过**。精确树形、展折分页、字段搜索和路径复制已实现，Chromium/WebKit 定向验收 PASS，Firefox 启动 BLOCKED，真实设备、系统剪贴板、读屏、071 真实属性仍按原门禁。见 [078 验证](../verification/078-json-tree-search.md)。
+
+## 2026-12-24 · 077 文件导入与下载
+
+**NO-GO · 本地部分验收通过**。JSON Formatter 文件导入和下载已实现，Chromium/WebKit 实际文件及下载字节检查 PASS，Firefox 启动 BLOCKED，075 真机与辅助技术、071 真实脚本及账户门禁保留。见 [077 验证](../verification/077-json-file-workflow.md)。
+
+## 2026-12-24 · 076 返回草稿保护
+
+**NO-GO · 部分验收通过**。新增显式草稿恢复选择，真实 Chromium 缓存命中恢复原文，默认关闭或未命中清空；旧结果撤销。Chromium/WebKit 定向回归 PASS，Firefox 启动 BLOCKED，WebKit 真实缓存命中 NOT VERIFIED，075 人工项目与原发布门禁保持。见 [076 验证](../verification/076-json-draft-return.md)。
+
+## 2026-12-22 · TASK-PRODUCT-012 真实 Safari 核验
+
+**NO-GO · BLOCKED**。Safari 27.0 本地页面三组脚本交互 PASS。真实键盘、桌面 VoiceOver 和 iPhone 验收 BLOCKED，两处键盘设置 NOT VERIFIED。独立文档返回恢复沿用 074 的 FAIL。未确认新产品缺陷，未授权源码变更。保留原有发布门禁。 详见 [075 验证报告](../verification/075-real-safari-accessibility.md)。
+
 ## TASK-PRODUCT-011 · JSON 页内指南
 
 **NO-GO · BLOCKED**。本轮授权限于 JSON 指南。页内帮助与独立离页分项签收。独立返回完整恢复 FAIL，默认 WebKit Tab 仍有限制。须负责人明确离页隐私取舍，完成真机、读屏和既有环境门禁。此检查点无上线效力。 见 [074 验证](../verification/074-json-guide-interaction.md)。
+
+## 2026-12-21 · 010B-R4 隔离子文档研究
+
+**NO-GO · BLOCKED**。R4 没有更换 R2 候选或关闭旧端同步读取阻塞。C 的 AdSense 兼容性 FAIL。B 页内草稿 PASS，WebKit 默认 Tab FAIL，Firefox 和 WebKit 实际 BFCache 恢复 NOT VERIFIED。负责人需另审 B 试点、A 的旧端加载限制、真机与读屏、账户和受控环境访问。现网升级、回滚及独立发布签署仍按原门禁执行。 见 [073 设计](../specs/073-isolated-document/design.md) 和 [验证报告](../verification/073-isolated-document-research.md)。
+
+## 2026-12-21 · 010B-R3 研究验收
+
+**NO-GO，等待负责人裁决。** [072 报告](../verification/072-document-isolation-research.md)只覆盖本地研究，未生成新产品版本。B 受控文档跳转 PASS，旧浏览器原生片段同步读取 FAIL。Chromium 在 API 存在和模拟缺失时均观察到受限页真实缓存恢复，Firefox 与 WebKit 命中 NOT VERIFIED。真实平台、托管、设备与回滚条件仍 BLOCKED。
+
+- [ ] 确认研究结果和旧浏览器阻塞 ____　日期 ____
+- [ ] 决定是否另批 B 草稿与页内跳转设计、A 范围调整评估或 C 平台验证 ____　授权边界 ____
+
+本轮不改变 R2 广告或 GA 行为。未批准前不实施，不发布。下方保留原决策及验收记录。
 
 ## 2026-12-20 · 010B-R2 当前签署结论
 

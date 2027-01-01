@@ -411,3 +411,19 @@ NDJSON 按 FIC-02 继续读取已选文件。对编辑区当前内容执行转�
 ## 2026-12-20 · TASK-PRODUCT-010A
 
 接受 009 审计，维持 NO-GO。按 [070](../specs/070-launch-blockers/spec.md) 修复本地文件别名、第三方隔离、发布入口检查与对外披露。真实环境及独立授权留待 010B。
+
+## 076 JSON Formatter 返回草稿保护
+
+负责人 2026-12-24 授权按 [076 规格](../specs/076-json-draft-return/spec.md) 实施。默认离页清空，可显式启用浏览器往返缓存内的原文保护；返回时重新执行转换。无应用持久存储或第三方权限变化。
+
+## 077 JSON Formatter 本地文件工作流
+
+按负责人本轮授权实现 [077 规格](../specs/077-json-file-workflow/spec.md)，支持严格 UTF-8 JSON 文件导入、手动格式化或压缩、固定文件名的本地结果下载。继承既有输入和输出预算、精度模式及草稿边界。
+
+## 078 JSON Formatter 树形结构与字段搜索
+
+按负责人明确授权实施 [078 规格](../specs/078-json-tree-search/spec.md)，以精确原文结构检查、字段名搜索、展折分页、标准 JSON Pointer 复制辅助阅读复杂 JSON，保留既有转换与文件交付工作流。
+
+## 079 JSON Formatter 工作台体验优化
+
+按负责人本轮要求实施 [079 规格](../specs/079-json-workspace-refinement/spec.md)，降低首屏操作距离、统一编辑器与结果视觉层级，精简树形搜索及路径操作，保留现有数据处理和隐私约束。
